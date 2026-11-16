@@ -3,7 +3,7 @@
 <head>
 <base target="_top">
 <meta charset="utf-8">
-<meta name="app-version" content="2.3.21">
+<meta name="app-version" content="2.3.23">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <meta name="description" content="지수와 하콩이의 빠르고 편한 공동 가계부">
 <meta name="theme-color" content="#f5f5f7">
@@ -815,6 +815,25 @@ body.dark-mode .transfer-status.error{color:var(--gold)}
   .dday-strip.dragging,.template-strip.dragging{cursor:grabbing}
 }
 
+
+/* Finance reuses the existing light/dark palette. */
+.finance-home-link{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;width:100%;min-height:44px;padding:12px 16px;background:var(--card);border:1px solid var(--line);border-radius:14px;color:var(--forest);font-size:14px;font-weight:600}
+#v-finance .btn{min-height:44px;padding:10px 14px;border:1px solid var(--line);border-radius:11px;background:var(--card);font-size:14px;font-weight:600}#v-finance .btn.primary{background:var(--forest);border-color:var(--forest);color:var(--bg)}#v-finance button:disabled{opacity:.5;cursor:default}#v-finance input,#v-finance select{font-size:16px}
+.finance-heading,.finance-actions,.finance-link{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.finance-heading h2{margin:12px 0 4px;font-size:22px}.finance-heading p,.finance-caption{color:var(--muted);font-size:13px;line-height:1.7}
+.finance-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:16px 0}
+.finance-card,.finance-section{background:var(--card,var(--bg));border:1px solid var(--line);border-radius:16px;padding:18px;min-width:0;margin:14px 0}
+.finance-card{margin:0;display:flex;flex-direction:column;gap:12px}.finance-card strong{font-size:27px;letter-spacing:-1px;overflow-wrap:anywhere}.finance-card span,.finance-card small{font-size:13px;line-height:1.7;color:var(--muted)}
+.finance-card progress{width:100%;height:10px;accent-color:var(--accent,#39745b)}
+.finance-alert{border-left:3px solid #b47728;background:rgba(180,119,40,.09);padding:10px 12px;font-size:13px;line-height:1.6;border-radius:6px;overflow-wrap:anywhere}
+.finance-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.finance-grid label,.finance-section>label,.finance-actions label{display:flex;flex-direction:column;gap:7px;font-size:13px;min-width:0}
+#v-finance input,#v-finance select{width:100%;min-width:0;box-sizing:border-box;min-height:42px;border:1px solid var(--line);border-radius:9px;padding:9px;background:var(--bg);color:var(--ink);font:inherit}
+#v-finance input[type=checkbox]{width:20px;min-height:20px;accent-color:var(--accent,#39745b)}.finance-grid .finance-check{flex-direction:row;align-items:center}
+.finance-event{padding:14px 0;border-bottom:1px solid var(--line);margin-bottom:12px}.finance-event>.btn{margin-top:10px}.finance-actions{justify-content:flex-start;margin:14px 0}.finance-actions .btn{min-height:42px}
+.finance-section legend,.finance-section h3{font-size:16px;font-weight:700}.finance-section summary{cursor:pointer;font-weight:600}.finance-table-wrap{overflow-x:auto}.finance-table-wrap table{border-collapse:collapse;width:100%;font-size:13px}.finance-table-wrap td,.finance-table-wrap th{padding:10px 6px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}.finance-table-wrap td:first-child,.finance-table-wrap th:first-child{text-align:left}
+#v-finance :focus-visible{outline:3px solid #539c78;outline-offset:2px}#v-finance fieldset:disabled{opacity:.65}#v-finance .finance-link{overflow-wrap:anywhere;justify-content:flex-start}
+@media(max-width:480px){.finance-grid{grid-template-columns:1fr}.finance-section{padding:14px}.finance-cards{grid-template-columns:1fr}.finance-card strong{font-size:26px}.finance-actions>label{width:100%}}
+
 </style>
 
   <link rel="manifest" href="/manifest.json">
@@ -889,6 +908,7 @@ body.dark-mode .transfer-status.error{color:var(--gold)}
     <section class="view" id="v-more"></section>
     <section class="view" id="v-settlement"></section>
     <section class="view" id="v-transfers" aria-label="계좌간 이체"></section>
+    <section class="view" id="v-finance" aria-label="공동 재무계획"></section>
   </main>
 
   <nav class="tabbar" aria-label="주요 메뉴">
@@ -1085,9 +1105,9 @@ body.dark-mode .transfer-status.error{color:var(--gold)}
 /* GENERATED from client/modules.json. Edit client/; run npm run compose:client in pwa-site. */
 /* ============ 앱 글로벌 상태 (Store) ============ */
 /* @release:start — pwa-site/scripts/build-static.mjs 가 release.json 을 보고 자동으로 채운다. 손으로 고치지 말 것. */
-const APP_VERSION = '2.3.21';
-const APP_BUILT_AT = '2026-10-26T21:35:26+09:00';
-const APP_RELEASE_NOTES = [{"version":"2.3.21","date":"2026-10-26T21:35:26+09:00","notes":["월을 수동 이동한 뒤 동기화해도 수입 분류 등 전역 설정을 최신으로 갱신","운영 설정에 월급·부수입·상여·금융수입·기타수입 복구 및 분류 보존 회귀 검사 추가"]},{"version":"2.3.20","date":"2026-10-26T20:57:02+09:00","notes":["계산·입력 해석·화면·이벤트를 42개 편집 모듈로 분리하고 기존 GAS 스크립트 자동 생성","모듈 누락·중복·문법 오류·오래된 생성물을 검증 및 게시 단계에서 차단하고 릴리스 해시에 원본 포함","홈 최근 거래의 다시 입력·삭제 버튼 연결 복구와 수정 버튼 접근성 이름 보완"]},{"version":"2.3.19","date":"2026-10-26T16:18:45+09:00","notes":["홈 빠른 입력을 잔액 바로 아래로 올리고 모바일 버튼·금액·좁은 화면 배치 개선","생활비 계산식과 긴 설명을 접어 기본 화면을 간소화하고 부족·미확정 경고는 유지","동일 잔액과 남은 7일 이내 주간 금액의 반복을 줄이고 계산 내역 펼침 상태 보존"]},{"version":"2.3.18","date":"2026-10-26T16:01:57+09:00","notes":["설정 조회에서 자동 카테고리 추가·속성 변경을 제거해 읽기 동작의 원본 변경 방지","백업 실패 시 원본 내부 탭 복사를 중단하고 독립 사본의 시트 구성 확인·미확정 결과 안내","백업 파일 생성과 로그 실패를 분리하고 중복 클릭·로그아웃 후 낡은 응답 및 월마감 백업 상태 표시 보호"]},{"version":"2.3.17","date":"2026-10-26T10:49:54+09:00","notes":["전체 기간 검색의 합계를 전체 결과 기준으로 표시하고, 40건 단위 이어보기로 1,000건 초과 거래도 조회","대출상환·미분류·과거 분류 필터와 마감월 조회 보호, 충돌 분류 직접 선택 및 예산 사용률 문구 개선","월마감 재개·일괄분류의 수정 범위와 원본 검증 강화, 설정의 수입 분류 보존"]},{"version":"2.3.16","date":"2026-10-21T09:20:48+09:00","notes":["구형·손상 정기설정에서 같은 정기ID가 여러 행에 있으면 자동거래·실행월 갱신을 보류해 원장 누락과 허위 완료 표시 방지","중복 정기ID에 대한 수정·비활성화·재시도는 무변경 오류 처리하고 정상 ID의 실행 및 보수적 월말 전망 유지"]},{"version":"2.3.15","date":"2026-10-19T12:56:06+09:00","notes":["같은 이름·금액의 서로 다른 정기거래가 각각 정확히 기록되도록 고정 ID 귀속 수정","여러 탭의 오프라인 거래 대기열 보존 및 로그아웃 후 오래된 캐시·인증 응답 보호","예산 특수 카테고리 소실·NaN, 수식형 입력, 정기 저장 중간 장애 리비전 복구 보완","정기거래 등록 확인증·거래 삭제 월 이동·지연된 응답으로 입력값이 지워지는 문제 수정"]},{"version":"2.3.14","date":"2026-10-19T10:03:44+09:00","notes":["과거 정기거래 이름이 서로 비슷할 때 다른 거래를 이미 실행한 것으로 잘못 인식하는 오류 수정","자동 정기입력 중복 복구와 월말 정기거래 예약 계산의 구형 메모 태그를 완전 일치로 검증","구형 메모에 정기거래 태그가 여러 개 있어 출처가 불분명하면 자동입력·완료처리를 보류하고 확인 안내","기존 원장·정기거래 메모 형식은 변경하지 않고 관련 장애 재현 테스트 추가"]}];
+const APP_VERSION = '2.3.23';
+const APP_BUILT_AT = '2026-11-16T11:42:37+09:00';
+const APP_RELEASE_NOTES = [{"version":"2.3.23","date":"2026-11-16T11:42:37+09:00","notes":["재무계획 입력 즉시 초안 반영, 저장 결과 확인·가져오기·사용자별 초안 보호 보완","보증금 중복 차감 방지 및 미확정 비상자금·월별 계획 표시 개선"]},{"version":"2.3.22","date":"2026-11-16T11:40:10+09:00","notes":["공동 재무계획: 목표·월별 현금흐름·보증금 시나리오 및 미확정 값 표시","계획 별도 저장·수정 이력·충돌 및 재시도 보호, 실제 원장은 조회만 사용","재무계획 초안 보관·가져오기·실적 연결, 모바일·다크모드 지원"]},{"version":"2.3.21","date":"2026-10-26T21:35:26+09:00","notes":["월을 수동 이동한 뒤 동기화해도 수입 분류 등 전역 설정을 최신으로 갱신","운영 설정에 월급·부수입·상여·금융수입·기타수입 복구 및 분류 보존 회귀 검사 추가"]},{"version":"2.3.20","date":"2026-10-26T20:57:02+09:00","notes":["계산·입력 해석·화면·이벤트를 42개 편집 모듈로 분리하고 기존 GAS 스크립트 자동 생성","모듈 누락·중복·문법 오류·오래된 생성물을 검증 및 게시 단계에서 차단하고 릴리스 해시에 원본 포함","홈 최근 거래의 다시 입력·삭제 버튼 연결 복구와 수정 버튼 접근성 이름 보완"]},{"version":"2.3.19","date":"2026-10-26T16:18:45+09:00","notes":["홈 빠른 입력을 잔액 바로 아래로 올리고 모바일 버튼·금액·좁은 화면 배치 개선","생활비 계산식과 긴 설명을 접어 기본 화면을 간소화하고 부족·미확정 경고는 유지","동일 잔액과 남은 7일 이내 주간 금액의 반복을 줄이고 계산 내역 펼침 상태 보존"]},{"version":"2.3.18","date":"2026-10-26T16:01:57+09:00","notes":["설정 조회에서 자동 카테고리 추가·속성 변경을 제거해 읽기 동작의 원본 변경 방지","백업 실패 시 원본 내부 탭 복사를 중단하고 독립 사본의 시트 구성 확인·미확정 결과 안내","백업 파일 생성과 로그 실패를 분리하고 중복 클릭·로그아웃 후 낡은 응답 및 월마감 백업 상태 표시 보호"]},{"version":"2.3.17","date":"2026-10-26T10:49:54+09:00","notes":["전체 기간 검색의 합계를 전체 결과 기준으로 표시하고, 40건 단위 이어보기로 1,000건 초과 거래도 조회","대출상환·미분류·과거 분류 필터와 마감월 조회 보호, 충돌 분류 직접 선택 및 예산 사용률 문구 개선","월마감 재개·일괄분류의 수정 범위와 원본 검증 강화, 설정의 수입 분류 보존"]},{"version":"2.3.16","date":"2026-10-21T09:20:48+09:00","notes":["구형·손상 정기설정에서 같은 정기ID가 여러 행에 있으면 자동거래·실행월 갱신을 보류해 원장 누락과 허위 완료 표시 방지","중복 정기ID에 대한 수정·비활성화·재시도는 무변경 오류 처리하고 정상 ID의 실행 및 보수적 월말 전망 유지"]}];
 /* @release:end */
 const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbwjFv7OSDc6T4vD0nUQA5E-W1QazAEU5dowQroEXard5DCMtP0FiMRlwtIjuEfDzo8phA/exec';
 const APP_CACHE_VERSION = 5;
@@ -1109,6 +1129,7 @@ const NOTIFIED_LOG_PREFIX = 'sey_notified_dday_';
 const CACHE_MAX_AGE = 7 * 24 * 60 * 60 * 1000;
 
 const STATE = {
+  finance: null,
   authToken: '', sessionUser: '', ym: '', currentYm: '', monthMode: 'auto', revision: 0, lastSyncAt: 0,
   config: { types: ['지출','수입','저축','대출상환'], byType: {} },
   summary: null, budget: null, recent: [], transactions: [], assets: null,
@@ -1364,6 +1385,7 @@ function bridgeCall(fn, args, timeoutMs){
 // 예전에는 정산 마감(설정·거래·자산·예산을 차례로 읽고 쓰는 작업)이 20초를 넘기면
 // 서버는 계속 마감하는데 화면은 "실패"로 끝나, 마감이 안 되는 것처럼 보였다.
 const API_TIMEOUTS = {
+  getFinancePlan:45000,saveFinancePlan:60000,getFinanceActuals:60000,
   finalizeSettlementMonth: 180000, closeMonth: 180000, createBackup: 120000, runAiAnalysis: 90000,
   addTransactionsFast: 60000, syncInvestmentToAssets: 60000, saveReconciliations: 45000,
   saveInvestmentMonthly: 45000, saveInvestmentHoldings: 45000, getSettlementData: 45000,
@@ -1429,6 +1451,7 @@ function clearSession(){
   localStorage.removeItem(AUTH_STORAGE_KEY);
   sessionStorage.removeItem(AUTH_STORAGE_KEY);
   STATE.authToken = '';
+  STATE.finance=null;
   STATE.internalTransfers = {
     ym:'',rows:[],count:0,partial:true,loading:false,error:'',requestSeq:0,
     busy:false,draftYm:'',draft:{date:'',fromAccount:'',toAccount:'',amount:'',memo:''},
@@ -2585,6 +2608,152 @@ function toast(msg, err){
   t.textContent=msg; t.className='on'+(err?' err':'');
   clearTimeout(toastT); toastT=setTimeout(()=>t.className=t.className.replace('on',''), err?2800:1800);
 }
+/* Shared pure finance rules. Also composed into Code.gs; no DOM, storage or IO. */
+function financeDate_(value, optional){
+  if(optional && (value===null || value===undefined || value===''))return null;
+  const s=String(value || '');
+  if(!/^20\d{2}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/.test(s) ||
+      new Date(s+'T00:00:00Z').toISOString().slice(0,10)!==s)throw Error('재무계획 날짜를 확인해줘.');
+  return s;
+}
+function financeAmount_(value, optional){
+  if(optional && (value===null || value===undefined || value===''))return null;
+  if(typeof value!=='number' || !Number.isSafeInteger(value) || value<0 || value>1000000000000)throw Error('금액은 0 이상의 원 단위 정수로 입력해줘.');
+  return value;
+}
+function financeText_(value, max){
+  const s=String(value==null?'':value).trim();
+  if(s.length>max || /[\u0000-\u0008\u000b\u000c\u000e-\u001f]/.test(s))throw Error('재무계획 입력 내용이 너무 길거나 잘못됐어.');
+  return s;
+}
+function financeChoice_(value, choices){
+  if(choices.indexOf(value)<0)throw Error('재무계획 항목의 구분을 확인해줘.');
+  return value;
+}
+function financeBlankPlan_(){
+  return {schemaVersion:1,title:'우리 재무계획',notes:'',baseline:{date:null,cash:null,reserve:null},
+    goal:{year:2027,amount:0},deposit:{date:null,amount:null},completeThrough:null,
+    includeAssumptions:false,benefitMode:'existing',events:[],links:[]};
+}
+function financeNormalizePlan_(raw){
+  if(!raw || typeof raw!=='object' || raw.schemaVersion!==1)throw Error('지원하지 않는 재무계획 파일이야.');
+  const b=raw.baseline || {},g=raw.goal || {},d=raw.deposit || {};
+  if(!Number.isInteger(g.year) || g.year<2020 || g.year>2090)throw Error('목표 연도를 확인해줘.');
+  const p={schemaVersion:1,title:financeText_(raw.title,80) || '우리 재무계획',notes:financeText_(raw.notes,1800),
+    baseline:{date:financeDate_(b.date,true),cash:financeAmount_(b.cash,true),reserve:financeAmount_(b.reserve,true)},
+    goal:{year:g.year,amount:financeAmount_(g.amount)},deposit:{date:financeDate_(d.date,true),amount:financeAmount_(d.amount,true)},
+    completeThrough:financeDate_(raw.completeThrough,true),includeAssumptions:raw.includeAssumptions===true,
+    benefitMode:financeChoice_(raw.benefitMode || 'existing',['existing','new']),events:[],links:[]};
+  if(!Array.isArray(raw.events) || raw.events.length>240 || !Array.isArray(raw.links) || raw.links.length>240)throw Error('계획 항목은 각각 240개 이내로 나눠줘.');
+  const ids=new Set();
+  p.events=raw.events.map(e=>{
+    const id=financeText_(e.id,80);
+    if(!/^[a-zA-Z0-9_-]{1,80}$/.test(id) || ids.has(id))throw Error('재무 이벤트 ID가 없거나 중복됐어.');
+    ids.add(id);
+    return {id,title:financeText_(e.title,100),date:financeDate_(e.date),amount:financeAmount_(e.amount),
+      kind:financeChoice_(e.kind,['income','expense','saving','investment','deposit','borrow','repayment','cash-saving','withdrawal']),
+      certainty:financeChoice_(e.certainty,['confirmed','estimate','assumption']),
+      medium:financeChoice_(e.medium || 'cash',['cash','voucher']),
+      funding:financeChoice_(e.funding || 'unknown',['new','existing','borrowed','unknown']),
+      branch:financeChoice_(e.branch || 'all',['all','existing','new']),enabled:e.enabled!==false,
+      evidence:financeText_(e.evidence,240)};
+  });
+  const refs=new Set();
+  p.links=raw.links.map(l=>{
+    if(!ids.has(l.eventId))throw Error('실적을 연결할 이벤트가 없어.');
+    const ref=financeText_(l.ref,180),key=String(l.source)+'|'+ref;
+    if(!ref || refs.has(key))throw Error('한 거래는 한 이벤트에만 연결해줘.');
+    refs.add(key);
+    return {eventId:l.eventId,source:financeChoice_(l.source,['transaction','transfer']),ref,
+      funding:financeChoice_(l.funding || 'unknown',['new','existing','borrowed','unknown'])};
+  });
+  if(JSON.stringify(p).length>44000)throw Error('계획이 너무 커서 저장할 수 없어. 항목을 나눠줘.');
+  return p;
+}
+function financeEventActive_(p,e){
+  return e.enabled && (e.branch==='all' || e.branch===p.benefitMode) && (e.certainty!=='assumption' || p.includeAssumptions);
+}
+function financeCashSign_(kind){
+  if(['income','borrow','withdrawal'].indexOf(kind)>=0)return 1;
+  if(['expense','saving','investment','deposit','repayment'].indexOf(kind)>=0)return -1;
+  return 0;
+}
+function financeContribution_(kind){
+  return ['saving','investment','cash-saving'].indexOf(kind)>=0 ? 1 : kind==='withdrawal' ? -1 : 0;
+}
+function financeCalculate_(raw,actuals,through){
+  const p=financeNormalizePlan_(raw),end=financeDate_(through),warnings=[];
+  const year=String(p.goal.year),yearEnd=year+'-12-31';
+  const records=actuals && Array.isArray(actuals.matched)?actuals.matched:[];
+  const byEvent=new Map(),seen=new Set(),timeline=[];
+  let recognized=0;
+  records.forEach(r=>{
+    const key=r.source+'|'+r.ref;
+    if(seen.has(key) || r.confirmed!==true || r.date>end)return;
+    seen.add(key);
+    const e=p.events.find(x=>x.id===r.eventId);
+    if(!e)return;
+    financeDate_(r.date);financeAmount_(r.amount);
+    byEvent.set(e.id,(byEvent.get(e.id)||0)+r.amount);
+    if(r.date.slice(0,4)===year && r.funding==='new' && e.medium==='cash')recognized+=financeContribution_(e.kind)*r.amount;
+    if((!p.baseline.date || r.date>p.baseline.date) && r.date<=end && e.medium==='cash'){
+      timeline.push({date:r.date,amount:r.amount*financeCashSign_(e.kind),title:e.title,actual:true});
+    }
+  });
+  let planned=0;
+  p.events.forEach(e=>{
+    if(!financeEventActive_(p,e))return;
+    const remaining=Math.max(0,e.amount-(byEvent.get(e.id)||0));
+    if(remaining>0 && p.baseline.date && e.date<=p.baseline.date)warnings.push('기준일 이전의 미연결 계획은 실제 이행 여부를 확인해 주세요.');
+    if(e.date.slice(0,4)===year && e.funding==='new' && e.medium==='cash')planned+=financeContribution_(e.kind)*remaining;
+    if((!p.baseline.date || e.date>p.baseline.date) && e.date<=end && e.medium==='cash'){
+      timeline.push({date:e.date,amount:remaining*financeCashSign_(e.kind),title:e.title,actual:false});
+    }
+  });
+  let depositRemaining=null;
+  if(p.deposit.date && p.deposit.amount!==null && p.baseline.date && p.deposit.date>p.baseline.date && p.deposit.date<=end){
+    const depositEvents=p.events.filter(e=>e.kind==='deposit');
+    const paid=records.filter(r=>r.confirmed===true && depositEvents.some(e=>e.id===r.eventId) && r.date<=p.deposit.date)
+      .filter((r,i,a)=>a.findIndex(x=>x.source===r.source && x.ref===r.ref)===i).reduce((n,r)=>n+r.amount,0);
+    const early=p.events.filter(e=>e.kind==='deposit' && e.medium==='cash' && financeEventActive_(p,e) && e.date>p.baseline.date && e.date<p.deposit.date)
+      .reduce((n,e)=>n+Math.max(0,e.amount-(byEvent.get(e.id)||0)),0);
+    depositRemaining=Math.max(0,p.deposit.amount-paid-early);
+    const scheduled=p.events.filter(e=>e.kind==='deposit' && e.medium==='cash' && financeEventActive_(p,e) && e.date===p.deposit.date)
+      .reduce((n,e)=>n+Math.max(0,e.amount-(byEvent.get(e.id)||0)),0);
+    const missing=Math.max(0,depositRemaining-scheduled);
+    if(missing)timeline.push({date:p.deposit.date,amount:-missing,title:'추가 보증금 납부',actual:false});
+  }
+  // On the same day, conservatively pay out before receiving income.
+  timeline.sort((a,b)=>a.date.localeCompare(b.date)||a.amount-b.amount);
+  const baselineKnown=p.baseline.date!==null && p.baseline.cash!==null;
+  let cash=baselineKnown?p.baseline.cash:null,minCash=cash,minDate=p.baseline.date;
+  const months=new Map();
+  timeline.forEach(t=>{
+    if(cash!==null){cash+=t.amount;if(cash<minCash){minCash=cash;minDate=t.date;}}
+    const ym=t.date.slice(0,7),m=months.get(ym)||{month:ym,income:0,outflow:0,ending:null};
+    if(t.amount>=0)m.income+=t.amount;else m.outflow-=t.amount;
+    m.ending=cash;months.set(ym,m);
+  });
+  if(!baselineKnown)warnings.push('현재 현금과 기준일이 미확정이어서 가용현금을 계산하지 않았어요.');
+  if(p.baseline.reserve===null)warnings.push('남길 최소 현금이 미확정이어서 보증금 부족액을 확정하지 않았어요.');
+  if(!p.completeThrough || p.completeThrough<end)warnings.push('조회 종료일까지 수입·지출 계획을 모두 확인하지 않았어요.');
+  if(!actuals || actuals.complete!==true)warnings.push('실제 거래 연결이 미완료이거나 확인되지 않았어요.');
+  if(actuals && actuals.issues)warnings.push(...actuals.issues);
+  if(minCash!==null && minCash<p.baseline.reserve)warnings.push('기간 중 최소 유지 현금보다 잔액이 낮아져요.');
+  let deposit=null;
+  if(depositRemaining!==null && baselineKnown){
+    // Funds due on the deadline must already be available before that day.
+    let available=p.baseline.cash;
+    timeline.filter(t=>t.date<p.deposit.date).forEach(t=>{available+=t.amount;});
+    deposit={date:p.deposit.date,required:depositRemaining,available,
+      gap:p.baseline.reserve===null?null:Math.max(0,depositRemaining+p.baseline.reserve-available),after:available-depositRemaining};
+  }
+  return {recognized,planned,projected:recognized+planned,goal:p.goal.amount,
+    remainingGoal:Math.max(0,p.goal.amount-recognized),baselineKnown,ending:cash,minCash,minDate,
+    months:[...months.values()],timeline,deposit,warnings:[...new Set(warnings)],
+    forecastComplete:baselineKnown && p.baseline.reserve!==null && p.completeThrough>=end && !!actuals && actuals.complete===true && warnings.length===0,
+    annualComplete:!!actuals && actuals.complete===true && actuals.from<=year+'-01-01' && actuals.to>=yearEnd && actuals.asOf>=yearEnd};
+}
 </script>
 
 
@@ -3073,6 +3242,7 @@ function renderHome(){
     </div>
     <button type="button" class="home-smart-trigger" onclick="openQuickEntryModalSmart()"><span class="home-smart-copy"><strong>✍️ 한 줄로 빠른 입력</strong><small>점심 11000 · 문자 붙여넣기</small></span><span class="home-smart-arrow" aria-hidden="true">＋</span></button>
     <div class="summary-grid">
+      <button class="finance-home-link" onclick="switchView('finance')">🎯 우리 재무계획 · 목표와 보증금 확인 <span aria-hidden="true">↗</span></button>
       <div class="mini"><div class="l">수입</div><div class="v in">${fmt(s.income)}</div></div>
       <div class="mini"><div class="l">지출</div><div class="v out">${fmt(s.expense)}</div></div>
       <div class="mini"><div class="l">저축·투자</div><div class="v sv">${fmt(s.save || 0)}</div></div>
@@ -3312,6 +3482,7 @@ function renderMore(){
   el.innerHTML = `
     <div class="sec-title" style="margin-top:8px">메뉴</div>
     <div class="more-grid">
+      <button class="more-item" onclick="switchView('finance')"><span class="more-icon">🎯</span>재무계획</button>
       <button class="more-item" onclick="openSettlement()"><span class="more-icon">🧾</span>월 정산${STATE.pendingSettlementYm ? ' <small class="more-badge">남음</small>' : ''}</button>
       <button class="more-item" onclick="switchView('review')"><span class="more-icon">📋</span>월정리 · 회고</button>
       <button class="more-item" onclick="openBudgetModal()"><span class="more-icon">🎯</span>예산 관리</button>
@@ -4231,6 +4402,77 @@ function renderBudgetItems(items){
   const totalEl = document.getElementById('budgetTotalVal');
   if(totalEl) totalEl.textContent = '₩' + total.toLocaleString('en-US');
 }
+function financeMoney(value){return value===null || value===undefined?'미확정':fmt(value);}
+function financeOptions(choices,value){return choices.map(([key,label])=>`<option value="${esc(key)}" ${key===value?'selected':''}>${esc(label)}</option>`).join('');}
+function financeInput(label,path,value,type){
+  const numeric=type==='number',date=type==='date';
+  const handler=numeric?`this.value===''?null:Number(this.value)`:'this.value';
+  return `<label>${esc(label)}<input type="${type || 'text'}" ${numeric?'min="0" step="1" inputmode="numeric"':''} value="${esc(value==null?'':value)}" ${date?'':'autocomplete="off"'} oninput="financeSet('${path}',${handler})"></label>`;
+}
+function financeSummaryHtml(){
+  const f=financeState();let c;
+  try{
+    const end=[f.plan.goal.year+'-12-31',f.plan.deposit.date || '',...f.plan.events.map(e=>e.date)].sort().at(-1);
+    c=financeCalculate_(f.plan,f.actuals,end);
+  }catch(e){return `<p class="finance-alert" role="status">${esc(e.message)}</p>`;}
+  const pct=c.goal>0?Math.min(100,Math.max(0,c.recognized/c.goal*100)):0;
+  return `<div class="finance-cards">
+    <article class="finance-card"><span>${f.plan.goal.year}년 신규 저축·투자 목표</span><strong>${financeMoney(c.goal)}</strong><progress max="100" value="${pct}" aria-label="연결된 납입 실적 비율"></progress><small>연결된 납입 실적 ${f.actuals?financeMoney(c.recognized):'확인 전'} · ${c.annualComplete?'연결 기록 기준':'일부 확인'}<br>남은 납입계획 ${financeMoney(c.planned)} · 실제 확보액과 구분</small></article>
+    <article class="finance-card"><span>계획 종료 시 현금</span><strong>${financeMoney(c.ending)}</strong><small>최소 잔액 ${financeMoney(c.minCash)}${c.minDate?' · '+esc(c.minDate):''}<br>보유 현금은 적금·투자 평가액과 구분해요.</small></article>
+    <article class="finance-card"><span>보증금 추가 필요액</span><strong>${c.deposit?financeMoney(c.deposit.gap):'확인 필요'}</strong><small>${c.deposit?esc(c.deposit.date)+' 전일까지의 현금 기준<br>납부 후 '+financeMoney(c.deposit.after)+' · 최소 유지 현금 별도 반영':'현재 현금·기준일·추가 납부액·납부일을 입력해 주세요.'}</small></article>
+  </div><p class="finance-caption">${c.forecastComplete?'입력·연결한 범위 기준의 예상이에요.':'계획 검토 중 · 달성 가능 여부는 아직 확정하지 않았어요.'} ${f.plan.includeAssumptions?'가정 포함':'가정 제외'} · ${f.plan.benefitMode==='existing'?'기존 지원체계':'신규 지원체계 가정'}</p>
+  ${c.warnings.map(w=>`<p class="finance-alert">${esc(w)}</p>`).join('')}
+  <details class="finance-section"><summary>월별 현금흐름 계산 보기</summary><div class="finance-table-wrap"><table><thead><tr><th>월</th><th>유입</th><th>유출</th><th>월말 현금</th></tr></thead><tbody>${c.months.map(m=>`<tr><td>${esc(m.month)}</td><td>${financeMoney(m.income)}</td><td>${financeMoney(m.outflow)}</td><td>${financeMoney(m.ending)}</td></tr>`).join('') || '<tr><td colspan="4">기준일과 예정 이벤트를 입력하면 계산해요.</td></tr>'}</tbody></table></div></details>`;
+}
+function financeRenderSummary(){
+  const el=document.getElementById('finance-summary');if(el)el.innerHTML=financeSummaryHtml();
+  const status=document.getElementById('finance-status');if(status)status.textContent=financeState().notice;
+}
+function renderFinancePlan(){
+  const el=document.getElementById('v-finance');if(!el)return;
+  const f=financeState(),p=f.plan,disabled=f.busy || !!f.pending;
+  if(f.actuals && Number(STATE.revision)>Number(f.actuals.ledgerRevision)){
+    f.actuals=null;f.notice='원장이 변경됐어요. 거래 조회를 새로고침해 주세요.';
+  }
+  const kinds=[['income','수입'],['expense','소비·특별지출'],['saving','적금 납입'],['investment','투자 납입'],['cash-saving','현금저축 배분'],['deposit','보증금 납부'],['borrow','차입'],['repayment','원금상환'],['withdrawal','적립금 인출']];
+  const funds=[['unknown','재원 미확인'],['new','올해 새로 번 돈'],['existing','기존 자산'],['borrowed','빌린 돈']];
+  el.innerHTML=`<div class="finance-heading"><div><h2>🎯 재무계획</h2><p>오늘의 기록을 우리 목표와 연결해요.</p></div><button class="btn" onclick="financeLoad()" ${f.loading || f.busy?'disabled':''}>${f.loading?'조회 중…':'새로고침'}</button></div>
+    <p id="finance-status" class="finance-caption" role="status">${esc(f.notice || '공동 저장 버전 '+f.baseRevision)}</p>
+    ${p.notes?`<details class="finance-section"><summary>계획 근거·미확정 사항</summary><p class="finance-caption">${esc(p.notes)}</p></details>`:''}
+    ${f.error?`<p class="finance-alert" role="alert">${esc(f.error)}</p>`:''}
+    <div id="finance-summary">${financeSummaryHtml()}</div>
+    <div class="finance-actions"><button class="btn primary" onclick="financeSave()" ${!f.enabled || f.busy || f.loading?'disabled':''}>${f.busy?'저장 확인 중…':f.pending?'같은 요청으로 저장 확인':'공동 계획 저장'}</button><button class="btn" onclick="financeKeepDraft()">이 기기에 보관</button><button class="btn" onclick="financeExport()">파일 내보내기</button>${f.remote?'<button class="btn" onclick="financeUseRemote()">공동 저장본 사용</button>':''}</div>
+    ${f.pending?'<p class="finance-alert">이전 저장 결과 확인 중이에요. 같은 요청으로 확인할 때까지 편집을 잠시 멈춰요.</p>':''}
+    <fieldset class="finance-section" ${disabled?'disabled':''}><legend>기준값과 시나리오</legend><div class="finance-grid">
+      ${financeInput('계획 이름','title',p.title)}${financeInput('목표 연도','goal.year',p.goal.year,'number')}${financeInput('연간 목표액 (원)','goal.amount',p.goal.amount,'number')}
+      ${financeInput('근거와 검토 메모','notes',p.notes)}
+      ${financeInput('현재 현금 기준일 (해당 일 마감 잔액)','baseline.date',p.baseline.date,'date')}${financeInput('사용 가능한 현금 (원, 모르면 공란)','baseline.cash',p.baseline.cash,'number')}${financeInput('남길 최소 현금 (원)','baseline.reserve',p.baseline.reserve,'number')}
+      ${financeInput('추가 보증금 납부일','deposit.date',p.deposit.date,'date')}${financeInput('추가 납부액 (원)','deposit.amount',p.deposit.amount,'number')}${financeInput('수입·지출 계획을 모두 점검한 날짜','completeThrough',p.completeThrough,'date')}
+      <label>지원체계 비교<select onchange="financeSet('benefitMode',this.value)">${financeOptions([['existing','기존 체계'],['new','신규 체계 가정']],p.benefitMode)}</select></label>
+      <label class="finance-check"><input type="checkbox" ${p.includeAssumptions?'checked':''} onchange="financeSet('includeAssumptions',this.checked)">선택한 가정 포함</label></div>
+      <p class="finance-caption">입력된 예정 금액은 실제 입금으로 등록되지 않아요. 같은 날 입금은 보증금 납부 재원에서 보수적으로 제외해요. 지역상품권·바우처도 현금에 더하지 않아요.</p>
+      <label>계획 JSON 가져오기 (미리보기 후 공동 저장)<input type="file" accept=".json,application/json" onchange="financeImportFile(this)"></label>
+      ${f.importPreview?`<aside class="finance-alert"><strong>가져오기 미리보기: ${esc(f.importPreview.title)}</strong><p>${f.importPreview.goal.year}년 목표 ${financeMoney(f.importPreview.goal.amount)} · 이벤트 ${f.importPreview.events.length}개 · 현재 현금 ${financeMoney(f.importPreview.baseline.cash)}</p><p>적용하면 이 기기의 초안을 바꿔요. 공동 계획은 저장 전까지 유지돼요.</p><button class="btn" onclick="financeApplyImport()">확인한 파일을 초안으로 적용</button></aside>`:''}
+    </fieldset>
+    <fieldset class="finance-section" ${disabled?'disabled':''}><legend>예정 이벤트 · ${p.events.length}개</legend><p class="finance-caption">확정은 근거 상태예요. 실제 실적은 아래에서 서버 거래에 연결해야 해요. 현금저축 배분은 현금 유출 없이 납입 계획에만 표시해요.</p>
+      <div class="finance-events">${p.events.map((e,i)=>`<article class="finance-event"><div class="finance-grid">
+        <label>이름<input value="${esc(e.title)}" maxlength="100" oninput="financeEventSet(${i},'title',this.value)"></label>
+        <label>날짜<input type="date" value="${esc(e.date)}" oninput="financeEventSet(${i},'date',this.value)"></label>
+        <label>금액 (원)<input type="number" min="0" step="1" inputmode="numeric" value="${e.amount}" oninput="financeEventSet(${i},'amount',Number(this.value))"></label>
+        <label>유형<select onchange="financeEventSet(${i},'kind',this.value)">${financeOptions(kinds,e.kind)}</select></label>
+        <label>근거 상태<select onchange="financeEventSet(${i},'certainty',this.value)">${financeOptions([['confirmed','확정 근거'],['estimate','예상'],['assumption','가정']],e.certainty)}</select></label>
+        <label>지급 형태<select onchange="financeEventSet(${i},'medium',this.value)">${financeOptions([['cash','현금'],['voucher','상품권·바우처']],e.medium)}</select></label>
+        <label>재원<select onchange="financeEventSet(${i},'funding',this.value)">${financeOptions(funds,e.funding)}</select></label>
+        <label>지원체계 적용<select onchange="financeEventSet(${i},'branch',this.value)">${financeOptions([['all','공통'],['existing','기존 체계만'],['new','신규 체계만']],e.branch)}</select></label>
+        <label>출처·확인일<input value="${esc(e.evidence)}" maxlength="240" oninput="financeEventSet(${i},'evidence',this.value)"></label>
+        <label class="finance-check"><input type="checkbox" ${e.enabled?'checked':''} onchange="financeEventSet(${i},'enabled',this.checked)">이 이벤트 반영</label></div><button class="btn" onclick="financeRemoveEvent(${i})">계획에서 제거</button></article>`).join('') || '<p>계획 파일을 가져오거나 새 이벤트를 추가해 주세요.</p>'}</div>
+      <button class="btn" onclick="financeAddEvent()">+ 이벤트 추가</button></fieldset>
+    <section class="finance-section"><h3>실제 거래 연결</h3><p class="finance-caption">거래는 수정하지 않고 계획과 연결만 해요. 새로 번 돈인지 확인한 납입만 실적에 포함돼요. 투자계좌 입금과 매수 중 하나만 연결해 주세요.</p>
+      ${p.links.map((l,i)=>`<p class="finance-link">${esc((p.events.find(e=>e.id===l.eventId)||{}).title || '이벤트 없음')} · ${esc(l.source==='transfer'?'이체':'거래')}<button class="btn" onclick="financeUnlink(${i})" ${disabled?'disabled':''}>연결 해제</button></p>`).join('')}
+      ${f.dirty?'<p>실적을 조회하려면 초안을 먼저 공동 저장해 주세요.</p>':!f.enabled?'<p>공동 저장을 적용하면 서버에서 실적을 조회할 수 있어요.</p>':`<div class="finance-actions"><label>내역 검색<input value="${esc(f.query)}" onchange="financeState().query=this.value"></label><button class="btn" onclick="financeLoadActuals(0)" ${f.actualsLoading?'disabled':''}>${f.actualsLoading?'조회 중…':'거래 조회'}</button></div>`}
+      ${!f.dirty && f.actuals?`<p class="finance-caption">전체 ${f.actuals.count}건 · 미연결 ${f.actuals.unlinkedCount}건 · 조회 결과 ${f.actuals.filteredCount}건</p>${f.actuals.candidates.map((t,i)=>`<article class="finance-event"><strong>${esc(t.date)} · ${esc(t.title)}</strong><p>${esc(t.type)} · ${financeMoney(t.amount)}${t.legacy?' · 과거 식별값 변경 시 재연결 필요':''}</p><div class="finance-actions"><label>계획 이벤트<select id="finance-link-${i}"><option value="">선택</option>${p.events.map(e=>`<option value="${esc(e.id)}">${esc(e.title)} · ${esc(e.date)}</option>`).join('')}</select></label><label>실제 재원<select id="finance-funding-${i}">${financeOptions(funds,'unknown')}</select></label><button class="btn" onclick="financeLinkCandidate(${i})">초안에 연결</button></div></article>`).join('')}<div class="finance-actions">${f.offset>0?`<button class="btn" onclick="financeLoadActuals(${Math.max(0,f.offset-40)})">이전 40건</button>`:''}${f.actuals.nextOffset!==null?`<button class="btn" onclick="financeLoadActuals(${f.actuals.nextOffset})">다음 40건</button>`:''}</div>`:''}
+    </section><details class="finance-section"><summary>공동 수정 이력</summary>${f.history.map(h=>`<p>버전 ${h.revision} · ${esc(h.user)} · ${esc(h.at)}</p>`).join('') || '<p>공동 저장 후 이력이 남아요. 사용자 이름은 현재 PIN 로그인에서 선택한 사용자 기준이에요.</p>'}</details>`;
+}
 </script>
 
 
@@ -4250,6 +4492,7 @@ function appAuthCurrent(snapshot){
 }
 function invalidateAppAuth(){
   APP_AUTH_EPOCH++;
+  STATE.finance=null;
   STATE.backup={busy:false,result:null};
   STATE.sync.bootPromise=null;
   STATE.sync.inFlight=false;
@@ -4871,6 +5114,7 @@ function refreshBootData(silent){
     if (STATE.ym === startedYm) mergePendingTransactions();
     renderAll();
     refreshInternalTransferIfVisible();
+      if(typeof financeRefreshIfVisible==='function')financeRefreshIfVisible();
     if (!silent) toast('✅ 최신 장부로 동기화 완료');
     renderSyncStatus();
     // 지난달 등 다른 달을 보고 있으면 부트 데이터에는 그 달 거래가 없다. 보고 있는 달도 새로 받아온다.
@@ -4909,6 +5153,7 @@ function refreshVisibleMonth(silent, options){
       STATE.lastSyncAt=Number(data.serverTime || Date.now());
       renderSyncStatus();
       refreshInternalTransferIfVisible();
+      if(typeof financeRefreshIfVisible==='function')financeRefreshIfVisible();
       if (!silent) toast('✅ '+ym+' 이미 최신 상태');
       return data;
     }
@@ -4917,6 +5162,7 @@ function refreshVisibleMonth(silent, options){
     mergePendingTransactions();
     renderAll();
     refreshInternalTransferIfVisible();
+      if(typeof financeRefreshIfVisible==='function')financeRefreshIfVisible();
     renderSyncStatus();
     if (!silent) toast('✅ ' + ym + ' 최신 데이터');
     return data;
@@ -5343,6 +5589,7 @@ function renderView(v){
   else if (v === 'review') renderReview();
   else if (v === 'settlement') renderSettlementView();
   else if (v === 'transfers') renderTransfers();
+  else if (v === 'finance') renderFinancePlan();
 }
 
 function renderAll(){
@@ -5353,15 +5600,16 @@ function renderAll(){
 }
 
 function switchView(v){
-  const moreChildren = ['ai','review','recurring','settlement','transfers'];
+  const moreChildren = ['ai','review','recurring','settlement','transfers','finance'];
   const tabView = moreChildren.indexOf(v) > -1 ? 'more' : v;
   document.querySelectorAll('.tab[data-view]').forEach(t=>t.classList.toggle('active', t.dataset.view===tabView));
-  ['home','list','recurring','asset','ai','review','more','settlement','transfers'].forEach(name=>{
+  ['home','list','recurring','asset','ai','review','more','settlement','transfers','finance'].forEach(name=>{
     const view = document.getElementById('v-'+name);
     if (view) view.classList.toggle('on', name===v);
   });
   renderView(v);
   if(v==='transfers')loadInternalTransfers();
+  if(v==='finance')financeOpen();
   window.scrollTo(0,0);
 }
 
@@ -5407,6 +5655,8 @@ function attemptSafeWorkerUpgrade(){
   const filled=draft=>!!draft && ['fromAccount','toAccount','amount','memo'].some(k=>String(draft[k] || '').trim());
   const anyDraft=filled(transfer.draft) || Object.values(transfer.draftsByMonth || {}).some(slot=>filled(slot && slot.draft));
   const changed=Object.keys(transfer.transferDraftChangedMonths || {}).length>0;
+  const finance=STATE.finance;
+  if(finance && (finance.dirty || finance.busy || finance.pending))return false;
   let receipt;
   try{receipt=readInternalTransferReceipt();}catch(e){return false;}
   if(document.querySelector('.sheet.on') || transfer.busy || anyDraft || changed ||
@@ -7962,6 +8212,187 @@ function checkAndDispatchDueNotifications() {
  * - 마우스로 끌어서 넘기기(끈 뒤에는 칩이 눌리지 않게 클릭 한 번을 막는다)
  */
 const HSCROLL_STRIP_SELECTOR = '.cat-scroll-bar,.template-strip,.dday-strip,.list-type-summary';
+/* Finance drafts are separate from transaction queues and scoped to the session user. */
+function financeState(){
+  if(!STATE.finance)STATE.finance={plan:financeBlankPlan_(),baseRevision:0,enabled:false,loaded:false,loading:false,
+    dirty:false,busy:false,pending:null,actuals:null,history:[],error:'',notice:'',query:'',offset:0,requestSeq:0};
+  return STATE.finance;
+}
+function financeDraftKey(){return 'sey_finance_draft_v1_'+internalTransferDigest(String(STATE.sessionUser || ''));}
+function financePersistDraft(){
+  const f=financeState();
+  if(!STATE.authToken || !STATE.sessionUser)return false;
+  try{
+    const text=JSON.stringify({owner:STATE.sessionUser,at:Date.now(),plan:f.plan,baseRevision:f.baseRevision,pending:f.pending});
+    localStorage.setItem(financeDraftKey(),text);
+    return localStorage.getItem(financeDraftKey())===text;
+  }catch(e){f.error='기기 저장공간에 초안을 보관하지 못했어요. 파일로 내보내 주세요.';return false;}
+}
+function financeRestoreDraft(){
+  const f=financeState();
+  try{
+    const item=JSON.parse(localStorage.getItem(financeDraftKey()) || 'null');
+    if(!item || item.owner!==STATE.sessionUser || Date.now()-item.at>7*24*3600000)return;
+    if(!Number.isSafeInteger(item.baseRevision) || item.baseRevision<0)return;
+    f.plan=financeNormalizePlan_(item.plan);f.baseRevision=item.baseRevision;
+    if(item.pending){
+      const p=item.pending;
+      if(p.expectedRevision!==item.baseRevision || JSON.stringify(financeNormalizePlan_(p.plan))!==JSON.stringify(f.plan) || !/^[A-Za-z0-9_-]{8,100}$/.test(p.operationId))throw Error('저장 요청 확인 필요');
+      f.pending=p;
+    }
+    f.dirty=true;f.notice='이 기기에 보관된 초안을 불러왔어요. 공동 저장 여부를 확인해 주세요.';
+  }catch(e){f.error='보관된 초안을 읽지 못했어요. 원본 파일을 확인해 주세요.';}
+}
+function financeOpen(){
+  const f=financeState();
+  if(!f.loaded){f.loaded=true;financeRestoreDraft();}
+  renderFinancePlan();
+  if(!f.loading && !f.busy)financeLoad();
+}
+function financeVisible(){const el=document.getElementById('v-finance');return !!el && el.classList.contains('on');}
+function financeLoad(){
+  const f=financeState(),auth=appAuthSnapshot();
+  if(!STATE.authToken || f.loading || f.busy || f.actualsLoading)return Promise.resolve();
+  const seq=++f.requestSeq;f.loading=true;f.lastLoadAt=Date.now();f.error='';renderFinancePlan();
+  return api('getFinancePlan').then(res=>{
+    if(!appAuthCurrent(auth) || STATE.finance!==f || seq!==f.requestSeq)return;
+    f.enabled=res.enabled===true;f.history=res.history || [];
+    if(res.current){
+      f.remote=res.current;
+      if(!f.dirty && !f.pending){f.plan=financeNormalizePlan_(res.current.plan);f.baseRevision=res.current.revision;}
+      else if(res.current.revision!==f.baseRevision)f.notice='공동 계획에 새 버전이 있어요. 초안을 내보내거나 공동 계획을 확인해 주세요.';
+    }else f.notice='공동 재무계획은 아직 운영에 적용되지 않았어요. 초안 작성·계산·파일 보관을 사용할 수 있어요.';
+    f.actuals=null;
+  }).catch(e=>{
+    if(appAuthCurrent(auth) && STATE.finance===f)f.error='공동 계획 조회: '+e.message;
+  }).finally(()=>{
+    if(!appAuthCurrent(auth) || STATE.finance!==f || seq!==f.requestSeq)return;
+    f.loading=false;renderFinancePlan();
+    if(f.enabled && !f.dirty)financeLoadActuals();
+  });
+}
+function financeDirty(){
+  const f=financeState();f.dirty=true;f.confirmAction='';f.actuals=null;f.error='';f.notice='초안 변경 · 공동 저장 전';
+  financePersistDraft();financeRenderSummary();
+}
+function financeSet(path,value){
+  const f=financeState();if(f.busy || f.pending)return;
+  const parts=path.split('.');
+  if(parts.length===2)f.plan[parts[0]][parts[1]]=value;else f.plan[path]=value;
+  financeDirty();
+}
+function financeEventSet(index,key,value){
+  const f=financeState();if(f.busy || f.pending || !f.plan.events[index])return;
+  f.plan.events[index][key]=value;financeDirty();
+}
+function financeAddEvent(){
+  const f=financeState();if(f.pending || f.busy)return;
+  f.plan.events.push({id:'event_'+crypto.randomUUID().replace(/-/g,''),title:'새 이벤트',date:todayStr(),amount:0,
+    kind:'expense',certainty:'estimate',medium:'cash',funding:'unknown',branch:'all',enabled:true,evidence:''});
+  financeDirty();renderFinancePlan();
+}
+function financeRemoveEvent(index){
+  const f=financeState();if(f.pending || f.busy)return;
+  const e=f.plan.events[index];if(!e)return;
+  if(f.confirmAction!=='remove:'+e.id){f.confirmAction='remove:'+e.id;f.notice='이 이벤트와 실적 연결을 초안에서 제거하려면 같은 제거 버튼을 한 번 더 눌러 주세요. 실제 거래는 유지돼요.';renderFinancePlan();return;}
+  f.confirmAction='';
+  f.plan.events.splice(index,1);f.plan.links=f.plan.links.filter(l=>l.eventId!==e.id);
+  financeDirty();renderFinancePlan();
+}
+function financeSave(){
+  const f=financeState(),auth=appAuthSnapshot();
+  if(f.busy || f.loading || !f.enabled)return Promise.resolve();
+  if(typeof navigator!=='undefined' && navigator.onLine===false){f.error='온라인에서 공동 저장할 수 있어요. 초안은 기기에 보관해 주세요.';renderFinancePlan();return Promise.resolve();}
+  const previousPending=f.pending;
+  try{
+    if(!f.pending)f.pending={operationId:'finance_'+crypto.randomUUID().replace(/-/g,''),expectedRevision:f.baseRevision,plan:financeNormalizePlan_(f.plan)};
+    if(!financePersistDraft()){f.pending=previousPending;renderFinancePlan();return Promise.resolve();}
+  }catch(e){f.error=e.message;renderFinancePlan();return Promise.resolve();}
+  f.busy=true;f.error='';renderFinancePlan();
+  return api('saveFinancePlan',f.pending).then(res=>{
+    if(!appAuthCurrent(auth) || STATE.finance!==f)return;
+    if(res.conflict){f.remote=res.current;f.pending=null;f.notice='다른 사용자가 먼저 수정했어요. 초안은 보존했으니 파일로 내보낸 뒤 공동 계획과 비교해 주세요.';financePersistDraft();return;}
+    if(!res.ok || !res.current)throw Error('저장 결과를 확인하지 못했어요. 같은 요청으로 다시 확인해 주세요.');
+    f.plan=financeNormalizePlan_(res.current.plan);f.baseRevision=res.current.revision;f.remote=res.current;
+    f.pending=null;f.dirty=false;f.actuals=null;f.notice='공동 저장 완료 · 버전 '+f.baseRevision;
+    try{localStorage.removeItem(financeDraftKey());}catch(e){f.notice+=' · 기기 초안 정리는 확인이 필요해요.';}
+  }).catch(e=>{
+    if(appAuthCurrent(auth) && STATE.finance===f)f.error='저장 결과 확인 필요: '+e.message+' 같은 요청으로 다시 확인할 수 있어요.';
+  }).finally(()=>{
+    if(!appAuthCurrent(auth) || STATE.finance!==f)return;
+    f.busy=false;renderFinancePlan();if(!f.dirty)financeLoad();
+  });
+}
+function financeUseRemote(){
+  const f=financeState();if(f.busy || !f.remote)return;
+  if(f.pending){f.error='이전 저장 결과를 같은 요청으로 먼저 확인해 주세요.';renderFinancePlan();return;}
+  if(f.confirmAction!=='remote'){f.confirmAction='remote';f.notice='필요한 기기 초안은 먼저 파일로 내보내 주세요. 공동 저장본 사용을 다시 누르면 초안을 공동 계획으로 바꿔요.';renderFinancePlan();return;}
+  f.confirmAction='';
+  f.plan=financeNormalizePlan_(f.remote.plan);f.baseRevision=f.remote.revision;f.dirty=false;f.actuals=null;f.notice='공동 계획을 불러왔어요.';
+  try{localStorage.removeItem(financeDraftKey());}catch(e){f.notice+=' · 기기 초안 정리는 확인이 필요해요.';}
+  renderFinancePlan();financeLoadActuals();
+}
+function financeLoadActuals(offset){
+  const f=financeState(),auth=appAuthSnapshot();
+  if(!f.enabled || f.dirty || f.busy || f.loading || f.actualsLoading)return Promise.resolve();
+  const year=f.plan.goal.year;const from=String(Math.min(year,Number((f.plan.baseline.date||year+'-01-01').slice(0,4))))+'-01-01';
+  const to=String(Math.max(year,Number((f.plan.deposit.date||year+'-12-31').slice(0,4)),...f.plan.events.map(e=>Number(e.date.slice(0,4)))))+'-12-31';
+  const seq=++f.requestSeq;f.actualsLoading=true;renderFinancePlan();
+  return api('getFinanceActuals',{from,to,offset:offset || 0,query:f.query}).then(res=>{
+    if(!appAuthCurrent(auth) || STATE.finance!==f || seq!==f.requestSeq || f.dirty)return;
+    if(res.planRevision!==f.baseRevision){f.actuals=null;f.notice='공동 계획이 변경됐어요. 계획을 새로고침해 주세요.';return;}
+    f.actuals=res;f.offset=offset || 0;
+  }).catch(e=>{if(appAuthCurrent(auth) && STATE.finance===f)f.error=e.message;}).finally(()=>{
+    if(appAuthCurrent(auth) && STATE.finance===f){f.actualsLoading=false;renderFinancePlan();}
+  });
+}
+function financeLinkCandidate(index){
+  const f=financeState();if(f.pending || f.busy || !f.actuals)return;
+  const tx=f.actuals.candidates[index],eventId=document.getElementById('finance-link-'+index).value;
+  const funding=document.getElementById('finance-funding-'+index).value;
+  if(!eventId || !tx)return;
+  f.plan.links=f.plan.links.filter(l=>l.source!==tx.source || l.ref!==tx.ref);
+  f.plan.links.push({source:tx.source,ref:tx.ref,eventId,funding});
+  financeDirty();renderFinancePlan();
+}
+function financeUnlink(index){
+  const f=financeState();if(f.pending || f.busy)return;
+  f.plan.links.splice(index,1);financeDirty();renderFinancePlan();
+}
+function financeImportFile(input){
+  const file=input.files && input.files[0],f=financeState();if(!file || f.pending || f.busy)return Promise.resolve();
+  if(file.size>150000){f.error='계획 파일은 150KB 이하로 가져와 주세요.';renderFinancePlan();return Promise.resolve();}
+  const auth=appAuthSnapshot();
+  return file.text().then(text=>{
+    if(!appAuthCurrent(auth) || STATE.finance!==f)return;
+    const raw=JSON.parse(text),plan=financeNormalizePlan_(raw.plan || raw);
+    f.importPreview=plan;renderFinancePlan();
+  }).catch(e=>{if(appAuthCurrent(auth) && STATE.finance===f){f.error=e.message;renderFinancePlan();}});
+}
+function financeApplyImport(){
+  const f=financeState();if(f.busy || f.pending || !f.importPreview)return;
+  f.plan=f.importPreview;f.importPreview=null;financeDirty();f.notice='파일을 초안으로 가져왔어요. 미확정 현금·계약일과 근거를 검토한 뒤 공동 저장해 주세요.';renderFinancePlan();
+}
+function financeExport(){
+  const f=financeState();
+  try{
+    const blob=new Blob([JSON.stringify({format:'sey-finance-plan-v1',exportedAt:new Date().toISOString(),revision:f.baseRevision,plan:financeNormalizePlan_(f.plan)},null,2)],{type:'application/json'});
+    const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='sey-finance-plan-'+todayStr()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+  }catch(e){f.error=e.message;renderFinancePlan();}
+}
+function financeKeepDraft(){
+  const f=financeState();f.notice=financePersistDraft()?'이 기기에 초안을 보관했어요. 공동 저장은 아직이에요.':f.notice;renderFinancePlan();
+}
+function financeRefreshIfVisible(event){
+  const f=STATE.finance;
+  if(f && event && event.type==='focus' && Date.now()-(f.lastLoadAt || 0)<30000)return;
+  if(f && financeVisible() && !f.dirty && !f.pending && !f.loading && !f.busy && !f.actualsLoading)financeLoad();
+}
+window.addEventListener('focus',financeRefreshIfVisible);
+window.addEventListener('beforeunload',event=>{
+  const f=STATE.finance;if(!f || (!f.dirty && !f.pending))return;
+  if(!financePersistDraft()){event.preventDefault();event.returnValue='';}
+});
 function horizontalScrollStrip(target){
   const strip = target && typeof target.closest === 'function' ? target.closest(HSCROLL_STRIP_SELECTOR) : null;
   return strip && strip.scrollWidth > strip.clientWidth + 1 ? strip : null;
