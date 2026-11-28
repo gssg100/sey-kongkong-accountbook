@@ -3,7 +3,7 @@
 <head>
 <base target="_top">
 <meta charset="utf-8">
-<meta name="app-version" content="2.3.23">
+<meta name="app-version" content="2.3.24">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <meta name="description" content="지수와 하콩이의 빠르고 편한 공동 가계부">
 <meta name="theme-color" content="#f5f5f7">
@@ -816,23 +816,54 @@ body.dark-mode .transfer-status.error{color:var(--gold)}
 }
 
 
-/* Finance reuses the existing light/dark palette. */
+/* Finance & Housing reuse the existing light/dark palette. */
 .finance-home-link{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;width:100%;min-height:44px;padding:12px 16px;background:var(--card);border:1px solid var(--line);border-radius:14px;color:var(--forest);font-size:14px;font-weight:600}
-#v-finance .btn{min-height:44px;padding:10px 14px;border:1px solid var(--line);border-radius:11px;background:var(--card);font-size:14px;font-weight:600}#v-finance .btn.primary{background:var(--forest);border-color:var(--forest);color:var(--bg)}#v-finance button:disabled{opacity:.5;cursor:default}#v-finance input,#v-finance select{font-size:16px}
+#v-finance .btn,#v-housing .btn{min-height:44px;padding:10px 14px;border:1px solid var(--line);border-radius:11px;background:var(--card);font-size:14px;font-weight:600}
+#v-finance .btn.primary,#v-housing .btn.primary{background:var(--forest);border-color:var(--forest);color:var(--bg)}
+#v-finance button:disabled,#v-housing button:disabled{opacity:.5;cursor:default}
+#v-finance input,#v-finance select,#v-housing input,#v-housing select,#v-housing textarea{font-size:16px}
 .finance-heading,.finance-actions,.finance-link{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .finance-heading h2{margin:12px 0 4px;font-size:22px}.finance-heading p,.finance-caption{color:var(--muted);font-size:13px;line-height:1.7}
 .finance-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:16px 0}
 .finance-card,.finance-section{background:var(--card,var(--bg));border:1px solid var(--line);border-radius:16px;padding:18px;min-width:0;margin:14px 0}
 .finance-card{margin:0;display:flex;flex-direction:column;gap:12px}.finance-card strong{font-size:27px;letter-spacing:-1px;overflow-wrap:anywhere}.finance-card span,.finance-card small{font-size:13px;line-height:1.7;color:var(--muted)}
 .finance-card progress{width:100%;height:10px;accent-color:var(--accent,#39745b)}
-.finance-alert{border-left:3px solid #b47728;background:rgba(180,119,40,.09);padding:10px 12px;font-size:13px;line-height:1.6;border-radius:6px;overflow-wrap:anywhere}
+.finance-alert{border-left:3px solid #b47728;background:rgba(180,119,40,.09);padding:10px 12px;font-size:13px;line-height:1.6;border-radius:6px;overflow-wrap:anywhere;margin:10px 0}
 .finance-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.finance-grid label,.finance-section>label,.finance-actions label{display:flex;flex-direction:column;gap:7px;font-size:13px;min-width:0}
-#v-finance input,#v-finance select{width:100%;min-width:0;box-sizing:border-box;min-height:42px;border:1px solid var(--line);border-radius:9px;padding:9px;background:var(--bg);color:var(--ink);font:inherit}
-#v-finance input[type=checkbox]{width:20px;min-height:20px;accent-color:var(--accent,#39745b)}.finance-grid .finance-check{flex-direction:row;align-items:center}
+#v-finance input,#v-finance select,#v-housing input,#v-housing select,#v-housing textarea{width:100%;min-width:0;box-sizing:border-box;min-height:42px;border:1px solid var(--line);border-radius:9px;padding:9px;background:var(--bg);color:var(--ink);font:inherit}
+#v-finance input[type=checkbox],#v-housing input[type=checkbox]{width:20px;min-height:20px;accent-color:var(--accent,#39745b);flex-shrink:0}.finance-grid .finance-check{flex-direction:row;align-items:center}
 .finance-event{padding:14px 0;border-bottom:1px solid var(--line);margin-bottom:12px}.finance-event>.btn{margin-top:10px}.finance-actions{justify-content:flex-start;margin:14px 0}.finance-actions .btn{min-height:42px}
-.finance-section legend,.finance-section h3{font-size:16px;font-weight:700}.finance-section summary{cursor:pointer;font-weight:600}.finance-table-wrap{overflow-x:auto}.finance-table-wrap table{border-collapse:collapse;width:100%;font-size:13px}.finance-table-wrap td,.finance-table-wrap th{padding:10px 6px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}.finance-table-wrap td:first-child,.finance-table-wrap th:first-child{text-align:left}
-#v-finance :focus-visible{outline:3px solid #539c78;outline-offset:2px}#v-finance fieldset:disabled{opacity:.65}#v-finance .finance-link{overflow-wrap:anywhere;justify-content:flex-start}
-@media(max-width:480px){.finance-grid{grid-template-columns:1fr}.finance-section{padding:14px}.finance-cards{grid-template-columns:1fr}.finance-card strong{font-size:26px}.finance-actions>label{width:100%}}
+.finance-section legend,.finance-section h3{font-size:16px;font-weight:700}.finance-section summary{cursor:pointer;font-weight:600}.finance-table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}.finance-table-wrap table{border-collapse:collapse;width:100%;font-size:13px}.finance-table-wrap td,.finance-table-wrap th{padding:10px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap;vertical-align:top}.finance-table-wrap td:first-child,.finance-table-wrap th:first-child{text-align:left}
+#v-finance :focus-visible,#v-housing :focus-visible{outline:3px solid #539c78;outline-offset:2px}#v-finance fieldset:disabled,#v-housing fieldset:disabled{opacity:.65}#v-finance .finance-link{overflow-wrap:anywhere;justify-content:flex-start}
+.finance-mode-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;background:var(--line-soft);padding:5px;border-radius:14px;margin:8px 0 12px}
+.finance-mode-tab{min-height:42px;border-radius:10px;font-size:13.5px;font-weight:700;color:var(--muted);padding:8px 10px;text-align:center;transition:background .15s,color .15s}
+.finance-mode-tab.active{background:var(--card);color:var(--forest);box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.housing-subtabs{display:flex;flex-wrap:wrap;gap:6px;padding:4px 0 10px;max-width:100%}
+.housing-subtab{flex-shrink:0;min-height:38px;padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:12.5px;font-weight:700;color:var(--muted)}
+.housing-subtab.active{background:var(--forest);border-color:var(--forest);color:var(--bg)}
+.housing-cand-card,.housing-nested-box{border:1px solid var(--line);border-radius:12px;padding:12px;margin:12px 0;background:var(--bg);min-width:0}
+.housing-subhead{font-size:14.5px;font-weight:700;margin:18px 0 8px}
+.housing-badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11.5px;font-weight:700;line-height:1.5;white-space:nowrap}
+.housing-badge.confirmed{background:rgba(52,199,89,.15);color:var(--forest)}
+.housing-badge.estimate{background:rgba(0,113,227,.12);color:#0071e3}
+body.dark-mode .housing-badge.estimate{color:#64b5f6}
+.housing-badge.assumption,.housing-badge.warn{background:rgba(255,159,10,.16);color:#b45309}
+body.dark-mode .housing-badge.assumption,body.dark-mode .housing-badge.warn{color:#fbbf24}
+.housing-badge.danger{background:rgba(255,59,48,.15);color:var(--expense)}
+.housing-chart-box{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px;margin:10px 0;overflow:hidden}
+.housing-chart-svg{display:block;width:100%;height:auto;max-height:240px}
+.housing-legend{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px;font-size:12px;color:var(--muted)}
+.housing-legend-item{display:inline-flex;align-items:center;gap:6px;overflow-wrap:anywhere}
+.housing-legend-item i{display:inline-block;width:10px;height:10px;border-radius:50%;flex-shrink:0}
+@media(max-width:480px){
+  .finance-grid{grid-template-columns:1fr}
+  .finance-section{padding:14px}
+  .finance-cards{grid-template-columns:1fr}
+  .finance-card strong{font-size:24px}
+  .finance-actions>label{width:100%}
+  .finance-mode-tab{font-size:12.5px;padding:8px 6px}
+  .housing-cand-card,.housing-nested-box{padding:10px}
+}
 
 </style>
 
@@ -909,6 +940,7 @@ body.dark-mode .transfer-status.error{color:var(--gold)}
     <section class="view" id="v-settlement"></section>
     <section class="view" id="v-transfers" aria-label="계좌간 이체"></section>
     <section class="view" id="v-finance" aria-label="공동 재무계획"></section>
+    <section class="view" id="v-housing" aria-label="장기 주거설계"></section>
   </main>
 
   <nav class="tabbar" aria-label="주요 메뉴">
@@ -1105,9 +1137,9 @@ body.dark-mode .transfer-status.error{color:var(--gold)}
 /* GENERATED from client/modules.json. Edit client/; run npm run compose:client in pwa-site. */
 /* ============ 앱 글로벌 상태 (Store) ============ */
 /* @release:start — pwa-site/scripts/build-static.mjs 가 release.json 을 보고 자동으로 채운다. 손으로 고치지 말 것. */
-const APP_VERSION = '2.3.23';
-const APP_BUILT_AT = '2026-11-16T11:42:37+09:00';
-const APP_RELEASE_NOTES = [{"version":"2.3.23","date":"2026-11-16T11:42:37+09:00","notes":["재무계획 입력 즉시 초안 반영, 저장 결과 확인·가져오기·사용자별 초안 보호 보완","보증금 중복 차감 방지 및 미확정 비상자금·월별 계획 표시 개선"]},{"version":"2.3.22","date":"2026-11-16T11:40:10+09:00","notes":["공동 재무계획: 목표·월별 현금흐름·보증금 시나리오 및 미확정 값 표시","계획 별도 저장·수정 이력·충돌 및 재시도 보호, 실제 원장은 조회만 사용","재무계획 초안 보관·가져오기·실적 연결, 모바일·다크모드 지원"]},{"version":"2.3.21","date":"2026-10-26T21:35:26+09:00","notes":["월을 수동 이동한 뒤 동기화해도 수입 분류 등 전역 설정을 최신으로 갱신","운영 설정에 월급·부수입·상여·금융수입·기타수입 복구 및 분류 보존 회귀 검사 추가"]},{"version":"2.3.20","date":"2026-10-26T20:57:02+09:00","notes":["계산·입력 해석·화면·이벤트를 42개 편집 모듈로 분리하고 기존 GAS 스크립트 자동 생성","모듈 누락·중복·문법 오류·오래된 생성물을 검증 및 게시 단계에서 차단하고 릴리스 해시에 원본 포함","홈 최근 거래의 다시 입력·삭제 버튼 연결 복구와 수정 버튼 접근성 이름 보완"]},{"version":"2.3.19","date":"2026-10-26T16:18:45+09:00","notes":["홈 빠른 입력을 잔액 바로 아래로 올리고 모바일 버튼·금액·좁은 화면 배치 개선","생활비 계산식과 긴 설명을 접어 기본 화면을 간소화하고 부족·미확정 경고는 유지","동일 잔액과 남은 7일 이내 주간 금액의 반복을 줄이고 계산 내역 펼침 상태 보존"]},{"version":"2.3.18","date":"2026-10-26T16:01:57+09:00","notes":["설정 조회에서 자동 카테고리 추가·속성 변경을 제거해 읽기 동작의 원본 변경 방지","백업 실패 시 원본 내부 탭 복사를 중단하고 독립 사본의 시트 구성 확인·미확정 결과 안내","백업 파일 생성과 로그 실패를 분리하고 중복 클릭·로그아웃 후 낡은 응답 및 월마감 백업 상태 표시 보호"]},{"version":"2.3.17","date":"2026-10-26T10:49:54+09:00","notes":["전체 기간 검색의 합계를 전체 결과 기준으로 표시하고, 40건 단위 이어보기로 1,000건 초과 거래도 조회","대출상환·미분류·과거 분류 필터와 마감월 조회 보호, 충돌 분류 직접 선택 및 예산 사용률 문구 개선","월마감 재개·일괄분류의 수정 범위와 원본 검증 강화, 설정의 수입 분류 보존"]},{"version":"2.3.16","date":"2026-10-21T09:20:48+09:00","notes":["구형·손상 정기설정에서 같은 정기ID가 여러 행에 있으면 자동거래·실행월 갱신을 보류해 원장 누락과 허위 완료 표시 방지","중복 정기ID에 대한 수정·비활성화·재시도는 무변경 오류 처리하고 정상 ID의 실행 및 보수적 월말 전망 유지"]}];
+const APP_VERSION = '2.3.24';
+const APP_BUILT_AT = '2026-11-28T12:55:03+09:00';
+const APP_RELEASE_NOTES = [{"version":"2.3.24","date":"2026-11-28T12:55:03+09:00","notes":["장기 주거설계: 후보·입지 비교, 호가·실거래 분리 추적, 대출·감정가 상한 및 5·10·15·20년 순자산 시뮬레이션 추가","자녀 3~5명 생애주기·지원제도 검증, 부부 공동 저장·관측 이력 분리 보관 및 비공개 시드 JSON 가져오기 지원"]},{"version":"2.3.23","date":"2026-11-16T11:42:37+09:00","notes":["재무계획 입력 즉시 초안 반영, 저장 결과 확인·가져오기·사용자별 초안 보호 보완","보증금 중복 차감 방지 및 미확정 비상자금·월별 계획 표시 개선"]},{"version":"2.3.22","date":"2026-11-16T11:40:10+09:00","notes":["공동 재무계획: 목표·월별 현금흐름·보증금 시나리오 및 미확정 값 표시","계획 별도 저장·수정 이력·충돌 및 재시도 보호, 실제 원장은 조회만 사용","재무계획 초안 보관·가져오기·실적 연결, 모바일·다크모드 지원"]},{"version":"2.3.21","date":"2026-10-26T21:35:26+09:00","notes":["월을 수동 이동한 뒤 동기화해도 수입 분류 등 전역 설정을 최신으로 갱신","운영 설정에 월급·부수입·상여·금융수입·기타수입 복구 및 분류 보존 회귀 검사 추가"]},{"version":"2.3.20","date":"2026-10-26T20:57:02+09:00","notes":["계산·입력 해석·화면·이벤트를 42개 편집 모듈로 분리하고 기존 GAS 스크립트 자동 생성","모듈 누락·중복·문법 오류·오래된 생성물을 검증 및 게시 단계에서 차단하고 릴리스 해시에 원본 포함","홈 최근 거래의 다시 입력·삭제 버튼 연결 복구와 수정 버튼 접근성 이름 보완"]},{"version":"2.3.19","date":"2026-10-26T16:18:45+09:00","notes":["홈 빠른 입력을 잔액 바로 아래로 올리고 모바일 버튼·금액·좁은 화면 배치 개선","생활비 계산식과 긴 설명을 접어 기본 화면을 간소화하고 부족·미확정 경고는 유지","동일 잔액과 남은 7일 이내 주간 금액의 반복을 줄이고 계산 내역 펼침 상태 보존"]},{"version":"2.3.18","date":"2026-10-26T16:01:57+09:00","notes":["설정 조회에서 자동 카테고리 추가·속성 변경을 제거해 읽기 동작의 원본 변경 방지","백업 실패 시 원본 내부 탭 복사를 중단하고 독립 사본의 시트 구성 확인·미확정 결과 안내","백업 파일 생성과 로그 실패를 분리하고 중복 클릭·로그아웃 후 낡은 응답 및 월마감 백업 상태 표시 보호"]},{"version":"2.3.17","date":"2026-10-26T10:49:54+09:00","notes":["전체 기간 검색의 합계를 전체 결과 기준으로 표시하고, 40건 단위 이어보기로 1,000건 초과 거래도 조회","대출상환·미분류·과거 분류 필터와 마감월 조회 보호, 충돌 분류 직접 선택 및 예산 사용률 문구 개선","월마감 재개·일괄분류의 수정 범위와 원본 검증 강화, 설정의 수입 분류 보존"]}];
 /* @release:end */
 const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbwjFv7OSDc6T4vD0nUQA5E-W1QazAEU5dowQroEXard5DCMtP0FiMRlwtIjuEfDzo8phA/exec';
 const APP_CACHE_VERSION = 5;
@@ -1130,6 +1162,7 @@ const CACHE_MAX_AGE = 7 * 24 * 60 * 60 * 1000;
 
 const STATE = {
   finance: null,
+  housing: null,
   authToken: '', sessionUser: '', ym: '', currentYm: '', monthMode: 'auto', revision: 0, lastSyncAt: 0,
   config: { types: ['지출','수입','저축','대출상환'], byType: {} },
   summary: null, budget: null, recent: [], transactions: [], assets: null,
@@ -1386,6 +1419,7 @@ function bridgeCall(fn, args, timeoutMs){
 // 서버는 계속 마감하는데 화면은 "실패"로 끝나, 마감이 안 되는 것처럼 보였다.
 const API_TIMEOUTS = {
   getFinancePlan:45000,saveFinancePlan:60000,getFinanceActuals:60000,
+  getHousingPlan:45000,saveHousingPlan:60000,appendHousingObservations:60000,setHousingPlanEnabled:30000,
   finalizeSettlementMonth: 180000, closeMonth: 180000, createBackup: 120000, runAiAnalysis: 90000,
   addTransactionsFast: 60000, syncInvestmentToAssets: 60000, saveReconciliations: 45000,
   saveInvestmentMonthly: 45000, saveInvestmentHoldings: 45000, getSettlementData: 45000,
@@ -2754,6 +2788,1154 @@ function financeCalculate_(raw,actuals,through){
     forecastComplete:baselineKnown && p.baseline.reserve!==null && p.completeThrough>=end && !!actuals && actuals.complete===true && warnings.length===0,
     annualComplete:!!actuals && actuals.complete===true && actuals.from<=year+'-01-01' && actuals.to>=yearEnd && actuals.asOf>=yearEnd};
 }
+/* Shared pure housing planning rules. Also composed into Code.gs; no DOM, storage, network or private data. */
+function housingNumber_(x, name, min, max) {
+  if (typeof x !== 'number' || !Number.isFinite(x) || x < min || x > max) throw Error(name + ': invalid or missing');
+  return x;
+}
+function housingMoney_(x, name) { return housingNumber_(x, name, 0, 1e12); }
+function housingIntMoney_(value, optional, allowNegative) {
+  if (optional && (value === null || value === undefined || value === '')) return null;
+  const min = allowNegative ? -1000000000000 : 0;
+  if (typeof value !== 'number' || !Number.isSafeInteger(value) || value < min || value > 1000000000000) {
+    throw Error('주거설계 금액은 원 단위 정수로 입력해줘.');
+  }
+  return value;
+}
+function housingOptRate_(value, min, max, fallback) {
+  if (value === null || value === undefined || value === '') return fallback;
+  if (typeof value !== 'number' || !Number.isFinite(value) || value < min || value > max) {
+    throw Error('비율·수익률 입력 범위를 확인해줘.');
+  }
+  return value;
+}
+function housingOptInt_(value, min, max, optional) {
+  if (optional && (value === null || value === undefined || value === '')) return null;
+  if (typeof value !== 'number' || !Number.isInteger(value) || value < min || value > max) {
+    throw Error('정수 입력 범위를 확인해줘.');
+  }
+  return value;
+}
+function housingDate_(value, optional) {
+  if (optional && (value === null || value === undefined || value === '')) return null;
+  const s = String(value || '');
+  if (!/^20\d{2}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/.test(s) ||
+      new Date(s + 'T00:00:00Z').toISOString().slice(0, 10) !== s) {
+    throw Error('주거설계 날짜 형식을 확인해줘.');
+  }
+  return s;
+}
+function housingText_(value, max) {
+  const s = String(value == null ? '' : value).trim();
+  if (s.length > max || /[\u0000-\u0008\u000b\u000c\u000e-\u001f]/.test(s)) {
+    throw Error('주거설계 입력 문자열이 너무 길거나 제어문자가 포함됐어.');
+  }
+  return s;
+}
+function housingId_(value, prefix) {
+  const s = housingText_(value, 80);
+  if (!/^[A-Za-z0-9_-]{1,80}$/.test(s)) throw Error((prefix || '항목') + ' ID 형식을 확인해줘.');
+  return s;
+}
+function housingChoice_(value, choices) {
+  if (choices.indexOf(value) < 0) throw Error('주거설계 선택 구분을 확인해줘.');
+  return value;
+}
+function housingUrl_(value) {
+  const s = housingText_(value, 300);
+  if (!s) return '';
+  if (!/^https:\/\/[^\s"'<>]+$/i.test(s)) throw Error('출처 주소는 https:// 형식만 허용해.');
+  return s;
+}
+function housingMonthlyRate_(annual) {
+  return Math.pow(1 + housingNumber_(annual, 'annual rate', -0.99, 1), 1 / 12) - 1;
+}
+function housingPayment_(principal, annualRate, months) {
+  const p = housingMoney_(principal, 'principal');
+  const r = housingNumber_(annualRate, 'loan rate', 0, 0.3) / 12;
+  if (!Number.isInteger(months) || months < 1 || months > 600) throw Error('invalid loan term');
+  return r === 0 ? p / months : p * r / (-Math.expm1(-months * Math.log1p(r)));
+}
+function housingLoanCap_(a) {
+  const price = housingMoney_(a.price, 'price');
+  const appraisal = housingMoney_(a.appraisal, 'appraisal');
+  const ltv = housingNumber_(a.ltv, 'ltv', 0, 1);
+  // Explicit lender-supplied caps only; never infer eligibility or approval.
+  const ltvRawCap = Math.min(price, appraisal) * ltv;
+  const deduction = housingMoney_(a.deduction, 'deduction');
+  const postDeductionCap = Math.max(0, ltvRawCap - deduction);
+  const caps = [postDeductionCap];
+  const labels = [['ltv_after_deduction', postDeductionCap]];
+  for (const k of ['productCap', 'dsrCap', 'lenderCap']) {
+    if (a[k] !== null && a[k] !== undefined) {
+      const capVal = housingMoney_(a[k], k);
+      caps.push(capVal);
+      labels.push([k, capVal]);
+    }
+  }
+  const upperBound = Math.floor(Math.max(0, Math.min(...caps)));
+  let binding = 'ltv_after_deduction';
+  for (const [label, capVal] of labels) {
+    if (Math.floor(capVal) === upperBound) { binding = label; break; }
+  }
+  return {
+    upperBound,
+    ltvRawCap: Math.floor(ltvRawCap),
+    postDeductionCap: Math.floor(postDeductionCap),
+    bindingConstraint: binding,
+    approval: 'not_verified',
+    missingCaps: ['productCap', 'dsrCap', 'lenderCap'].filter(k => a[k] == null)
+  };
+}
+function housingMonthsToCash_(a) {
+  const start = housingMoney_(a.availableCash, 'availableCash');
+  const target = housingMoney_(a.target, 'target');
+  const monthly = housingNumber_(a.monthlyAddition, 'monthlyAddition', -1e10, 1e10);
+  return start >= target ? 0 : monthly <= 0 ? null : Math.ceil((target - start) / monthly);
+}
+function housingProject_(raw) {
+  const a = raw, m = housingMoney_, years = housingNumber_(a.years, 'years', 1, 40);
+  if (!Number.isInteger(years)) throw Error('years must be integer');
+  const totalMonths = years * 12;
+  let activeKind = a.kind;
+  if (!['own', 'rent'].includes(activeKind)) throw Error('invalid kind');
+  const initial = m(a.initialLiquid, 'initialLiquid');
+  const reserve = m(a.reserve, 'reserve');
+  const otherNet = housingNumber_(a.otherNet, 'otherNet', -1e12, 1e12);
+  const price = activeKind === 'own' ? m(a.price, 'price') : 0;
+  let deposit = activeKind === 'rent' ? m(a.deposit, 'deposit') : 0;
+  let debt = activeKind === 'own' ? m(a.loan, 'loan') : 0;
+  if (debt > price) throw Error('loan exceeds purchase price');
+  let term = activeKind === 'own' ? a.loanMonths : 1;
+  let rate = activeKind === 'own' ? housingNumber_(a.loanRate, 'loanRate', 0, 0.3) : 0;
+  let payment = housingPayment_(debt, rate, term);
+  const upfront = m(a.upfrontCost, 'upfrontCost');
+  let monthlyCost = m(a.monthlyHousingCost, 'monthlyHousingCost');
+  const baseBudget = housingNumber_(a.monthlyBudget, 'monthlyBudget', -1e10, 1e10);
+  const inflation = housingNumber_(a.inflation, 'inflation', 0, 0.2);
+  const inv = housingMonthlyRate_(a.investReturn);
+  let hg = housingMonthlyRate_(a.houseGrowth);
+  const sellRate = housingNumber_(a.saleCostRate, 'saleCostRate', 0, 0.3);
+  let saleTax = m(a.saleTax, 'saleTax');
+
+  let liquid = initial - (price - debt) - deposit - upfront;
+  let home = price;
+  let tempDeposit = 0;
+  let cumulativeInterest = 0;
+  let cumulativePrincipal = 0;
+  const feasibleAtStart = liquid >= reserve;
+
+  const schedules = new Map();
+  for (const e of (a.events || [])) {
+    if (!Number.isInteger(e.month) || e.month < 1 || e.month > totalMonths) throw Error('invalid event month');
+    if (!['confirmed', 'estimate', 'assumption'].includes(e.status)) throw Error('invalid evidence status');
+    const amount = housingNumber_(e.amount, 'event cash flow', -1e12, 1e12);
+    if (e.status !== 'confirmed' && a.includeAssumptions !== true) continue;
+    schedules.set(e.month, (schedules.get(e.month) || 0) + amount);
+  }
+
+  const activePhases = [];
+  for (const p of (a.phases || [])) {
+    if (!Number.isInteger(p.startMonth) || !Number.isInteger(p.endMonth) ||
+        p.startMonth < 1 || p.endMonth < p.startMonth || p.endMonth > totalMonths) {
+      throw Error('invalid phase month range');
+    }
+    const status = p.status || 'estimate';
+    if (!['confirmed', 'estimate', 'assumption'].includes(status)) throw Error('invalid phase status');
+    if (status === 'assumption' && a.includeAssumptions !== true) continue;
+    activePhases.push({
+      startMonth: p.startMonth,
+      endMonth: p.endMonth,
+      budgetDelta: housingNumber_(p.budgetDelta || 0, 'phase budgetDelta', -1e10, 1e10),
+      housingCostDelta: housingNumber_(p.housingCostDelta || 0, 'phase housingCostDelta', -1e10, 1e10)
+    });
+  }
+
+  let recon = null;
+  if (a.reconstruction && a.reconstruction.enabled === true && activeKind === 'own') {
+    const rc = a.reconstruction;
+    const rcStatus = rc.status || 'assumption';
+    if (!['confirmed', 'estimate', 'assumption'].includes(rcStatus)) throw Error('invalid reconstruction status');
+    if (rcStatus !== 'assumption' || a.includeAssumptions === true) {
+      const payM = housingNumber_(rc.paymentMonth, 'reconstruction paymentMonth', 1, totalMonths);
+      const compM = housingNumber_(rc.completionMonth, 'reconstruction completionMonth', payM, totalMonths);
+      if (!Number.isInteger(payM) || !Number.isInteger(compM)) throw Error('invalid reconstruction month');
+      const outM = rc.moveOutMonth == null ? null : housingNumber_(rc.moveOutMonth, 'moveOutMonth', 1, compM);
+      const inM = rc.moveInMonth == null ? compM : housingNumber_(rc.moveInMonth, 'moveInMonth', outM || 1, totalMonths);
+      if ((outM !== null && !Number.isInteger(outM)) || !Number.isInteger(inM)) throw Error('invalid relocation month');
+      recon = {
+        paymentMonth: payM,
+        contribution: m(rc.contribution || 0, 'reconstruction contribution'),
+        moveOutMonth: outM,
+        moveInMonth: inM,
+        temporaryDeposit: m(rc.temporaryDeposit || 0, 'temporaryDeposit'),
+        temporaryMonthlyCost: m(rc.temporaryMonthlyCost || 0, 'temporaryMonthlyCost'),
+        completionMonth: compM,
+        postCompletionValue: rc.postCompletionValue == null ? null : m(rc.postCompletionValue, 'postCompletionValue')
+      };
+    }
+  }
+
+  let tradeUp = null;
+  if (a.tradeUp && a.tradeUp.enabled === true) {
+    const tu = a.tradeUp;
+    const tuStatus = tu.status || 'assumption';
+    if (!['confirmed', 'estimate', 'assumption'].includes(tuStatus)) throw Error('invalid tradeUp status');
+    if (tuStatus !== 'assumption' || a.includeAssumptions === true) {
+      const tm = housingNumber_(tu.month, 'tradeUp month', 1, totalMonths);
+      if (!Number.isInteger(tm)) throw Error('invalid tradeUp month');
+      const nextPrice = m(tu.nextPrice, 'nextPrice');
+      const nextLoan = m(tu.nextLoan || 0, 'nextLoan');
+      if (nextLoan > nextPrice) throw Error('nextLoan exceeds nextPrice');
+      const nextRate = housingNumber_(tu.nextLoanRate == null ? a.loanRate : tu.nextLoanRate, 'nextLoanRate', 0, 0.3);
+      const nextMonths = tu.nextLoanMonths == null ? 360 : tu.nextLoanMonths;
+      if (!Number.isInteger(nextMonths) || nextMonths < 1 || nextMonths > 600) throw Error('invalid nextLoanMonths');
+      tradeUp = {
+        month: tm,
+        nextPrice,
+        nextLoan,
+        nextRate,
+        nextPayment: housingPayment_(nextLoan, nextRate, nextMonths),
+        nextUpfrontCost: m(tu.nextUpfrontCost || 0, 'nextUpfrontCost'),
+        nextMonthlyHousingCost: m(tu.nextMonthlyHousingCost == null ? monthlyCost : tu.nextMonthlyHousingCost, 'nextMonthlyHousingCost'),
+        nextHg: housingMonthlyRate_(tu.nextHouseGrowth == null ? a.houseGrowth : tu.nextHouseGrowth),
+        nextSaleTax: m(tu.nextSaleTax == null ? saleTax : tu.nextSaleTax, 'nextSaleTax')
+      };
+    }
+  }
+
+  let shortfall = Math.max(0, reserve - liquid);
+  let firstShortfall = shortfall > 0 ? 0 : null;
+  const rows = [];
+  const snap = (month) => {
+    const totalDep = deposit + tempDeposit;
+    const nw = liquid + home + totalDep - debt + otherNet;
+    const exitNw = liquid + home * (1 - sellRate) + totalDep - debt + otherNet - (activeKind === 'own' ? saleTax : 0);
+    return {
+      month,
+      year: month / 12,
+      liquid,
+      home,
+      debt,
+      deposit: totalDep,
+      netWorth: nw,
+      exitNetWorth: exitNw,
+      realNetWorth: nw / Math.pow(1 + inflation, month / 12),
+      cumulativeInterest,
+      cumulativePrincipal,
+      reserveGap: Math.max(0, reserve - liquid)
+    };
+  };
+  rows.push(snap(0));
+
+  for (let month = 1; month <= totalMonths; month++) {
+    // Reserve remains cash; excess liquid earns the scenario return, deficit is shown, not assumed funded.
+    liquid += Math.max(0, liquid - reserve) * inv;
+    // Do not compound base appreciation on the exact reconstruction value-reset month to prevent double-counting.
+    if (recon && month === recon.completionMonth && recon.postCompletionValue !== null) {
+      home = recon.postCompletionValue;
+    } else {
+      home *= 1 + hg;
+    }
+    const interest = debt * rate / 12;
+    const paid = debt > 0 ? Math.min(debt + interest, payment) : 0;
+    const principal = paid - interest;
+    debt = Math.max(0, debt - principal);
+    if (debt < 0.01) debt = 0;
+    cumulativeInterest += interest;
+    cumulativePrincipal += principal;
+
+    let phaseBudget = 0;
+    let phaseHousing = 0;
+    for (const p of activePhases) {
+      if (month >= p.startMonth && month <= p.endMonth) {
+        phaseBudget += p.budgetDelta;
+        phaseHousing += p.housingCostDelta;
+      }
+    }
+    let reconFlow = 0;
+    if (recon) {
+      if (month === recon.paymentMonth) reconFlow -= recon.contribution;
+      if (recon.moveOutMonth !== null && month === recon.moveOutMonth) {
+        reconFlow -= recon.temporaryDeposit;
+        tempDeposit += recon.temporaryDeposit;
+      }
+      if (recon.moveOutMonth !== null && month >= recon.moveOutMonth && month < recon.moveInMonth) {
+        reconFlow -= recon.temporaryMonthlyCost;
+      }
+      if (recon.moveOutMonth !== null && month === recon.moveInMonth && tempDeposit > 0) {
+        reconFlow += tempDeposit;
+        tempDeposit = 0;
+      }
+    }
+
+    liquid += (baseBudget + phaseBudget) - (monthlyCost + phaseHousing) - paid + reconFlow + (schedules.get(month) || 0);
+
+    if (tradeUp && month === tradeUp.month) {
+      if (activeKind === 'own') {
+        const saleProceeds = home * (1 - sellRate) - saleTax - debt;
+        liquid += saleProceeds;
+      } else {
+        liquid += deposit;
+        deposit = 0;
+      }
+      activeKind = 'own';
+      home = tradeUp.nextPrice;
+      debt = tradeUp.nextLoan;
+      rate = tradeUp.nextRate;
+      payment = tradeUp.nextPayment;
+      monthlyCost = tradeUp.nextMonthlyHousingCost;
+      hg = tradeUp.nextHg;
+      saleTax = tradeUp.nextSaleTax;
+      liquid -= (tradeUp.nextPrice - tradeUp.nextLoan) + tradeUp.nextUpfrontCost;
+    }
+
+    const gap = Math.max(0, reserve - liquid);
+    shortfall = Math.max(shortfall, gap);
+    if (gap > 0 && firstShortfall === null) firstShortfall = month;
+    rows.push(snap(month));
+  }
+  return {
+    status: feasibleAtStart && firstShortfall === null ? 'scenario_feasible' : 'funding_gap',
+    feasibleAtStart,
+    firstShortfall,
+    maxReserveGap: shortfall,
+    monthlyPayment: payment,
+    rows
+  };
+}
+function housingMilestones_(projection, horizons) {
+  if (!projection || !Array.isArray(projection.rows)) return [];
+  const years = Array.isArray(horizons) && horizons.length ? horizons : [5, 10, 15, 20];
+  return [0, ...years].map(y => {
+    const row = projection.rows[y * 12];
+    if (!row) return null;
+    return {
+      year: y,
+      liquid: Math.round(row.liquid),
+      home: Math.round(row.home),
+      debt: Math.round(row.debt),
+      deposit: Math.round(row.deposit),
+      netWorth: Math.round(row.netWorth),
+      exitNetWorth: Math.round(row.exitNetWorth),
+      realNetWorth: Math.round(row.realNetWorth),
+      reserveGap: Math.round(row.reserveGap),
+      cumulativeInterest: Math.round(row.cumulativeInterest)
+    };
+  }).filter(Boolean);
+}
+function housingBlankCandidate_(id, kind) {
+  const k = kind === 'rent' ? 'rent' : 'own';
+  return {
+    id: id || 'cand_1',
+    name: k === 'rent' ? '임대 유지 후보' : '새 주거 후보',
+    kind: k,
+    role: 'primary',
+    selected: true,
+    regionType: k === 'rent' ? 'public_rent' : 'metro_apt',
+    address: '',
+    listingUrl: '',
+    building: '',
+    floorInfo: '',
+    builtYear: null,
+    areaM2: null,
+    landPyeong: null,
+    bedrooms: null,
+    bathrooms: null,
+    parkingSpaces: null,
+    layoutEvidence: 'needs_verification',
+    medicalAccess: 'unknown',
+    medicalNote: '',
+    schoolInfo: '',
+    publicPool: 'unknown',
+    facilityNote: '',
+    transferCommute: '',
+    ruralEligibility: 'unknown',
+    ruralNote: '',
+    liquidityGrade: 'unknown',
+    targetPrice: null,
+    appraisal: null,
+    ltv: 0.7,
+    deduction: 0,
+    dsrCap: null,
+    productCap: null,
+    lenderCap: null,
+    loanAmount: null,
+    loanRate: 0.045,
+    loanMonths: 360,
+    deposit: k === 'rent' ? null : 0,
+    upfrontCost: 0,
+    monthlyHousingCost: 0,
+    houseGrowth: k === 'rent' ? 0 : 0.03,
+    saleCostRate: 0.005,
+    saleTax: 0,
+    reconstruction: {
+      enabled: false,
+      paymentMonth: 60,
+      contribution: 0,
+      moveOutMonth: null,
+      moveInMonth: 84,
+      temporaryDeposit: 0,
+      temporaryMonthlyCost: 0,
+      completionMonth: 84,
+      postCompletionValue: null,
+      status: 'assumption'
+    },
+    tradeUp: {
+      enabled: false,
+      month: 120,
+      nextName: '',
+      nextPrice: 0,
+      nextLoan: 0,
+      nextLoanRate: 0.045,
+      nextLoanMonths: 360,
+      nextUpfrontCost: 0,
+      nextMonthlyHousingCost: 0,
+      nextHouseGrowth: 0.03,
+      nextSaleTax: 0,
+      status: 'assumption'
+    },
+    spouseNotes: { jisu: '', hakong: '' }
+  };
+}
+function housingBlankPlan_() {
+  return {
+    schemaVersion: 1,
+    title: '우리 장기 주거설계',
+    snapshotDate: null,
+    notes: '',
+    baseline: {
+      asOfDate: null,
+      availableCash: null,
+      otherLiquidInvest: null,
+      recoverableDeposit: null,
+      depositRecoverDate: null,
+      lockedDeposit: null,
+      otherNetWorth: 0,
+      reserveCash: null,
+      targetEquity: null,
+      monthlyBudget: null,
+      monthlyAddition: null
+    },
+    preferences: {
+      childrenMin: null,
+      childrenMax: null,
+      bathroomsMin: null,
+      bedroomsPreferred: null,
+      parkingPreferred: null,
+      hospitalPriority: 'unknown',
+      poolPriority: 'unknown',
+      ruralAdmissionsPriority: 'unknown'
+    },
+    family: {
+      plannedStatus: 'scenario',
+      childrenCount: null,
+      spacingYears: 2,
+      firstBirthYear: null,
+      leaveStartMonth: null,
+      leaveMonths: 0,
+      leaveMonthlyDelta: 0,
+      perChildMonthlyCost: 0
+    },
+    scenario: {
+      baseYear: 2027,
+      horizonYears: 20,
+      investReturn: 0.05,
+      inflation: 0.02,
+      includeAssumptions: false,
+      kShapePreset: 'custom'
+    },
+    opinions: { jisu: '', hakong: '' },
+    candidates: [],
+    policies: [],
+    phases: [],
+    events: []
+  };
+}
+function housingNormalizeCandidate_(raw) {
+  if (!raw || typeof raw !== 'object') throw Error('후보 항목 형식을 확인해줘.');
+  const kind = housingChoice_(raw.kind || 'own', ['own', 'rent']);
+  const base = housingBlankCandidate_(housingId_(raw.id, '후보'), kind);
+  const rc = raw.reconstruction || {};
+  const tu = raw.tradeUp || {};
+  const sp = raw.spouseNotes || {};
+  const areaM2 = raw.areaM2 == null || raw.areaM2 === '' ? null : housingOptRate_(Number(raw.areaM2), 1, 2000, null);
+  const landPyeong = raw.landPyeong == null || raw.landPyeong === '' ? null : housingOptRate_(Number(raw.landPyeong), 1, 5000, null);
+  const parkingSpaces = raw.parkingSpaces == null || raw.parkingSpaces === '' ? null : housingOptRate_(Number(raw.parkingSpaces), 0, 20, null);
+  return {
+    id: base.id,
+    name: housingText_(raw.name, 80) || base.name,
+    kind,
+    role: housingChoice_(raw.role || 'primary', ['primary', 'reference']),
+    selected: raw.selected !== false,
+    regionType: housingChoice_(raw.regionType || (kind === 'rent' ? 'public_rent' : 'metro_apt'),
+      ['metro_apt', 'suburban_house', 'island_house', 'public_rent', 'other']),
+    address: housingText_(raw.address, 140),
+    listingUrl: housingUrl_(raw.listingUrl),
+    building: housingText_(raw.building, 40),
+    floorInfo: housingText_(raw.floorInfo, 40),
+    builtYear: housingOptInt_(raw.builtYear, 1950, 2060, true),
+    areaM2,
+    landPyeong,
+    bedrooms: housingOptInt_(raw.bedrooms, 0, 20, true),
+    bathrooms: housingOptInt_(raw.bathrooms, 0, 15, true),
+    parkingSpaces,
+    layoutEvidence: housingChoice_(raw.layoutEvidence || 'needs_verification', ['confirmed', 'estimate', 'needs_verification']),
+    medicalAccess: housingChoice_(raw.medicalAccess || 'unknown', ['excellent', 'good', 'moderate', 'limited', 'unknown']),
+    medicalNote: housingText_(raw.medicalNote, 200),
+    schoolInfo: housingText_(raw.schoolInfo, 200),
+    publicPool: housingChoice_(raw.publicPool || 'unknown', ['available', 'nearby', 'none', 'unknown']),
+    facilityNote: housingText_(raw.facilityNote, 200),
+    transferCommute: housingText_(raw.transferCommute, 200),
+    ruralEligibility: housingChoice_(raw.ruralEligibility || 'unknown',
+      ['not_applicable', 'conditional_check', 'high_risk_change', 'unknown']),
+    ruralNote: housingText_(raw.ruralNote, 240),
+    liquidityGrade: housingChoice_(raw.liquidityGrade || 'unknown', ['high', 'medium', 'low', 'unknown']),
+    targetPrice: housingIntMoney_(raw.targetPrice, true, false),
+    appraisal: housingIntMoney_(raw.appraisal, true, false),
+    ltv: housingOptRate_(raw.ltv, 0, 1, 0.7),
+    deduction: housingIntMoney_(raw.deduction == null ? 0 : raw.deduction, false, false),
+    dsrCap: housingIntMoney_(raw.dsrCap, true, false),
+    productCap: housingIntMoney_(raw.productCap, true, false),
+    lenderCap: housingIntMoney_(raw.lenderCap, true, false),
+    loanAmount: housingIntMoney_(raw.loanAmount, true, false),
+    loanRate: housingOptRate_(raw.loanRate, 0, 0.3, 0.045),
+    loanMonths: housingOptInt_(raw.loanMonths == null ? 360 : raw.loanMonths, 1, 600, false),
+    deposit: kind === 'rent' ? housingIntMoney_(raw.deposit, true, false) : 0,
+    upfrontCost: housingIntMoney_(raw.upfrontCost == null ? 0 : raw.upfrontCost, false, false),
+    monthlyHousingCost: housingIntMoney_(raw.monthlyHousingCost == null ? 0 : raw.monthlyHousingCost, false, false),
+    houseGrowth: housingOptRate_(raw.houseGrowth, -0.5, 0.5, kind === 'rent' ? 0 : 0.03),
+    saleCostRate: housingOptRate_(raw.saleCostRate, 0, 0.3, 0.005),
+    saleTax: housingIntMoney_(raw.saleTax == null ? 0 : raw.saleTax, false, false),
+    reconstruction: {
+      enabled: rc.enabled === true,
+      paymentMonth: housingOptInt_(rc.paymentMonth == null ? 60 : rc.paymentMonth, 1, 480, false),
+      contribution: housingIntMoney_(rc.contribution == null ? 0 : rc.contribution, false, false),
+      moveOutMonth: housingOptInt_(rc.moveOutMonth, 1, 480, true),
+      moveInMonth: housingOptInt_(rc.moveInMonth == null ? 84 : rc.moveInMonth, 1, 480, false),
+      temporaryDeposit: housingIntMoney_(rc.temporaryDeposit == null ? 0 : rc.temporaryDeposit, false, false),
+      temporaryMonthlyCost: housingIntMoney_(rc.temporaryMonthlyCost == null ? 0 : rc.temporaryMonthlyCost, false, false),
+      completionMonth: housingOptInt_(rc.completionMonth == null ? 84 : rc.completionMonth, 1, 480, false),
+      postCompletionValue: housingIntMoney_(rc.postCompletionValue, true, false),
+      status: housingChoice_(rc.status || 'assumption', ['confirmed', 'estimate', 'assumption'])
+    },
+    tradeUp: {
+      enabled: tu.enabled === true,
+      month: housingOptInt_(tu.month == null ? 120 : tu.month, 1, 480, false),
+      nextName: housingText_(tu.nextName, 80),
+      nextPrice: housingIntMoney_(tu.nextPrice == null ? 0 : tu.nextPrice, false, false),
+      nextLoan: housingIntMoney_(tu.nextLoan == null ? 0 : tu.nextLoan, false, false),
+      nextLoanRate: housingOptRate_(tu.nextLoanRate, 0, 0.3, 0.045),
+      nextLoanMonths: housingOptInt_(tu.nextLoanMonths == null ? 360 : tu.nextLoanMonths, 1, 600, false),
+      nextUpfrontCost: housingIntMoney_(tu.nextUpfrontCost == null ? 0 : tu.nextUpfrontCost, false, false),
+      nextMonthlyHousingCost: housingIntMoney_(tu.nextMonthlyHousingCost == null ? 0 : tu.nextMonthlyHousingCost, false, false),
+      nextHouseGrowth: housingOptRate_(tu.nextHouseGrowth, -0.5, 0.5, 0.03),
+      nextSaleTax: housingIntMoney_(tu.nextSaleTax == null ? 0 : tu.nextSaleTax, false, false),
+      status: housingChoice_(tu.status || 'assumption', ['confirmed', 'estimate', 'assumption'])
+    },
+    spouseNotes: {
+      jisu: housingText_(sp.jisu, 500),
+      hakong: housingText_(sp.hakong, 500)
+    }
+  };
+}
+function housingNormalizePlan_(raw) {
+  if (!raw || typeof raw !== 'object' || raw.schemaVersion !== 1) {
+    throw Error('지원하지 않는 주거설계 파일이야.');
+  }
+  const b = raw.baseline || {};
+  const pref = raw.preferences || raw.householdPreferences || {};
+  const fam = raw.family || {};
+  const sc = raw.scenario || {};
+  const op = raw.opinions || {};
+  const rawNotes = Array.isArray(raw.notes) ? raw.notes.map(x => String(x || '').trim()).filter(Boolean).join('\n') : raw.notes;
+
+  const plan = {
+    schemaVersion: 1,
+    title: housingText_(raw.title, 80) || '우리 장기 주거설계',
+    snapshotDate: housingDate_(raw.snapshotDate, true),
+    notes: housingText_(rawNotes, 2400),
+    baseline: {
+      asOfDate: housingDate_(b.asOfDate, true),
+      availableCash: housingIntMoney_(b.availableCash, true, false),
+      otherLiquidInvest: housingIntMoney_(b.otherLiquidInvest, true, false),
+      recoverableDeposit: housingIntMoney_(b.recoverableDeposit, true, false),
+      depositRecoverDate: housingDate_(b.depositRecoverDate, true),
+      lockedDeposit: housingIntMoney_(b.lockedDeposit, true, false),
+      otherNetWorth: housingIntMoney_(b.otherNetWorth == null ? 0 : b.otherNetWorth, false, true),
+      reserveCash: housingIntMoney_(b.reserveCash, true, false),
+      targetEquity: housingIntMoney_(b.targetEquity, true, false),
+      monthlyBudget: housingIntMoney_(b.monthlyBudget, true, true),
+      monthlyAddition: housingIntMoney_(b.monthlyAddition, true, true)
+    },
+    preferences: {
+      childrenMin: housingOptInt_(pref.childrenMin, 0, 10, true),
+      childrenMax: housingOptInt_(pref.childrenMax, 0, 10, true),
+      bathroomsMin: housingOptInt_(pref.bathroomsMin, 1, 10, true),
+      bedroomsPreferred: housingOptInt_(pref.bedroomsPreferred, 1, 15, true),
+      parkingPreferred: housingOptInt_(pref.parkingPreferred, 0, 10, true),
+      hospitalPriority: housingChoice_(pref.hospitalPriority || 'unknown', ['essential', 'high', 'moderate', 'unknown']),
+      poolPriority: housingChoice_(pref.poolPriority || 'unknown', ['essential', 'high', 'moderate', 'unknown']),
+      ruralAdmissionsPriority: housingChoice_(pref.ruralAdmissionsPriority || 'unknown', ['essential', 'conditional', 'low', 'unknown'])
+    },
+    family: {
+      plannedStatus: housingChoice_(fam.plannedStatus || 'scenario', ['scenario', 'confirmed_expecting']),
+      childrenCount: housingOptInt_(fam.childrenCount != null ? fam.childrenCount : pref.childrenMin, 0, 10, true),
+      spacingYears: housingOptInt_(fam.spacingYears == null ? 2 : fam.spacingYears, 1, 10, false),
+      firstBirthYear: housingOptInt_(
+        fam.firstBirthYear != null ? fam.firstBirthYear : pref.firstChildBirthYearAssumption, 2020, 2060, true
+      ),
+      leaveStartMonth: housingOptInt_(fam.leaveStartMonth, 1, 480, true),
+      leaveMonths: housingOptInt_(fam.leaveMonths == null ? 0 : fam.leaveMonths, 0, 120, false),
+      leaveMonthlyDelta: housingIntMoney_(fam.leaveMonthlyDelta == null ? 0 : fam.leaveMonthlyDelta, false, true),
+      perChildMonthlyCost: housingIntMoney_(fam.perChildMonthlyCost == null ? 0 : fam.perChildMonthlyCost, false, false)
+    },
+    scenario: {
+      baseYear: housingOptInt_(sc.baseYear == null ? 2027 : sc.baseYear, 2024, 2060, false),
+      horizonYears: housingOptInt_(
+        sc.horizonYears != null ? sc.horizonYears : (pref.horizonYears != null ? pref.horizonYears : 20), 1, 40, false
+      ),
+      investReturn: housingOptRate_(sc.investReturn, -0.5, 0.5, 0.05),
+      inflation: housingOptRate_(sc.inflation, 0, 0.2, 0.02),
+      includeAssumptions: sc.includeAssumptions === true,
+      kShapePreset: housingChoice_(sc.kShapePreset || 'custom', ['custom', 'base', 'polarized', 'flat'])
+    },
+    opinions: {
+      jisu: housingText_(op.jisu, 1200),
+      hakong: housingText_(op.hakong, 1200)
+    },
+    candidates: [],
+    policies: [],
+    phases: [],
+    events: []
+  };
+
+  const cands = Array.isArray(raw.candidates) ? raw.candidates : [];
+  if (cands.length > 24) throw Error('비교 후보는 24개 이내로 관리해줘.');
+  const candIds = new Set();
+  plan.candidates = cands.map(c => {
+    const norm = housingNormalizeCandidate_(c);
+    if (candIds.has(norm.id)) throw Error('중복된 후보 ID가 있어: ' + norm.id);
+    candIds.add(norm.id);
+    return norm;
+  });
+
+  const policies = Array.isArray(raw.policies) ? raw.policies : [];
+  if (policies.length > 80) throw Error('지원제도 항목은 80개 이내로 관리해줘.');
+  const policyIds = new Set();
+  plan.policies = policies.map(p => {
+    const id = housingId_(p.id, '지원제도');
+    if (policyIds.has(id)) throw Error('중복된 지원제도 ID가 있어: ' + id);
+    policyIds.add(id);
+    const targetCandidateId = p.candidateId ? housingId_(p.candidateId, '후보') : '';
+    return {
+      id,
+      title: housingText_(p.title, 100) || '지원제도',
+      candidateId: targetCandidateId,
+      amount: housingIntMoney_(p.amount == null ? 0 : p.amount, false, false),
+      frequency: housingChoice_(p.frequency || 'once', ['once', 'monthly']),
+      startMonth: housingOptInt_(p.startMonth == null ? 1 : p.startMonth, 1, 480, false),
+      durationMonths: housingOptInt_(p.durationMonths == null ? 1 : p.durationMonths, 1, 240, false),
+      medium: housingChoice_(p.medium || 'cash', ['cash', 'voucher']),
+      status: housingChoice_(p.status || 'assumption', ['confirmed', 'estimate', 'assumption']),
+      verifiedDate: housingDate_(p.verifiedDate, true),
+      sourceUrl: housingUrl_(p.sourceUrl),
+      conditions: housingText_(p.conditions, 240),
+      linkedFinanceEventId: housingText_(p.linkedFinanceEventId, 80),
+      enabled: p.enabled !== false
+    };
+  });
+
+  const phases = Array.isArray(raw.phases) ? raw.phases : [];
+  if (phases.length > 80) throw Error('구간 조정 항목은 80개 이내로 입력해줘.');
+  const phaseIds = new Set();
+  plan.phases = phases.map(ph => {
+    const id = housingId_(ph.id, '구간');
+    if (phaseIds.has(id)) throw Error('중복된 구간 ID가 있어: ' + id);
+    phaseIds.add(id);
+    const startMonth = housingOptInt_(ph.startMonth, 1, 480, false);
+    const endMonth = housingOptInt_(ph.endMonth, startMonth, 480, false);
+    return {
+      id,
+      label: housingText_(ph.label, 80) || '현금흐름 구간',
+      candidateId: ph.candidateId ? housingId_(ph.candidateId, '후보') : '',
+      startMonth,
+      endMonth,
+      budgetDelta: housingIntMoney_(ph.budgetDelta == null ? 0 : ph.budgetDelta, false, true),
+      housingCostDelta: housingIntMoney_(ph.housingCostDelta == null ? 0 : ph.housingCostDelta, false, true),
+      status: housingChoice_(ph.status || 'estimate', ['confirmed', 'estimate', 'assumption']),
+      enabled: ph.enabled !== false
+    };
+  });
+
+  const events = Array.isArray(raw.events) ? raw.events : [];
+  if (events.length > 160) throw Error('일회성 현금 이벤트는 160개 이내로 입력해줘.');
+  const eventIds = new Set();
+  plan.events = events.map(ev => {
+    const id = housingId_(ev.id, '이벤트');
+    if (eventIds.has(id)) throw Error('중복된 이벤트 ID가 있어: ' + id);
+    eventIds.add(id);
+    return {
+      id,
+      title: housingText_(ev.title, 80) || '현금 이벤트',
+      candidateId: ev.candidateId ? housingId_(ev.candidateId, '후보') : '',
+      month: housingOptInt_(ev.month, 1, 480, false),
+      amount: housingIntMoney_(ev.amount == null ? 0 : ev.amount, false, true),
+      status: housingChoice_(ev.status || 'estimate', ['confirmed', 'estimate', 'assumption']),
+      enabled: ev.enabled !== false
+    };
+  });
+
+  if (JSON.stringify(plan).length > 44000) {
+    throw Error('주거설계 계획 데이터가 셀 한도(44,000자)를 초과했어. 매물 기록은 관측 목록에 분리해 저장해줘.');
+  }
+  return plan;
+}
+function housingNormalizeObservation_(raw, indexHint) {
+  if (!raw || typeof raw !== 'object') throw Error('매물·실거래 관측 형식을 확인해줘.');
+  const candidateId = housingId_(raw.candidateId, '후보');
+  const isTx = raw.entryType === 'transaction' || (raw.contractDate != null && raw.price != null && raw.observedOn == null);
+  const entryType = housingChoice_(isTx ? 'transaction' : (raw.entryType || 'asking'), ['asking', 'transaction']);
+  const observedOn = housingDate_(isTx ? (raw.observedOn || raw.contractDate) : raw.observedOn, false);
+  const displayDate = housingDate_(raw.displayDate || (isTx ? raw.contractDate : null), true);
+  const txKind = housingChoice_(raw.txKind || raw.kind || 'sale', ['sale', 'lease']);
+  const lowRaw = isTx && raw.priceLow == null ? raw.price : raw.priceLow;
+  const highRaw = isTx && raw.priceHigh == null ? raw.price : (raw.priceHigh == null ? lowRaw : raw.priceHigh);
+  const priceLow = housingIntMoney_(lowRaw, false, false);
+  const priceHigh = housingIntMoney_(highRaw, false, false);
+  if (priceHigh < priceLow) throw Error('최대 호가는 최소 호가 이상이어야 해.');
+  const building = housingText_(raw.building, 30);
+  const floorLabel = housingText_(raw.floorLabel != null ? raw.floorLabel : (raw.floor != null ? String(raw.floor) + '층' : ''), 30);
+  const fallbackId = (isTx ? 'tx_' : 'obs_') + candidateId + '_' + observedOn.replace(/-/g, '') + '_' + String((indexHint || 0) + 1);
+  const id = housingId_(raw.id || fallbackId, '관측');
+  const verificationRaw = raw.verification || (isTx ? 'unverified' : 'user_observed_ad_not_contract');
+  const verification = housingChoice_(verificationRaw, [
+    'confirmed', 'user_observed_ad_not_contract', 'prior_chat_report_unverified', 'unverified'
+  ]);
+  const cancellationRaw = raw.cancellationStatus == null || raw.cancellationStatus === '' ? 'unknown' : raw.cancellationStatus;
+  return {
+    id,
+    candidateId,
+    entryType,
+    txKind,
+    observedOn,
+    displayDate,
+    priceLow,
+    priceHigh,
+    unitKey: housingText_(raw.unitKey, 60),
+    possibleDuplicateGroup: housingText_(raw.possibleDuplicateGroup, 60),
+    building,
+    floorLabel,
+    exclusivePyeongLabel: raw.exclusivePyeongLabel == null || raw.exclusivePyeongLabel === ''
+      ? null : housingOptRate_(Number(raw.exclusivePyeongLabel), 1, 500, null),
+    direction: housingText_(raw.direction, 30),
+    agentCount: housingOptInt_(raw.agentCount, 0, 100, true),
+    adStatus: housingChoice_(raw.adStatus || 'active', ['active', 'withdrawn', 'contracted', 'unknown']),
+    cancellationStatus: housingChoice_(cancellationRaw, ['none', 'cancelled', 'delayed_check', 'unknown']),
+    verification,
+    sourceType: housingText_(raw.sourceType, 60),
+    sourceUrl: housingUrl_(raw.sourceUrl),
+    notes: housingText_(raw.notes, 240)
+  };
+}
+function housingParseImportPayload_(raw) {
+  if (!raw || typeof raw !== 'object') throw Error('가져올 JSON 형식을 확인해줘.');
+  const sourcePlan = raw.plan && typeof raw.plan === 'object' ? raw.plan : raw;
+  const plan = housingNormalizePlan_(sourcePlan);
+  const rawObs = [];
+  if (Array.isArray(raw.observations)) rawObs.push(...raw.observations);
+  else if (raw.plan && Array.isArray(raw.plan.observations)) rawObs.push(...raw.plan.observations);
+  if (Array.isArray(raw.reportedTransactions)) {
+    raw.reportedTransactions.forEach((tx, idx) => {
+      rawObs.push({ ...tx, entryType: 'transaction', _idx: idx });
+    });
+  }
+  const seen = new Set();
+  const observations = rawObs.map((item, idx) => {
+    const norm = housingNormalizeObservation_(item, idx);
+    let uniqueId = norm.id;
+    let suffix = 2;
+    while (seen.has(uniqueId)) {
+      uniqueId = (norm.id.slice(0, 70)) + '_' + suffix++;
+    }
+    norm.id = uniqueId;
+    seen.add(uniqueId);
+    return norm;
+  });
+  return { plan, observations };
+}
+function housingSummarizeObservations_(observations, candidateId) {
+  const list = (Array.isArray(observations) ? observations : [])
+    .filter(o => !candidateId || o.candidateId === candidateId);
+  const saleAds = list.filter(o => o.entryType === 'asking' && o.txKind === 'sale' && o.adStatus !== 'withdrawn');
+  const leaseAds = list.filter(o => o.entryType === 'asking' && o.txKind === 'lease' && o.adStatus !== 'withdrawn');
+  const txs = list.filter(o => o.entryType === 'transaction');
+  const confirmedTxs = txs.filter(o => o.verification === 'confirmed' && o.cancellationStatus !== 'cancelled');
+  const unverifiedTxs = txs.filter(o => o.verification !== 'confirmed' && o.cancellationStatus !== 'cancelled');
+  const cancelledTxs = txs.filter(o => o.cancellationStatus === 'cancelled');
+
+  let saleStats = null;
+  if (saleAds.length > 0) {
+    const lows = saleAds.map(o => o.priceLow).sort((a, b) => a - b);
+    const highs = saleAds.map(o => o.priceHigh).sort((a, b) => a - b);
+    const mid = Math.floor(lows.length / 2);
+    const medianLow = lows.length % 2 === 1 ? lows[mid] : Math.round((lows[mid - 1] + lows[mid]) / 2);
+    const meanLow = Math.round(lows.reduce((s, v) => s + v, 0) / lows.length);
+    const dupGroups = new Set(saleAds.map(o => o.possibleDuplicateGroup).filter(Boolean));
+    const confirmedUnits = saleAds.filter(o => !!o.unitKey);
+    saleStats = {
+      adCount: saleAds.length,
+      minPrice: lows[0],
+      maxPrice: highs[highs.length - 1],
+      medianPrice: medianLow,
+      meanPrice: meanLow,
+      duplicateGroupCount: dupGroups.size,
+      duplicateGroups: [...dupGroups],
+      independentCountKnown: confirmedUnits.length === saleAds.length && dupGroups.size === 0
+    };
+  }
+
+  // Price change tracking is ONLY computed when unitKey is explicitly confirmed to be the exact same unit.
+  const byUnit = new Map();
+  saleAds.forEach(o => {
+    if (!o.unitKey) return;
+    const arr = byUnit.get(o.unitKey) || [];
+    arr.push(o);
+    byUnit.set(o.unitKey, arr);
+  });
+  const unitPriceChanges = [];
+  for (const [unitKey, items] of byUnit.entries()) {
+    if (items.length < 2) continue;
+    const sorted = items.slice().sort((a, b) => a.observedOn.localeCompare(b.observedOn));
+    const first = sorted[0], last = sorted[sorted.length - 1];
+    if (first.observedOn !== last.observedOn) {
+      unitPriceChanges.push({
+        unitKey,
+        fromDate: first.observedOn,
+        toDate: last.observedOn,
+        fromPrice: first.priceLow,
+        toPrice: last.priceLow,
+        delta: last.priceLow - first.priceLow
+      });
+    }
+  }
+
+  const latestConfirmedTx = confirmedTxs.slice().sort((a, b) => b.observedOn.localeCompare(a.observedOn))[0] || null;
+  const latestAnyTx = txs.filter(o => o.cancellationStatus !== 'cancelled')
+    .slice().sort((a, b) => b.observedOn.localeCompare(a.observedOn))[0] || null;
+
+  return {
+    saleAds,
+    leaseAds,
+    saleStats,
+    confirmedTxs,
+    unverifiedTxs,
+    cancelledTxs,
+    latestConfirmedTx,
+    latestAnyTx,
+    unitPriceChanges,
+    reportingLagNotice: '실거래가는 계약일 후 최대 30일 신고 시차 및 해제 가능성이 있으며, 호가와 별도 계열로 집계해요.'
+  };
+}
+function housingFamilyTimeline_(family, baseYear) {
+  const f = family || {};
+  const count = f.childrenCount;
+  const firstYear = f.firstBirthYear;
+  const spacing = Number.isInteger(f.spacingYears) && f.spacingYears > 0 ? f.spacingYears : 2;
+  if (!Number.isInteger(count) || count < 1 || !Number.isInteger(firstYear)) {
+    return { ready: false, children: [], notes: ['출생 연도와 자녀 수 시나리오를 입력하면 입학·농어촌 거주 요건 연도를 계산해요.'] };
+  }
+  const start = Number.isInteger(baseYear) ? baseYear : 2027;
+  const children = [];
+  for (let i = 0; i < count; i++) {
+    const birthYear = firstYear + i * spacing;
+    const elemYear = birthYear + 7;
+    const middleYear = birthYear + 13;
+    const highYear = birthYear + 16;
+    const collegeYear = birthYear + 19;
+    children.push({
+      order: i + 1,
+      birthYear,
+      elementaryYear: elemYear,
+      middleYear,
+      highYear,
+      collegeYear,
+      rural6yrStartYear: middleYear,
+      rural12yrStartYear: elemYear,
+      yearsFromBaseToElem: elemYear - start
+    });
+  }
+  return {
+    ready: true,
+    plannedStatus: f.plannedStatus || 'scenario',
+    children,
+    notes: [
+      '입학 연도는 현행 만 6세(출생+7년) 취학 기준의 시나리오이며 실제 생월·제도 개편에 따라 달라질 수 있어요.',
+      '농어촌 특별전형은 중·고 6년(부모 동거) 또는 초·중·고 12년 재학·거주 요건 및 입학 시점의 읍·면 지위 유지 여부를 반드시 모집요강으로 재확인해야 해요.'
+    ]
+  };
+}
+function housingAssetReadiness_(plan, linkedFinancePlan) {
+  const p = housingNormalizePlan_(plan);
+  const b = p.baseline;
+  const warnings = [];
+  if (b.availableCash === null) {
+    warnings.push('현재 사용 가능한 현금이 미확정(공란)이어서 내 집 마련 가능 시점과 순자산 전망 계산을 보류했어요.');
+  }
+  if (b.reserveCash === null) {
+    warnings.push('남길 최소 비상자금이 미확정이어서 가용 자기자본을 확정하지 않았어요.');
+  }
+  if (b.lockedDeposit !== null && b.lockedDeposit > 0) {
+    warnings.push('회수 시점이 불명확한 임대보증금은 초기 매수 현금에 합산하지 않고 기타 순자산으로 분리했어요.');
+  }
+  if (linkedFinancePlan && linkedFinancePlan.baseline && linkedFinancePlan.baseline.cash !== null &&
+      b.availableCash !== null && linkedFinancePlan.baseline.cash !== b.availableCash) {
+    warnings.push('단기 재무계획의 기초 현금과 주거설계 현금 입력값이 달라요. 기준일 차이를 확인해 주세요 (두 금액을 중복 합산하지 않아요).');
+  }
+  const liquidKnown = b.availableCash !== null;
+  const confirmedDeposit = b.recoverableDeposit !== null && b.depositRecoverDate !== null ? b.recoverableDeposit : 0;
+  if (b.recoverableDeposit !== null && b.recoverableDeposit > 0 && b.depositRecoverDate === null) {
+    warnings.push('회수 예정 보증금의 반환 기준일이 비어 있어 보수적으로 구매 가용 현금에서 제외했어요.');
+  }
+  const totalLiquid = liquidKnown ? b.availableCash + (b.otherLiquidInvest || 0) + confirmedDeposit : null;
+  const usableEquity = liquidKnown && b.reserveCash !== null ? Math.max(0, totalLiquid - b.reserveCash) : null;
+  const otherNetTotal = (b.otherNetWorth || 0) + (b.lockedDeposit || 0) +
+    (b.recoverableDeposit !== null && b.depositRecoverDate === null ? b.recoverableDeposit : 0);
+
+  let monthsToGlobalTarget = null;
+  if (usableEquity !== null && b.targetEquity !== null) {
+    if (usableEquity >= b.targetEquity) monthsToGlobalTarget = 0;
+    else if (b.monthlyAddition !== null && b.monthlyAddition > 0) {
+      monthsToGlobalTarget = housingMonthsToCash_({
+        availableCash: usableEquity,
+        target: b.targetEquity,
+        monthlyAddition: b.monthlyAddition
+      });
+    }
+  }
+  return {
+    liquidKnown,
+    totalLiquid,
+    usableEquity,
+    otherNetTotal,
+    monthsToGlobalTarget,
+    warnings
+  };
+}
+function housingEvaluateCandidate_(plan, candidate, linkedFinanceIds) {
+  const p = housingNormalizePlan_(plan);
+  const c = housingNormalizeCandidate_(candidate);
+  const readiness = housingAssetReadiness_(p, null);
+  const b = p.baseline;
+  const sc = p.scenario;
+  const horizonMonths = sc.horizonYears * 12;
+  const linkedSet = new Set(Array.isArray(linkedFinanceIds) ? linkedFinanceIds : []);
+  const notes = [];
+
+  let loanCapInfo = null;
+  if (c.kind === 'own' && c.targetPrice !== null) {
+    const appraisalForCap = c.appraisal !== null ? c.appraisal : c.targetPrice;
+    if (c.appraisal === null) {
+      notes.push('감정평가액이 미입력되어 대출 상한 시산 시 비교 매수가를 임시 대입했어요 (실제 감정가·방공제 별도 확인 필요).');
+    }
+    loanCapInfo = housingLoanCap_({
+      price: c.targetPrice,
+      appraisal: appraisalForCap,
+      ltv: c.ltv,
+      deduction: c.deduction,
+      productCap: c.productCap,
+      dsrCap: c.dsrCap,
+      lenderCap: c.lenderCap
+    });
+  }
+
+  const effectiveLoan = c.kind === 'own'
+    ? (c.loanAmount !== null ? c.loanAmount : (loanCapInfo ? loanCapInfo.upperBound : null))
+    : 0;
+
+  let requiredCash = null;
+  let monthsToBuy = null;
+  if (c.kind === 'own' && c.targetPrice !== null && effectiveLoan !== null && b.reserveCash !== null) {
+    requiredCash = Math.max(0, c.targetPrice - effectiveLoan) + c.upfrontCost + b.reserveCash;
+    if (readiness.totalLiquid !== null) {
+      if (readiness.totalLiquid >= requiredCash) monthsToBuy = 0;
+      else if (b.monthlyAddition !== null && b.monthlyAddition > 0) {
+        monthsToBuy = housingMonthsToCash_({
+          availableCash: readiness.totalLiquid,
+          target: requiredCash,
+          monthlyAddition: b.monthlyAddition
+        });
+      }
+    }
+  } else if (c.kind === 'rent' && c.deposit !== null && b.reserveCash !== null) {
+    requiredCash = c.deposit + c.upfrontCost + b.reserveCash;
+  }
+
+  // Build candidate-specific events & phases from family + policies + custom items without double-counting.
+  const projEvents = [];
+  const projPhases = [];
+  let voucherTotal = 0;
+  let skippedUnverifiedPolicies = 0;
+  let skippedDuplicateFinancePolicies = 0;
+
+  p.events.forEach(ev => {
+    if (!ev.enabled || (ev.candidateId && ev.candidateId !== c.id) || ev.month > horizonMonths) return;
+    projEvents.push({ month: ev.month, amount: ev.amount, status: ev.status });
+  });
+  p.phases.forEach(ph => {
+    if (!ph.enabled || (ph.candidateId && ph.candidateId !== c.id) || ph.startMonth > horizonMonths) return;
+    projPhases.push({
+      startMonth: ph.startMonth,
+      endMonth: Math.min(horizonMonths, ph.endMonth),
+      budgetDelta: ph.budgetDelta,
+      housingCostDelta: ph.housingCostDelta,
+      status: ph.status
+    });
+  });
+
+  if (p.family.leaveStartMonth !== null && p.family.leaveMonths > 0 && p.family.leaveMonthlyDelta !== 0 &&
+      p.family.leaveStartMonth <= horizonMonths) {
+    projPhases.push({
+      startMonth: p.family.leaveStartMonth,
+      endMonth: Math.min(horizonMonths, p.family.leaveStartMonth + p.family.leaveMonths - 1),
+      budgetDelta: p.family.leaveMonthlyDelta,
+      housingCostDelta: 0,
+      status: p.family.plannedStatus === 'confirmed_expecting' ? 'estimate' : 'assumption'
+    });
+  }
+  if (p.family.childrenCount !== null && p.family.childrenCount > 0 &&
+      p.family.firstBirthYear !== null && p.family.perChildMonthlyCost > 0) {
+    const tl = housingFamilyTimeline_(p.family, sc.baseYear);
+    tl.children.forEach(ch => {
+      const birthMonth = Math.max(1, (ch.birthYear - sc.baseYear) * 12 + 1);
+      if (birthMonth <= horizonMonths) {
+        projPhases.push({
+          startMonth: birthMonth,
+          endMonth: horizonMonths,
+          budgetDelta: -p.family.perChildMonthlyCost,
+          housingCostDelta: 0,
+          status: p.family.plannedStatus === 'confirmed_expecting' && ch.order === 1 ? 'estimate' : 'assumption'
+        });
+      }
+    });
+  }
+
+  p.policies.forEach(pol => {
+    if (!pol.enabled || (pol.candidateId && pol.candidateId !== c.id)) return;
+    if (pol.linkedFinanceEventId && linkedSet.has(pol.linkedFinanceEventId)) {
+      skippedDuplicateFinancePolicies++;
+      return;
+    }
+    const effectiveStatus = pol.verifiedDate && pol.status === 'confirmed' ? 'confirmed' : 'assumption';
+    if (effectiveStatus !== 'confirmed' && !sc.includeAssumptions) {
+      skippedUnverifiedPolicies++;
+      return;
+    }
+    if (pol.medium === 'voucher') {
+      const count = pol.frequency === 'monthly'
+        ? Math.max(0, Math.min(horizonMonths, pol.startMonth + pol.durationMonths - 1) - pol.startMonth + 1) : 1;
+      if (pol.startMonth <= horizonMonths) voucherTotal += pol.amount * count;
+      return;
+    }
+    if (pol.startMonth > horizonMonths) return;
+    if (pol.frequency === 'once') {
+      projEvents.push({ month: pol.startMonth, amount: pol.amount, status: effectiveStatus });
+    } else {
+      projPhases.push({
+        startMonth: pol.startMonth,
+        endMonth: Math.min(horizonMonths, pol.startMonth + pol.durationMonths - 1),
+        budgetDelta: pol.amount,
+        housingCostDelta: 0,
+        status: effectiveStatus
+      });
+    }
+  });
+
+  if (skippedUnverifiedPolicies > 0) {
+    notes.push('미검증·가정 상태의 지원제도 ' + skippedUnverifiedPolicies + '건은 기본 계산에서 제외했어요.');
+  }
+  if (skippedDuplicateFinancePolicies > 0) {
+    notes.push('단기 재무계획에 이미 연결된 지원금 ' + skippedDuplicateFinancePolicies + '건은 중복 합산을 막기 위해 제외했어요.');
+  }
+
+  const missingInputs = [];
+  if (readiness.totalLiquid === null) missingInputs.push('현재 사용 가능 현금');
+  if (b.reserveCash === null) missingInputs.push('남길 최소 비상자금');
+  if (b.monthlyBudget === null) missingInputs.push('월 주거·저축 배정 가능 예산');
+  if (c.kind === 'own' && c.targetPrice === null) missingInputs.push('비교 매수가');
+  if (c.kind === 'own' && effectiveLoan !== null && c.targetPrice !== null && effectiveLoan > c.targetPrice) {
+    missingInputs.push('대출금액(매수가 이하 확인)');
+  }
+  if (c.kind === 'rent' && c.deposit === null) missingInputs.push('임대 보증금');
+
+  if (missingInputs.length > 0) {
+    return {
+      candidate: c,
+      ready: false,
+      missingInputs,
+      loanCapInfo,
+      effectiveLoan,
+      requiredCash,
+      monthsToBuy,
+      voucherTotal,
+      projection: null,
+      milestones: [],
+      notes
+    };
+  }
+
+  const kGrowth = sc.kShapePreset === 'polarized'
+    ? (c.regionType === 'metro_apt' ? Math.max(c.houseGrowth, 0.045) : c.regionType === 'public_rent' ? 0 : Math.min(c.houseGrowth, 0.01))
+    : sc.kShapePreset === 'flat' ? (c.kind === 'rent' ? 0 : 0.015) : c.houseGrowth;
+
+  const projection = housingProject_({
+    kind: c.kind,
+    years: sc.horizonYears,
+    initialLiquid: readiness.totalLiquid,
+    reserve: b.reserveCash,
+    otherNet: readiness.otherNetTotal,
+    price: c.kind === 'own' ? c.targetPrice : 0,
+    deposit: c.kind === 'rent' ? c.deposit : 0,
+    loan: c.kind === 'own' ? effectiveLoan : 0,
+    loanRate: c.loanRate,
+    loanMonths: c.loanMonths,
+    upfrontCost: c.upfrontCost,
+    monthlyHousingCost: c.monthlyHousingCost,
+    monthlyBudget: b.monthlyBudget,
+    inflation: sc.inflation,
+    investReturn: sc.investReturn,
+    houseGrowth: kGrowth,
+    saleCostRate: c.saleCostRate,
+    saleTax: c.saleTax,
+    includeAssumptions: sc.includeAssumptions,
+    events: projEvents,
+    phases: projPhases,
+    reconstruction: c.reconstruction,
+    tradeUp: c.tradeUp
+  });
+
+  if (loanCapInfo && c.loanAmount !== null && c.loanAmount > loanCapInfo.upperBound) {
+    notes.push('입력한 대출금액이 시산된 한도 상한(' + loanCapInfo.upperBound.toLocaleString('ko-KR') + '원)보다 높아요. 실제 금융기관 DSR·감정가를 확인해 주세요.');
+  }
+  if (projection.status === 'funding_gap') {
+    notes.push('유동성 부족 경고: 초기 또는 기간 중 최소 비상자금 대비 최대 ' + Math.round(projection.maxReserveGap).toLocaleString('ko-KR') + '원 부족해요 (대출 승인·매수 가능을 뜻하지 않아요).');
+  }
+
+  return {
+    candidate: c,
+    ready: true,
+    missingInputs: [],
+    loanCapInfo,
+    effectiveLoan,
+    requiredCash,
+    monthsToBuy,
+    voucherTotal,
+    effectiveHouseGrowth: kGrowth,
+    projection,
+    milestones: housingMilestones_(projection, [5, 10, 15, 20].filter(y => y <= sc.horizonYears)),
+    notes
+  };
+}
 </script>
 
 
@@ -3243,6 +4425,7 @@ function renderHome(){
     <button type="button" class="home-smart-trigger" onclick="openQuickEntryModalSmart()"><span class="home-smart-copy"><strong>✍️ 한 줄로 빠른 입력</strong><small>점심 11000 · 문자 붙여넣기</small></span><span class="home-smart-arrow" aria-hidden="true">＋</span></button>
     <div class="summary-grid">
       <button class="finance-home-link" onclick="switchView('finance')">🎯 우리 재무계획 · 목표와 보증금 확인 <span aria-hidden="true">↗</span></button>
+      <button class="finance-home-link" onclick="switchView('housing')">🏡 장기 주거설계 · 후보 비교와 20년 순자산 <span aria-hidden="true">↗</span></button>
       <div class="mini"><div class="l">수입</div><div class="v in">${fmt(s.income)}</div></div>
       <div class="mini"><div class="l">지출</div><div class="v out">${fmt(s.expense)}</div></div>
       <div class="mini"><div class="l">저축·투자</div><div class="v sv">${fmt(s.save || 0)}</div></div>
@@ -3483,6 +4666,7 @@ function renderMore(){
     <div class="sec-title" style="margin-top:8px">메뉴</div>
     <div class="more-grid">
       <button class="more-item" onclick="switchView('finance')"><span class="more-icon">🎯</span>재무계획</button>
+      <button class="more-item" onclick="switchView('housing')"><span class="more-icon">🏡</span>주거설계</button>
       <button class="more-item" onclick="openSettlement()"><span class="more-icon">🧾</span>월 정산${STATE.pendingSettlementYm ? ' <small class="more-badge">남음</small>' : ''}</button>
       <button class="more-item" onclick="switchView('review')"><span class="more-icon">📋</span>월정리 · 회고</button>
       <button class="more-item" onclick="openBudgetModal()"><span class="more-icon">🎯</span>예산 관리</button>
@@ -4436,7 +5620,8 @@ function renderFinancePlan(){
   }
   const kinds=[['income','수입'],['expense','소비·특별지출'],['saving','적금 납입'],['investment','투자 납입'],['cash-saving','현금저축 배분'],['deposit','보증금 납부'],['borrow','차입'],['repayment','원금상환'],['withdrawal','적립금 인출']];
   const funds=[['unknown','재원 미확인'],['new','올해 새로 번 돈'],['existing','기존 자산'],['borrowed','빌린 돈']];
-  el.innerHTML=`<div class="finance-heading"><div><h2>🎯 재무계획</h2><p>오늘의 기록을 우리 목표와 연결해요.</p></div><button class="btn" onclick="financeLoad()" ${f.loading || f.busy?'disabled':''}>${f.loading?'조회 중…':'새로고침'}</button></div>
+  const modeBar=typeof housingModeTabsHtml==='function'?housingModeTabsHtml('finance'):'';
+  el.innerHTML=`${modeBar}<div class="finance-heading"><div><h2>🎯 재무계획</h2><p>오늘의 기록을 우리 목표와 연결해요.</p></div><button class="btn" onclick="financeLoad()" ${f.loading || f.busy?'disabled':''}>${f.loading?'조회 중…':'새로고침'}</button></div>
     <p id="finance-status" class="finance-caption" role="status">${esc(f.notice || '공동 저장 버전 '+f.baseRevision)}</p>
     ${p.notes?`<details class="finance-section"><summary>계획 근거·미확정 사항</summary><p class="finance-caption">${esc(p.notes)}</p></details>`:''}
     ${f.error?`<p class="finance-alert" role="alert">${esc(f.error)}</p>`:''}
@@ -4473,6 +5658,614 @@ function renderFinancePlan(){
       ${!f.dirty && f.actuals?`<p class="finance-caption">전체 ${f.actuals.count}건 · 미연결 ${f.actuals.unlinkedCount}건 · 조회 결과 ${f.actuals.filteredCount}건</p>${f.actuals.candidates.map((t,i)=>`<article class="finance-event"><strong>${esc(t.date)} · ${esc(t.title)}</strong><p>${esc(t.type)} · ${financeMoney(t.amount)}${t.legacy?' · 과거 식별값 변경 시 재연결 필요':''}</p><div class="finance-actions"><label>계획 이벤트<select id="finance-link-${i}"><option value="">선택</option>${p.events.map(e=>`<option value="${esc(e.id)}">${esc(e.title)} · ${esc(e.date)}</option>`).join('')}</select></label><label>실제 재원<select id="finance-funding-${i}">${financeOptions(funds,'unknown')}</select></label><button class="btn" onclick="financeLinkCandidate(${i})">초안에 연결</button></div></article>`).join('')}<div class="finance-actions">${f.offset>0?`<button class="btn" onclick="financeLoadActuals(${Math.max(0,f.offset-40)})">이전 40건</button>`:''}${f.actuals.nextOffset!==null?`<button class="btn" onclick="financeLoadActuals(${f.actuals.nextOffset})">다음 40건</button>`:''}</div>`:''}
     </section><details class="finance-section"><summary>공동 수정 이력</summary>${f.history.map(h=>`<p>버전 ${h.revision} · ${esc(h.user)} · ${esc(h.at)}</p>`).join('') || '<p>공동 저장 후 이력이 남아요. 사용자 이름은 현재 PIN 로그인에서 선택한 사용자 기준이에요.</p>'}</details>`;
 }
+function housingMoneyText(value){
+  return value===null || value===undefined || Number.isNaN(value)?'미확정':fmt(Math.round(value));
+}
+function housingEokText(value){
+  if(value===null || value===undefined || !Number.isFinite(value))return '미확정';
+  const abs=Math.abs(value),sign=value<0?'−':'';
+  if(abs>=100000000){
+    const eok=(abs/100000000).toFixed(2).replace(/\.?0+$/,'');
+    return sign+eok+'억 ('+fmt(Math.round(value))+')';
+  }
+  return fmt(Math.round(value));
+}
+function housingMonthsText(months){
+  if(months===null || months===undefined)return '계산 보류';
+  if(months===0)return '즉시 가능 (0개월)';
+  const y=Math.floor(months/12),m=months%12;
+  return (y>0?y+'년 ':'')+(m>0?m+'개월':'')+' ('+months+'개월)';
+}
+function housingPctValue(rate){
+  return rate===null || rate===undefined?'':Number((rate*100).toFixed(3));
+}
+function housingBadge(status){
+  const map={
+    confirmed:['확정 근거','confirmed'],
+    estimate:['추정','estimate'],
+    assumption:['가정 (기본 제외)','assumption'],
+    needs_verification:['현장·공부 검증 필요','warn'],
+    user_observed_ad_not_contract:['사용자 확인 호가(광고·계약 아님)','estimate'],
+    prior_chat_report_unverified:['이전 조사 기록(미검증)','warn'],
+    unverified:['미검증','warn'],
+    scenario_feasible:['유동성 충족(시나리오)','confirmed'],
+    funding_gap:['유동성 부족 경고','danger'],
+    not_verified:['대출 승인 미검증','warn']
+  };
+  const [label,cls]=map[status] || [String(status || '미확인'),'warn'];
+  return `<span class="housing-badge ${cls}">${esc(label)}</span>`;
+}
+function housingSelectHtml(choices,value,onChangeJs){
+  return `<select onchange="${onChangeJs}">${choices.map(([k,label])=>`<option value="${esc(k)}" ${String(k)===String(value)?'selected':''}>${esc(label)}</option>`).join('')}</select>`;
+}
+function housingModeTabsHtml(active){
+  return `<div class="finance-mode-tabs" role="tablist" aria-label="재무 및 주거설계 화면 전환">
+    <button type="button" role="tab" aria-selected="${active==='finance'?'true':'false'}" class="finance-mode-tab ${active==='finance'?'active':''}" onclick="switchView('finance')">🎯 단기 재무·보증금</button>
+    <button type="button" role="tab" aria-selected="${active==='housing'?'true':'false'}" class="finance-mode-tab ${active==='housing'?'active':''}" onclick="switchView('housing')">🏡 장기 주거설계</button>
+  </div>`;
+}
+function housingChartSvgHtml(evals,horizonYears){
+  const ready=evals.filter(e=>e.ready && e.candidate.selected && e.candidate.role==='primary');
+  if(!ready.length){
+    return `<p class="finance-caption">현재 사용 가능 현금·최소 비상자금·월 배정 예산과 후보 가격을 입력하면 ${horizonYears}년 순자산 추이 그래프를 그려요.</p>`;
+  }
+  const palette=['#39745b','#0071e3','#d97706','#9333ea','#dc2626','#0891b2'];
+  const years=[];
+  for(let y=0;y<=horizonYears;y+=Math.max(1,Math.floor(horizonYears/4)||1))years.push(y);
+  if(years[years.length-1]!==horizonYears)years.push(horizonYears);
+  const allVals=[];
+  ready.forEach(ev=>{
+    years.forEach(y=>{
+      const row=ev.projection.rows[y*12];
+      if(row)allVals.push(row.netWorth);
+    });
+  });
+  const minV=Math.min(0,...allVals),maxV=Math.max(100000000,...allVals);
+  const span=Math.max(1,maxV-minV);
+  const W=640,H=230,padL=68,padR=24,padT=20,padB=34;
+  const plotW=W-padL-padR,plotH=H-padT-padB;
+  const xOf=y=>padL+(y/Math.max(1,horizonYears))*plotW;
+  const yOf=v=>padT+plotH-((v-minV)/span)*plotH;
+
+  const gridLines=[0,0.5,1].map(r=>{
+    const val=minV+span*r,yy=yOf(val);
+    const label=(val/100000000).toFixed(1)+'억';
+    return `<line x1="${padL}" y1="${yy.toFixed(1)}" x2="${W-padR}" y2="${yy.toFixed(1)}" stroke="var(--line)" stroke-dasharray="3 3"/>
+      <text x="${padL-8}" y="${(yy+4).toFixed(1)}" text-anchor="end" font-size="11" fill="var(--muted)">${esc(label)}</text>`;
+  }).join('');
+
+  const xLabels=years.map(y=>`<text x="${xOf(y).toFixed(1)}" y="${H-10}" text-anchor="middle" font-size="11" fill="var(--muted)">${y}년</text>`).join('');
+
+  const polylines=ready.map((ev,idx)=>{
+    const color=palette[idx%palette.length];
+    const pts=years.map(y=>{
+      const row=ev.projection.rows[y*12];
+      return `${xOf(y).toFixed(1)},${yOf(row?row.netWorth:0).toFixed(1)}`;
+    }).join(' ');
+    const circles=years.map(y=>{
+      const row=ev.projection.rows[y*12];
+      return `<circle cx="${xOf(y).toFixed(1)}" cy="${yOf(row?row.netWorth:0).toFixed(1)}" r="3.5" fill="${color}"/>`;
+    }).join('');
+    return `<polyline fill="none" stroke="${color}" stroke-width="2.6" points="${pts}"/>${circles}`;
+  }).join('');
+
+  const legend=ready.map((ev,idx)=>{
+    const color=palette[idx%palette.length];
+    const endRow=ev.projection.rows[horizonYears*12];
+    return `<span class="housing-legend-item"><i style="background:${color}"></i>${esc(ev.candidate.name)} (${housingEokText(endRow?endRow.netWorth:null)})</span>`;
+  }).join('');
+
+  return `<div class="housing-chart-box">
+    <svg viewBox="0 0 ${W} ${H}" class="housing-chart-svg" role="img" aria-label="${horizonYears}년 후보별 명목 순자산 비교 차트">
+      ${gridLines}${xLabels}${polylines}
+    </svg>
+    <div class="housing-legend">${legend}</div>
+  </div>`;
+}
+function housingComputeBundle_(){
+  const h=housingState();
+  const p=housingNormalizePlan_(h.plan);
+  const finPlan=STATE.finance && STATE.finance.plan ? STATE.finance.plan : (h.reference && h.reference.financeRef ? {baseline:h.reference.financeRef.baseline} : null);
+  const linkedIds=STATE.finance && STATE.finance.plan && Array.isArray(STATE.finance.plan.events)
+    ? STATE.finance.plan.events.map(e=>e.id)
+    : (h.reference && h.reference.financeRef && Array.isArray(h.reference.financeRef.eventIds) ? h.reference.financeRef.eventIds : []);
+  const readiness=housingAssetReadiness_(p,finPlan);
+  const evals=p.candidates.map(c=>housingEvaluateCandidate_(p,c,linkedIds));
+  return {plan:p,readiness,evals};
+}
+function housingSummaryHtml(){
+  let bundle;
+  try{
+    bundle=housingComputeBundle_();
+  }catch(e){
+    return `<p class="finance-alert" role="alert">${esc(e.message)}</p>`;
+  }
+  const {plan,readiness,evals}=bundle;
+  const horizon=plan.scenario.horizonYears;
+  const readySelected=evals.filter(e=>e.ready && e.candidate.selected && e.candidate.role==='primary');
+  const feasibleSelected=readySelected.filter(e=>e.projection.status==='scenario_feasible');
+  const topCandidate=(feasibleSelected.length?feasibleSelected:readySelected)
+    .slice()
+    .sort((a,b)=>(b.projection.rows[horizon*12]?.netWorth||0)-(a.projection.rows[horizon*12]?.netWorth||0))[0] || null;
+  const topEnd=topCandidate?topCandidate.projection.rows[horizon*12]:null;
+
+  return `<div class="finance-cards">
+    <article class="finance-card">
+      <span>매수 투입 가용 자기자본 (비상자금 제외)</span>
+      <strong>${housingMoneyText(readiness.usableEquity)}</strong>
+      <small>총 확인 유동자산 ${housingMoneyText(readiness.totalLiquid)} · 기준일 ${esc(plan.baseline.asOfDate || '미입력')}<br>잠긴 보증금·기타 순자산 ${housingMoneyText(readiness.otherNetTotal)} (구매 현금과 분리)</small>
+    </article>
+    <article class="finance-card">
+      <span>목표 자기자본 도달 예상 시점</span>
+      <strong>${housingMonthsText(readiness.monthsToGlobalTarget)}</strong>
+      <small>목표 자기자본 ${housingMoneyText(plan.baseline.targetEquity)} · 월 추가 저축 ${housingMoneyText(plan.baseline.monthlyAddition)}<br>고정 목표액·고정 월저축 가정 (미래 호가 변동 미반영)</small>
+    </article>
+    <article class="finance-card">
+      <span>${horizon}년 후 시나리오 최고 순자산</span>
+      <strong>${topEnd?housingEokText(topEnd.netWorth):'비교 대기'}</strong>
+      <small>${topCandidate?`${esc(topCandidate.candidate.name)} · ${topCandidate.projection.status==='funding_gap'?'⚠️ 유동성 부족 포함':'유동성 기준 충족'}<br>매도비용·세금 차감 후 ${housingMoneyText(topEnd.exitNetWorth)} · 실질 ${housingMoneyText(topEnd.realNetWorth)}`:'기준 현금·월 예산과 비교 후보를 설정해 주세요.'}</small>
+    </article>
+  </div>
+  <p class="finance-caption">모든 시뮬레이션은 의사결정 참고용 시나리오이며 대출 승인·실거래가·정부 혜택 수급을 보장하지 않아요. ${plan.scenario.includeAssumptions?'선택 가정 포함':'확정 근거만 반영(미검증 가정 제외)'}</p>
+  ${readiness.warnings.map(w=>`<p class="finance-alert">${esc(w)}</p>`).join('')}`;
+}
+function housingRenderSummary(){
+  const el=document.getElementById('housing-summary');
+  if(el)el.innerHTML=housingSummaryHtml();
+  const st=document.getElementById('housing-status');
+  if(st)st.textContent=housingState().notice;
+}
+function renderHousingPlan(){
+  const el=document.getElementById('v-housing');
+  if(!el)return;
+  const h=housingState(),p=h.plan,disabled=h.busy || !!h.pending || !!h.obsPending;
+  let bundle={plan:p,readiness:{liquidKnown:false,totalLiquid:null,usableEquity:null,otherNetTotal:0,monthsToGlobalTarget:null,warnings:[]},evals:[]};
+  let calcError='';
+  try{bundle=housingComputeBundle_();}catch(e){calcError=e.message;}
+  const {evals}=bundle;
+  const allObs=housingAllObservations();
+  const filterCand=h.obsCandidateFilter;
+  const obsSummary=housingSummarizeObservations_(allObs,filterCand);
+  const sub=h.activeSubtab || 'all';
+  const showSec=key=>sub==='all' || sub===key;
+  const timeline=housingFamilyTimeline_(p.family,p.scenario.baseYear);
+
+  const subtabs=[
+    ['all','전체 보기'],
+    ['overview','1. 자산·매수시점'],
+    ['candidates','2. 후보·입지비교'],
+    ['prices','3. 호가·실거래'],
+    ['simulation','4. 대출·20년순자산'],
+    ['family','5. 가족·지원제도'],
+    ['share','6. 부부의견·공유']
+  ];
+
+  const regionLabels={metro_apt:'수도권 아파트',suburban_house:'김포·강화 등 단독/타운',island_house:'도서·영흥 등 단독',public_rent:'공무원·공공 임대',other:'기타'};
+  const medLabels={excellent:'최우수(응급·소아과 인접)',good:'양호',moderate:'보통(자차 이동)',limited:'취약(장거리 이동)',unknown:'미확인'};
+  const poolLabels={available:'단지/인근 공공수영장 있음',nearby:'차량권 이용 가능',none:'부족/없음',unknown:'미확인'};
+  const ruralLabels={not_applicable:'해당 없음(동 지역)',conditional_check:'조건부 가능(거주·재학 검증 필요)',high_risk_change:'행정구역·제도 변경 위험 높음',unknown:'미확인'};
+  const liqLabels={high:'높음(대단지·실수요)',medium:'보통',low:'낮음(개별 단독·환금성 주의)',unknown:'미확인'};
+
+  const readinessRowsHtml=evals.map(ev=>{
+    const c=ev.candidate;
+    const statusHtml=c.kind==='rent'
+      ? '<span class="housing-badge estimate">임대 유지 기준</span>'
+      : ev.monthsToBuy===0
+        ? '<span class="housing-badge confirmed">현재 자금 범위 내(시나리오)</span>'
+        : ev.monthsToBuy!==null
+          ? `<span class="housing-badge estimate">${esc(housingMonthsText(ev.monthsToBuy))}</span>`
+          : '<span class="housing-badge warn">현금·월저축·가격 확인 필요</span>';
+    return `<tr>
+      <td><strong>${esc(c.name)}</strong> ${c.role==='reference'?'<small>(참고)</small>':''}</td>
+      <td>${c.kind==='rent'?housingMoneyText(c.deposit)+' (보증금)':housingMoneyText(c.targetPrice)}</td>
+      <td>${c.kind==='own'?housingMoneyText(ev.effectiveLoan):'-'}</td>
+      <td>${housingMoneyText(c.upfrontCost)}</td>
+      <td>${housingMoneyText(ev.requiredCash)}</td>
+      <td>${statusHtml}</td>
+    </tr>`;
+  }).join('') || '<tr><td colspan="6">비교할 주거 후보를 추가하거나 비공개 시드 JSON을 가져와 주세요.</td></tr>';
+
+  const compareRowsHtml=evals.map(ev=>{
+    const c=ev.candidate;
+    const bathOk=c.bathrooms!==null && p.preferences.bathroomsMin!==null
+      ? (c.bathrooms>=p.preferences.bathroomsMin?'충족':'부족') : '';
+    return `<tr>
+      <td><strong>${esc(c.name)}</strong><br><small>${esc(regionLabels[c.regionType]||c.regionType)} · ${c.role==='reference'?'구조 참고':'주요 비교'}</small></td>
+      <td>${c.kind==='rent'?'보증금 '+housingMoneyText(c.deposit):housingEokText(c.targetPrice)}</td>
+      <td>${c.areaM2!==null?c.areaM2+'㎡':'-'}${c.landPyeong!==null?' / 대지 '+c.landPyeong+'평':''}</td>
+      <td>방 ${c.bedrooms!==null?c.bedrooms:'?'} · 욕실 ${c.bathrooms!==null?c.bathrooms:'?'} ${bathOk?`(${bathOk})`:''}<br>${housingBadge(c.layoutEvidence)}</td>
+      <td>${c.parkingSpaces!==null?c.parkingSpaces+'대':'미확인'}</td>
+      <td>${esc(medLabels[c.medicalAccess]||'미확인')}${c.medicalNote?'<br><small>'+esc(c.medicalNote)+'</small>':''}</td>
+      <td>${esc(c.schoolInfo || '미확인')}<br><small>수영장: ${esc(poolLabels[c.publicPool]||'미확인')}</small></td>
+      <td>${esc(c.transferCommute || '미확인')}</td>
+      <td>${esc(ruralLabels[c.ruralEligibility]||'미확인')}${c.ruralNote?'<br><small>'+esc(c.ruralNote)+'</small>':''}</td>
+      <td>${esc(liqLabels[c.liquidityGrade]||'미확인')}</td>
+    </tr>`;
+  }).join('') || '<tr><td colspan="10">등록된 후보가 없어요.</td></tr>';
+
+  const loanCapRowsHtml=evals.filter(e=>e.candidate.kind==='own').map(ev=>{
+    const c=ev.candidate,cap=ev.loanCapInfo;
+    return `<tr>
+      <td><strong>${esc(c.name)}</strong></td>
+      <td>${housingMoneyText(c.targetPrice)}</td>
+      <td>${c.appraisal!==null?housingMoneyText(c.appraisal):'미입력(매수가 임시적용)'}</td>
+      <td>${(c.ltv*100).toFixed(0)}% / 방공제 ${housingMoneyText(c.deduction)}</td>
+      <td>${c.dsrCap!==null?housingMoneyText(c.dsrCap):'미입력'}</td>
+      <td><strong>${cap?housingMoneyText(cap.upperBound):'계산 보류'}</strong></td>
+      <td>${housingMoneyText(ev.effectiveLoan)}<br>${housingBadge('not_verified')}</td>
+    </tr>`;
+  }).join('') || '<tr><td colspan="7">매수 후보를 추가하면 감정가·LTV·DSR 상한 시뮬레이션을 표시해요.</td></tr>';
+
+  const horizonCols=[5,10,15,20].filter(y=>y<=p.scenario.horizonYears);
+  const simRowsHtml=evals.filter(e=>e.candidate.selected).map(ev=>{
+    const c=ev.candidate;
+    if(!ev.ready){
+      return `<tr><td><strong>${esc(c.name)}</strong></td><td colspan="${horizonCols.length+3}">계산 보류 — 누락값: ${esc(ev.missingInputs.join(', '))}</td></tr>`;
+    }
+    const endRow=ev.projection.rows[p.scenario.horizonYears*12];
+    const cells=horizonCols.map(y=>{
+      const m=ev.milestones.find(x=>x.year===y);
+      return `<td><strong>${m?housingEokText(m.netWorth):'-'}</strong><br><small>실질 ${m?housingMoneyText(m.realNetWorth):'-'}</small></td>`;
+    }).join('');
+    return `<tr>
+      <td><strong>${esc(c.name)}</strong><br><small>연 상승률 ${(ev.effectiveHouseGrowth*100).toFixed(1)}% · 월원리금 ${housingMoneyText(ev.projection.monthlyPayment)}</small></td>
+      ${cells}
+      <td>${housingMoneyText(endRow?endRow.exitNetWorth:null)}</td>
+      <td>잔액 ${housingMoneyText(endRow?endRow.debt:null)}<br><small>누적이자 ${housingMoneyText(endRow?endRow.cumulativeInterest:null)}</small></td>
+      <td>${housingBadge(ev.projection.status)}${ev.projection.maxReserveGap>0?'<br><small>최대부족 '+housingMoneyText(ev.projection.maxReserveGap)+'</small>':''}</td>
+    </tr>`;
+  }).join('') || `<tr><td colspan="${horizonCols.length+4}">비교 선택된 후보가 없어요.</td></tr>`;
+
+  el.innerHTML=`
+    ${housingModeTabsHtml('housing')}
+    <div class="finance-heading">
+      <div>
+        <h2>🏡 장기 주거·자산 설계</h2>
+        <p>실제 확인 자산과 가족 생애주기·매물 관측을 바탕으로 장기 주거 전략을 함께 검토해요.</p>
+      </div>
+      <button class="btn" onclick="housingLoad()" ${h.loading || h.busy?'disabled':''}>${h.loading?'조회 중…':'새로고침'}</button>
+    </div>
+    <p id="housing-status" class="finance-caption" role="status">${esc(h.notice || '공동 저장 버전 '+h.baseRevision)}</p>
+    ${h.error?`<p class="finance-alert" role="alert">${esc(h.error)}</p>`:''}
+    ${calcError?`<p class="finance-alert" role="alert">${esc(calcError)}</p>`:''}
+    <div id="housing-summary">${housingSummaryHtml()}</div>
+
+    <div class="finance-actions">
+      ${!h.enabled?`<button type="button" class="btn primary" onclick="housingToggleEnabled(true)" ${h.busy || h.loading || !STATE.authToken?'disabled':''}>🔓 공동 주거설계 저장소 활성화</button>`:''}
+      <button class="btn primary" onclick="housingSave()" ${!h.enabled || h.busy || h.loading?'disabled':''}>${h.busy?'처리 중…':h.pending?'같은 요청으로 계획 저장 확인':'공동 주거설계 저장'}</button>
+      ${(h.queuedObservations.length || h.obsPending)?`<button class="btn primary" onclick="housingSaveObservations()" ${!h.enabled || h.busy || h.loading?'disabled':''}>${h.obsPending?'같은 요청으로 관측 확인':'관측 '+h.queuedObservations.length+'건 공동 기록'}</button>`:''}
+      <button class="btn" onclick="housingKeepDraft()">이 기기에 보관</button>
+      <button class="btn" onclick="housingExport()">JSON 내보내기</button>
+      ${h.remote?'<button class="btn" onclick="housingUseRemote()">공동 저장본 사용</button>':''}
+      ${h.enabled?`<button type="button" class="btn" onclick="housingToggleEnabled(false)" ${h.busy || h.loading?'disabled':''}>공동 저장 일시중지</button>`:''}
+    </div>
+    ${(h.pending || h.obsPending)?'<p class="finance-alert">이전 저장 요청의 서버 응답을 확인 중이에요. 중복 기록을 막기 위해 같은 요청으로 확인할 때까지 입력칸을 잠가요.</p>':''}
+
+    <nav class="housing-subtabs" aria-label="주거설계 세부 섹션">
+      ${subtabs.map(([key,label])=>`<button type="button" class="housing-subtab ${sub===key?'active':''}" onclick="housingSetSubtab('${key}')">${esc(label)}</button>`).join('')}
+    </nav>
+
+    ${showSec('overview')?`<fieldset class="finance-section" ${disabled?'disabled':''}>
+      <legend>1. 실제 자산 연동 및 내 집 마련 가능 시점</legend>
+      <div class="finance-actions">
+        <button type="button" class="btn" onclick="housingApplyAssetReference()">📥 앱 최신 자산 현황 불러오기 (읽기 전용)</button>
+        <span class="finance-caption">원장·자산 시트는 수정하지 않아요. 회수 시점이 불명확한 임대보증금은 구매 초기 현금에서 자동 제외해요.</span>
+      </div>
+      <div class="finance-grid">
+        <label>설계 제목<input value="${esc(p.title)}" maxlength="80" oninput="housingSet('title',this.value)"></label>
+        <label>자산 확인 기준일<input type="date" value="${esc(p.baseline.asOfDate || '')}" oninput="housingSet('baseline.asOfDate',this.value||null)"></label>
+        <label>사용 가능 현금·예금 (원, 미확정 시 공란)<input type="number" min="0" step="1" inputmode="numeric" value="${p.baseline.availableCash==null?'':p.baseline.availableCash}" oninput="housingSet('baseline.availableCash',this.value===''?null:Number(this.value))"></label>
+        <label>매수 투입 가능 금융·투자자산 (원)<input type="number" min="0" step="1" inputmode="numeric" value="${p.baseline.otherLiquidInvest==null?'':p.baseline.otherLiquidInvest}" oninput="housingSet('baseline.otherLiquidInvest',this.value===''?null:Number(this.value))"></label>
+        <label>회수 확정 보증금 (원, 반환일 확인분만)<input type="number" min="0" step="1" inputmode="numeric" value="${p.baseline.recoverableDeposit==null?'':p.baseline.recoverableDeposit}" oninput="housingSet('baseline.recoverableDeposit',this.value===''?null:Number(this.value))"></label>
+        <label>회수 확정 보증금 반환 예정일<input type="date" value="${esc(p.baseline.depositRecoverDate || '')}" oninput="housingSet('baseline.depositRecoverDate',this.value||null)"></label>
+        <label>회수 시점 미확정(잠긴) 임대보증금 (원)<input type="number" min="0" step="1" inputmode="numeric" value="${p.baseline.lockedDeposit==null?'':p.baseline.lockedDeposit}" oninput="housingSet('baseline.lockedDeposit',this.value===''?null:Number(this.value))"></label>
+        <label>기타 순자산 (기타자산 − 기타부채, 원)<input type="number" step="1" inputmode="numeric" value="${p.baseline.otherNetWorth}" oninput="housingSet('baseline.otherNetWorth',this.value===''?0:Number(this.value))"></label>
+        <label>남길 최소 비상자금 (원, 미확정 시 공란)<input type="number" min="0" step="1" inputmode="numeric" value="${p.baseline.reserveCash==null?'':p.baseline.reserveCash}" oninput="housingSet('baseline.reserveCash',this.value===''?null:Number(this.value))"></label>
+        <label>목표 자기자본 (원, 시점 계산용)<input type="number" min="0" step="1" inputmode="numeric" value="${p.baseline.targetEquity==null?'':p.baseline.targetEquity}" oninput="housingSet('baseline.targetEquity',this.value===''?null:Number(this.value))"></label>
+        <label>월 주거·저축 배정 가능 예산 (공통 생활비 제외 후, 원)<input type="number" step="1" inputmode="numeric" value="${p.baseline.monthlyBudget==null?'':p.baseline.monthlyBudget}" oninput="housingSet('baseline.monthlyBudget',this.value===''?null:Number(this.value))"></label>
+        <label>매수 전 월 순저축 추가액 (원, 시점 계산용)<input type="number" step="1" inputmode="numeric" value="${p.baseline.monthlyAddition==null?'':p.baseline.monthlyAddition}" oninput="housingSet('baseline.monthlyAddition',this.value===''?null:Number(this.value))"></label>
+      </div>
+      <div class="finance-table-wrap" style="margin-top:14px">
+        <table>
+          <thead><tr><th>후보</th><th>비교 매수가 / 보증금</th><th>적용 대출액</th><th>취득·수리비</th><th>필요 총현금(비상금 포함)</th><th>내 집 마련 가능 시점</th></tr></thead>
+          <tbody>${readinessRowsHtml}</tbody>
+        </table>
+      </div>
+    </fieldset>`:''}
+
+    ${showSec('candidates')?`<fieldset class="finance-section" ${disabled?'disabled':''}>
+      <legend>2. 주거 후보지 및 입지·인프라 비교 (${p.candidates.length}개)</legend>
+      <p class="finance-caption">플랫폼 표기 방·욕실 수와 실제 도면은 다를 수 있으니 현장·건축물대장 확인 후 근거 상태를 ‘확정 근거’로 변경해 주세요.</p>
+      <div class="finance-table-wrap">
+        <table>
+          <thead><tr><th>후보·권역</th><th>목표가/보증금</th><th>면적</th><th>방·욕실·근거</th><th>주차</th><th>의료(소아·응급)</th><th>학교·수영장</th><th>전보·통근</th><th>농어촌 전형</th><th>환금성</th></tr></thead>
+          <tbody>${compareRowsHtml}</tbody>
+        </table>
+      </div>
+      <div class="finance-actions">
+        <button type="button" class="btn" onclick="housingAddCandidate('own')">+ 매수 후보 추가</button>
+        <button type="button" class="btn" onclick="housingAddCandidate('rent')">+ 임대 유지 후보 추가</button>
+      </div>
+      ${p.candidates.map((c,i)=>`<details class="housing-cand-card">
+        <summary><strong>${esc(c.name)}</strong> · ${c.kind==='rent'?'임대 유지':'매수'} · ${c.selected?'비교 포함':'비교 제외'} ${housingBadge(c.layoutEvidence)}</summary>
+        <div class="finance-grid" style="margin-top:12px">
+          <label>후보 이름<input value="${esc(c.name)}" maxlength="80" oninput="housingCandidateSet(${i},'name',this.value)"></label>
+          <label>비교 역할${housingSelectHtml([['primary','주요 비교 후보'],['reference','구조 검증 참고 후보']],c.role,`housingCandidateSet(${i},'role',this.value,true)`)}</label>
+          <label>권역·유형${housingSelectHtml(Object.entries(regionLabels),c.regionType,`housingCandidateSet(${i},'regionType',this.value,true)`)}</label>
+          <label class="finance-check"><input type="checkbox" ${c.selected?'checked':''} onchange="housingCandidateSet(${i},'selected',this.checked,true)">시뮬레이션 비교에 포함</label>
+          ${c.kind==='own'
+            ? `<label>비교 매수가 (원, 미정 시 공란)<input type="number" min="0" step="1" inputmode="numeric" value="${c.targetPrice==null?'':c.targetPrice}" oninput="housingCandidateSet(${i},'targetPrice',this.value===''?null:Number(this.value))"></label>
+               <label>감정평가액 가정 (원, 공란 시 매수가 임시적용)<input type="number" min="0" step="1" inputmode="numeric" value="${c.appraisal==null?'':c.appraisal}" oninput="housingCandidateSet(${i},'appraisal',this.value===''?null:Number(this.value))"></label>
+               <label>LTV 비율 (%)<input type="number" min="0" max="100" step="1" value="${housingPctValue(c.ltv)}" oninput="housingCandidateSet(${i},'ltv',(Number(this.value)||0)/100)"></label>
+               <label>방공제 등 차감액 (원)<input type="number" min="0" step="1" inputmode="numeric" value="${c.deduction}" oninput="housingCandidateSet(${i},'deduction',Number(this.value)||0)"></label>
+               <label>DSR 대출 상한 시산액 (원, 공란 가능)<input type="number" min="0" step="1" inputmode="numeric" value="${c.dsrCap==null?'':c.dsrCap}" oninput="housingCandidateSet(${i},'dsrCap',this.value===''?null:Number(this.value))"></label>
+               <label>적용 희망 대출액 (원, 공란 시 상한 적용)<input type="number" min="0" step="1" inputmode="numeric" value="${c.loanAmount==null?'':c.loanAmount}" oninput="housingCandidateSet(${i},'loanAmount',this.value===''?null:Number(this.value))"></label>
+               <label>대출 연금리 (%)<input type="number" min="0" max="30" step="0.05" value="${housingPctValue(c.loanRate)}" oninput="housingCandidateSet(${i},'loanRate',(Number(this.value)||0)/100)"></label>
+               <label>대출 만기 (개월, 30년=360)<input type="number" min="12" max="600" step="12" value="${c.loanMonths}" oninput="housingCandidateSet(${i},'loanMonths',Number(this.value)||360)"></label>`
+            : `<label>임대 보증금 (원)<input type="number" min="0" step="1" inputmode="numeric" value="${c.deposit==null?'':c.deposit}" oninput="housingCandidateSet(${i},'deposit',this.value===''?null:Number(this.value))"></label>`}
+          <label>초기 취득세·중개·수리비 (원)<input type="number" min="0" step="1" inputmode="numeric" value="${c.upfrontCost}" oninput="housingCandidateSet(${i},'upfrontCost',Number(this.value)||0)"></label>
+          <label>월 주거유지비 (관리·보유세·보험·교통차이, 원리금 제외)<input type="number" min="0" step="1" inputmode="numeric" value="${c.monthlyHousingCost}" oninput="housingCandidateSet(${i},'monthlyHousingCost',Number(this.value)||0)"></label>
+          <label>연 주택가격 변동률 가정 (%)<input type="number" min="-30" max="30" step="0.1" value="${housingPctValue(c.houseGrowth)}" oninput="housingCandidateSet(${i},'houseGrowth',(Number(this.value)||0)/100)"></label>
+          <label>매도 부대비용률 (%)<input type="number" min="0" max="20" step="0.1" value="${housingPctValue(c.saleCostRate)}" oninput="housingCandidateSet(${i},'saleCostRate',(Number(this.value)||0)/100)"></label>
+          <label>매도 시 예상 세금 (원)<input type="number" min="0" step="1" inputmode="numeric" value="${c.saleTax}" oninput="housingCandidateSet(${i},'saleTax',Number(this.value)||0)"></label>
+          <label>전용면적 (㎡)<input type="number" min="1" step="0.01" value="${c.areaM2==null?'':c.areaM2}" oninput="housingCandidateSet(${i},'areaM2',this.value===''?null:Number(this.value))"></label>
+          <label>대지면적 (평, 단독주택)<input type="number" min="1" step="0.1" value="${c.landPyeong==null?'':c.landPyeong}" oninput="housingCandidateSet(${i},'landPyeong',this.value===''?null:Number(this.value))"></label>
+          <label>방 개수<input type="number" min="0" max="20" step="1" value="${c.bedrooms==null?'':c.bedrooms}" oninput="housingCandidateSet(${i},'bedrooms',this.value===''?null:Number(this.value))"></label>
+          <label>욕실 개수<input type="number" min="0" max="15" step="1" value="${c.bathrooms==null?'':c.bathrooms}" oninput="housingCandidateSet(${i},'bathrooms',this.value===''?null:Number(this.value))"></label>
+          <label>구조·설비 근거 상태${housingSelectHtml([['needs_verification','검증 필요'],['estimate','추정'],['confirmed','현장·도면 확정']],c.layoutEvidence,`housingCandidateSet(${i},'layoutEvidence',this.value,true)`)}</label>
+          <label>주차 가능 대수<input type="number" min="0" max="20" step="0.1" value="${c.parkingSpaces==null?'':c.parkingSpaces}" oninput="housingCandidateSet(${i},'parkingSpaces',this.value===''?null:Number(this.value))"></label>
+          <label>준공연도<input type="number" min="1960" max="2050" step="1" value="${c.builtYear==null?'':c.builtYear}" oninput="housingCandidateSet(${i},'builtYear',this.value===''?null:Number(this.value))"></label>
+          <label>소아과·응급실 접근성${housingSelectHtml(Object.entries(medLabels),c.medicalAccess,`housingCandidateSet(${i},'medicalAccess',this.value,true)`)}</label>
+          <label>의료 상세 메모<input value="${esc(c.medicalNote)}" maxlength="200" oninput="housingCandidateSet(${i},'medicalNote',this.value)"></label>
+          <label>초·중·고 학교 여건<input value="${esc(c.schoolInfo)}" maxlength="200" oninput="housingCandidateSet(${i},'schoolInfo',this.value)"></label>
+          <label>공공 수영장·체육시설${housingSelectHtml(Object.entries(poolLabels),c.publicPool,`housingCandidateSet(${i},'publicPool',this.value,true)`)}</label>
+          <label>교원 전보·통근·관사 여건<input value="${esc(c.transferCommute)}" maxlength="200" oninput="housingCandidateSet(${i},'transferCommute',this.value)"></label>
+          <label>농어촌 특별전형 가능성${housingSelectHtml(Object.entries(ruralLabels),c.ruralEligibility,`housingCandidateSet(${i},'ruralEligibility',this.value,true)`)}</label>
+          <label>농어촌 요건·위험 메모<input value="${esc(c.ruralNote)}" maxlength="240" oninput="housingCandidateSet(${i},'ruralNote',this.value)"></label>
+          <label>환금성 등급${housingSelectHtml(Object.entries(liqLabels),c.liquidityGrade,`housingCandidateSet(${i},'liquidityGrade',this.value,true)`)}</label>
+          <label>매물 참고 URL (https://)<input value="${esc(c.listingUrl)}" maxlength="300" placeholder="https://..." oninput="housingCandidateSet(${i},'listingUrl',this.value)"></label>
+          <label>🧔 지수 후보 의견<input value="${esc(c.spouseNotes.jisu)}" maxlength="500" oninput="housingCandidateSet(${i},'spouseNotes.jisu',this.value)"></label>
+          <label>👧 하콩 후보 의견<input value="${esc(c.spouseNotes.hakong)}" maxlength="500" oninput="housingCandidateSet(${i},'spouseNotes.hakong',this.value)"></label>
+        </div>
+        ${c.kind==='own'?`<details class="housing-nested-box">
+          <summary>🏗️ 재건축·추가분담금 시나리오 (${c.reconstruction.enabled?'활성':'비활성'})</summary>
+          <p class="finance-caption">준공 시점 가치를 별도 지정하면 해당 월에 가치를 전환하며 기본 상승률과 프리미엄을 중복 계산하지 않아요.</p>
+          <div class="finance-grid">
+            <label class="finance-check"><input type="checkbox" ${c.reconstruction.enabled?'checked':''} onchange="housingCandidateSet(${i},'reconstruction.enabled',this.checked,true)">재건축 시나리오 활성화</label>
+            <label>근거 상태${housingSelectHtml([['assumption','가정'],['estimate','추정'],['confirmed','확정 근거']],c.reconstruction.status,`housingCandidateSet(${i},'reconstruction.status',this.value)`)}</label>
+            <label>분담금 납부 시점 (개월차)<input type="number" min="1" max="480" value="${c.reconstruction.paymentMonth}" oninput="housingCandidateSet(${i},'reconstruction.paymentMonth',Number(this.value)||60)"></label>
+            <label>추가분담금 (원)<input type="number" min="0" step="1" value="${c.reconstruction.contribution}" oninput="housingCandidateSet(${i},'reconstruction.contribution',Number(this.value)||0)"></label>
+            <label>이주 시작월 (개월차, 없으면 공란)<input type="number" min="1" max="480" value="${c.reconstruction.moveOutMonth==null?'':c.reconstruction.moveOutMonth}" oninput="housingCandidateSet(${i},'reconstruction.moveOutMonth',this.value===''?null:Number(this.value))"></label>
+            <label>입주·준공월 (개월차)<input type="number" min="1" max="480" value="${c.reconstruction.completionMonth}" oninput="housingCandidateSet(${i},'reconstruction.completionMonth',Number(this.value)||84);housingCandidateSet(${i},'reconstruction.moveInMonth',Number(this.value)||84)"></label>
+            <label>이주 기간 임시 보증금 (원)<input type="number" min="0" step="1" value="${c.reconstruction.temporaryDeposit}" oninput="housingCandidateSet(${i},'reconstruction.temporaryDeposit',Number(this.value)||0)"></label>
+            <label>준공 후 전환 주택가치 (원, 공란 시 기존 상승률 유지)<input type="number" min="0" step="1" value="${c.reconstruction.postCompletionValue==null?'':c.reconstruction.postCompletionValue}" oninput="housingCandidateSet(${i},'reconstruction.postCompletionValue',this.value===''?null:Number(this.value))"></label>
+          </div>
+        </details>`:''}
+        <details class="housing-nested-box">
+          <summary>🔄 중도 갈아타기 시나리오 (${c.tradeUp.enabled?'활성':'비활성'})</summary>
+          <div class="finance-grid">
+            <label class="finance-check"><input type="checkbox" ${c.tradeUp.enabled?'checked':''} onchange="housingCandidateSet(${i},'tradeUp.enabled',this.checked,true)">갈아타기 시나리오 활성화</label>
+            <label>근거 상태${housingSelectHtml([['assumption','가정'],['estimate','추정'],['confirmed','확정 근거']],c.tradeUp.status,`housingCandidateSet(${i},'tradeUp.status',this.value)`)}</label>
+            <label>갈아타기 시점 (개월차, 10년=120)<input type="number" min="1" max="480" value="${c.tradeUp.month}" oninput="housingCandidateSet(${i},'tradeUp.month',Number(this.value)||120)"></label>
+            <label>다음 주택 매수가 (원)<input type="number" min="0" step="1" value="${c.tradeUp.nextPrice}" oninput="housingCandidateSet(${i},'tradeUp.nextPrice',Number(this.value)||0)"></label>
+            <label>다음 주택 대출액 (원)<input type="number" min="0" step="1" value="${c.tradeUp.nextLoan}" oninput="housingCandidateSet(${i},'tradeUp.nextLoan',Number(this.value)||0)"></label>
+            <label>갈아타기 취득·수리비 (원)<input type="number" min="0" step="1" value="${c.tradeUp.nextUpfrontCost}" oninput="housingCandidateSet(${i},'tradeUp.nextUpfrontCost',Number(this.value)||0)"></label>
+          </div>
+        </details>
+        <div class="finance-actions"><button type="button" class="btn" onclick="housingRemoveCandidate(${i})">후보 제거</button></div>
+      </details>`).join('')}
+    </fieldset>`:''}
+
+    ${showSec('prices')?`<section class="finance-section">
+      <h3>3. 매물 호가·실거래 및 가격 변화 추적</h3>
+      <p class="finance-caption">${esc(obsSummary.reportingLagNotice)} 표시일은 플랫폼 노출일이며 최초 등록일이나 가격 변경일이 아니에요.</p>
+      <div class="finance-actions">
+        <label>후보 필터
+          ${housingSelectHtml([['','전체 후보'],...p.candidates.map(c=>[c.id,c.name])],filterCand,'housingSetObsFilter(this.value)')}
+        </label>
+        <button type="button" class="btn" onclick="housingAddQueuedObservation()" ${disabled?'disabled':''}>+ 새 관측 스냅샷 수동 추가</button>
+      </div>
+      ${obsSummary.saleStats?`<div class="finance-cards">
+        <article class="finance-card">
+          <span>매매 호가 표시 광고</span>
+          <strong>${obsSummary.saleStats.adCount}건</strong>
+          <small>${obsSummary.saleStats.independentCountKnown?'독립 호수 확인됨':'실제 독립 매물 수 미확정'} · 중복 의심 그룹 ${obsSummary.saleStats.duplicateGroupCount}개${obsSummary.saleStats.duplicateGroups.length?' ('+esc(obsSummary.saleStats.duplicateGroups.join(', '))+')':''}</small>
+        </article>
+        <article class="finance-card">
+          <span>최저호가 중앙값 · 평균</span>
+          <strong>${housingEokText(obsSummary.saleStats.medianPrice)}</strong>
+          <small>최저호가 평균 ${housingMoneyText(obsSummary.saleStats.meanPrice)}<br>전체 호가 범위 ${housingMoneyText(obsSummary.saleStats.minPrice)} ~ ${housingMoneyText(obsSummary.saleStats.maxPrice)}</small>
+        </article>
+        <article class="finance-card">
+          <span>신고 실거래 (호가와 별도 계열)</span>
+          <strong>확정 ${obsSummary.confirmedTxs.length}건 · 미검증 ${obsSummary.unverifiedTxs.length}건</strong>
+          <small>${obsSummary.latestConfirmedTx?'최근 확정 실거래 '+esc(obsSummary.latestConfirmedTx.observedOn)+' '+housingMoneyText(obsSummary.latestConfirmedTx.priceLow):obsSummary.latestAnyTx?'최근 미검증 기록 '+esc(obsSummary.latestAnyTx.observedOn)+' '+housingMoneyText(obsSummary.latestAnyTx.priceLow)+' (국토부 원문 재확인 필요)':'등록된 실거래 기록 없음'} · 전세 호가 ${obsSummary.leaseAds.length}건</small>
+        </article>
+      </div>`:'<p class="finance-caption">선택한 후보의 매매 호가 관측 기록이 아직 없어요 (0건 확정이 아닌 미확보 상태일 수 있어요).</p>'}
+      ${obsSummary.unitPriceChanges.length?`<div class="finance-alert"><strong>동일 주택(확정 식별키 기준) 호가 변화</strong>: ${obsSummary.unitPriceChanges.map(u=>`${esc(u.unitKey)}: ${esc(u.fromDate)} ${housingMoneyText(u.fromPrice)} → ${esc(u.toDate)} ${housingMoneyText(u.toPrice)} (${u.delta>=0?'+':''}${housingMoneyText(u.delta)})`).join(' / ')}</div>`:'<p class="finance-caption">동일 호수(unitKey)가 확인된 시계열 관측이 2회 이상 쌓이기 전에는 개별 매물 가격 증감률을 임의로 산출하지 않아요.</p>'}
+      ${(h.obsMeta.warnings || []).map(w=>`<p class="finance-alert">${esc(w)}</p>`).join('')}
+
+      ${h.queuedObservations.length?`<fieldset class="housing-nested-box" ${disabled?'disabled':''}>
+        <legend>공동 기록 대기 중인 관측 (${h.queuedObservations.length}건)</legend>
+        ${h.queuedObservations.map((o,i)=>`<article class="finance-event">
+          <div class="finance-grid">
+            <label>후보${housingSelectHtml(p.candidates.length?p.candidates.map(c=>[c.id,c.name]):[[o.candidateId,o.candidateId]],o.candidateId,`housingQueuedObsSet(${i},'candidateId',this.value,true)`)}</label>
+            <label>계열 구분${housingSelectHtml([['asking','매물 호가(광고)'],['transaction','신고 실거래']],o.entryType,`housingQueuedObsSet(${i},'entryType',this.value,true)`)}</label>
+            <label>거래 종류${housingSelectHtml([['sale','매매'],['lease','전세']],o.txKind,`housingQueuedObsSet(${i},'txKind',this.value)`)}</label>
+            <label>관측일 / 계약일<input type="date" value="${esc(o.observedOn)}" oninput="housingQueuedObsSet(${i},'observedOn',this.value)"></label>
+            <label>최소 금액 (원)<input type="number" min="0" step="1" inputmode="numeric" value="${o.priceLow}" oninput="housingQueuedObsSet(${i},'priceLow',Number(this.value)||0)"></label>
+            <label>최대 금액 (원)<input type="number" min="0" step="1" inputmode="numeric" value="${o.priceHigh}" oninput="housingQueuedObsSet(${i},'priceHigh',Number(this.value)||0)"></label>
+            <label>동<input value="${esc(o.building)}" maxlength="30" oninput="housingQueuedObsSet(${i},'building',this.value)"></label>
+            <label>층 표기<input value="${esc(o.floorLabel)}" maxlength="30" oninput="housingQueuedObsSet(${i},'floorLabel',this.value)"></label>
+            <label>동일호수 확정키 (확인된 경우만)<input value="${esc(o.unitKey)}" maxlength="60" placeholder="미확인 시 공란" oninput="housingQueuedObsSet(${i},'unitKey',this.value)"></label>
+            <label>중복 의심 그룹<input value="${esc(o.possibleDuplicateGroup)}" maxlength="60" oninput="housingQueuedObsSet(${i},'possibleDuplicateGroup',this.value)"></label>
+            <label>검증 상태${housingSelectHtml([['user_observed_ad_not_contract','사용자 확인 호가(광고)'],['confirmed','공식 원문 검증 완료'],['prior_chat_report_unverified','이전 기록(미검증)'],['unverified','미검증']],o.verification,`housingQueuedObsSet(${i},'verification',this.value)`)}</label>
+            <label>메모<input value="${esc(o.notes)}" maxlength="240" oninput="housingQueuedObsSet(${i},'notes',this.value)"></label>
+          </div>
+          <button type="button" class="btn" onclick="housingRemoveQueuedObs(${i})">대기 목록에서 제외</button>
+        </article>`).join('')}
+      </fieldset>`:''}
+
+      <details class="housing-nested-box" open>
+        <summary>관측 기록 전체 표 (${allObs.filter(o=>!filterCand || o.candidateId===filterCand).length}건)</summary>
+        <div class="finance-table-wrap">
+          <table>
+            <thead><tr><th>계열</th><th>후보</th><th>관측/계약일</th><th>표시일</th><th>동·층</th><th>금액(원)</th><th>중복그룹</th><th>검증·취소상태</th><th>비고</th></tr></thead>
+            <tbody>
+              ${allObs.filter(o=>!filterCand || o.candidateId===filterCand).map(o=>`<tr>
+                <td>${o.entryType==='transaction'?'실거래':'호가('+esc(o.txKind==='lease'?'전세':'매매')+')'}${o._queued?' <small>[미저장]</small>':''}</td>
+                <td>${esc(o.candidateId)}</td>
+                <td>${esc(o.observedOn)}</td>
+                <td>${esc(o.displayDate || '-')}</td>
+                <td>${esc((o.building?o.building+'동 ':'')+(o.floorLabel||'-'))}</td>
+                <td>${o.priceLow===o.priceHigh?housingMoneyText(o.priceLow):housingMoneyText(o.priceLow)+' ~ '+housingMoneyText(o.priceHigh)}</td>
+                <td>${esc(o.possibleDuplicateGroup || '-')}</td>
+                <td>${housingBadge(o.verification)}${o.cancellationStatus==='cancelled'?' <span class="housing-badge danger">취소됨</span>':''}</td>
+                <td>${esc(o.notes || '-')}</td>
+              </tr>`).join('') || '<tr><td colspan="9">관측 데이터가 없어요.</td></tr>'}
+            </tbody>
+          </table>
+        </div>
+      </details>
+    </section>`:''}
+
+    ${showSec('simulation')?`<fieldset class="finance-section" ${disabled?'disabled':''}>
+      <legend>4. 대출·감정평가 시뮬레이션 및 5·10·15·20년 순자산 비교</legend>
+      <p class="finance-caption">모든 후보에 동일한 초기 유동자산·기타 순자산·월 가계예산을 적용하고, 주거비·원리금 절감액(비상자금 초과분)은 금융자산 수익률로 재투자해요. 원금 상환을 비용과 순자산 차감으로 이중 계산하지 않아요.</p>
+      <div class="finance-grid">
+        <label>비교 기준 시작연도<input type="number" min="2024" max="2060" value="${p.scenario.baseYear}" oninput="housingSet('scenario.baseYear',Number(this.value)||2027)"></label>
+        <label>비교 기간 (년, 기본 20년)<input type="number" min="5" max="40" step="5" value="${p.scenario.horizonYears}" oninput="housingSet('scenario.horizonYears',Number(this.value)||20,true)"></label>
+        <label>주거비 절감액 금융투자 연수익률 (%)<input type="number" min="-30" max="30" step="0.1" value="${housingPctValue(p.scenario.investReturn)}" oninput="housingSet('scenario.investReturn',(Number(this.value)||0)/100)"></label>
+        <label>연 물가상승률 가정 (실질가치 환산, %)<input type="number" min="0" max="15" step="0.1" value="${housingPctValue(p.scenario.inflation)}" oninput="housingSet('scenario.inflation',(Number(this.value)||0)/100)"></label>
+        <label>K자형 부동산 양극화 시나리오${housingSelectHtml([['custom','후보별 입력 상승률 사용'],['polarized','K자형 심화 (수도권 대단지 ≥4.5% · 외곽 ≤1.0%)'],['flat','전반 둔화 (전 지역 1.5%)']],p.scenario.kShapePreset,"housingSet('scenario.kShapePreset',this.value,true)")}</label>
+        <label class="finance-check"><input type="checkbox" ${p.scenario.includeAssumptions?'checked':''} onchange="housingSet('scenario.includeAssumptions',this.checked,true)">선택 가정(미검증 지원금·가족·재건축·갈아타기 가정) 포함</label>
+      </div>
+
+      <h4 class="housing-subhead">감정평가 및 주택담보대출 상한 시뮬레이션 (승인 보장 아님)</h4>
+      <div class="finance-table-wrap">
+        <table>
+          <thead><tr><th>매수 후보</th><th>비교 매수가</th><th>감정평가액 가정</th><th>LTV / 방공제</th><th>DSR 한도</th><th>시산 대출 상한</th><th>적용 대출 · 상태</th></tr></thead>
+          <tbody>${loanCapRowsHtml}</tbody>
+        </table>
+      </div>
+
+      <h4 class="housing-subhead">후보별 5·10·15·20년 순자산 비교</h4>
+      ${housingChartSvgHtml(evals,p.scenario.horizonYears)}
+      <div class="finance-table-wrap">
+        <table>
+          <thead><tr><th>후보 (적용 상승률·월원리금)</th>${horizonCols.map(y=>`<th>${y}년 후 명목(실질)</th>`).join('')}<th>종료 시 매도후 순자산</th><th>말기 잔여대출·누적이자</th><th>유동성 검증</th></tr></thead>
+          <tbody>${simRowsHtml}</tbody>
+        </table>
+      </div>
+
+      <details class="housing-nested-box">
+        <summary>구간별 예산·주거비 조정 (${p.phases.length}개) 및 일회성 이벤트 (${p.events.length}개)</summary>
+        <div class="finance-actions">
+          <button type="button" class="btn" onclick="housingAddPhase()">+ 구간 조정 추가</button>
+          <button type="button" class="btn" onclick="housingAddEvent()">+ 현금 이벤트 추가</button>
+        </div>
+        ${p.phases.map((ph,i)=>`<article class="finance-event"><div class="finance-grid">
+          <label>구간 설명<input value="${esc(ph.label)}" maxlength="80" oninput="housingPhaseSet(${i},'label',this.value)"></label>
+          <label>적용 후보${housingSelectHtml([['','모든 후보 공통'],...p.candidates.map(c=>[c.id,c.name])],ph.candidateId,`housingPhaseSet(${i},'candidateId',this.value)`)}</label>
+          <label>시작월 (개월차)<input type="number" min="1" max="480" value="${ph.startMonth}" oninput="housingPhaseSet(${i},'startMonth',Number(this.value)||1)"></label>
+          <label>종료월 (개월차)<input type="number" min="1" max="480" value="${ph.endMonth}" oninput="housingPhaseSet(${i},'endMonth',Number(this.value)||12)"></label>
+          <label>월 예산 증감 (원, 감소는 음수)<input type="number" step="1" value="${ph.budgetDelta}" oninput="housingPhaseSet(${i},'budgetDelta',Number(this.value)||0)"></label>
+          <label>근거 상태${housingSelectHtml([['confirmed','확정 근거'],['estimate','추정'],['assumption','가정']],ph.status,`housingPhaseSet(${i},'status',this.value)`)}</label>
+        </div><button type="button" class="btn" onclick="housingRemovePhase(${i})">구간 삭제</button></article>`).join('')}
+        ${p.events.map((ev,i)=>`<article class="finance-event"><div class="finance-grid">
+          <label>이벤트 이름<input value="${esc(ev.title)}" maxlength="80" oninput="housingEventSet(${i},'title',this.value)"></label>
+          <label>적용 후보${housingSelectHtml([['','모든 후보 공통'],...p.candidates.map(c=>[c.id,c.name])],ev.candidateId,`housingEventSet(${i},'candidateId',this.value)`)}</label>
+          <label>발생월 (개월차)<input type="number" min="1" max="480" value="${ev.month}" oninput="housingEventSet(${i},'month',Number(this.value)||1)"></label>
+          <label>현금 증감액 (원, 지출은 음수)<input type="number" step="1" value="${ev.amount}" oninput="housingEventSet(${i},'amount',Number(this.value)||0)"></label>
+          <label>근거 상태${housingSelectHtml([['confirmed','확정 근거'],['estimate','추정'],['assumption','가정']],ev.status,`housingEventSet(${i},'status',this.value)`)}</label>
+        </div><button type="button" class="btn" onclick="housingRemoveEvent(${i})">이벤트 삭제</button></article>`).join('')}
+      </details>
+    </fieldset>`:''}
+
+    ${showSec('family')?`<fieldset class="finance-section" ${disabled?'disabled':''}>
+      <legend>5. 자녀 3~5명 가족계획 및 농어촌·출산·양육 지원제도</legend>
+      <div class="finance-grid">
+        <label>가족계획 구분${housingSelectHtml([['scenario','장기 가족계획 시나리오'],['confirmed_expecting','실제 출산 예정 포함']],p.family.plannedStatus,"housingSet('family.plannedStatus',this.value,true)")}</label>
+        <label>비교 자녀 수 시나리오 (명, 3~5명 등)<input type="number" min="0" max="10" step="1" value="${p.family.childrenCount==null?'':p.family.childrenCount}" oninput="housingSet('family.childrenCount',this.value===''?null:Number(this.value),true)"></label>
+        <label>자녀 터울 가정 (년)<input type="number" min="1" max="10" step="1" value="${p.family.spacingYears}" oninput="housingSet('family.spacingYears',Number(this.value)||2,true)"></label>
+        <label>첫째 출생 연도 가정 (예: 2027)<input type="number" min="2020" max="2050" step="1" value="${p.family.firstBirthYear==null?'':p.family.firstBirthYear}" oninput="housingSet('family.firstBirthYear',this.value===''?null:Number(this.value),true)"></label>
+        <label>육아휴직 시작 시점 (개월차, 없으면 공란)<input type="number" min="1" max="480" value="${p.family.leaveStartMonth==null?'':p.family.leaveStartMonth}" oninput="housingSet('family.leaveStartMonth',this.value===''?null:Number(this.value))"></label>
+        <label>육아휴직 기간 (개월)<input type="number" min="0" max="120" value="${p.family.leaveMonths}" oninput="housingSet('family.leaveMonths',Number(this.value)||0)"></label>
+        <label>육아휴직 중 월 수지 증감 (원, 소득감소는 음수)<input type="number" step="1" value="${p.family.leaveMonthlyDelta}" oninput="housingSet('family.leaveMonthlyDelta',Number(this.value)||0)"></label>
+        <label>자녀 1인당 월 추가 양육비 가정 (원)<input type="number" min="0" step="1" value="${p.family.perChildMonthlyCost}" oninput="housingSet('family.perChildMonthlyCost',Number(this.value)||0)"></label>
+      </div>
+      ${timeline.ready?`<div class="finance-table-wrap" style="margin-top:12px">
+        <table>
+          <thead><tr><th>자녀 순서</th><th>출생 연도(${p.family.plannedStatus==='scenario'?'시나리오':'예정/시나리오'})</th><th>초등 입학(+7)</th><th>중등 입학(+13)</th><th>고등 입학(+16)</th><th>농어촌 6년(중·고) 거주·재학 구간</th></tr></thead>
+          <tbody>
+            ${timeline.children.map(ch=>`<tr>
+              <td>${ch.order}째</td>
+              <td>${ch.birthYear}년</td>
+              <td>${ch.elementaryYear}년</td>
+              <td>${ch.middleYear}년</td>
+              <td>${ch.highYear}년</td>
+              <td>${ch.middleYear}~${ch.collegeYear-1}년 (읍·면 지위 및 부모 거주 유지 필수 확인)</td>
+            </tr>`).join('')}
+          </tbody>
+        </table>
+      </div>`:''}
+      ${timeline.notes.map(n=>`<p class="finance-caption">${esc(n)}</p>`).join('')}
+
+      <h4 class="housing-subhead">출산·양육·지역 지원제도 검증 목록 (${p.policies.length}건)</h4>
+      <p class="finance-caption">공식 원문과 검증일이 없는 지원금은 기본 계산에서 제외하며, 지역화폐·바우처는 현금 순자산에 합산하지 않아요. 단기 재무계획 이벤트 ID를 연결하면 중복 합산을 차단해요.</p>
+      <div class="finance-actions"><button type="button" class="btn" onclick="housingAddPolicy()">+ 지원제도 항목 추가</button></div>
+      ${p.policies.map((pol,i)=>`<article class="finance-event">
+        <div class="finance-grid">
+          <label>제도명<input value="${esc(pol.title)}" maxlength="100" oninput="housingPolicySet(${i},'title',this.value)"></label>
+          <label>적용 후보${housingSelectHtml([['','모든 후보 공통'],...p.candidates.map(c=>[c.id,c.name])],pol.candidateId,`housingPolicySet(${i},'candidateId',this.value)`)}</label>
+          <label>금액 (원)<input type="number" min="0" step="1" value="${pol.amount}" oninput="housingPolicySet(${i},'amount',Number(this.value)||0)"></label>
+          <label>지급 방식${housingSelectHtml([['once','일시금'],['monthly','매월 지급']],pol.frequency,`housingPolicySet(${i},'frequency',this.value)`)}</label>
+          <label>시작월 (개월차)<input type="number" min="1" max="480" value="${pol.startMonth}" oninput="housingPolicySet(${i},'startMonth',Number(this.value)||1)"></label>
+          <label>지급 개월수 (월 지급 시)<input type="number" min="1" max="240" value="${pol.durationMonths}" oninput="housingPolicySet(${i},'durationMonths',Number(this.value)||1)"></label>
+          <label>지급 형태${housingSelectHtml([['cash','현금'],['voucher','상품권·바우처(현금 제외)']],pol.medium,`housingPolicySet(${i},'medium',this.value)`)}</label>
+          <label>근거 상태${housingSelectHtml([['assumption','미검증 가정'],['estimate','추정'],['confirmed','공식 확인']],pol.status,`housingPolicySet(${i},'status',this.value)`)}</label>
+          <label>공식 확인일<input type="date" value="${esc(pol.verifiedDate || '')}" oninput="housingPolicySet(${i},'verifiedDate',this.value||null)"></label>
+          <label>공식 원문 URL (https://)<input value="${esc(pol.sourceUrl)}" maxlength="300" placeholder="https://..." oninput="housingPolicySet(${i},'sourceUrl',this.value)"></label>
+          <label>수급 조건·거주 요건<input value="${esc(pol.conditions)}" maxlength="240" oninput="housingPolicySet(${i},'conditions',this.value)"></label>
+          <label>단기 재무계획 중복방지 이벤트ID<input value="${esc(pol.linkedFinanceEventId)}" maxlength="80" placeholder="이미 반영된 eventId" oninput="housingPolicySet(${i},'linkedFinanceEventId',this.value)"></label>
+        </div>
+        <button type="button" class="btn" onclick="housingRemovePolicy(${i})">지원제도 제거</button>
+      </article>`).join('')}
+    </fieldset>`:''}
+
+    ${showSec('share')?`<section class="finance-section">
+      <h3>6. 부부 공동 의견 · 비공개 JSON 가져오기 · 수정 이력</h3>
+      <div class="finance-grid">
+        <label>공통 검토 메모·원칙<textarea rows="3" maxlength="2400" ${disabled?'disabled':''} oninput="housingSet('notes',this.value)">${esc(p.notes)}</textarea></label>
+        <label>🧔 지수 종합 의견<textarea rows="3" maxlength="1200" ${disabled?'disabled':''} oninput="housingSet('opinions.jisu',this.value)">${esc(p.opinions.jisu)}</textarea></label>
+        <label>👧 하콩 종합 의견<textarea rows="3" maxlength="1200" ${disabled?'disabled':''} oninput="housingSet('opinions.hakong',this.value)">${esc(p.opinions.hakong)}</textarea></label>
+      </div>
+      <div style="margin-top:14px">
+        <label>비공개 시드(housing-seed.json) 또는 내보낸 주거설계 JSON 가져오기
+          <input type="file" accept=".json,application/json" ${disabled?'disabled':''} onchange="housingImportFile(this)">
+        </label>
+        <p class="finance-caption">공개 배포 번들에는 가족 개인정보와 초기 매물 데이터를 내장하지 않아요. 인증된 화면에서 직접 선택한 파일만 초안 미리보기로 불러와요.</p>
+      </div>
+      ${h.importPreview?`<aside class="finance-alert" role="region" aria-label="주거설계 가져오기 미리보기">
+        <strong>가져오기 미리보기: ${esc(h.importPreview.plan.title)}</strong>
+        <p>후보 ${h.importPreview.plan.candidates.length}개 · 매물·실거래 관측 ${h.importPreview.observations.length}건 · 기준 현금 ${housingMoneyText(h.importPreview.plan.baseline.availableCash)}</p>
+        <p>적용하면 이 기기의 초안만 바뀌며, 공동 저장소는 ‘공동 주거설계 저장’을 누르기 전까지 변경되지 않아요.</p>
+        <div class="finance-actions">
+          <button type="button" class="btn primary" onclick="housingApplyImport()">확인한 파일을 초안으로 적용</button>
+          <button type="button" class="btn" onclick="housingCancelImport()">미리보기 취소</button>
+        </div>
+      </aside>`:''}
+      ${h.remote && h.dirty && h.remote.revision!==h.baseRevision?`<aside class="finance-alert">
+        <strong>버전 충돌·차이 안내</strong>
+        <p>내 초안 기준 버전: v${h.baseRevision} / 현재 서버 최신 버전: v${h.remote.revision} (작성자: ${esc(h.remote.updatedBy || '-')}, 시각: ${esc(h.remote.updatedAt || '-')})</p>
+        <p>JSON 내보내기로 내 초안을 먼저 백업한 뒤 ‘공동 저장본 사용’으로 최신본을 확인해 주세요.</p>
+      </aside>`:''}
+      <details style="margin-top:12px" open>
+        <summary>공동 수정 이력 (${h.history.length}건)</summary>
+        ${h.history.map(item=>`<p class="finance-caption">버전 ${item.revision} · ${esc(item.user)} · ${esc(item.at)}</p>`).join('') || '<p class="finance-caption">공동 저장 후 버전별 작성자와 시각이 기록돼요.</p>'}
+      </details>
+    </section>`:''}`;
+}
 </script>
 
 
@@ -4493,6 +6286,7 @@ function appAuthCurrent(snapshot){
 function invalidateAppAuth(){
   APP_AUTH_EPOCH++;
   STATE.finance=null;
+  STATE.housing=null;
   STATE.backup={busy:false,result:null};
   STATE.sync.bootPromise=null;
   STATE.sync.inFlight=false;
@@ -5115,6 +6909,7 @@ function refreshBootData(silent){
     renderAll();
     refreshInternalTransferIfVisible();
       if(typeof financeRefreshIfVisible==='function')financeRefreshIfVisible();
+      if(typeof housingRefreshIfVisible==='function')housingRefreshIfVisible();
     if (!silent) toast('✅ 최신 장부로 동기화 완료');
     renderSyncStatus();
     // 지난달 등 다른 달을 보고 있으면 부트 데이터에는 그 달 거래가 없다. 보고 있는 달도 새로 받아온다.
@@ -5154,6 +6949,7 @@ function refreshVisibleMonth(silent, options){
       renderSyncStatus();
       refreshInternalTransferIfVisible();
       if(typeof financeRefreshIfVisible==='function')financeRefreshIfVisible();
+      if(typeof housingRefreshIfVisible==='function')housingRefreshIfVisible();
       if (!silent) toast('✅ '+ym+' 이미 최신 상태');
       return data;
     }
@@ -5163,6 +6959,7 @@ function refreshVisibleMonth(silent, options){
     renderAll();
     refreshInternalTransferIfVisible();
       if(typeof financeRefreshIfVisible==='function')financeRefreshIfVisible();
+      if(typeof housingRefreshIfVisible==='function')housingRefreshIfVisible();
     renderSyncStatus();
     if (!silent) toast('✅ ' + ym + ' 최신 데이터');
     return data;
@@ -5590,6 +7387,7 @@ function renderView(v){
   else if (v === 'settlement') renderSettlementView();
   else if (v === 'transfers') renderTransfers();
   else if (v === 'finance') renderFinancePlan();
+  else if (v === 'housing') renderHousingPlan();
 }
 
 function renderAll(){
@@ -5600,16 +7398,17 @@ function renderAll(){
 }
 
 function switchView(v){
-  const moreChildren = ['ai','review','recurring','settlement','transfers','finance'];
+  const moreChildren = ['ai','review','recurring','settlement','transfers','finance','housing'];
   const tabView = moreChildren.indexOf(v) > -1 ? 'more' : v;
   document.querySelectorAll('.tab[data-view]').forEach(t=>t.classList.toggle('active', t.dataset.view===tabView));
-  ['home','list','recurring','asset','ai','review','more','settlement','transfers','finance'].forEach(name=>{
+  ['home','list','recurring','asset','ai','review','more','settlement','transfers','finance','housing'].forEach(name=>{
     const view = document.getElementById('v-'+name);
     if (view) view.classList.toggle('on', name===v);
   });
   renderView(v);
   if(v==='transfers')loadInternalTransfers();
   if(v==='finance')financeOpen();
+  if(v==='housing')housingOpen();
   window.scrollTo(0,0);
 }
 
@@ -5657,6 +7456,8 @@ function attemptSafeWorkerUpgrade(){
   const changed=Object.keys(transfer.transferDraftChangedMonths || {}).length>0;
   const finance=STATE.finance;
   if(finance && (finance.dirty || finance.busy || finance.pending))return false;
+  const housing=STATE.housing;
+  if(housing && (housing.dirty || housing.busy || housing.pending || housing.obsPending))return false;
   let receipt;
   try{receipt=readInternalTransferReceipt();}catch(e){return false;}
   if(document.querySelector('.sheet.on') || transfer.busy || anyDraft || changed ||
@@ -8392,6 +10193,622 @@ window.addEventListener('focus',financeRefreshIfVisible);
 window.addEventListener('beforeunload',event=>{
   const f=STATE.finance;if(!f || (!f.dirty && !f.pending))return;
   if(!financePersistDraft()){event.preventDefault();event.returnValue='';}
+});
+/* Housing drafts are isolated from transaction queues and scoped per household session user. */
+function housingState(){
+  if(!STATE.housing){
+    STATE.housing={
+      plan:housingBlankPlan_(),
+      observations:[],
+      queuedObservations:[],
+      obsMeta:{rowCount:0,warnings:[]},
+      reference:null,
+      baseRevision:0,
+      enabled:false,
+      loaded:false,
+      loading:false,
+      dirty:false,
+      busy:false,
+      pending:null,
+      obsPending:null,
+      remote:null,
+      history:[],
+      activeSubtab:'all',
+      obsCandidateFilter:'',
+      importPreview:null,
+      confirmAction:'',
+      error:'',
+      notice:'',
+      requestSeq:0,
+      lastLoadAt:0
+    };
+  }
+  return STATE.housing;
+}
+function housingDraftKey(){
+  return 'sey_housing_draft_v1_'+internalTransferDigest(String(STATE.sessionUser || ''));
+}
+function housingPersistDraft(){
+  const h=housingState();
+  if(!STATE.authToken || !STATE.sessionUser)return false;
+  try{
+    const payload={
+      owner:STATE.sessionUser,
+      at:Date.now(),
+      plan:h.plan,
+      queuedObservations:h.queuedObservations,
+      baseRevision:h.baseRevision,
+      pending:h.pending,
+      obsPending:h.obsPending
+    };
+    const text=JSON.stringify(payload);
+    localStorage.setItem(housingDraftKey(),text);
+    return localStorage.getItem(housingDraftKey())===text;
+  }catch(e){
+    h.error='기기 저장공간에 주거설계 초안을 보관하지 못했어요. JSON 파일로 내보내 주세요.';
+    return false;
+  }
+}
+function housingRestoreDraft(){
+  const h=housingState();
+  try{
+    const item=JSON.parse(localStorage.getItem(housingDraftKey()) || 'null');
+    if(!item || item.owner!==STATE.sessionUser || Date.now()-item.at>7*24*3600000)return;
+    if(!Number.isSafeInteger(item.baseRevision) || item.baseRevision<0)return;
+    h.plan=housingNormalizePlan_(item.plan);
+    h.baseRevision=item.baseRevision;
+    h.queuedObservations=Array.isArray(item.queuedObservations)
+      ? item.queuedObservations.map((o,i)=>housingNormalizeObservation_(o,i)) : [];
+    if(item.pending){
+      const p=item.pending;
+      if(p.expectedRevision!==item.baseRevision ||
+         JSON.stringify(housingNormalizePlan_(p.plan))!==JSON.stringify(h.plan) ||
+         !/^[A-Za-z0-9_-]{8,100}$/.test(p.operationId)){
+        throw Error('저장 요청 확인 필요');
+      }
+      h.pending=p;
+    }
+    if(item.obsPending){
+      const op=item.obsPending;
+      if(!/^[A-Za-z0-9_-]{8,100}$/.test(op.operationId) || !Array.isArray(op.items) || !op.items.length){
+        throw Error('관측 저장 요청 확인 필요');
+      }
+      op.items.forEach((o,i)=>housingNormalizeObservation_(o,i));
+      h.obsPending=op;
+    }
+    h.dirty=true;
+    h.notice='이 기기에 보관된 주거설계 초안을 불러왔어요. 공동 저장 여부를 확인해 주세요.';
+  }catch(e){
+    h.error='보관된 주거설계 초안을 읽지 못했어요. 내보낸 원본 파일을 확인해 주세요.';
+  }
+}
+function housingVisible(){
+  const el=document.getElementById('v-housing');
+  return !!el && el.classList.contains('on');
+}
+function housingOpen(subtab){
+  const h=housingState();
+  if(subtab)h.activeSubtab=subtab;
+  if(!h.loaded){h.loaded=true;housingRestoreDraft();}
+  renderHousingPlan();
+  if(!h.loading && !h.busy)housingLoad();
+}
+function housingLoad(){
+  const h=housingState(),auth=appAuthSnapshot();
+  if(!STATE.authToken || h.loading || h.busy)return Promise.resolve();
+  const seq=++h.requestSeq;
+  h.loading=true;h.lastLoadAt=Date.now();h.error='';
+  renderHousingPlan();
+  return api('getHousingPlan').then(res=>{
+    if(!appAuthCurrent(auth) || STATE.housing!==h || seq!==h.requestSeq)return;
+    h.enabled=res.enabled===true;
+    h.history=res.history || [];
+    h.observations=Array.isArray(res.observations)?res.observations:[];
+    h.obsMeta=res.obsMeta || {rowCount:0,warnings:[]};
+    h.reference=res.reference || null;
+    if(res.current){
+      h.remote=res.current;
+      if(!h.dirty && !h.pending && !h.queuedObservations.length){
+        h.plan=housingNormalizePlan_(res.current.plan);
+        h.baseRevision=res.current.revision;
+      }else if(res.current.revision!==h.baseRevision){
+        h.notice='공동 주거설계에 새 버전(v'+res.current.revision+')이 있어요. 초안을 내보낸 뒤 공동 저장본과 비교해 주세요.';
+      }
+    }else if(!h.dirty){
+      h.notice='공동 주거설계 저장소는 아직 비활성 상태예요. 기기 초안 편집·시뮬레이션·JSON 가져오기/내보내기를 사용할 수 있어요.';
+    }
+  }).catch(e=>{
+    if(appAuthCurrent(auth) && STATE.housing===h)h.error='주거설계 조회: '+e.message;
+  }).finally(()=>{
+    if(!appAuthCurrent(auth) || STATE.housing!==h || seq!==h.requestSeq)return;
+    h.loading=false;
+    renderHousingPlan();
+  });
+}
+function housingAllObservations(){
+  const h=housingState();
+  const map=new Map();
+  (h.observations || []).forEach(o=>map.set(o.id,{...o,_queued:false}));
+  (h.queuedObservations || []).forEach(o=>map.set(o.id,{...o,_queued:true}));
+  return [...map.values()];
+}
+function housingDirty(reRenderFull){
+  const h=housingState();
+  h.dirty=true;h.confirmAction='';h.error='';
+  h.notice='초안 변경 · 공동 저장 전';
+  housingPersistDraft();
+  if(reRenderFull)renderHousingPlan();
+  else housingRenderSummary();
+}
+function housingSetSubtab(subtab){
+  const h=housingState();
+  h.activeSubtab=subtab || 'all';
+  renderHousingPlan();
+}
+function housingSetObsFilter(candidateId){
+  const h=housingState();
+  h.obsCandidateFilter=String(candidateId || '');
+  renderHousingPlan();
+}
+function housingSet(path,value,reRenderFull){
+  const h=housingState();
+  if(h.busy || h.pending)return;
+  const parts=path.split('.');
+  if(parts.length===2)h.plan[parts[0]][parts[1]]=value;
+  else h.plan[path]=value;
+  housingDirty(reRenderFull===true);
+}
+function housingApplyAssetReference(){
+  const h=housingState();
+  if(h.busy || h.pending)return;
+  let summary=h.reference && h.reference.assetSummary ? h.reference.assetSummary : null;
+  if(!summary && STATE.assets && STATE.assets.items){
+    const it=STATE.assets.items;
+    summary={
+      cash:Number((it.cash && it.cash.value) || 0),
+      safe:Number((it.safe && it.safe.value) || 0),
+      stock:Number((it.stock && it.stock.value) || 0),
+      estate:Number((it.estate && it.estate.value) || 0),
+      saving:Number((it.saving && it.saving.value) || 0),
+      debt:Number((it.debt && it.debt.value) || 0)
+    };
+  }
+  if(!summary){
+    h.error='불러올 앱 자산 정보가 아직 없어요. 자산 탭이나 동기화 상태를 먼저 확인해 주세요.';
+    renderHousingPlan();
+    return;
+  }
+  // Never double-count STATE.assets.total; split liquid cash, stock, locked deposit, and debt explicitly.
+  h.plan.baseline.asOfDate=todayStr();
+  h.plan.baseline.availableCash=Math.max(0,Math.round(summary.cash+summary.safe+summary.saving));
+  h.plan.baseline.otherLiquidInvest=Math.max(0,Math.round(summary.stock));
+  h.plan.baseline.lockedDeposit=Math.max(0,Math.round(summary.estate));
+  h.plan.baseline.recoverableDeposit=null;
+  h.plan.baseline.depositRecoverDate=null;
+  h.plan.baseline.otherNetWorth=-Math.max(0,Math.round(summary.debt));
+  h.dirty=true;h.confirmAction='';h.error='';
+  h.notice='앱 자산 현황을 읽기 전용으로 불러왔어요. 부동산·보증금은 회수일 확인 전까지 잠긴 보증금으로 분리했어요.';
+  housingPersistDraft();
+  renderHousingPlan();
+}
+function housingAddCandidate(kind){
+  const h=housingState();
+  if(h.busy || h.pending)return;
+  const id='cand_'+crypto.randomUUID().replace(/-/g,'').slice(0,12);
+  h.plan.candidates.push(housingBlankCandidate_(id,kind==='rent'?'rent':'own'));
+  housingDirty(true);
+}
+function housingCandidateSet(index,path,value,reRenderFull){
+  const h=housingState();
+  if(h.busy || h.pending || !h.plan.candidates[index])return;
+  const parts=path.split('.');
+  if(parts.length===2)h.plan.candidates[index][parts[0]][parts[1]]=value;
+  else h.plan.candidates[index][path]=value;
+  housingDirty(reRenderFull===true);
+}
+function housingRemoveCandidate(index){
+  const h=housingState();
+  if(h.busy || h.pending)return;
+  const c=h.plan.candidates[index];
+  if(!c)return;
+  if(h.confirmAction!=='rmcand:'+c.id){
+    h.confirmAction='rmcand:'+c.id;
+    h.notice='후보 "'+c.name+'" 항목을 초안에서 제거하려면 같은 제거 버튼을 한 번 더 눌러 주세요.';
+    renderHousingPlan();
+    return;
+  }
+  h.confirmAction='';
+  h.plan.candidates.splice(index,1);
+  housingDirty(true);
+}
+function housingAddQueuedObservation(){
+  const h=housingState();
+  if(h.busy || h.obsPending)return;
+  const firstCand=(h.plan.candidates[0] && h.plan.candidates[0].id) || 'cand_1';
+  const obs=housingNormalizeObservation_({
+    id:'obs_'+crypto.randomUUID().replace(/-/g,'').slice(0,12),
+    candidateId:h.obsCandidateFilter || firstCand,
+    entryType:'asking',
+    txKind:'sale',
+    observedOn:todayStr(),
+    displayDate:todayStr(),
+    priceLow:0,
+    priceHigh:0,
+    verification:'user_observed_ad_not_contract'
+  },0);
+  h.queuedObservations.unshift(obs);
+  housingDirty(true);
+}
+function housingQueuedObsSet(index,key,value,reRenderFull){
+  const h=housingState();
+  if(h.busy || h.obsPending || !h.queuedObservations[index])return;
+  h.queuedObservations[index][key]=value;
+  if(key==='priceLow' && h.queuedObservations[index].priceHigh<value){
+    h.queuedObservations[index].priceHigh=value;
+  }
+  housingDirty(reRenderFull===true);
+}
+function housingRemoveQueuedObs(index){
+  const h=housingState();
+  if(h.busy || h.obsPending || !h.queuedObservations[index])return;
+  h.queuedObservations.splice(index,1);
+  housingDirty(true);
+}
+function housingAddPolicy(){
+  const h=housingState();
+  if(h.busy || h.pending)return;
+  h.plan.policies.push({
+    id:'pol_'+crypto.randomUUID().replace(/-/g,'').slice(0,10),
+    title:'출산·양육·주거 지원제도',
+    candidateId:'',
+    amount:0,
+    frequency:'once',
+    startMonth:1,
+    durationMonths:12,
+    medium:'cash',
+    status:'assumption',
+    verifiedDate:null,
+    sourceUrl:'',
+    conditions:'',
+    linkedFinanceEventId:'',
+    enabled:true
+  });
+  housingDirty(true);
+}
+function housingPolicySet(index,key,value,reRenderFull){
+  const h=housingState();
+  if(h.busy || h.pending || !h.plan.policies[index])return;
+  h.plan.policies[index][key]=value;
+  housingDirty(reRenderFull===true);
+}
+function housingRemovePolicy(index){
+  const h=housingState();
+  if(h.busy || h.pending || !h.plan.policies[index])return;
+  const pol=h.plan.policies[index];
+  if(h.confirmAction!=='rmpol:'+pol.id){
+    h.confirmAction='rmpol:'+pol.id;
+    h.notice='지원제도 항목을 제거하려면 같은 버튼을 한 번 더 눌러 주세요.';
+    renderHousingPlan();
+    return;
+  }
+  h.confirmAction='';
+  h.plan.policies.splice(index,1);
+  housingDirty(true);
+}
+function housingAddPhase(){
+  const h=housingState();
+  if(h.busy || h.pending)return;
+  h.plan.phases.push({
+    id:'ph_'+crypto.randomUUID().replace(/-/g,'').slice(0,10),
+    label:'육아휴직·소득변동 구간',
+    candidateId:'',
+    startMonth:1,
+    endMonth:12,
+    budgetDelta:0,
+    housingCostDelta:0,
+    status:'estimate',
+    enabled:true
+  });
+  housingDirty(true);
+}
+function housingPhaseSet(index,key,value,reRenderFull){
+  const h=housingState();
+  if(h.busy || h.pending || !h.plan.phases[index])return;
+  h.plan.phases[index][key]=value;
+  housingDirty(reRenderFull===true);
+}
+function housingRemovePhase(index){
+  const h=housingState();
+  if(h.busy || h.pending || !h.plan.phases[index])return;
+  h.plan.phases.splice(index,1);
+  housingDirty(true);
+}
+function housingAddEvent(){
+  const h=housingState();
+  if(h.busy || h.pending)return;
+  h.plan.events.push({
+    id:'hev_'+crypto.randomUUID().replace(/-/g,'').slice(0,10),
+    title:'일회성 현금 이벤트',
+    candidateId:'',
+    month:12,
+    amount:0,
+    status:'estimate',
+    enabled:true
+  });
+  housingDirty(true);
+}
+function housingEventSet(index,key,value,reRenderFull){
+  const h=housingState();
+  if(h.busy || h.pending || !h.plan.events[index])return;
+  h.plan.events[index][key]=value;
+  housingDirty(reRenderFull===true);
+}
+function housingRemoveEvent(index){
+  const h=housingState();
+  if(h.busy || h.pending || !h.plan.events[index])return;
+  h.plan.events.splice(index,1);
+  housingDirty(true);
+}
+function housingSave(){
+  const h=housingState(),auth=appAuthSnapshot();
+  if(h.busy || h.loading || !h.enabled)return Promise.resolve();
+  if(typeof navigator!=='undefined' && navigator.onLine===false){
+    h.error='온라인 상태에서 공동 저장할 수 있어요. 초안은 이 기기에 안전하게 보관해 주세요.';
+    renderHousingPlan();
+    return Promise.resolve();
+  }
+  const previousPending=h.pending;
+  try{
+    if(!h.pending){
+      h.pending={
+        operationId:'housing_'+crypto.randomUUID().replace(/-/g,''),
+        expectedRevision:h.baseRevision,
+        plan:housingNormalizePlan_(h.plan)
+      };
+    }
+    if(!housingPersistDraft()){
+      h.pending=previousPending;
+      renderHousingPlan();
+      return Promise.resolve();
+    }
+  }catch(e){
+    h.error=e.message;
+    renderHousingPlan();
+    return Promise.resolve();
+  }
+  h.busy=true;h.error='';
+  renderHousingPlan();
+  return api('saveHousingPlan',h.pending).then(res=>{
+    if(!appAuthCurrent(auth) || STATE.housing!==h)return;
+    if(res.conflict){
+      h.remote=res.current;
+      h.pending=null;
+      h.notice='다른 사용자가 먼저 공동 주거설계를 수정했어요(v'+res.current.revision+'). 내 초안은 보존했으니 파일로 내보낸 뒤 비교해 주세요.';
+      housingPersistDraft();
+      return;
+    }
+    if(!res.ok || !res.current)throw Error('저장 결과를 확인하지 못했어요. 같은 요청으로 다시 확인해 주세요.');
+    h.plan=housingNormalizePlan_(res.current.plan);
+    h.baseRevision=res.current.revision;
+    h.remote=res.current;
+    h.pending=null;
+    if(!h.queuedObservations.length && !h.obsPending){
+      h.dirty=false;
+      try{localStorage.removeItem(housingDraftKey());}catch(e){h.notice='공동 저장 완료 · 기기 초안 정리는 확인이 필요해요.';}
+    }else{
+      housingPersistDraft();
+    }
+    h.notice='주거설계 공동 저장 완료 · 버전 '+h.baseRevision+(h.queuedObservations.length?' (대기 중인 매물 관측 '+h.queuedObservations.length+'건은 관측 공동 기록 버튼을 눌러 반영해 주세요)':'');
+  }).catch(e=>{
+    if(appAuthCurrent(auth) && STATE.housing===h){
+      h.error='저장 결과 확인 필요: '+e.message+' 같은 요청 ID로 다시 확인할 수 있어요.';
+    }
+  }).finally(()=>{
+    if(!appAuthCurrent(auth) || STATE.housing!==h)return;
+    h.busy=false;
+    renderHousingPlan();
+    if(!h.dirty && !h.queuedObservations.length)housingLoad();
+  });
+}
+function housingSaveObservations(){
+  const h=housingState(),auth=appAuthSnapshot();
+  if(h.busy || h.loading || !h.enabled)return Promise.resolve();
+  if(!h.obsPending && !h.queuedObservations.length)return Promise.resolve();
+  if(typeof navigator!=='undefined' && navigator.onLine===false){
+    h.error='온라인 상태에서 매물 관측을 공동 기록할 수 있어요.';
+    renderHousingPlan();
+    return Promise.resolve();
+  }
+  const previousObsPending=h.obsPending;
+  try{
+    if(!h.obsPending){
+      const batch=h.queuedObservations.slice(0,100).map((o,i)=>housingNormalizeObservation_(o,i));
+      h.obsPending={
+        operationId:'hobs_'+crypto.randomUUID().replace(/-/g,''),
+        items:batch
+      };
+    }
+    if(!housingPersistDraft()){
+      h.obsPending=previousObsPending;
+      renderHousingPlan();
+      return Promise.resolve();
+    }
+  }catch(e){
+    h.error=e.message;
+    renderHousingPlan();
+    return Promise.resolve();
+  }
+  h.busy=true;h.error='';
+  renderHousingPlan();
+  return api('appendHousingObservations',h.obsPending).then(res=>{
+    if(!appAuthCurrent(auth) || STATE.housing!==h)return;
+    if(!res.ok)throw Error('매물 관측 기록 결과를 확인하지 못했어요.');
+    const committedIds=new Set(h.obsPending.items.map(i=>i.id));
+    h.queuedObservations=h.queuedObservations.filter(o=>!committedIds.has(o.id));
+    h.obsPending=null;
+    h.observations=Array.isArray(res.observations)?res.observations:h.observations;
+    h.obsMeta=res.obsMeta || h.obsMeta;
+    if(!h.pending && !h.queuedObservations.length && h.remote &&
+       JSON.stringify(housingNormalizePlan_(h.plan))===JSON.stringify(h.remote.plan)){
+      h.dirty=false;
+      try{localStorage.removeItem(housingDraftKey());}catch(e){}
+    }else{
+      housingPersistDraft();
+    }
+    h.notice='매물·실거래 관측 공동 기록 완료 (누적 '+h.obsMeta.rowCount+'행)';
+  }).catch(e=>{
+    if(appAuthCurrent(auth) && STATE.housing===h){
+      h.error='관측 기록 확인 필요: '+e.message+' 같은 요청 ID로 다시 확인할 수 있어요.';
+    }
+  }).finally(()=>{
+    if(!appAuthCurrent(auth) || STATE.housing!==h)return;
+    h.busy=false;
+    renderHousingPlan();
+  });
+}
+function housingUseRemote(){
+  const h=housingState();
+  if(h.busy || !h.remote)return;
+  if(h.pending || h.obsPending){
+    h.error='진행 중이던 저장 요청 결과를 같은 요청으로 먼저 확인해 주세요.';
+    renderHousingPlan();
+    return;
+  }
+  if(h.confirmAction!=='remote'){
+    h.confirmAction='remote';
+    h.notice='필요한 기기 초안은 먼저 파일로 내보내 주세요. 공동 저장본 사용을 한 번 더 누르면 초안을 서버 저장본으로 교체해요.';
+    renderHousingPlan();
+    return;
+  }
+  h.confirmAction='';
+  h.plan=housingNormalizePlan_(h.remote.plan);
+  h.baseRevision=h.remote.revision;
+  h.queuedObservations=[];
+  h.dirty=false;
+  h.notice='공동 저장본(v'+h.baseRevision+')을 불러왔어요.';
+  try{localStorage.removeItem(housingDraftKey());}catch(e){}
+  renderHousingPlan();
+}
+function housingToggleEnabled(next){
+  const h=housingState(),auth=appAuthSnapshot(),target=next===true;
+  if(h.busy || h.loading || !STATE.authToken)return Promise.resolve();
+  const key='toggle:'+(target?'on':'off');
+  if(h.confirmAction!==key){
+    h.confirmAction=key;
+    h.notice=target
+      ? '공동 주거설계 저장소를 활성화하려면 같은 버튼을 한 번 더 눌러 주세요. (저장 전까지 새 시트는 생성되지 않아요)'
+      : '공동 주거설계 저장을 일시 중지하려면 같은 버튼을 한 번 더 눌러 주세요. (기존 이력 시트는 보존돼요)';
+    renderHousingPlan();
+    return Promise.resolve();
+  }
+  h.confirmAction='';
+  h.busy=true;h.error='';
+  renderHousingPlan();
+  return api('setHousingPlanEnabled',target).then(res=>{
+    if(!appAuthCurrent(auth) || STATE.housing!==h)return;
+    h.enabled=res.enabled===true;
+    h.history=res.history || [];
+    h.observations=Array.isArray(res.observations)?res.observations:[];
+    h.obsMeta=res.obsMeta || {rowCount:0,warnings:[]};
+    h.reference=res.reference || null;
+    if(res.current){
+      h.remote=res.current;
+      if(!h.dirty && !h.pending && !h.queuedObservations.length){
+        h.plan=housingNormalizePlan_(res.current.plan);
+        h.baseRevision=res.current.revision;
+      }
+    }
+    h.notice=h.enabled?'공동 주거설계 저장소를 활성화했어요. 이제 공동 저장과 매물 관측 기록을 사용할 수 있어요.':'공동 주거설계 저장을 일시 중지했어요. 기존 저장 이력은 그대로 보존돼요.';
+  }).catch(e=>{
+    if(appAuthCurrent(auth) && STATE.housing===h)h.error='기능 상태 변경 실패: '+e.message;
+  }).finally(()=>{
+    if(!appAuthCurrent(auth) || STATE.housing!==h)return;
+    h.busy=false;
+    renderHousingPlan();
+  });
+}
+function housingImportFile(input){
+  const file=input.files && input.files[0],h=housingState();
+  if(!file || h.busy || h.pending || h.obsPending)return Promise.resolve();
+  if(file.size>250000){
+    h.error='주거설계 JSON 파일은 250KB 이하로 가져와 주세요.';
+    renderHousingPlan();
+    return Promise.resolve();
+  }
+  const auth=appAuthSnapshot();
+  return file.text().then(text=>{
+    if(!appAuthCurrent(auth) || STATE.housing!==h)return;
+    const raw=JSON.parse(text);
+    h.importPreview=housingParseImportPayload_(raw);
+    h.error='';
+    h.notice='가져오기 미리보기를 준비했어요. 내용을 확인한 뒤 초안으로 적용해 주세요.';
+    renderHousingPlan();
+  }).catch(e=>{
+    if(appAuthCurrent(auth) && STATE.housing===h){
+      h.error='파일 가져오기 오류: '+e.message;
+      renderHousingPlan();
+    }
+  });
+}
+function housingApplyImport(){
+  const h=housingState();
+  if(h.busy || h.pending || h.obsPending || !h.importPreview)return;
+  h.plan=h.importPreview.plan;
+  const serverIds=new Set((h.observations || []).map(o=>o.id));
+  const incoming=(h.importPreview.observations || []).filter(o=>!serverIds.has(o.id));
+  h.queuedObservations=incoming;
+  h.importPreview=null;
+  h.dirty=true;
+  h.confirmAction='';
+  housingPersistDraft();
+  h.notice='비공개 JSON을 이 기기의 초안으로 가져왔어요. 미확정 자산·입지·매물 근거를 검토한 뒤 공동 저장해 주세요.';
+  renderHousingPlan();
+}
+function housingCancelImport(){
+  const h=housingState();
+  h.importPreview=null;
+  renderHousingPlan();
+}
+function housingExport(){
+  const h=housingState();
+  try{
+    const bundle={
+      format:'sey-housing-plan-v1',
+      exportedAt:new Date().toISOString(),
+      revision:h.baseRevision,
+      plan:housingNormalizePlan_(h.plan),
+      observations:housingAllObservations().map(o=>{
+        const copy={...o};
+        delete copy._queued;
+        delete copy.recordedBy;
+        delete copy.recordedAt;
+        return housingNormalizeObservation_(copy,0);
+      })
+    };
+    const blob=new Blob([JSON.stringify(bundle,null,2)],{type:'application/json'});
+    const url=URL.createObjectURL(blob),a=document.createElement('a');
+    a.href=url;a.download='sey-housing-plan-'+todayStr()+'.json';a.click();
+    setTimeout(()=>URL.revokeObjectURL(url),1000);
+  }catch(e){
+    h.error=e.message;
+    renderHousingPlan();
+  }
+}
+function housingKeepDraft(){
+  const h=housingState();
+  h.notice=housingPersistDraft()?'이 기기에 주거설계 초안을 보관했어요. 공동 저장은 아직이에요.':h.notice;
+  renderHousingPlan();
+}
+function housingRefreshIfVisible(event){
+  const h=STATE.housing;
+  if(h && event && event.type==='focus' && Date.now()-(h.lastLoadAt || 0)<30000)return;
+  if(h && housingVisible() && !h.dirty && !h.pending && !h.obsPending && !h.loading && !h.busy)housingLoad();
+}
+window.addEventListener('focus',housingRefreshIfVisible);
+window.addEventListener('beforeunload',event=>{
+  const h=STATE.housing;
+  if(!h || (!h.dirty && !h.pending && !h.obsPending))return;
+  if(!housingPersistDraft()){event.preventDefault();event.returnValue='';}
 });
 function horizontalScrollStrip(target){
   const strip = target && typeof target.closest === 'function' ? target.closest(HSCROLL_STRIP_SELECTOR) : null;
