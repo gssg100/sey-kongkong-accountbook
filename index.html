@@ -3,7 +3,7 @@
 <head>
 <base target="_top">
 <meta charset="utf-8">
-<meta name="app-version" content="2.3.26">
+<meta name="app-version" content="2.3.27">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <meta name="description" content="부부가 함께 쓰는 빠르고 편한 공동 가계부">
 <meta name="theme-color" content="#f5f5f7">
@@ -75,6 +75,8 @@ body.dark-mode #gate{background:linear-gradient(180deg,#1c1c1e 0%,#000000 100%)}
 #gate h1{font-size:24px;font-weight:800;letter-spacing:-.03em;color:var(--ink)}
 #gate p{color:var(--muted);font-size:14px;margin-top:6px;margin-bottom:28px}
 .gate-users{display:flex;gap:8px;border:0;margin:0 0 14px;padding:0}
+#gate [hidden]{display:none}
+#gateBack{margin-top:12px;border:0;background:none;color:var(--muted);font:inherit;font-size:13px;text-decoration:underline;cursor:pointer}
 .gate-users input{position:absolute;opacity:0;pointer-events:none}
 .gate-users span{display:flex;min-width:104px;min-height:44px;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:14px;background:var(--card);font-size:14px;font-weight:800;color:var(--muted);transition:.15s}
 .gate-users input:checked+span{background:var(--forest);border-color:var(--forest);color:#fff;box-shadow:0 6px 18px color-mix(in srgb,var(--forest) 28%,transparent)}
@@ -889,20 +891,21 @@ body.dark-mode .housing-badge.assumption,body.dark-mode .housing-badge.warn{colo
 <div id="gate" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
   <div class="logo">🌿</div>
   <h1 id="gateTitle">sey콩콩 가계부</h1>
-  <p>우리 둘의 장부 · 누가 기록하는지 골라줘</p>
-  <fieldset class="gate-users" aria-label="사용자 선택">
-    <label><input type="radio" name="gateUser" value="member_a"><span id="gateLabelA">🧔 구성원 A</span></label>
-    <label><input type="radio" name="gateUser" value="member_b" checked><span id="gateLabelB">👧 구성원 B</span></label>
+  <p id="gatePrompt">우리 둘의 장부 · 먼저 PIN을 입력해줘</p>
+  <fieldset id="gateUsers" class="gate-users" aria-label="기록할 사람 선택" hidden>
+    <label><input type="radio" name="gateUser" value="member_a"><span id="gateLabelA"></span></label>
+    <label><input type="radio" name="gateUser" value="member_b"><span id="gateLabelB"></span></label>
   </fieldset>
-  <label class="sr-only" for="pin">가계부 PIN</label>
+  <label id="gatePinLabel" class="sr-only" for="pin">가계부 PIN</label>
   <input id="pin" type="password" inputmode="numeric" autocomplete="current-password" maxlength="8" placeholder="PIN" aria-describedby="gateMsg">
-  <div class="auto-login-wrap">
+  <div id="gateRemember" class="auto-login-wrap" hidden>
     <label class="auto-login-label">
       <input type="checkbox" id="autoLogin" checked>
       <span class="chk-text">🔒 자동 로그인 유지</span>
     </label>
   </div>
-  <button id="gateBtn">열기</button>
+  <button id="gateBtn">PIN 확인</button>
+  <button id="gateBack" type="button" hidden>PIN 다시 입력</button>
   <div id="gateMsg" role="alert" aria-live="assertive"></div>
   <div id="gateVersion" class="gate-version"></div>
 </div>
@@ -1148,9 +1151,9 @@ body.dark-mode .housing-badge.assumption,body.dark-mode .housing-badge.warn{colo
 /* GENERATED from client/modules.json. Edit client/; run npm run compose:client in pwa-site. */
 /* ============ 앱 글로벌 상태 (Store) ============ */
 /* @release:start — pwa-site/scripts/build-static.mjs 가 release.json 을 보고 자동으로 채운다. 손으로 고치지 말 것. */
-const APP_VERSION = '2.3.26';
-const APP_BUILT_AT = '2026-11-29T09:12:39+09:00';
-const APP_RELEASE_NOTES = [{"version":"2.3.26","date":"2026-11-29T09:12:39+09:00","notes":["기존 대출 약정의 원리금균등·원금균등·만기일시상환을 장기 주거 현금흐름과 순자산에 반영","상태 변경된 매물 조회 색인 및 서버 커서 적용, 격리 백업·복구의 저장값과 수식 대조"]},{"version":"2.3.25","date":"2026-11-28T20:51:11+09:00","notes":["장기 주거설계 v2.3.25: 미래 보증금·만기 예적금 시점 반영, 대출한도 상한 강제 및 기존 임대보증금 재사용 정밀화","실제 장부·공동 재무계획 읽기 전용 연동, 매물관측 멀티 샤드(6만행)·9단계 상태·중복 방지 및 차트 실시간 갱신·공개 화면 비식별화"]},{"version":"2.3.24","date":"2026-11-28T12:55:03+09:00","notes":["장기 주거설계: 후보·입지 비교, 호가·실거래 분리 추적, 대출·감정가 상한 및 5·10·15·20년 순자산 시뮬레이션 추가","자녀 3~5명 생애주기·지원제도 검증, 부부 공동 저장·관측 이력 분리 보관 및 비공개 시드 JSON 가져오기 지원"]},{"version":"2.3.23","date":"2026-11-16T11:42:37+09:00","notes":["재무계획 입력 즉시 초안 반영, 저장 결과 확인·가져오기·사용자별 초안 보호 보완","보증금 중복 차감 방지 및 미확정 비상자금·월별 계획 표시 개선"]},{"version":"2.3.22","date":"2026-11-16T11:40:10+09:00","notes":["공동 재무계획: 목표·월별 현금흐름·보증금 시나리오 및 미확정 값 표시","계획 별도 저장·수정 이력·충돌 및 재시도 보호, 실제 원장은 조회만 사용","재무계획 초안 보관·가져오기·실적 연결, 모바일·다크모드 지원"]},{"version":"2.3.21","date":"2026-10-26T21:35:26+09:00","notes":["월을 수동 이동한 뒤 동기화해도 수입 분류 등 전역 설정을 최신으로 갱신","운영 설정에 월급·부수입·상여·금융수입·기타수입 복구 및 분류 보존 회귀 검사 추가"]},{"version":"2.3.20","date":"2026-10-26T20:57:02+09:00","notes":["계산·입력 해석·화면·이벤트를 42개 편집 모듈로 분리하고 기존 GAS 스크립트 자동 생성","모듈 누락·중복·문법 오류·오래된 생성물을 검증 및 게시 단계에서 차단하고 릴리스 해시에 원본 포함","홈 최근 거래의 다시 입력·삭제 버튼 연결 복구와 수정 버튼 접근성 이름 보완"]},{"version":"2.3.19","date":"2026-10-26T16:18:45+09:00","notes":["홈 빠른 입력을 잔액 바로 아래로 올리고 모바일 버튼·금액·좁은 화면 배치 개선","생활비 계산식과 긴 설명을 접어 기본 화면을 간소화하고 부족·미확정 경고는 유지","동일 잔액과 남은 7일 이내 주간 금액의 반복을 줄이고 계산 내역 펼침 상태 보존"]}];
+const APP_VERSION = '2.3.27';
+const APP_BUILT_AT = '2026-11-29T10:24:58+09:00';
+const APP_RELEASE_NOTES = [{"version":"2.3.27","date":"2026-11-29T10:24:58+09:00","notes":["PIN 확인 후 기존 사용자 이름으로 기록할 사람을 선택"]},{"version":"2.3.26","date":"2026-11-29T09:12:39+09:00","notes":["기존 대출 약정의 원리금균등·원금균등·만기일시상환을 장기 주거 현금흐름과 순자산에 반영","상태 변경된 매물 조회 색인 및 서버 커서 적용, 격리 백업·복구의 저장값과 수식 대조"]},{"version":"2.3.25","date":"2026-11-28T20:51:11+09:00","notes":["장기 주거설계 v2.3.25: 미래 보증금·만기 예적금 시점 반영, 대출한도 상한 강제 및 기존 임대보증금 재사용 정밀화","실제 장부·공동 재무계획 읽기 전용 연동, 매물관측 멀티 샤드(6만행)·9단계 상태·중복 방지 및 차트 실시간 갱신·공개 화면 비식별화"]},{"version":"2.3.24","date":"2026-11-28T12:55:03+09:00","notes":["장기 주거설계: 후보·입지 비교, 호가·실거래 분리 추적, 대출·감정가 상한 및 5·10·15·20년 순자산 시뮬레이션 추가","자녀 3~5명 생애주기·지원제도 검증, 부부 공동 저장·관측 이력 분리 보관 및 비공개 시드 JSON 가져오기 지원"]},{"version":"2.3.23","date":"2026-11-16T11:42:37+09:00","notes":["재무계획 입력 즉시 초안 반영, 저장 결과 확인·가져오기·사용자별 초안 보호 보완","보증금 중복 차감 방지 및 미확정 비상자금·월별 계획 표시 개선"]},{"version":"2.3.22","date":"2026-11-16T11:40:10+09:00","notes":["공동 재무계획: 목표·월별 현금흐름·보증금 시나리오 및 미확정 값 표시","계획 별도 저장·수정 이력·충돌 및 재시도 보호, 실제 원장은 조회만 사용","재무계획 초안 보관·가져오기·실적 연결, 모바일·다크모드 지원"]},{"version":"2.3.21","date":"2026-10-26T21:35:26+09:00","notes":["월을 수동 이동한 뒤 동기화해도 수입 분류 등 전역 설정을 최신으로 갱신","운영 설정에 월급·부수입·상여·금융수입·기타수입 복구 및 분류 보존 회귀 검사 추가"]},{"version":"2.3.20","date":"2026-10-26T20:57:02+09:00","notes":["계산·입력 해석·화면·이벤트를 42개 편집 모듈로 분리하고 기존 GAS 스크립트 자동 생성","모듈 누락·중복·문법 오류·오래된 생성물을 검증 및 게시 단계에서 차단하고 릴리스 해시에 원본 포함","홈 최근 거래의 다시 입력·삭제 버튼 연결 복구와 수정 버튼 접근성 이름 보완"]}];
 /* @release:end */
 const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbwjFv7OSDc6T4vD0nUQA5E-W1QazAEU5dowQroEXard5DCMtP0FiMRlwtIjuEfDzo8phA/exec';
 const APP_CACHE_VERSION = 5;
@@ -7319,6 +7322,30 @@ function closeDialogSheet(sheetId){
   }
 }
 
+function setLoginGateStep(labels){
+  const users = document.getElementById('gateUsers');
+  if (!users) return;
+  const showUsers = Boolean(labels);
+  const pin = document.getElementById('pin');
+  const btn = document.getElementById('gateBtn');
+  document.getElementById('gatePrompt').textContent = showUsers
+    ? '누가 기록하는지 골라줘'
+    : '우리 둘의 장부 · 먼저 PIN을 입력해줘';
+  document.getElementById('gateLabelA').textContent = showUsers ? '🧔 ' + labels.a : '';
+  document.getElementById('gateLabelB').textContent = showUsers ? '👧 ' + labels.b : '';
+  document.getElementById('gatePinLabel').hidden = showUsers;
+  document.getElementById('gateRemember').hidden = !showUsers;
+  document.getElementById('gateBack').hidden = !showUsers;
+  users.hidden = !showUsers;
+  pin.hidden = showUsers;
+  if (!showUsers) {
+    pin.value = '';
+    users.querySelectorAll('input').forEach(input => { input.checked = false; });
+  }
+  btn.disabled = false;
+  btn.textContent = showUsers ? '열기' : 'PIN 확인';
+}
+
 function openGate(){
   // v1에서 평문 PIN과 전체 상태를 저장하던 키는 첫 실행 즉시 폐기한다.
   localStorage.removeItem('sey_pin_auth');
@@ -7326,10 +7353,70 @@ function openGate(){
   const btn = document.getElementById('gateBtn');
   const pinEl = document.getElementById('pin');
   const msg = document.getElementById('gateMsg');
-  const gate = document.getElementById('gate');
+  const users = document.getElementById('gateUsers');
+  const back = document.getElementById('gateBack');
   const autoLoginChk = document.getElementById('autoLogin');
   if(!btn || !pinEl) return;
   STATE.pending = loadPendingQueue();
+
+  async function tryOpen(){
+    if (btn.disabled) return;
+    const val = pinEl.value.trim();
+    if (!val) {
+      msg.textContent = 'PIN을 입력해줘';
+      pinEl.focus();
+      return;
+    }
+    const choosingUser = !users.hidden;
+    const user = users.querySelector('input:checked')?.value;
+    if (choosingUser && !user) {
+      msg.textContent = '기록할 사람을 골라줘';
+      users.querySelector('input').focus();
+      return;
+    }
+    btn.disabled = true;
+    btn.textContent = choosingUser ? '장부 여는 중…' : '확인 중…';
+    msg.textContent = '';
+    try {
+      if (!choosingUser) {
+        const labels = await srv('getLoginMemberLabels')(val, getDeviceId());
+        if (!labels?.a || !labels.b) throw new Error('사용자 이름을 불러오지 못했어. 다시 시도해줘.');
+        setLoginGateStep(labels);
+        users.querySelector('input').focus();
+        return;
+      }
+      const remember = autoLoginChk ? autoLoginChk.checked : true;
+      const result = await srv('createSessionAndGetBoot')(val, user, remember, getDeviceId());
+      const session = result.session;
+      STATE.authToken = session.token;
+      APP_AUTH_EPOCH++;
+      STATE.sessionUser = session.user || user;
+      STATE.form.user = STATE.sessionUser;
+      saveSession(session, remember);
+      applyBootData(result.boot);
+      saveBootCache(result.boot);
+      showMainApp();
+      mergePendingTransactions();
+      renderAll();
+      flushPendingQueue();
+      toast(remember ? '✅ 이 기기에서 안전하게 로그인 유지' : '✅ 이번 접속만 로그인');
+    } catch (e) {
+      if (choosingUser) clearSession();
+      setLoginGateStep(null);
+      msg.textContent = (e && e.message) || '연결 오류, 다시 시도해줘';
+      pinEl.focus();
+      pinEl.classList.add('shake');
+      setTimeout(() => pinEl.classList.remove('shake'), 400);
+    }
+  }
+  btn.addEventListener('click', tryOpen);
+  pinEl.addEventListener('keydown', e => { if (e.key === 'Enter') tryOpen(); });
+  back.addEventListener('click', () => {
+    if (btn.disabled) return;
+    setLoginGateStep(null);
+    msg.textContent = '';
+    pinEl.focus();
+  });
 
   const cachedData = loadBootCache();
   const savedSession = loadSession();
@@ -7362,45 +7449,13 @@ function openGate(){
     return;
   }
 
-  function tryOpen(){
-    const val = pinEl.value.trim();
-    if(!val){ msg.textContent='PIN을 입력해줘'; return; }
-
-    btn.disabled=true; btn.textContent='확인 중…'; msg.textContent='';
-    const userEl = document.querySelector('input[name="gateUser"]:checked');
-    const user = userEl ? userEl.value : 'member_b';
-    const remember = autoLoginChk ? autoLoginChk.checked : true;
-    srv('createSessionAndGetBoot')(val, user, remember, getDeviceId()).then(result => {
-      const session = result.session;
-      STATE.authToken = session.token;
-      APP_AUTH_EPOCH++;
-      STATE.sessionUser = session.user || user;
-      STATE.form.user = STATE.sessionUser;
-      saveSession(session, remember);
-      return result.boot;
-    }).then(data => {
-      applyBootData(data);
-      saveBootCache(data);
-      showMainApp();
-      mergePendingTransactions();
-      renderAll();
-      flushPendingQueue();
-      toast(remember ? '✅ 이 기기에서 안전하게 로그인 유지' : '✅ 이번 접속만 로그인');
-    }).catch(e=>{
-      clearSession();
-      btn.disabled=false; btn.textContent='열기';
-      msg.textContent = (e&&e.message) ? e.message : '연결 오류, 다시 시도해줘';
-      pinEl.value=''; pinEl.classList.add('shake'); setTimeout(()=>pinEl.classList.remove('shake'),400);
-    });
-  }
-  btn.addEventListener('click', tryOpen);
-  pinEl.addEventListener('keydown', e=>{ if(e.key==='Enter') tryOpen(); });
   pinEl.focus();
 }
 
 function showMainApp(){
   const gate = document.getElementById('gate');
   if (gate) gate.style.display = 'none';
+  setLoginGateStep(null);
   const app = document.getElementById('app');
   if (app) app.classList.add('on');
   showReleaseBannerIfNew();
@@ -7466,13 +7521,12 @@ function showLoginGate(message){
   clearSession();
   const app = document.getElementById('app');
   const gate = document.getElementById('gate');
-  const btn = document.getElementById('gateBtn');
   const pin = document.getElementById('pin');
   const msg = document.getElementById('gateMsg');
   if (app) app.classList.remove('on');
   if (gate) gate.style.display = 'flex';
-  if (btn) { btn.disabled = false; btn.textContent = '열기'; }
-  if (pin) { pin.value = ''; setTimeout(() => pin.focus(), 0); }
+  setLoginGateStep(null);
+  if (pin) setTimeout(() => pin.focus(), 0);
   if (msg) msg.textContent = message || '로그인이 만료됐어. PIN을 다시 입력해줘.';
 }
 
@@ -7483,7 +7537,7 @@ function handleSessionError(err, msgEl, btn){
     return;
   }
   if (msgEl) msgEl.textContent = text;
-  if (btn) { btn.disabled = false; btn.textContent = '열기'; }
+  if (btn) { btn.disabled = false; btn.textContent = 'PIN 확인'; }
   if (!loadBootCache()) toast(text, true);
 }
 
