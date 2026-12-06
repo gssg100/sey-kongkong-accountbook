@@ -3,7 +3,7 @@
 <head>
 <base target="_top">
 <meta charset="utf-8">
-<meta name="app-version" content="2.3.27">
+<meta name="app-version" content="2.3.28">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <meta name="description" content="부부가 함께 쓰는 빠르고 편한 공동 가계부">
 <meta name="theme-color" content="#f5f5f7">
@@ -105,7 +105,8 @@ body.dark-mode .auto-login-label{background:rgba(255,255,255,0.06);color:#a1a1a6
 header.top{position:sticky;top:0;z-index:30;
   background:rgba(255,255,255,0.85);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
   color:var(--ink);border-bottom:1px solid rgba(0,0,0,0.06);
-  padding:8px 14px;border-radius:0 0 18px 18px;transition:background .25s}
+  padding:8px 14px;padding-top:calc(8px + env(safe-area-inset-top,0px));
+  border-radius:0 0 18px 18px;transition:background .25s}
 body.dark-mode header.top{background:rgba(28,28,30,0.85);border-bottom-color:rgba(255,255,255,0.08)}
 
 .top-inner{max-width:1120px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:nowrap}
@@ -1151,9 +1152,9 @@ body.dark-mode .housing-badge.assumption,body.dark-mode .housing-badge.warn{colo
 /* GENERATED from client/modules.json. Edit client/; run npm run compose:client in pwa-site. */
 /* ============ 앱 글로벌 상태 (Store) ============ */
 /* @release:start — pwa-site/scripts/build-static.mjs 가 release.json 을 보고 자동으로 채운다. 손으로 고치지 말 것. */
-const APP_VERSION = '2.3.27';
-const APP_BUILT_AT = '2026-11-29T10:24:58+09:00';
-const APP_RELEASE_NOTES = [{"version":"2.3.27","date":"2026-11-29T10:24:58+09:00","notes":["PIN 확인 후 기존 사용자 이름으로 기록할 사람을 선택"]},{"version":"2.3.26","date":"2026-11-29T09:12:39+09:00","notes":["기존 대출 약정의 원리금균등·원금균등·만기일시상환을 장기 주거 현금흐름과 순자산에 반영","상태 변경된 매물 조회 색인 및 서버 커서 적용, 격리 백업·복구의 저장값과 수식 대조"]},{"version":"2.3.25","date":"2026-11-28T20:51:11+09:00","notes":["장기 주거설계 v2.3.25: 미래 보증금·만기 예적금 시점 반영, 대출한도 상한 강제 및 기존 임대보증금 재사용 정밀화","실제 장부·공동 재무계획 읽기 전용 연동, 매물관측 멀티 샤드(6만행)·9단계 상태·중복 방지 및 차트 실시간 갱신·공개 화면 비식별화"]},{"version":"2.3.24","date":"2026-11-28T12:55:03+09:00","notes":["장기 주거설계: 후보·입지 비교, 호가·실거래 분리 추적, 대출·감정가 상한 및 5·10·15·20년 순자산 시뮬레이션 추가","자녀 3~5명 생애주기·지원제도 검증, 부부 공동 저장·관측 이력 분리 보관 및 비공개 시드 JSON 가져오기 지원"]},{"version":"2.3.23","date":"2026-11-16T11:42:37+09:00","notes":["재무계획 입력 즉시 초안 반영, 저장 결과 확인·가져오기·사용자별 초안 보호 보완","보증금 중복 차감 방지 및 미확정 비상자금·월별 계획 표시 개선"]},{"version":"2.3.22","date":"2026-11-16T11:40:10+09:00","notes":["공동 재무계획: 목표·월별 현금흐름·보증금 시나리오 및 미확정 값 표시","계획 별도 저장·수정 이력·충돌 및 재시도 보호, 실제 원장은 조회만 사용","재무계획 초안 보관·가져오기·실적 연결, 모바일·다크모드 지원"]},{"version":"2.3.21","date":"2026-10-26T21:35:26+09:00","notes":["월을 수동 이동한 뒤 동기화해도 수입 분류 등 전역 설정을 최신으로 갱신","운영 설정에 월급·부수입·상여·금융수입·기타수입 복구 및 분류 보존 회귀 검사 추가"]},{"version":"2.3.20","date":"2026-10-26T20:57:02+09:00","notes":["계산·입력 해석·화면·이벤트를 42개 편집 모듈로 분리하고 기존 GAS 스크립트 자동 생성","모듈 누락·중복·문법 오류·오래된 생성물을 검증 및 게시 단계에서 차단하고 릴리스 해시에 원본 포함","홈 최근 거래의 다시 입력·삭제 버튼 연결 복구와 수정 버튼 접근성 이름 보완"]}];
+const APP_VERSION = '2.3.28';
+const APP_BUILT_AT = '2026-12-06T23:06:25+09:00';
+const APP_RELEASE_NOTES = [{"version":"2.3.28","date":"2026-12-06T23:06:25+09:00","notes":["아이폰 홈 화면 앱에서 월 이동 버튼이 상태 표시줄에 가리지 않도록 수정"]},{"version":"2.3.27","date":"2026-11-29T10:24:58+09:00","notes":["PIN 확인 후 기존 사용자 이름으로 기록할 사람을 선택"]},{"version":"2.3.26","date":"2026-11-29T09:12:39+09:00","notes":["기존 대출 약정의 원리금균등·원금균등·만기일시상환을 장기 주거 현금흐름과 순자산에 반영","상태 변경된 매물 조회 색인 및 서버 커서 적용, 격리 백업·복구의 저장값과 수식 대조"]},{"version":"2.3.25","date":"2026-11-28T20:51:11+09:00","notes":["장기 주거설계 v2.3.25: 미래 보증금·만기 예적금 시점 반영, 대출한도 상한 강제 및 기존 임대보증금 재사용 정밀화","실제 장부·공동 재무계획 읽기 전용 연동, 매물관측 멀티 샤드(6만행)·9단계 상태·중복 방지 및 차트 실시간 갱신·공개 화면 비식별화"]},{"version":"2.3.24","date":"2026-11-28T12:55:03+09:00","notes":["장기 주거설계: 후보·입지 비교, 호가·실거래 분리 추적, 대출·감정가 상한 및 5·10·15·20년 순자산 시뮬레이션 추가","자녀 3~5명 생애주기·지원제도 검증, 부부 공동 저장·관측 이력 분리 보관 및 비공개 시드 JSON 가져오기 지원"]},{"version":"2.3.23","date":"2026-11-16T11:42:37+09:00","notes":["재무계획 입력 즉시 초안 반영, 저장 결과 확인·가져오기·사용자별 초안 보호 보완","보증금 중복 차감 방지 및 미확정 비상자금·월별 계획 표시 개선"]},{"version":"2.3.22","date":"2026-11-16T11:40:10+09:00","notes":["공동 재무계획: 목표·월별 현금흐름·보증금 시나리오 및 미확정 값 표시","계획 별도 저장·수정 이력·충돌 및 재시도 보호, 실제 원장은 조회만 사용","재무계획 초안 보관·가져오기·실적 연결, 모바일·다크모드 지원"]},{"version":"2.3.21","date":"2026-10-26T21:35:26+09:00","notes":["월을 수동 이동한 뒤 동기화해도 수입 분류 등 전역 설정을 최신으로 갱신","운영 설정에 월급·부수입·상여·금융수입·기타수입 복구 및 분류 보존 회귀 검사 추가"]}];
 /* @release:end */
 const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbwjFv7OSDc6T4vD0nUQA5E-W1QazAEU5dowQroEXard5DCMtP0FiMRlwtIjuEfDzo8phA/exec';
 const APP_CACHE_VERSION = 5;
