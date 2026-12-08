@@ -3,7 +3,7 @@
 <head>
 <base target="_top">
 <meta charset="utf-8">
-<meta name="app-version" content="2.3.28">
+<meta name="app-version" content="2.3.30">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <meta name="description" content="부부가 함께 쓰는 빠르고 편한 공동 가계부">
 <meta name="theme-color" content="#f5f5f7">
@@ -1152,9 +1152,9 @@ body.dark-mode .housing-badge.assumption,body.dark-mode .housing-badge.warn{colo
 /* GENERATED from client/modules.json. Edit client/; run npm run compose:client in pwa-site. */
 /* ============ 앱 글로벌 상태 (Store) ============ */
 /* @release:start — pwa-site/scripts/build-static.mjs 가 release.json 을 보고 자동으로 채운다. 손으로 고치지 말 것. */
-const APP_VERSION = '2.3.28';
-const APP_BUILT_AT = '2026-12-06T23:06:25+09:00';
-const APP_RELEASE_NOTES = [{"version":"2.3.28","date":"2026-12-06T23:06:25+09:00","notes":["아이폰 홈 화면 앱에서 월 이동 버튼이 상태 표시줄에 가리지 않도록 수정"]},{"version":"2.3.27","date":"2026-11-29T10:24:58+09:00","notes":["PIN 확인 후 기존 사용자 이름으로 기록할 사람을 선택"]},{"version":"2.3.26","date":"2026-11-29T09:12:39+09:00","notes":["기존 대출 약정의 원리금균등·원금균등·만기일시상환을 장기 주거 현금흐름과 순자산에 반영","상태 변경된 매물 조회 색인 및 서버 커서 적용, 격리 백업·복구의 저장값과 수식 대조"]},{"version":"2.3.25","date":"2026-11-28T20:51:11+09:00","notes":["장기 주거설계 v2.3.25: 미래 보증금·만기 예적금 시점 반영, 대출한도 상한 강제 및 기존 임대보증금 재사용 정밀화","실제 장부·공동 재무계획 읽기 전용 연동, 매물관측 멀티 샤드(6만행)·9단계 상태·중복 방지 및 차트 실시간 갱신·공개 화면 비식별화"]},{"version":"2.3.24","date":"2026-11-28T12:55:03+09:00","notes":["장기 주거설계: 후보·입지 비교, 호가·실거래 분리 추적, 대출·감정가 상한 및 5·10·15·20년 순자산 시뮬레이션 추가","자녀 3~5명 생애주기·지원제도 검증, 부부 공동 저장·관측 이력 분리 보관 및 비공개 시드 JSON 가져오기 지원"]},{"version":"2.3.23","date":"2026-11-16T11:42:37+09:00","notes":["재무계획 입력 즉시 초안 반영, 저장 결과 확인·가져오기·사용자별 초안 보호 보완","보증금 중복 차감 방지 및 미확정 비상자금·월별 계획 표시 개선"]},{"version":"2.3.22","date":"2026-11-16T11:40:10+09:00","notes":["공동 재무계획: 목표·월별 현금흐름·보증금 시나리오 및 미확정 값 표시","계획 별도 저장·수정 이력·충돌 및 재시도 보호, 실제 원장은 조회만 사용","재무계획 초안 보관·가져오기·실적 연결, 모바일·다크모드 지원"]},{"version":"2.3.21","date":"2026-10-26T21:35:26+09:00","notes":["월을 수동 이동한 뒤 동기화해도 수입 분류 등 전역 설정을 최신으로 갱신","운영 설정에 월급·부수입·상여·금융수입·기타수입 복구 및 분류 보존 회귀 검사 추가"]}];
+const APP_VERSION = '2.3.30';
+const APP_BUILT_AT = '2026-12-08T19:46:33+09:00';
+const APP_RELEASE_NOTES = [{"version":"2.3.30","date":"2026-12-08T19:46:33+09:00","notes":["작은 개선과 오류 수정"]},{"version":"2.3.29","date":"2026-12-08T19:43:25+09:00","notes":["주거설계에 매물 브리핑과 이메일 보고서 검토·채택을 추가하고, 관측한 매매 호가로 자금 계획을 비교할 수 있게 했어요."]},{"version":"2.3.28","date":"2026-12-06T23:06:25+09:00","notes":["아이폰 홈 화면 앱에서 월 이동 버튼이 상태 표시줄에 가리지 않도록 수정"]},{"version":"2.3.27","date":"2026-11-29T10:24:58+09:00","notes":["PIN 확인 후 기존 사용자 이름으로 기록할 사람을 선택"]},{"version":"2.3.26","date":"2026-11-29T09:12:39+09:00","notes":["기존 대출 약정의 원리금균등·원금균등·만기일시상환을 장기 주거 현금흐름과 순자산에 반영","상태 변경된 매물 조회 색인 및 서버 커서 적용, 격리 백업·복구의 저장값과 수식 대조"]},{"version":"2.3.25","date":"2026-11-28T20:51:11+09:00","notes":["장기 주거설계 v2.3.25: 미래 보증금·만기 예적금 시점 반영, 대출한도 상한 강제 및 기존 임대보증금 재사용 정밀화","실제 장부·공동 재무계획 읽기 전용 연동, 매물관측 멀티 샤드(6만행)·9단계 상태·중복 방지 및 차트 실시간 갱신·공개 화면 비식별화"]},{"version":"2.3.24","date":"2026-11-28T12:55:03+09:00","notes":["장기 주거설계: 후보·입지 비교, 호가·실거래 분리 추적, 대출·감정가 상한 및 5·10·15·20년 순자산 시뮬레이션 추가","자녀 3~5명 생애주기·지원제도 검증, 부부 공동 저장·관측 이력 분리 보관 및 비공개 시드 JSON 가져오기 지원"]},{"version":"2.3.23","date":"2026-11-16T11:42:37+09:00","notes":["재무계획 입력 즉시 초안 반영, 저장 결과 확인·가져오기·사용자별 초안 보호 보완","보증금 중복 차감 방지 및 미확정 비상자금·월별 계획 표시 개선"]}];
 /* @release:end */
 const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbwjFv7OSDc6T4vD0nUQA5E-W1QazAEU5dowQroEXard5DCMtP0FiMRlwtIjuEfDzo8phA/exec';
 const APP_CACHE_VERSION = 5;
@@ -3808,7 +3808,49 @@ function housingNormalizeObservation_(raw, indexHint) {
     notes: housingText_(raw.notes, 240)
   };
 }
+// This file is also composed into GAS. Reports contain market evidence only.
+function housingBriefReport_(raw) {
+  if (!raw || raw.format !== 'sey-housing-brief-v1') throw Error('매물 브리핑 양식을 확인해 주세요.');
+  const id = housingId_(raw.id, '보고서');
+  const candidateId = housingId_(raw.candidateId, '후보');
+  const author = housingChoice_(raw.author, ['닷콩이', '뮤즈', '직접 조사']);
+  const day = housingDate_(raw.day, false);
+  if (!Array.isArray(raw.rows) || raw.rows.length > 30 || !Array.isArray(raw.notes) || raw.notes.length > 10 ||
+      (!raw.rows.length && !raw.notes.length)) throw Error('보고서에는 관측 최대 30건과 분석 메모 최대 10건을 담을 수 있어요.');
+  function evidenceUrl(s) {
+    if (!s) throw Error('원문 주소가 필요해요.');
+    return housingUrl_(s);
+  }
+  const ids = new Set();
+  const rows = raw.rows.map(r => {
+    const ref = housingId_(r.ref, '근거');
+    if (ids.has(ref)) throw Error('중복된 근거 ID가 있어요.');
+    ids.add(ref);
+    const type = housingChoice_(r.type, ['asking','transaction']);
+    const status = housingChoice_(r.status, type === 'asking' ? ['active','withdrawn','unavailable'] : ['reported','cancelled']);
+    const date = housingDate_(r.date, false);
+    if (date > day) throw Error('근거 날짜가 보고서 날짜보다 늦어요.');
+    const price = housingIntMoney_(r.price, true, false);
+    const high = housingIntMoney_(r.high, true, false);
+    if (high !== null && (price===null || high<price || type!=='asking')) throw Error('호가 범위를 확인해 주세요.');
+    if ((status === 'active' || status === 'reported') && !price) throw Error('가격을 원 단위로 입력해 주세요.');
+    const track = r.track ? housingId_(r.track, '동일 광고·거래') : '';
+    if (type === 'transaction' && !track) throw Error('거래 정정·해제를 연결할 식별자가 필요해요.');
+    return {ref,type,status,date,price,high,track,url:evidenceUrl(r.url),floor:housingText_(r.floor,30),
+      areaM2:housingOptRate_(r.areaM2,1,2000,null)};
+  });
+  const notes = raw.notes.map(n => {
+    const ref = n.ref ? housingId_(n.ref,'근거') : '';
+    if (ref && !ids.has(ref)) throw Error('메모에서 참조한 관측이 없어요.');
+    const text = housingText_(n.text,400);
+    if (!text) throw Error('분석 메모가 비어 있어요.');
+    return {ref,text,url:evidenceUrl(n.url)};
+  });
+  return {format:raw.format,id,candidateId,author,day,rows,notes};
+}
+
 function housingParseImportPayload_(raw) {
+  if (raw && raw.format === 'sey-housing-brief-v1') throw Error('매물 브리핑 탭에서 이 보고서를 열어 주세요.');
   if (!raw || typeof raw !== 'object') throw Error('가져올 JSON 형식을 확인해줘.');
   const isExportBundle = raw.format === 'sey-housing-plan-v1' && raw.plan && typeof raw.plan === 'object';
   const sourcePlan = cloneObj_(raw.plan && typeof raw.plan === 'object' ? raw.plan : raw);
@@ -6785,6 +6827,7 @@ function renderHousingPlan(){
 
   const subtabs=[
     ['all','전체 보기'],
+    ['brief','매물 브리핑'],
     ['overview','1. 자산·매수시점'],
     ['candidates','2. 후보·입지비교'],
     ['prices','3. 호가·실거래'],
@@ -6856,6 +6899,7 @@ function renderHousingPlan(){
     <nav class="housing-subtabs" aria-label="주거설계 세부 섹션">
       ${subtabs.map(([key,label])=>`<button type="button" class="housing-subtab ${sub===key?'active':''}" onclick="housingSetSubtab('${key}')">${esc(label)}</button>`).join('')}
     </nav>
+    ${sub==='brief'?housingBriefHtml_(h,bundle):''}
 
     ${showSec('overview')?`<fieldset class="finance-section" ${disabled?'disabled':''}>
       <legend>1. 실제 자산·장부 연동 및 내 집 마련 가능 시점</legend>
@@ -7235,6 +7279,108 @@ function renderHousingPlan(){
         ${h.toggleHistory.map(t=>`<p class="finance-caption">[저장소 ${t.enabled?'활성화':'일시중지'}] ${esc(t.user)} · ${esc(t.at)}</p>`).join('')}
       </details>
     </section>`:''}`;
+}
+function housingBriefLink_(url,label){
+  return url?'<a href="'+esc(housingUrl_(url))+'" target="_blank" rel="noopener noreferrer">'+esc(label)+'</a>':'';
+}
+function housingBriefMarket_(candidate,observations,reports,today){
+  const ads=new Map(),transactions=new Map(),notes=[];
+  function add(row,seen,ref){
+    const map=row.type==='asking'?ads:transactions;
+    // Track IDs for adverts are source-qualified by the producer. Untagged ads stay independent.
+    const key=row.track?'key/'+row.track:'row/'+(row.ref||ref);
+    const history=map.get(key)||[];
+    history.push({...row,seen,ref});map.set(key,history);
+  }
+  for(const o of observations){
+    if(o.candidateId!==candidate.id||o.txKind!=='sale')continue;
+    const tx=o.entryType==='transaction';
+    add({type:tx?'transaction':'asking',track:tx?o.id:o.adKey,status:tx?(o.cancellationStatus==='cancelled'?'cancelled':'reported'):
+      (o.adStatus==='active'?'active':o.adStatus==='unknown'?'unavailable':'withdrawn'),date:tx?o.contractDate:o.observedOn,
+      price:o.priceLow,high:o.priceHigh,areaM2:null,floor:o.floorLabel,url:o.sourceUrl},o.observedOn,o.id);
+  }
+  for(const r of reports.filter(r=>r.candidateId===candidate.id)){
+    for(const row of r.rows)add(row,r.day,r.id+'/'+row.ref);
+    for(const n of r.notes)notes.push({...n,author:r.author,day:r.day,evidence:r.rows.find(row=>row.ref===n.ref)});
+  }
+  const byDate=(a,b)=>a.date.localeCompare(b.date)||a.seen.localeCompare(b.seen)||a.ref.localeCompare(b.ref);
+  const cards=[];
+  for(const history of ads.values()){
+    history.sort(byDate);
+    const current=history.at(-1),previous=history.filter(o=>o.date<current.date).at(-1);
+    const ambiguous=history.some(o=>o.date===current.date&&(o.price!==current.price||o.status!==current.status));
+    const changed=!ambiguous&&current.status==='active'&&previous?.status==='active'&&current.track&&current.price&&previous.price&&
+      (!current.high||current.high===current.price)&&(!previous.high||previous.high===previous.price)&&
+      !history.some(o=>o.date===previous.date&&(o.price!==previous.price||o.status!==previous.status));
+    cards.push({current,previous,ambiguous,delta:changed?current.price-previous.price:null});
+  }
+  const end=new Date(today+'T00:00:00Z'), start=new Date(end);
+  start.setUTCDate(1);start.setUTCMonth(start.getUTCMonth()-6);
+  const lastDay=new Date(Date.UTC(start.getUTCFullYear(),start.getUTCMonth()+1,0)).getUTCDate();
+  start.setUTCDate(Math.min(end.getUTCDate(),lastDay));
+  const since=start.toISOString().slice(0,10);
+  const comps=[];
+  for(const history of transactions.values()){
+    history.sort((a,b)=>a.seen.localeCompare(b.seen)||a.ref.localeCompare(b.ref));
+    const tx=history.at(-1);
+    if(tx.status!=='reported'||!tx.date||tx.date<since||tx.date>today||!candidate.areaM2||
+      tx.areaM2!==candidate.areaM2||!tx.price||history.some(o=>o.seen===tx.seen&&(o.status!==tx.status||o.price!==tx.price)))continue;
+    if(/^https:\/\/(?:[a-z0-9-]+\.)*(?:molit\.go\.kr|data\.go\.kr)(?:[/?#]|$)/i.test(tx.url))comps.push(tx);
+  }
+  comps.sort((a,b)=>a.price-b.price);
+  const mid=Math.floor(comps.length/2);
+  return {cards:cards.sort((a,b)=>byDate(b.current,a.current)),notes:notes.sort((a,b)=>b.day.localeCompare(a.day)),comps,
+    median:comps.length?(comps.length%2?comps[mid].price:(comps[mid-1].price+comps[mid].price)/2):null};
+}
+function housingBriefQuoteHtml_(c,price,bundle){
+  if(!c||c.kind!=='own')return '<p>자금 계산을 위해 주거설계에 같은 ID의 매수 후보를 등록해 주세요.</p>';
+  const ev=housingEvaluateCandidate_(bundle.plan,{...c,targetPrice:price},bundle.finCtx);
+  const projection=ev.projection;
+  const rent=bundle.evals.find(v=>v.candidate.kind==='rent');
+  const delta=projection&&rent?.projection?projection.rows.at(-1).netWorth-rent.projection.rows.at(-1).netWorth:null;
+  return `<div class="finance-alert" role="status"><strong>${housingMoneyText(price)}에 매수할 경우</strong>
+    <p>필요 현금(비상금 포함) ${housingMoneyText(ev.requiredCash)} · 지금 부족한 금액 ${housingMoneyText(ev.cashShortfallNow)}</p>
+    <p>신규 대출 월 상환액 ${housingMoneyText(ev.effectiveLoan==null?null:housingPayment_(ev.effectiveLoan,c.loanRate,c.loanMonths))} · 매수 직후 현금 ${housingMoneyText(projection?.rows[0]?.liquid)}</p>
+    ${rent?`<p>${esc(rent.candidate.name)} 대비 ${bundle.plan.scenario.horizonYears}년 뒤 순자산 차이 ${housingMoneyText(delta)}</p>`:''}
+    ${ev.missingInputs.length?'<p>추가 입력 필요 · '+esc(ev.missingInputs.join(', '))+'</p>':''}</div>`;
+}
+function housingBriefHtml_(h,bundle){
+  const b=housingBriefState_(), accepted=b.items.filter(i=>i.accepted).map(i=>i.report);
+  const candidates=new Map(bundle.plan.candidates.filter(c=>c.kind==='own').map(c=>[c.id,c]));
+  for(const r of accepted)if(!candidates.has(r.candidateId))candidates.set(r.candidateId,{id:r.candidateId,name:r.candidateId});
+  const c=candidates.get(b.candidateId)||candidates.values().next().value;
+  const preview=b.preview, lock=b.saving||b.loading;
+  let market='';
+  if(c){
+    const m=housingBriefMarket_(c,housingAllObservations(),accepted,todayStr());
+    market=`<label>관심 후보<select onchange="housingBriefSelect(this.value)">${[...candidates.values()].map(v=>`<option value="${esc(v.id)}" ${v.id===c.id?'selected':''}>${esc(v.name)}</option>`).join('')}</select></label>
+      <p>최근 6개월 같은 전용면적 · 공식 출처 매매 ${m.comps.length}건 · 중앙값 ${housingMoneyText(m.median)}</p>
+      ${m.comps.length?'<details><summary>비교 거래 근거</summary>'+m.comps.map(o=>`<p>${o.date} · ${esc(o.floor)} · ${housingMoneyText(o.price)} · ${housingBriefLink_(o.url,'원문')}</p>`).join('')+'</details>':''}
+      ${b.quote?.id===c.id?housingBriefQuoteHtml_(c,b.quote.price,bundle):''}
+      ${m.cards.map(({current:o,previous,delta,ambiguous})=>{
+      const label=ambiguous?'같은 날 자료 불일치':o.status==='withdrawn'?'광고 종료':o.status==='unavailable'?'확인 불가':
+          delta==null?'최초 확인':delta===0?'호가 유지':(delta<0?'호가 인하 ':'호가 인상 ')+housingMoneyText(Math.abs(delta));
+        return `<article class="finance-alert"><strong>${esc(label)} · ${housingMoneyText(o.price)}${o.high&&o.high!==o.price?' ~ '+housingMoneyText(o.high):''}</strong>
+          <p>${esc(o.date)} 관측 · ${esc(o.floor||'층 미확인')} · ${housingBriefLink_(o.url,'관측 출처')}</p>
+          ${previous?`<p>이전 관측 ${esc(previous.date)} · ${housingMoneyText(previous.price)} ${housingBriefLink_(previous.url,'출처')}</p>`:''}
+          ${!ambiguous&&o.status==='active'&&o.price?`<button class="btn" onclick="housingBriefQuote('${c.id}',${o.price})">${o.high&&o.high!==o.price?'최저 호가':'이 호가'}로 우리 자금 계산</button>`:''}</article>`;
+      }).join('')||'<p>아직 이 후보의 매매 호가 관측이 없어요.</p>'}
+      ${m.notes.map(n=>`<p><strong>${esc(n.author)}</strong> · ${esc(n.day)} · ${esc(n.text)} ${housingBriefLink_(n.url,'메모 출처')} ${n.evidence?housingBriefLink_(n.evidence.url,'연결된 관측'):''}</p>`).join('')}`;
+  }
+  return `<fieldset class="finance-section"><legend>매물 브리핑</legend>
+    ${b.error?'<p role="alert">'+esc(b.error)+'</p>':''}${b.notice?'<p role="status">'+esc(b.notice)+'</p>':''}
+    <div class="finance-actions"><button class="btn" onclick="housingReadBriefs()" ${lock?'disabled':''}>수신함 새로고침</button>
+    <label>보고서 파일 열기<input type="file" accept=".json,application/json" onchange="housingBriefFile(this)" ${lock?'disabled':''}></label></div>
+    ${b.items.map((item,i)=>item.accepted?'':`<button class="btn" onclick="housingBriefPreview(${i})" ${lock?'disabled':''}>수신 · ${esc(item.report.author)} · ${esc(item.report.candidateId)} · ${item.report.day} 검토</button>`).join('')}
+    ${preview?`<div class="finance-alert"><strong>채택 전 검토 · ${esc(preview.author)} · ${esc(preview.candidateId)} · ${preview.day}</strong>
+      ${preview.rows.map(o=>`<p>${o.type==='asking'?'호가':'신고 거래'} · ${esc(o.status)} · ${o.date} · ${housingMoneyText(o.price)} · ${housingBriefLink_(o.url,'원문')}</p>`).join('')}
+      ${preview.notes.map(n=>`<p>${esc(n.text)} ${housingBriefLink_(n.url,'근거')}</p>`).join('')}
+      <button class="btn primary" onclick="housingBriefAccept()" ${lock||!h.enabled?'disabled':''}>공동 브리핑에 채택</button>
+      <button class="btn" onclick="housingBriefPreview(-1)" ${lock?'disabled':''}>닫기</button></div>`:''}
+    ${b.next?'<button class="btn" onclick="housingReadBriefs(true)">이전 보고서 더 보기</button>':''}
+    ${b.next||h.obsMeta.hasMore?'<p>현재 불러온 이력 기준이에요. 이전 보고서와 호가·실거래 이력을 더 불러올 수 있어요.</p>':''}
+    ${market||'<p>후보를 추가하거나 첫 보고서를 채택하면 여기에 가격과 분석이 표시돼요.</p>'}
+    <details><summary>휴대폰에서 보고서 보내기</summary><p>연결한 Gmail에서 나에게 보내세요. 제목은 SEY HOUSING BRIEF, 첨부 이름은 housing-brief.json이에요. 수신기가 15분 간격으로 확인해요.</p></details></fieldset>`;
 }
 </script>
 
@@ -11532,6 +11678,7 @@ function housingSetSubtab(subtab){
   const h=housingState();
   h.activeSubtab=subtab || 'all';
   renderHousingPlan();
+  if(subtab==='brief')housingReadBriefs();
 }
 function housingSetObsFilter(candidateId){
   const h=housingState();
@@ -12242,6 +12389,54 @@ window.addEventListener('beforeunload',event=>{
   if(!h || (!h.dirty && !h.pending && !h.obsPending))return;
   if(!housingPersistDraft()){event.preventDefault();event.returnValue='';}
 });
+function housingBriefState_(){
+  const h=housingState();
+  if(!h.brief)h.brief={items:[],candidateId:'',quote:null,preview:null,next:null,loading:false,saving:false,error:'',notice:''};
+  return h.brief;
+}
+async function housingReadBriefs(older){
+  const h=housingState(), b=housingBriefState_(), auth=appAuthSnapshot();
+  if(b.loading || (!b.next && older))return;
+  b.loading=true;b.error='';renderHousingPlan();
+  try{
+    const res=await api('listHousingBriefs',older?b.next:null);
+    if(!appAuthCurrent(auth)||STATE.housing!==h)return;
+    const merged=new Map((older?b.items:[]).map(i=>[i.report.id,i]));
+    for(const item of res.items){
+      const old=merged.get(item.report.id);
+      if(!old || item.accepted)merged.set(item.report.id,item);
+    }
+    b.error=res.mailError || '';
+    b.items=[...merged.values()];b.next=res.next;
+  }catch(e){if(appAuthCurrent(auth)&&STATE.housing===h)b.error=e.message;}
+  finally{if(appAuthCurrent(auth)&&STATE.housing===h){b.loading=false;renderHousingPlan();}}
+}
+async function housingBriefFile(input){
+  const h=housingState(),b=housingBriefState_(),auth=appAuthSnapshot(),file=input.files[0];
+  if(!file||b.saving)return;
+  b.preview=null;b.error='';b.notice='';
+  try{
+    if(file.size>90000)throw Error('보고서 파일은 90KB까지 열 수 있어요.');
+    const report=housingBriefReport_(JSON.parse((await file.text()).replace(/^\uFEFF/,'')));
+    if(appAuthCurrent(auth)&&STATE.housing===h)b.preview=report;
+  }catch(e){if(appAuthCurrent(auth)&&STATE.housing===h)b.error=e.message;}
+  if(appAuthCurrent(auth)&&STATE.housing===h)renderHousingPlan();
+}
+async function housingBriefAccept(){
+  const h=housingState(),b=housingBriefState_(),auth=appAuthSnapshot(),report=b.preview;
+  if(!report||b.saving||b.loading)return;
+  b.saving=true;b.error='';renderHousingPlan();
+  try{
+    await api('reviewHousingBrief',report);
+    if(!appAuthCurrent(auth)||STATE.housing!==h)return;
+    b.items=[{accepted:true,report},...b.items.filter(i=>i.report.id!==report.id)];
+    b.preview=null;b.candidateId=report.candidateId;b.quote=null;b.notice='공동 브리핑에 채택했어요.';
+  }catch(e){if(appAuthCurrent(auth)&&STATE.housing===h)b.error=e.message;}
+  finally{if(appAuthCurrent(auth)&&STATE.housing===h){b.saving=false;renderHousingPlan();}}
+}
+function housingBriefSelect(id){const b=housingBriefState_();b.candidateId=id;b.quote=null;renderHousingPlan();}
+function housingBriefPreview(index){housingBriefState_().preview=housingBriefState_().items[index]?.report||null;renderHousingPlan();}
+function housingBriefQuote(id,price){housingBriefState_().quote={id,price};renderHousingPlan();}
 function horizontalScrollStrip(target){
   const strip = target && typeof target.closest === 'function' ? target.closest(HSCROLL_STRIP_SELECTOR) : null;
   return strip && strip.scrollWidth > strip.clientWidth + 1 ? strip : null;
