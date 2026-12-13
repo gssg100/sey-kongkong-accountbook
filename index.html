@@ -3,7 +3,7 @@
 <head>
 <base target="_top">
 <meta charset="utf-8">
-<meta name="app-version" content="2.3.30">
+<meta name="app-version" content="2.3.33">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <meta name="description" content="부부가 함께 쓰는 빠르고 편한 공동 가계부">
 <meta name="theme-color" content="#f5f5f7">
@@ -458,6 +458,7 @@ body.dark-mode #toast{background:rgba(58,58,60,0.92)}
 #syncStatus.on{opacity:1;transform:translateX(-50%) translateY(-2px)}
 #syncStatus.pending{background:#8a5b11}
 #syncStatus.saved{background:var(--forest)}
+.home-sync-note{color:var(--muted);font-size:12px;text-align:center;margin:0 0 12px}
 .theme-btn.syncing{animation:spin .8s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 .sync-badge{display:inline-flex;align-items:center;gap:4px;margin-top:4px;font-size:10.5px;font-weight:800;color:#8a5b11}
@@ -879,6 +880,48 @@ body.dark-mode .housing-badge.assumption,body.dark-mode .housing-badge.warn{colo
   .housing-cand-card,.housing-nested-box{padding:10px}
 }
 
+
+/* Daily entry, pending receipts and plan comparison */
+#sheet{max-height:92dvh}
+#sheet .sbody{min-height:0;overscroll-behavior:contain;scroll-padding-block:15px;padding-bottom:0}
+#sheet .field{margin-bottom:12px}
+#smartEntryField summary{font-weight:750;color:var(--forest);cursor:pointer;min-height:38px;padding:9px 0}
+#smartEntryField:not([open]){background:transparent;border:0;padding:0}
+#sheet #txSheetActions{flex:none;margin:0;padding:12px 18px calc(12px + var(--safe-b));border-top:1px solid var(--line);background:var(--card)}
+#sheet #txSheetActions button{margin:0;min-height:46px}
+#v-home .living-allowance{margin-top:0;background:linear-gradient(125deg,#103e35,#245d48);border:0;color:white;padding:18px}
+#v-home .living-allowance :is(h3,h3 small,.living-result span,.living-details summary,.living-caution,.living-flow dt,.living-flow dd){color:#eff8f2}
+#v-home .living-allowance .living-result strong{color:#fff;font-size:30px}
+#v-home .living-allowance .negative strong,#v-home .living-allowance .warn{color:#ffe0ac}
+#v-home .living-allowance .living-cadence div,#v-home .living-allowance .living-highlight{background:#ffffff18}
+#v-home .living-allowance .living-cadence span{color:#eef6ef;word-break:keep-all}
+#v-home .living-allowance ~ .balance::after{display:none}
+#v-housing .housing-subtabs{flex-wrap:nowrap;overflow-x:auto}
+#v-housing .housing-subtab{flex:none;min-height:42px}
+#v-home .living-allowance .living-cadence strong{color:#dbf4b5}
+#v-home .living-allowance .living-details{background:transparent}
+#v-home .living-allowance + .home-smart-trigger{margin-top:0}
+#v-home .living-allowance ~ .balance{background:var(--card);padding:15px 18px;box-shadow:none;color:var(--ink);border:1px solid var(--line-soft)}
+#v-home .living-allowance ~ .balance :is(.lab,.rate,.balance-note){color:var(--muted)}
+#v-home .living-allowance ~ .balance .big{font-size:24px;color:var(--ink)}
+#v-home .living-allowance ~ .balance .big.minus{color:var(--expense)}
+.plan-shortcuts{display:grid;gap:6px;margin:14px 0}
+.sync-panel{margin:10px 0 14px;background:var(--card);border:1px solid var(--line);padding:14px;border-radius:16px;font-size:14px}
+.sync-panel div{display:flex;gap:8px;justify-content:space-between;margin:8px 0;overflow-wrap:anywhere}
+.sync-panel b{flex:none;color:var(--forest)}
+.sync-panel small{display:block;color:var(--muted)}
+.sync-panel button,.list-remote-error button{min-height:44px;background:var(--line-soft);border-radius:12px;color:var(--ink);padding:8px 14px;margin-top:8px}
+#v-list .cat-scroll-bar.compact{display:flex;flex-wrap:nowrap;overflow-x:auto}
+#v-list .cat-scroll-bar:not(.compact){flex-wrap:wrap}
+#v-list .cat-scroll-bar .cat-scroll-chip{flex:none;min-height:40px}
+.candidate-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:14px 0}
+.candidate-pair>div{min-width:0;background:var(--line-soft);border-radius:14px;padding:12px;overflow-wrap:anywhere}
+.candidate-pair select{display:block;width:100%;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);margin:8px 0}
+.candidate-pair strong{display:block;font-size:16px;margin-bottom:10px}
+.housing-brief-overview{font-size:14px;line-height:1.6;overflow-wrap:anywhere}
+.housing-brief-overview small{color:var(--muted)}
+.finance-alert[hidden]{display:none}
+@media(max-width:360px){.candidate-pair{grid-template-columns:1fr}}
 </style>
 
   <link rel="manifest" href="/manifest.json">
@@ -977,15 +1020,15 @@ body.dark-mode .housing-badge.assumption,body.dark-mode .housing-badge.warn{colo
   </div>
   <div class="sbody">
     <div class="field" id="templateField"><label>자주 쓰는 거래</label><div class="template-strip" id="templateChips"></div></div>
-    <div class="field smart-entry-field" id="smartEntryField">
+    <details class="field smart-entry-field" id="smartEntryField"><summary>한 줄 입력 · 카드 문자 붙여넣기</summary>
       <label for="smartEntryText">스마트 입력 <span class="smart-entry-optional">선택</span></label>
       <textarea class="in-text smart-entry-input" id="smartEntryText" rows="2" maxlength="3000" placeholder="점심 11000 · 11000 점심 · 카드 승인 문자 붙여넣기" aria-describedby="smartEntryHelp smartEntryPreview"></textarea>
       <div class="smart-entry-preview" id="smartEntryPreview" role="status" aria-live="polite">금액과 내역을 제안해요. 확인 후 아래 저장 버튼을 눌러야 저장돼요.</div>
       <div class="smart-entry-actions"><button type="button" id="smartEntryApply" onclick="applyQuickEntryText()" disabled>입력칸에 적용</button></div>
       <div class="smart-entry-help" id="smartEntryHelp">카드 문자는 이 화면에서만 분석해요. 취소·환불·미승인 및 불확실한 금액은 자동 적용하지 않아요.</div>
-    </div>
+    </details>
     <div class="field">
-      <label>금액</label>
+      <label for="fAmount">금액</label>
       <div class="amount-wrap"><span class="won">₩</span><input id="fAmount" type="text" inputmode="numeric" placeholder="0"></div>
       <div class="quick-amt-chips" id="quickAmtChips">
         <button type="button" onclick="addQuickAmount(10000)">+1만</button>
@@ -995,7 +1038,7 @@ body.dark-mode .housing-badge.assumption,body.dark-mode .housing-badge.warn{colo
         <button type="button" class="reset" onclick="clearAmount()">C</button>
       </div>
     </div>
-    <div class="field"><label id="descLabel">내역</label><input class="in-text" id="fDesc" type="text" placeholder="예: 점심, 커피, 마트"><div class="recommend-box" id="recommendBox"></div></div>
+    <div class="field"><label id="descLabel" for="fDesc">내역</label><input class="in-text" id="fDesc" type="text" placeholder="예: 점심, 커피, 마트"><div class="recommend-box" id="recommendBox"></div></div>
     <div class="repeat-entry-notice" id="repeatEntryNotice" role="status" hidden></div>
     <div class="field"><label>분류</label><div class="chips compact-chips" id="typeChips"></div><div class="chips compact-chips" id="catChips"></div></div>
     <div class="row2">
@@ -1004,11 +1047,11 @@ body.dark-mode .housing-badge.assumption,body.dark-mode .housing-badge.warn{colo
     </div>
     <!-- 과거 거래의 메모는 표시하지 않아도 수정·재입력 시 원래 값으로 유지한다. -->
     <input id="fMemo" type="hidden">
+  </div>
     <div class="sheet-actions tx-sheet-actions" id="txSheetActions">
       <button class="continue-btn" id="continueBtn">저장 후 계속</button>
       <button class="submit" id="submitBtn">저장</button>
     </div>
-  </div>
 </div>
 
 <div class="sheet" id="recSheet" role="dialog" aria-modal="true" aria-labelledby="recSheetTitle" aria-hidden="true">
@@ -1152,9 +1195,9 @@ body.dark-mode .housing-badge.assumption,body.dark-mode .housing-badge.warn{colo
 /* GENERATED from client/modules.json. Edit client/; run npm run compose:client in pwa-site. */
 /* ============ 앱 글로벌 상태 (Store) ============ */
 /* @release:start — pwa-site/scripts/build-static.mjs 가 release.json 을 보고 자동으로 채운다. 손으로 고치지 말 것. */
-const APP_VERSION = '2.3.30';
-const APP_BUILT_AT = '2026-12-08T19:46:33+09:00';
-const APP_RELEASE_NOTES = [{"version":"2.3.30","date":"2026-12-08T19:46:33+09:00","notes":["작은 개선과 오류 수정"]},{"version":"2.3.29","date":"2026-12-08T19:43:25+09:00","notes":["주거설계에 매물 브리핑과 이메일 보고서 검토·채택을 추가하고, 관측한 매매 호가로 자금 계획을 비교할 수 있게 했어요."]},{"version":"2.3.28","date":"2026-12-06T23:06:25+09:00","notes":["아이폰 홈 화면 앱에서 월 이동 버튼이 상태 표시줄에 가리지 않도록 수정"]},{"version":"2.3.27","date":"2026-11-29T10:24:58+09:00","notes":["PIN 확인 후 기존 사용자 이름으로 기록할 사람을 선택"]},{"version":"2.3.26","date":"2026-11-29T09:12:39+09:00","notes":["기존 대출 약정의 원리금균등·원금균등·만기일시상환을 장기 주거 현금흐름과 순자산에 반영","상태 변경된 매물 조회 색인 및 서버 커서 적용, 격리 백업·복구의 저장값과 수식 대조"]},{"version":"2.3.25","date":"2026-11-28T20:51:11+09:00","notes":["장기 주거설계 v2.3.25: 미래 보증금·만기 예적금 시점 반영, 대출한도 상한 강제 및 기존 임대보증금 재사용 정밀화","실제 장부·공동 재무계획 읽기 전용 연동, 매물관측 멀티 샤드(6만행)·9단계 상태·중복 방지 및 차트 실시간 갱신·공개 화면 비식별화"]},{"version":"2.3.24","date":"2026-11-28T12:55:03+09:00","notes":["장기 주거설계: 후보·입지 비교, 호가·실거래 분리 추적, 대출·감정가 상한 및 5·10·15·20년 순자산 시뮬레이션 추가","자녀 3~5명 생애주기·지원제도 검증, 부부 공동 저장·관측 이력 분리 보관 및 비공개 시드 JSON 가져오기 지원"]},{"version":"2.3.23","date":"2026-11-16T11:42:37+09:00","notes":["재무계획 입력 즉시 초안 반영, 저장 결과 확인·가져오기·사용자별 초안 보호 보완","보증금 중복 차감 방지 및 미확정 비상자금·월별 계획 표시 개선"]}];
+const APP_VERSION = '2.3.33';
+const APP_BUILT_AT = '2026-12-14T00:10:54+09:00';
+const APP_RELEASE_NOTES = [{"version":"2.3.33","date":"2026-12-14T00:10:54+09:00","notes":["시트가 연월을 날짜로 바꿔 저장해도 월 회고·마감·예산·정산에서 같은 달의 기록을 찾도록 수정했어요."]},{"version":"2.3.32","date":"2026-12-13T23:58:52+09:00","notes":["같은 장부를 여러 탭에서 열어도 저장 후 금액과 예산 사용률이 함께 갱신돼요. 주거 초안 파일에 조회한 후보 범위도 남겨요."]},{"version":"2.3.31","date":"2026-12-13T17:08:33+09:00","notes":["월 회고는 바꾼 항목만 저장하고, 같은 칸을 함께 수정하면 두 내용을 비교해 선택할 수 있어요.","홈에서 생활비 여유와 저장 상태를 먼저 확인하고, 긴 거래 목록도 월 전체 내역까지 불러와요.","주거 후보 두 곳을 나란히 비교하고 공동 계획과 관측별 최신값을 한 파일로 백업할 수 있어요.","월별 저축·투자 계획과 연결 실적을 비교하고, 새로 마감하는 달은 당시 수치도 보관해요."]},{"version":"2.3.30","date":"2026-12-08T19:46:33+09:00","notes":["작은 개선과 오류 수정"]},{"version":"2.3.29","date":"2026-12-08T19:43:25+09:00","notes":["주거설계에 매물 브리핑과 이메일 보고서 검토·채택을 추가하고, 관측한 매매 호가로 자금 계획을 비교할 수 있게 했어요."]},{"version":"2.3.28","date":"2026-12-06T23:06:25+09:00","notes":["아이폰 홈 화면 앱에서 월 이동 버튼이 상태 표시줄에 가리지 않도록 수정"]},{"version":"2.3.27","date":"2026-11-29T10:24:58+09:00","notes":["PIN 확인 후 기존 사용자 이름으로 기록할 사람을 선택"]},{"version":"2.3.26","date":"2026-11-29T09:12:39+09:00","notes":["기존 대출 약정의 원리금균등·원금균등·만기일시상환을 장기 주거 현금흐름과 순자산에 반영","상태 변경된 매물 조회 색인 및 서버 커서 적용, 격리 백업·복구의 저장값과 수식 대조"]}];
 /* @release:end */
 const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbwjFv7OSDc6T4vD0nUQA5E-W1QazAEU5dowQroEXard5DCMtP0FiMRlwtIjuEfDzo8phA/exec';
 const APP_CACHE_VERSION = 5;
@@ -1539,10 +1582,17 @@ function readCache(key,owner){
   } catch(e) { return null; }
 }
 
+function newerMonthExists(data){
+  if(!data || !data.ym)return false;
+  const revision=Number(data.revision || 0);
+  const shown=STATE.ym===data.ym && STATE.serverMonth?.ym===data.ym ? Number(STATE.revision || 0) : 0;
+  return shown>revision || Number(loadMonthCache(data.ym)?.revision || 0)>revision;
+}
 function saveBootCache(data){
   const owner=cacheOwner();
   // Stale GET after logout may not recreate a former user's cached ledger.
   if (!data || !STATE.authToken || !owner || (data.sessionUser && data.sessionUser!==owner)) return;
+  if(newerMonthExists(data) || Number(readCache(BOOT_CACHE_KEY+'_'+cacheOwnerKey(owner),owner)?.revision || 0)>Number(data.revision || 0))return;
   safeSet(BOOT_CACHE_KEY+'_'+cacheOwnerKey(owner), JSON.stringify(cacheEnvelope(data)), { keepYm: data.ym });
   if (data.ym) saveMonthCache(data.ym, data);
 }
@@ -1551,13 +1601,18 @@ function loadBootCache(){
   const owner=cacheOwner();
   if(!owner)return null;
   const scoped=readCache(BOOT_CACHE_KEY+'_'+cacheOwnerKey(owner),owner);
-  if(scoped)return scoped;
+  if(scoped){
+    const month=loadMonthCache(scoped.ym);
+    if(month && Number(month.revision)>Number(scoped.revision || 0))return {...scoped,...month};
+    return scoped;
+  }
   const legacy=readCache(BOOT_CACHE_KEY);
   return legacy && legacy.sessionUser===owner ? legacy : null;
 }
 function saveMonthCache(ym,data){
   const owner=cacheOwner();
   if(!STATE.authToken || !owner || !ym || !data || (data.sessionUser && data.sessionUser!==owner))return;
+  if(newerMonthExists({...data,ym}))return;
   safeSet(MONTH_CACHE_PREFIX+cacheOwnerKey(owner)+'_'+ym,JSON.stringify(cacheEnvelope(data)),{keepYm:ym});
 }
 function loadMonthCache(ym){
@@ -1636,8 +1691,24 @@ function rememberPendingRows(rows){
   PENDING_KNOWN_ROWS=new Map((rows||[]).map(row=>[pendingJournalId(row),JSON.stringify(row)])
     .filter(([id])=>!!id));
 }
+function pruneCompletedPendingBodies(){
+  for(const key of pendingJournalKeys()){
+    if(!key || !key.startsWith(PENDING_GONE_PREFIX))continue;
+    const suffix=key.slice(PENDING_GONE_PREFIX.length);
+    try{
+      if(localStorage.getItem(key)!==null){
+        safeRemove(PENDING_ROW_PREFIX+suffix);
+        safeRemove(PENDING_ACK_PREFIX+suffix);
+      }
+    }catch(e){}
+  }
+}
 function loadPendingQueue(){
+  pruneCompletedPendingBodies();
   const rows=readPendingStorage();
+  try{
+    if(localStorage.getItem(PENDING_QUEUE_KEY))safeSet(PENDING_QUEUE_KEY,JSON.stringify(rows));
+  }catch(e){}
   rememberPendingRows(rows);
   return rows;
 }
@@ -1655,8 +1726,15 @@ function persistPendingQueue(){
     const key=pendingJournalKey(PENDING_GONE_PREFIX,id);
     PENDING_LOCAL_KEYS.add(key);
     if(!safeSet(key,String(Date.now()),{critical:true}))ok=false;
+    else{
+      safeRemove(pendingJournalKey(PENDING_ROW_PREFIX,id));
+      safeRemove(pendingJournalKey(PENDING_ACK_PREFIX,id));
+    }
   });
   desired.forEach((row,id)=>{
+    try{
+      if(localStorage.getItem(pendingJournalKey(PENDING_GONE_PREFIX,id))!==null)return;
+    }catch(e){ok=false;return;}
     if(row.status==='confirmed'){
       const key=pendingJournalKey(PENDING_ACK_PREFIX,id);
       PENDING_LOCAL_KEYS.add(key);
@@ -1702,7 +1780,23 @@ function persistPendingQueue(){
 if(typeof window!=='undefined' && typeof window.addEventListener==='function'){
   window.addEventListener('storage',event=>{
     const key=event && event.key;
-    if(!key || (key!==PENDING_QUEUE_KEY && key.indexOf(PENDING_ROW_PREFIX)!==0 &&
+    if(!key)return;
+    // A different tab can retire its receipt just after writing a newer month.
+    // Adopt only a complete, owner-scoped snapshot of the currently open month.
+    const sameMonth=STATE.authToken && STATE.sessionUser && STATE.ym &&
+      key===MONTH_CACHE_PREFIX+cacheOwnerKey(STATE.sessionUser)+'_'+STATE.ym;
+    if(sameMonth){
+      const month=loadMonthCache(STATE.ym);
+      if(!month || month.ym!==STATE.ym || !month.summary || !Array.isArray(month.transactions) ||
+         (month.sessionUser && month.sessionUser!==STATE.sessionUser) ||
+         !(Number(month.revision)>Number(STATE.revision || 0)))return;
+      if(typeof applyMonthData==='function'){
+        applyMonthData(month);
+        if(typeof renderAll==='function')renderAll();
+      }
+      return;
+    }
+    if((key!==PENDING_QUEUE_KEY && key.indexOf(PENDING_ROW_PREFIX)!==0 &&
         key.indexOf(PENDING_ACK_PREFIX)!==0 && key.indexOf(PENDING_GONE_PREFIX)!==0) ||
         (STATE.sync && STATE.sync.inFlight))return;
     const rows=readPendingStorage();
@@ -1762,6 +1856,10 @@ function renderSyncStatus(message, kind){
     ? attention + '건 확인 필요 · 동기화 버튼으로 수동 재시도'
     : (unsentOrUncertain ? unsentOrUncertain + '건 저장 대기/확인 중' :
       (awaitingSnapshot ? '서버 저장 확인 중' : '모든 변경 저장됨')));
+  if(!count && !message && !el.className){
+    el.textContent='';
+    return;
+  }
   el.textContent = text;
   el.className = 'on ' + (kind || (count ? 'pending' : 'saved'));
   el.setAttribute('role', 'status');
@@ -2664,6 +2762,15 @@ function toast(msg, err){
   t.textContent=msg; t.className='on'+(err?' err':'');
   clearTimeout(toastT); toastT=setTimeout(()=>t.className=t.className.replace('on',''), err?2800:1800);
 }
+
+function downloadRecoveryDraft(kind){
+  const recovery=STATE[kind]?.recovery;
+  if(!recovery)return;
+  const blob=new Blob([JSON.stringify(recovery,null,2)],{type:'application/json'});
+  const a=document.createElement('a');
+  a.download=kind+'-unfinished-'+todayStr()+'.json';a.href=URL.createObjectURL(blob);
+  a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+}
 /* Shared pure finance rules. Also composed into Code.gs; no DOM, storage or IO. */
 function financeDate_(value, optional){
   if(optional && (value===null || value===undefined || value===''))return null;
@@ -2809,6 +2916,25 @@ function financeCalculate_(raw,actuals,through){
     months:[...months.values()],timeline,deposit,warnings:[...new Set(warnings)],
     forecastComplete:baselineKnown && p.baseline.reserve!==null && p.completeThrough>=end && !!actuals && actuals.complete===true && warnings.length===0,
     annualComplete:!!actuals && actuals.complete===true && actuals.from<=year+'-01-01' && actuals.to>=yearEnd && actuals.asOf>=yearEnd};
+}
+
+// Planned contributions and linked new money are independent monthly totals.
+function financeMonthComparison_(plan,actuals,ym){
+  const events=new Map(plan.events.map(e=>[e.id,e]));
+  let planned=0,recognized=0;
+  for(const e of plan.events){
+    if(e.date.slice(0,7)===ym && financeEventActive_(plan,e) && e.funding==='new' && e.medium==='cash')
+      planned+=financeContribution_(e.kind)*e.amount;
+  }
+  const seen=new Set();
+  for(const row of actuals?.matched || []){
+    const e=events.get(row.eventId),key=row.source+'|'+row.ref;
+    if(e && !seen.has(key) && row.confirmed===true && row.funding==='new' && e.medium==='cash' && row.date.slice(0,7)===ym){
+      recognized+=financeContribution_(e.kind)*row.amount;
+      seen.add(key);
+    }
+  }
+  return {planned,recognized};
 }
 /* Shared pure housing planning rules (v2.3.25). Composed into Store.html and Code.gs; no DOM, storage, network or private data. */
 function housingNumber_(x, name, min, max) {
@@ -4966,7 +5092,7 @@ function renderHome(){
     <h3 id="livingAllowanceTitle">💰 예정 반영 생활비 여유 <small>(추정)</small></h3>
     <div class="living-result ${Number(allowance.availableNow) < 0 ? 'negative' : ''}">${allowanceAdjusted ?
       `<strong>${fmt(Number(allowance.availableNow) || 0)}</strong><span>예약 금액을 제외한 여유</span>` :
-      '<span>예약 차감 없이 위 기록 잔액과 같아요.</span>'}</div>
+      `<strong>${fmt(Number(allowance.availableNow) || 0)}</strong><span>예약 차감 없이 기록 잔액과 같아요.</span>`}</div>
     <div class="living-cadence ${Number(allowance.daysRemaining) <= 7 ? 'single' : ''}">
       <div><span>남은 ${Number(allowance.daysRemaining) || 0}일 기준 · 하루 사용 가능</span><strong>${fmt(Math.max(0, Number(allowance.perDay) || 0))}</strong></div>
       ${Number(allowance.daysRemaining) > 7 ? `<div><span>앞으로 최대 7일 사용 가능</span><strong>${fmt(Math.max(0, Number(allowance.perWeek) || 0))}</strong></div>` : ''}
@@ -5007,7 +5133,8 @@ function renderHome(){
 
   // 현재까지의 금액을 지난달 전체와 비교한다는 점을 문구에 정확히 표시한다.
   let compareBadgeHtml = '';
-  const lastClose = (STATE.closeHistory && STATE.closeHistory.length) ? STATE.closeHistory[0] : null;
+  const previousYm=ymParts[1]==='01'?(Number(ymParts[0])-1)+'-12':ymParts[0]+'-'+String(Number(ymParts[1])-1).padStart(2,'0');
+  const lastClose=(STATE.closeHistory || []).find(h=>h.ym===previousYm && h.isActiveClose!==false);
   if (isCurrentMonth && lastClose && lastClose.expense > 0) {
     const diff = s.expense - lastClose.expense;
     if (diff < 0) {
@@ -5064,7 +5191,16 @@ function renderHome(){
     </div>`;
   }).join('') : '';
 
+  const waiting=(STATE.pending || []).filter(r=>r.data && String(r.data.date || '').startsWith(selectedYm));
+  const syncPanel=waiting.length?`<section class="sync-panel"><strong>저장 상태 · ${waiting.length}건</strong>
+    ${waiting.slice(0,5).map(r=>`<div><span>${esc(r.data.desc || r.data.cat)} · ${fmt(r.data.amount)}</span>
+    <b>${r.status==='confirmed'?'서버 접수 · 대조 중':(r.needsAttention || r.permanent)?'확인 필요':r.status==='sent'?'전송 확인 중':'기기 보관'}</b></div>`).join('')}
+    <small>접수한 거래는 다시 입력하지 마세요. ${waiting.some(r=>r.status==='confirmed' && !STATE.transactions.some(t=>t.clientId===r.clientId))?'일부 접수 금액은 장부 조회 후 합계에서 확인할 수 있어요.':''}</small>
+    <button type="button" onclick="refreshVisibleMonth(false,{forceFull:true}).catch(()=>{})">장부 다시 조회</button></section>`:`<p class="home-sync-note">${STATE.lastSyncAt?'장부 조회 '+esc(new Date(STATE.lastSyncAt).toLocaleString('ko-KR',{timeZone:'Asia/Seoul',month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',hour12:false}))+' · ':''}선택 월 저장 대기 없음</p>`;
   el.innerHTML = `
+    ${livingCardHtml}
+    <button type="button" class="home-smart-trigger" onclick="openQuickEntryModalSmart()"><span class="home-smart-copy"><strong>✍️ 한 줄로 빠른 입력</strong><small>점심 11000 · 문자 붙여넣기</small></span><span class="home-smart-arrow" aria-hidden="true">＋</span></button>
+    ${syncPanel}
     ${settlementEntryHtml}
     ${closedMonthHtml}
     <div class="balance">
@@ -5073,16 +5209,16 @@ function renderHome(){
       <p class="balance-note">장부 기록 기준 · 은행 계좌 잔액과 다를 수 있어요</p>
       <div class="rate">저축률 ${s.savingRate}%${minus?' · 현금흐름 마이너스':''}</div>
     </div>
-    <button type="button" class="home-smart-trigger" onclick="openQuickEntryModalSmart()"><span class="home-smart-copy"><strong>✍️ 한 줄로 빠른 입력</strong><small>점심 11000 · 문자 붙여넣기</small></span><span class="home-smart-arrow" aria-hidden="true">＋</span></button>
     <div class="summary-grid">
-      <button class="finance-home-link" onclick="switchView('finance')">🎯 우리 재무계획 · 목표와 보증금 확인 <span aria-hidden="true">↗</span></button>
-      <button class="finance-home-link" onclick="switchView('housing')">🏡 장기 주거설계 · 후보 비교와 20년 순자산 <span aria-hidden="true">↗</span></button>
       <div class="mini"><div class="l">수입</div><div class="v in">${fmt(s.income)}</div></div>
       <div class="mini"><div class="l">지출</div><div class="v out">${fmt(s.expense)}</div></div>
       <div class="mini"><div class="l">저축·투자</div><div class="v sv">${fmt(s.save || 0)}</div></div>
     </div>
 
-    ${livingCardHtml}
+    <div class="plan-shortcuts">
+      <button class="finance-home-link" onclick="switchView('finance')">🎯 우리 재무계획 · 목표와 보증금 확인 <span aria-hidden="true">↗</span></button>
+      <button class="finance-home-link" onclick="switchView('housing')">🏡 장기 주거설계 · 후보 비교와 20년 순자산 <span aria-hidden="true">↗</span></button>
+    </div>
 
     <div class="home-section-head">
       <div class="sec-title">최근 거래</div>
@@ -5768,6 +5904,12 @@ function renderList(){
   const el=document.getElementById('v-list');
   if(!el) return;
   const wholeHistory = STATE.list.scope === 'all';
+  const base=STATE.serverMonth;
+  const partial=!wholeHistory && base && base.ym===STATE.ym && base.count>base.transactions.length;
+  const coverage=partial?`<div class="list-remote-error" role="status">일부 내역 기준 · 전체 ${base.count}건 중 ${base.transactions.length}건 수신
+    ${base.loadError?esc(base.loadError):''}
+    <button class="btn" onclick="loadRemainingMonth()" ${base.loadingMore?'disabled':''}>${base.loadingMore?'불러오는 중…':'남은 내역 불러오기'}</button></div>`:'';
+  if(partial && !base.loadError && !base.loadingMore && typeof loadRemainingMonth==='function')loadRemainingMonth();
   if (!wholeHistory && !STATE.summary && STATE.monthLoadState !== 'idle') {
     el.innerHTML = `<div class="empty" role="${STATE.monthLoadState === 'error' ? 'alert' : 'status'}">${esc(STATE.ym)} ${STATE.monthLoadState === 'error' ? '장부 불러오기 실패 · ' + esc(STATE.monthLoadError || '') : '장부 불러오는 중…'} ${STATE.monthLoadState === 'error' ? '<button type="button" onclick="retryMonthLoad()">다시 시도</button>' : ''}</div>`;
     return;
@@ -5776,7 +5918,7 @@ function renderList(){
     el.innerHTML=`<div class="list-scope-toggle" role="group" aria-label="검색 기간">
       <button type="button" class="on" onclick="setListScope('month')">${esc(STATE.ym || '')} 이달</button>
       <button type="button" onclick="setListScope('all')">전체 기간</button>
-    </div>${spendingCalendarSwitchHtml()}${renderSpendingCalendar()}`;
+    </div>${coverage}${spendingCalendarSwitchHtml()}${renderSpendingCalendar()}`;
     return;
   }
   let txs = wholeHistory ? (STATE.list.remoteRows || []) : (STATE.transactions || []);
@@ -5863,7 +6005,8 @@ function renderList(){
   const historicalCats=wholeHistory ? (remoteFacets ? remoteFacets.categories.filter(item=>!selectedType || item.type===selectedType).map(item=>item.category) : []) :
     (STATE.transactions || []).filter(tx=>!selectedType || tx.type===selectedType).map(tx=>tx.cat);
   targetCats=[...new Set(targetCats.concat(historicalCats).map(cat=>String(cat || '').trim()).filter(Boolean))];
-  const cats = ['전체'].concat(targetCats);
+  const recentCats=(wholeHistory?STATE.list.remoteRows:STATE.transactions || []).slice(0,12).map(t=>t.cat);
+  const cats = ['전체',...new Set([STATE.list.category,...recentCats,...targetCats].filter(c=>c && targetCats.includes(c)))];
   const filterChipsHtml = cats.map(c => {
     const isSelected = !STATE.list.unclassified && ((!STATE.list.category && c === '전체') || (STATE.list.category === c));
     const catVal = c === '전체' ? '' : c;
@@ -5917,13 +6060,16 @@ function renderList(){
 
   el.innerHTML = `
     ${searchBarHtml}
+    ${coverage}
+    ${query || selectedType || STATE.list.category || STATE.list.unclassified || (wholeHistory && (STATE.list.meaning || STATE.list.minAmount || STATE.list.maxAmount))?'<button class="btn" onclick="resetListFilters()">필터 초기화</button>':''}
     ${wholeHistory ? '' : spendingCalendarSwitchHtml()}
     ${wholeHistory ? '<div class="list-readonly-note">전체 기간 결과는 조회 전용이에요 · 수정/삭제는 해당 월로 이동해서 해주세요.</div>' : ''}
     ${!wholeHistory && STATE.settlement && STATE.settlement.isClosed ? '<p class="list-readonly-note">🔒 마감된 달이에요. 미분류 내역을 확인할 수 있고, 수정은 월 정산에서 다시 연 뒤 가능해요.</p>' : ''}
     ${typeChipsHtml}
     ${wholeHistory ? `<p class="list-readonly-note" role="status">${remoteFacets ? '구분별 합계는 구분·분류 선택 전 검색 결과 전체 기준이에요. 날짜별 소계는 표시 중인 거래 기준이에요.' : STATE.list.remoteLoading ? '전체 합계를 확인하고 있어요…' : '전체 합계를 확인할 수 없어요. 서버 업데이트 후 새로고침해줘.'}</p>` : ''}
     ${wholeHistory && !STATE.list.remoteLoading && !STATE.list.remotePagingSupported && visibleRows.length<totalCount ? '<p class="list-remote-error" role="status">이어서 조회하려면 앱과 서버 업데이트가 필요해요. 새로고침 후 다시 확인해줘.</p>' : ''}
-    <div class="cat-scroll-bar" style="margin-top:4px">${filterChipsHtml}</div>
+    <div class="cat-scroll-bar ${STATE.list.expandCats?'':'compact'}" style="margin-top:4px">${filterChipsHtml}</div>
+    ${cats.length>4?`<button type="button" class="text-action" aria-expanded="${!!STATE.list.expandCats}" onclick="STATE.list.expandCats=!STATE.list.expandCats;renderList()">${STATE.list.expandCats?'분류 접기':'전체 분류 보기'}</button>`:''}
     ${catTotalHtml}
     ${listHeadHtml}
     <div class="card">${rows}</div>
@@ -6106,9 +6252,15 @@ function renderReview(){
   if(!el) return;
 
   const s = STATE.summary || { income:0, expense:0, save:0, repay:0, left:0, savingRate:0, fixedExpense:0, variableExpense:0 };
-  const history = STATE.closeHistory || [];
+  const r=reviewMonth(STATE.ym);
+  const history=r.history;
   const currentYm = STATE.ym || todayStr().slice(0,7);
-  const curReview = history.find(h => h.ym === currentYm) || {};
+  if(!r.ready){
+    el.innerHTML='<div class="card" role="status">'+(r.busy?'회고 불러오는 중…':esc(r.error || '저장한 회고를 확인해 주세요.')+' <button class="btn" onclick="loadReviewMonth()">다시 조회</button>')+'</div>';
+    if(STATE.ym && !r.busy && !r.error && STATE.authToken)loadReviewMonth();
+    return;
+  }
+  const curReview=r.draft;
 
   let historyHtml = '';
   if (history.length > 0) {
@@ -6143,6 +6295,11 @@ function renderReview(){
     </div>
 
     <div class="review-card">
+        ${r.error?`<p class="finance-alert" role="alert">${esc(r.error)}</p>`:''}
+        ${r.conflicts.map(key=>`<aside class="finance-alert"><strong>같은 항목을 함께 수정했어요 · ${({goodSpending:'좋았던 소비',regretSpending:'아쉬운 소비',promiseNext:'다음 달 약속',jisooComment:'첫 번째 한줄평',hayoungComment:'두 번째 한줄평'})[key]}</strong>
+          <p>공동본 · ${esc(r.base[key] || '(비어 있음)')}</p><p>내 초안 · ${esc(r.draft[key] || '(비어 있음)')}</p>
+          <button class="btn" onclick="resolveReview('${key}',true)">공동본 선택</button>
+          <button class="btn" onclick="resolveReview('${key}',false)">내 초안 유지</button></aside>`).join('')}
       <div style="font-size:16px; font-weight:900; margin-bottom:16px;">✍️ 부부 소비 회고 작성</div>
       
       <div class="review-field">
@@ -6171,8 +6328,8 @@ function renderReview(){
         </div>
       </div>
 
-      <button class="btn" id="saveReviewBtn" onclick="submitMonthlyReview()" style="width:100%; background:var(--forest); color:#fff; font-weight:800; padding:14px; border-radius:14px; margin-top:8px;">
-        💾 이번 달 회고 저장하기
+      <button class="btn" id="saveReviewBtn" ${r.busy || r.conflicts.length ? 'disabled':''} onclick="submitMonthlyReview()" style="width:100%; background:var(--forest); color:#fff; font-weight:800; padding:14px; border-radius:14px; margin-top:8px;">
+        ${r.busy?'저장 중…':'변경한 항목 저장하기'}
       </button>
     </div>
 
@@ -6181,8 +6338,13 @@ function renderReview(){
       ${historyHtml}
     </div>
   `;
+  for(const [id,key] of Object.entries(REVIEW_FIELDS)){
+    const field=document.getElementById(id);
+    field.disabled=r.busy;
+    field.previousElementSibling.htmlFor=id;
+    field.oninput=()=>{r.draft[key]=field.value;};
+  }
 }
-
 function renderBudgetItems(items){
   const container = document.getElementById('budgetItemsContainer');
   if(!container) return;
@@ -6251,11 +6413,23 @@ function financeSummaryHtml(){
     c=financeCalculate_(f.plan,f.actuals,end);
   }catch(e){return `<p class="finance-alert" role="status">${esc(e.message)}</p>`;}
   const pct=c.goal>0?Math.min(100,Math.max(0,c.recognized/c.goal*100)):0;
+  const year=f.plan.goal.year;
+  const rows=Array.from({length:12},(_,i)=>{
+    const ym=year+'-'+String(i+1).padStart(2,'0');
+    const now=financeMonthComparison_(f.plan,f.actuals,ym);
+    const frozen=(STATE.closeHistory || []).find(r=>r.ym===ym)?.financeSnapshot;
+    const current=f.actuals && ym<=String(f.actuals.asOf || '').slice(0,7);
+    return `<tr><th scope="row">${i+1}월</th><td>${financeMoney(now.planned)}</td><td>${current?financeMoney(now.recognized):'확인 전'}</td>
+      <td>${frozen?'v'+Number(frozen.revision)+' · '+financeMoney(frozen.planned)+' / '+financeMoney(frozen.recognized):'—'}</td></tr>`;
+  }).join('');
   return `<div class="finance-cards">
     <article class="finance-card"><span>${f.plan.goal.year}년 신규 저축·투자 목표</span><strong>${financeMoney(c.goal)}</strong><progress max="100" value="${pct}" aria-label="연결된 납입 실적 비율"></progress><small>연결된 납입 실적 ${f.actuals?financeMoney(c.recognized):'확인 전'} · ${c.annualComplete?'연결 기록 기준':'일부 확인'}<br>남은 납입계획 ${financeMoney(c.planned)} · 실제 확보액과 구분</small></article>
     <article class="finance-card"><span>계획 종료 시 현금</span><strong>${financeMoney(c.ending)}</strong><small>최소 잔액 ${financeMoney(c.minCash)}${c.minDate?' · '+esc(c.minDate):''}<br>보유 현금은 적금·투자 평가액과 구분해요.</small></article>
     <article class="finance-card"><span>보증금 추가 필요액</span><strong>${c.deposit?financeMoney(c.deposit.gap):'확인 필요'}</strong><small>${c.deposit?esc(c.deposit.date)+' 전일까지의 현금 기준<br>납부 후 '+financeMoney(c.deposit.after)+' · 최소 유지 현금 별도 반영':'현재 현금·기준일·추가 납부액·납부일을 입력해 주세요.'}</small></article>
   </div><p class="finance-caption">${c.forecastComplete?'입력·연결한 범위 기준의 예상이에요.':'계획 검토 중 · 달성 가능 여부는 아직 확정하지 않았어요.'} ${f.plan.includeAssumptions?'가정 포함':'가정 제외'} · ${f.plan.benefitMode==='existing'?'기존 지원체계':'신규 지원체계 가정'}</p>
+  <details class="finance-section"><summary>${year}년 월별 저축·투자 계획과 실적 비교</summary>
+    <p class="finance-caption">${f.dirty?'기기 초안':'공동 계획 v'+f.baseRevision} · ${f.actuals?'실적 기준일 '+esc(f.actuals.asOf):'실적 조회 전'} · 새로 번 돈으로 연결한 납입에서 인출을 뺀 금액이에요. 미연결 기록은 제외해요. 마감 비교는 최근 마감 6건 중 기록이 있는 달만 표시해요.</p>
+    <div class="finance-table-wrap"><table><thead><tr><th>월</th><th>계획</th><th>연결 실적</th><th>마감 당시 계획 / 실적</th></tr></thead><tbody>${rows}</tbody></table></div></details>
   ${c.warnings.map(w=>`<p class="finance-alert">${esc(w)}</p>`).join('')}
   <details class="finance-section"><summary>월별 현금흐름 계산 보기</summary><div class="finance-table-wrap"><table><thead><tr><th>월</th><th>유입</th><th>유출</th><th>월말 현금</th></tr></thead><tbody>${c.months.map(m=>`<tr><td>${esc(m.month)}</td><td>${financeMoney(m.income)}</td><td>${financeMoney(m.outflow)}</td><td>${financeMoney(m.ending)}</td></tr>`).join('') || '<tr><td colspan="4">기준일과 예정 이벤트를 입력하면 계산해요.</td></tr>'}</tbody></table></div></details>`;
 }
@@ -6276,6 +6450,8 @@ function renderFinancePlan(){
     <p id="finance-status" class="finance-caption" role="status">${esc(f.notice || '공동 저장 버전 '+f.baseRevision)}</p>
     ${p.notes?`<details class="finance-section"><summary>계획 근거·미확정 사항</summary><p class="finance-caption">${esc(p.notes)}</p></details>`:''}
     ${f.error?`<p class="finance-alert" role="alert">${esc(f.error)}</p>`:''}
+    <p id="finance-storage-error" role="alert" class="finance-alert" ${f.storageError?'':'hidden'}>${esc(f.storageError || '')}</p>
+    ${f.recovery?'<button class="btn" onclick="downloadRecoveryDraft(\'finance\')">입력 원문 보관</button>':''}
     <div id="finance-summary">${financeSummaryHtml()}</div>
     <div class="finance-actions"><button class="btn primary" onclick="financeSave()" ${!f.enabled || f.busy || f.loading?'disabled':''}>${f.busy?'저장 확인 중…':f.pending?'같은 요청으로 저장 확인':'공동 계획 저장'}</button><button class="btn" onclick="financeKeepDraft()">이 기기에 보관</button><button class="btn" onclick="financeExport()">파일 내보내기</button>${f.remote?'<button class="btn" onclick="financeUseRemote()">공동 저장본 사용</button>':''}</div>
     ${f.pending?'<p class="finance-alert">이전 저장 결과 확인 중이에요. 같은 요청으로 확인할 때까지 편집을 잠시 멈춰요.</p>':''}
@@ -6826,6 +7002,7 @@ function renderHousingPlan(){
   }
 
   const subtabs=[
+    ['summary','핵심 비교'],
     ['all','전체 보기'],
     ['brief','매물 브리핑'],
     ['overview','1. 자산·매수시점'],
@@ -6882,23 +7059,39 @@ function renderHousingPlan(){
         <button type="button" class="btn" onclick="housingDismissClassificationSuggestions()">현재 분류 유지</button>
       </div>
     </aside>`:''}
-    <div id="housing-summary">${housingSummaryHtml(bundle)}</div>
+    <p id="housing-storage-error" class="finance-alert" role="alert" ${h.storageError?'':'hidden'}>${esc(h.storageError || '')}</p>
+    ${h.recovery?'<button class="btn" onclick="downloadRecoveryDraft(\'housing\')">입력 원문 보관</button>':''}
+    <nav class="housing-subtabs" aria-label="주거설계 세부 섹션">
+      ${subtabs.map(([key,label])=>`<button type="button" class="housing-subtab ${sub===key?'active':''}" onclick="housingSetSubtab('${key}')">${esc(label)}</button>`).join('')}
+    </nav>
+    ${sub==='summary'?`<section class="card housing-brief-overview">
+      <h3>후보 나란히 보기</h3><p>자산 기준일 ${esc(p.baseline.asOfDate || '미확정')} · 가용 자기자본 ${housingMoneyText(bundle.readiness?.usableEquity)}</p>
+      <div class="candidate-pair">${[0,1].map(i=>{
+        const chosen=evals.find(e=>e.candidate.id===h.compareIds?.[i]) || evals[i];
+        if(!chosen)return '<button class="btn" onclick="housingSetSubtab(&quot;candidates&quot;)">후보 설정하기</button>';
+        const c=chosen.candidate;
+        return `<div><label>후보 ${i+1}${housingSelectHtml(evals.map(e=>[e.candidate.id,e.candidate.name]),c.id,'housingPickCompare('+i+',this.value)')}</label>
+          <small>${esc(c.name)}</small><strong>${housingMoneyText(c.kind==='rent'?c.deposit:c.targetPrice)}</strong>
+          <p>월 주거비 가정<br>${housingMoneyText(c.monthlyHousingCost)}</p>
+          <small>${chosen.ready?chosen.incompleteDebtSchedule?'대출 약정 확인 필요':'계산 가능':'기준값 확인 필요'} · ${c.layoutEvidence==='confirmed'?'구조 확인':'구조 미확정'}</small></div>`;
+      }).join('')}</div>
+      <small>입력 가정 기준 · 승인이나 계약을 보장하지 않아요. 대출 상환액은 시뮬레이션에서 확인해 주세요.</small>
+      </section>`:`<div id="housing-summary">${housingSummaryHtml(bundle)}</div>`}
 
     <div class="finance-actions">
       ${!h.enabled?`<button type="button" class="btn primary" onclick="housingToggleEnabled(true)" ${h.busy || h.loading || !STATE.authToken || (h.adminPolicy && h.adminPolicy.canToggle===false)?'disabled':''}>🔓 공동 주거설계 저장소 활성화</button>`:''}
       <button class="btn primary" onclick="housingSave()" ${!h.enabled || h.busy || h.loading?'disabled':''}>${h.busy?'처리 중…':h.pending?'같은 요청으로 계획 저장 확인':'공동 주거설계 저장'}</button>
       ${(h.queuedObservations.length || h.obsPending)?`<button class="btn primary" onclick="housingSaveObservations()" ${!h.enabled || h.busy || h.loading?'disabled':''}>${h.obsPending?'같은 요청으로 관측 확인':'관측 '+h.queuedObservations.length+'건 공동 기록'}</button>`:''}
       <button class="btn" onclick="housingKeepDraft()">이 기기에 보관</button>
-      <button class="btn" onclick="housingExport()">JSON 내보내기</button>
+      <button class="btn" onclick="housingExport()">현재 초안만 내보내기</button>
+      <button class="btn" onclick="housingExportComplete()" ${!h.enabled || h.exporting || h.loading || h.busy || h.pending || h.obsPending?'disabled':''}>${h.exporting?'전체 관측 대조 중…':'공동본 전체 백업'}</button>
+      <small>현재 조회 ${h.observations.length}건 · 저장소 ${h.obsMeta.rowCount}행 · 초안 ${h.queuedObservations.length}건. 공동본은 계획과 관측별 최신값을 포함하며 과거 변경 이력과 초안은 제외해요.</small>
       ${h.remote?'<button class="btn" onclick="housingUseRemote()">공동 저장본 사용</button>':''}
       ${h.previousDraftBackup?'<button class="btn" onclick="housingRestorePreviousDraft()">직전 로컬초안 복원</button>':''}
       ${h.enabled?`<button type="button" class="btn" onclick="housingToggleEnabled(false)" ${h.busy || h.loading || (h.adminPolicy && h.adminPolicy.canToggle===false)?'disabled':''}>공동 저장 일시중지</button>`:''}
     </div>
     ${(h.pending || h.obsPending)?'<p class="finance-alert">이전 저장 요청의 서버 응답을 확인 중이에요. 중복 기록을 막기 위해 같은 요청으로 확인할 때까지 입력칸을 잠가요.</p>':''}
 
-    <nav class="housing-subtabs" aria-label="주거설계 세부 섹션">
-      ${subtabs.map(([key,label])=>`<button type="button" class="housing-subtab ${sub===key?'active':''}" onclick="housingSetSubtab('${key}')">${esc(label)}</button>`).join('')}
-    </nav>
     ${sub==='brief'?housingBriefHtml_(h,bundle):''}
 
     ${showSec('overview')?`<fieldset class="finance-section" ${disabled?'disabled':''}>
@@ -7279,6 +7472,17 @@ function renderHousingPlan(){
         ${h.toggleHistory.map(t=>`<p class="finance-caption">[저장소 ${t.enabled?'활성화':'일시중지'}] ${esc(t.user)} · ${esc(t.at)}</p>`).join('')}
       </details>
     </section>`:''}`;
+  const tabs=el.querySelector?.('.housing-subtabs'),selected=tabs?.querySelector('.active');
+  if(selected && tabs.scrollWidth>tabs.clientWidth){
+    tabs.scrollLeft=selected.offsetLeft-tabs.firstElementChild.offsetLeft-(tabs.clientWidth-selected.offsetWidth)/2;
+  }
+}
+
+function housingPickCompare(i,id){
+  const h=housingState();
+  if(!h.compareIds)h.compareIds=h.plan.candidates.slice(0,2).map(c=>c.id);
+  h.compareIds[i]=id;
+  renderHousingPlan();
 }
 function housingBriefLink_(url,label){
   return url?'<a href="'+esc(housingUrl_(url))+'" target="_blank" rel="noopener noreferrer">'+esc(label)+'</a>':'';
@@ -7401,6 +7605,7 @@ function appAuthCurrent(snapshot){
 }
 function invalidateAppAuth(){
   APP_AUTH_EPOCH++;
+  STATE.reviewMonths={};
   STATE.finance=null;
   STATE.housing=null;
   STATE.backup={busy:false,result:null};
@@ -7700,7 +7905,7 @@ function logout(){
     toast('저장 여부를 아직 확인하지 못한 요청이 있어. 원래 요청 ID로 확인·재시도한 뒤 로그아웃해줘.',true);
     return;
   }
-  if(!confirm('로그아웃하고 자동 로그인을 해제할까요?')) return;
+  if(!confirm((Object.values(STATE.reviewMonths || {}).some(r=>reviewEdited(r).length)?'저장하지 않은 월 회고가 사라져요.\n':'')+'로그아웃하고 자동 로그인을 해제할까요?')) return;
   try{
     if(typeof localStorage!=='undefined'){
       if(typeof housingDraftKey==='function'){
@@ -7732,7 +7937,7 @@ function logoutAllDevices(){
     return;
   }
   if (!STATE.authToken) return showLoginGate('다시 로그인한 뒤 모든 기기 로그아웃을 실행해줘.');
-  if (!confirm('이 계정으로 로그인된 모든 기기의 세션을 해제할까요?\n\n다른 기기에서도 다시 PIN 로그인이 필요해요.')) return;
+  if (!confirm((Object.values(STATE.reviewMonths || {}).some(r=>reviewEdited(r).length)?'저장하지 않은 월 회고가 사라져요.\n':'')+'이 계정으로 로그인된 모든 기기의 세션을 해제할까요?\n\n다른 기기에서도 다시 PIN 로그인이 필요해요.')) return;
   toast('🔐 모든 기기 로그인 해제 중...');
   const auth=appAuthSnapshot();
   api('revokeAllSessions').then(res => {
@@ -7758,7 +7963,7 @@ function logoutAllDevices(){
 }
 
 function applyBootData(data){
-  if (!data) return;
+  if (!data || newerMonthExists(data)) return;
   const shouldAdoptWorkMonth = STATE.monthMode !== 'manual' || !STATE.ym;
   if (shouldAdoptWorkMonth) STATE.ym = data.workYm || data.ym || STATE.ym;
   STATE.currentYm = data.currentYm || STATE.currentYm || todayStr().slice(0,7);
@@ -7819,7 +8024,7 @@ function applyGlobalData(data){
 }
 
 function applyMonthData(data){
-  if (!data) return;
+  if (!data || newerMonthExists(data)) return;
   STATE.ym = data.ym || STATE.ym;
   STATE.summary = data.summary || STATE.summary;
   STATE.budget = data.budget || STATE.budget;
@@ -7839,6 +8044,9 @@ function rememberServerMonth(data){
   const previous = STATE.serverMonth && STATE.serverMonth.ym === STATE.ym ? STATE.serverMonth : null;
   STATE.serverMonth = {
     ym: STATE.ym,
+    revision: Number(data.revision || 0),
+    count: Number(data.count ?? data.transactions?.length ?? 0),
+    budget: data.budget || STATE.budget,
     summary: data.summary ? JSON.parse(JSON.stringify(data.summary)) : (previous ? previous.summary : null),
     transactions: Array.isArray(data.transactions) ? data.transactions.slice() : (previous ? previous.transactions.slice() : []),
     recent: Array.isArray(data.recent) ? data.recent.slice() : (previous ? previous.recent.slice() : [])
@@ -7904,10 +8112,9 @@ function mergePendingTransactions(){
   STATE.recent = base.recent.slice();
   const existing = new Set([].concat(STATE.recent, STATE.transactions).map(t => String(t.clientId || t.txId || t.row)));
   (STATE.pending || []).forEach(entry => {
-    // A confirmed receipt is already reflected in server summary even if its
-    // row is outside the 1,000-row window. Keep the receipt for reconciliation,
-    // but never count or display it again as an optimistic transaction.
-    if (entry.status === 'confirmed') return;
+    // Only a fresh insert with a strictly newer commit revision proves the
+    // server snapshot cannot already contain this receipt.
+    if (entry.status === 'confirmed' && !(base.revision>0 && entry.insertRevision>base.revision)) return;
     const tx = pendingAsTransaction(entry);
     if (String(tx.date || '').slice(0, 7) !== STATE.ym) return;
     if (existing.has(entry.clientId) || existing.has(tx.row)) return;
@@ -7916,6 +8123,19 @@ function mergePendingTransactions(){
     adjustSummaryOptimistic(tx, 1);
     existing.add(entry.clientId);
   });
+  if(base.budget && Array.isArray(base.budget.items)){
+    const spending=new Map((STATE.summary?.cats || []).map(c=>[c.cat,c.amt]));
+    const items=base.budget.items.map(it=>{
+      const spent=spending.get(it.category || it.cat) ?? it.spent;
+      return {...it,spent,left:it.budget-spent,percent:it.budget>0?Math.round(spent/it.budget*100):0};
+    });
+    items.sort((a,b)=>b.percent-a.percent);
+    const totalSpent=items.length?items.reduce((sum,it)=>sum+Number(it.spent || 0),0):Number(STATE.summary?.expense || 0);
+    const totalBudget=items.reduce((sum,it)=>sum+Number(it.budget || 0),0);
+    const totalLeft=items.length?totalBudget-totalSpent:Number(STATE.summary?.left || 0);
+    STATE.budget={...base.budget,items,totalBudget,totalSpent,totalLeft,
+      dailyAvailable:Math.floor(totalLeft/Math.max(1,Number(base.budget.daysLeft || 1)))};
+  }
   STATE.recent = (STATE.recent || []).slice(0, 20);
   renderSyncStatus();
 }
@@ -8046,7 +8266,9 @@ function flushPendingQueue(options){
       if (result && result.ok) {
         completed.add(result.clientId);
         const receipt=STATE.pending.find(row=>row.clientId === result.clientId);
-        if (receipt) { receipt.status='confirmed'; receipt.lastError=''; receipt.nextRetryAt=0; }
+        if (receipt) {
+          if(result.duplicate===false && Number.isSafeInteger(res.revision))receipt.insertRevision=res.revision;
+          receipt.status='confirmed'; receipt.lastError=''; receipt.nextRetryAt=0; }
       }
     });
     (res.results || []).forEach(result => {
@@ -8097,6 +8319,11 @@ function refreshBootData(silent){
   const auth=appAuthSnapshot();
   const promise = api('getBoot').then(data => {
     if(!appAuthCurrent(auth))return data;
+    if(newerMonthExists(data)){
+      if(data.ym===STATE.ym && Number(loadMonthCache(data.ym)?.revision || 0)>Number(STATE.revision || 0))applyMonthData(loadMonthCache(data.ym));
+      renderAll();
+      return data;
+    }
     saveBootCache(data);
     const otherMonth = STATE.monthMode === 'manual' && (data.ym !== startedYm || STATE.ym !== startedYm);
     if (STATE.monthMode !== 'manual') applyBootData(data);
@@ -8145,6 +8372,8 @@ function refreshVisibleMonth(silent, options){
     if(!appAuthCurrent(auth))return data;
     if (requestId !== STATE.requestSeq || STATE.ym !== ym) return data;
     if (data && data.notModified === true) {
+      // The other tab may have applied a newer cache while this GET was pending.
+      if(Number(data.revision || 0)<Number(STATE.revision || 0))return data;
       STATE.revision=Number(data.revision || STATE.revision || 0);
       STATE.lastSyncAt=Number(data.serverTime || Date.now());
       renderSyncStatus();
@@ -8152,6 +8381,11 @@ function refreshVisibleMonth(silent, options){
       if(typeof financeRefreshIfVisible==='function')financeRefreshIfVisible();
       if(typeof housingRefreshIfVisible==='function')housingRefreshIfVisible();
       if (!silent) toast('✅ '+ym+' 이미 최신 상태');
+      return data;
+    }
+    if(newerMonthExists(data)){
+      const newer=loadMonthCache(ym);
+      if(newer && newer.revision>STATE.revision){applyMonthData(newer);renderAll();}
       return data;
     }
     saveMonthCache(ym, data);
@@ -8606,6 +8840,7 @@ function switchView(v){
     const view = document.getElementById('v-'+name);
     if (view) view.classList.toggle('on', name===v);
   });
+  if(v==='review' && STATE.ym && !reviewEdited(reviewMonth(STATE.ym)).length)loadReviewMonth();
   renderView(v);
   if(v==='transfers')loadInternalTransfers();
   if(v==='finance')financeOpen();
@@ -8655,6 +8890,7 @@ function attemptSafeWorkerUpgrade(){
   const filled=draft=>!!draft && ['fromAccount','toAccount','amount','memo'].some(k=>String(draft[k] || '').trim());
   const anyDraft=filled(transfer.draft) || Object.values(transfer.draftsByMonth || {}).some(slot=>filled(slot && slot.draft));
   const changed=Object.keys(transfer.transferDraftChangedMonths || {}).length>0;
+  if(Object.values(STATE.reviewMonths || {}).some(r=>r.busy || reviewEdited(r).length))return false;
   const finance=STATE.finance;
   if(finance && (finance.dirty || finance.busy || finance.pending))return false;
   const housing=STATE.housing;
@@ -8711,7 +8947,7 @@ function openQuickEntryModal(){
     STATE.form.typeManual = false;
     clearQuickEntryPreview();
     const smartField=document.getElementById('smartEntryField');
-    if(smartField) smartField.style.display='';
+    if(smartField){smartField.style.display='';smartField.open=false;}
     const repeatNotice=document.getElementById('repeatEntryNotice');
     if(repeatNotice){repeatNotice.hidden=true;repeatNotice.textContent='';}
   }
@@ -9929,10 +10165,12 @@ function changeMonth(delta){
   const requestId = ++STATE.requestSeq;
   STATE.monthMode = 'manual';
   STATE.list.pageSize = 40;
+  const auth=appAuthSnapshot();
   const cached = loadMonthCache(newYm);
   STATE.ym = newYm;
   if(internalTransferViewOpen())loadInternalTransfers(newYm);
   if (cached) {
+    STATE.serverMonth=null;
     applyMonthData(cached);
     mergePendingTransactions();
     renderAll();
@@ -9952,14 +10190,15 @@ function changeMonth(delta){
     renderSyncStatus(newYm + ' 불러오는 중', 'syncing');
   }
   api('getMonthData', newYm).then(data => {
+    if (!appAuthCurrent(auth) || requestId !== STATE.requestSeq || STATE.ym !== newYm) return;
+    if(newerMonthExists(data))data=loadMonthCache(newYm) || data;
     saveMonthCache(newYm, data);
-    if (requestId !== STATE.requestSeq || STATE.ym !== newYm) return;
     applyMonthData(data);
     mergePendingTransactions();
     renderAll();
     renderSyncStatus();
   }).catch(err => {
-    if (requestId !== STATE.requestSeq || STATE.ym !== newYm) return;
+    if (!appAuthCurrent(auth) || requestId !== STATE.requestSeq || STATE.ym !== newYm) return;
     if (!cached) {
       STATE.monthLoadState='error';
       STATE.monthLoadError=(err && err.message) || '데이터를 불러오지 못했어.';
@@ -9981,6 +10220,8 @@ function retryMonthLoad(){
 function openQuickEntryModalSmart(){
   if(!STATE.authToken){toast('로그인이 필요해');return;}
   openQuickEntryModal();
+  const smart=document.getElementById('smartEntryField');
+  if(smart)smart.open=true;
   // Focus moves after openQuickEntryModal's amount-field focus timer.
   setTimeout(() => {
     const input=document.getElementById('smartEntryText');
@@ -10647,47 +10888,69 @@ function applyQuickEntryText(){
       });
     }
 
-    // ===== 📋 월정리 & 회고 저장 로직 =====
-    function submitMonthlyReview() {
-      const good = (document.getElementById('revGood') || {}).value || '';
-      const regret = (document.getElementById('revRegret') || {}).value || '';
-      const promise = (document.getElementById('revPromise') || {}).value || '';
-      const jisoo = (document.getElementById('revJisoo') || {}).value || '';
-      const hayoung = (document.getElementById('revHayoung') || {}).value || '';
-
-      const reviewData = {
-        ym: STATE.ym,
-        goodSpending: good,
-        regretSpending: regret,
-        promiseNext: promise,
-        jisooComment: jisoo,
-        hayoungComment: hayoung,
-        hakongComment: hayoung,
-        user: STATE.form.user || 'member_b'
-      };
-
-      const btn = document.getElementById('saveReviewBtn');
-      if(btn) { btn.disabled = true; btn.textContent = '저장 중...'; }
-      toast('💾 부부 회고 저장 중...');
-
-      api('saveMonthlyReview', reviewData).then(res => {
-        if (res && Array.isArray(res.history)) STATE.closeHistory = res.history;
-        else {
-          if(!STATE.closeHistory) STATE.closeHistory = [];
-          const idx = STATE.closeHistory.findIndex(h => h.ym === STATE.ym);
-          if(idx > -1) STATE.closeHistory[idx] = { ...STATE.closeHistory[idx], ...reviewData };
-          else STATE.closeHistory.unshift(reviewData);
-        }
-        
-        renderReview();
-        toast('✅ 이번 달 부부 회고가 저장되었어! 👏');
-      }).catch(err => {
-        toast((err && err.message) || '회고 저장 실패', true);
-        if(btn) { btn.disabled = false; btn.textContent = '💾 이번 달 회고 저장하기'; }
-      });
+// Each month keeps its own working copy. Never use closing history as a review.
+const REVIEW_FIELDS = {revGood:'goodSpending',revRegret:'regretSpending',revPromise:'promiseNext',
+  revJisoo:'jisooComment',revHayoung:'hayoungComment'};
+function reviewValues(row){
+  return Object.fromEntries(Object.values(REVIEW_FIELDS).map(k=>[k,String((row || {})[k] || '')]));
+}
+function reviewMonth(ym){
+  const months=STATE.reviewMonths || (STATE.reviewMonths={});
+  return months[ym] || (months[ym]={ym,base:{},draft:{},history:[],conflicts:[],ready:false,busy:false,error:''});
+}
+function reviewVisible(r){
+  return STATE.ym===r.ym && document.getElementById('v-review')?.classList.contains('on');
+}
+function reviewEdited(r){
+  return Object.keys(r.draft).filter(k=>r.draft[k]!==r.base[k]);
+}
+function reviewAdopt(r,res){
+  if(res.reviewProtocol!==2 || res.ym!==r.ym || !res.ok)throw Error('회고 서버 업데이트 후 다시 조회해 주세요.');
+  const base=reviewValues(res.latest);
+  Object.assign(r,{ready:true,base,draft:{...base},history:res.history || [],conflicts:[],error:''});
+}
+async function loadReviewMonth(){
+  if(!STATE.ym || !STATE.authToken)return;
+  const r=reviewMonth(STATE.ym),auth=appAuthSnapshot();
+  if(r.busy || reviewEdited(r).length)return;
+  r.busy=true;r.ready=false;r.error='';
+  renderReview();
+  try{
+    const res=await api('getMonthlyReview',r.ym);
+    if(appAuthCurrent(auth))reviewAdopt(r,res);
+  }catch(e){r.error=e.message || '회고를 불러오지 못했어요.';}
+  finally{r.busy=false;if(appAuthCurrent(auth) && reviewVisible(r))renderReview();}
+}
+function resolveReview(key,remote){
+  const r=reviewMonth(STATE.ym);
+  if(!r.conflicts.includes(key))return;
+  if(remote)r.draft[key]=r.base[key];
+  r.conflicts=r.conflicts.filter(k=>k!==key);
+  renderReview();
+}
+async function submitMonthlyReview(){
+  const r=reviewMonth(STATE.ym),auth=appAuthSnapshot();
+  if(!r.ready || r.busy || r.conflicts.length || !STATE.authToken)return;
+  for(const [id,key] of Object.entries(REVIEW_FIELDS))r.draft[key]=document.getElementById(id).value;
+  const dirty=reviewEdited(r);
+  if(!dirty.length)return toast('변경한 내용이 없어요.');
+  if(dirty.some(k=>r.base[k] && !r.draft[k].trim()) && !confirm('비운 항목의 기존 내용을 삭제할까요?'))return;
+  const changes=Object.fromEntries(dirty.map(k=>[k,r.draft[k]]));
+  r.busy=true;r.error='';renderReview();
+  try{
+    const res=await api('saveMonthlyReview',{ym:r.ym,reviewProtocol:2,base:r.base,changes});
+    if(!appAuthCurrent(auth))return;
+    if(res.conflict){
+      const updated=reviewValues(res.latest);
+      for(const k of Object.keys(updated))if(!dirty.includes(k))r.draft[k]=updated[k];
+      r.base=updated;r.conflicts=res.conflicts;
+    }else{
+      reviewAdopt(r,res);
+      toast(r.ym+' 회고 저장 완료');
     }
-
-    // ===== 🎯 예산 관리 제어 로직 =====
+  }catch(e){r.error=e.message || '회고 저장 결과를 확인해 주세요.';}
+  finally{r.busy=false;if(appAuthCurrent(auth) && reviewVisible(r))renderReview();}
+}
     function openBudgetModal() {
       openDialogSheet('budgetSheet','#budgetItemsContainer input');
 
@@ -10777,7 +11040,9 @@ function applyQuickEntryText(){
         if (!res) return;
         if (res.skipped) return toast(res.message || '복사할 전월 예산이 없어.', true);
         if (res.budget) {
+          if(res.budget.ym && res.budget.ym!==STATE.ym)return;
           STATE.budget = res.budget;
+          if(STATE.serverMonth?.ym===STATE.ym){STATE.serverMonth.budget=res.budget;mergePendingTransactions();}
           renderBudgetItems(res.budget.items || res.budget.rows || []);
           toast('✅ '+previousYm+' 예산을 가져왔어!');
         }
@@ -10807,7 +11072,9 @@ function applyQuickEntryText(){
         mode: 'merge',
         removeCategories: removeCategories
       }).then(res => {
+        if(res.ym && res.ym!==STATE.ym)return;
         STATE.budget = res;
+        if(STATE.serverMonth?.ym===STATE.ym){STATE.serverMonth.budget=res;mergePendingTransactions();}
         if (STATE.budgetRemoved) STATE.budgetRemoved.clear();
         renderHome();
         toast(removeCategories.length
@@ -10943,6 +11210,41 @@ function updateWholeHistoryFilter(key,value){
   listSearchTimer=setTimeout(()=>requestWholeHistoryTransactions(),220);
 }
 
+
+// Load the remaining monthly rows only when the list is used. Install a
+// complete snapshot atomically, keeping the partial warning until then.
+async function loadRemainingMonth(){
+  const base=STATE.serverMonth,auth=appAuthSnapshot();
+  if(!base || base.loadingMore || !auth.token || base.ym!==STATE.ym || base.count<=base.transactions.length)return;
+  base.loadingMore=true;base.loadError='';
+  try{
+    const rows=[],seen=new Set();
+    let cursor=null;
+    do{
+      const page=await api('getTransactions',{mode:'month',ym:base.ym,pageMode:'cursor-v1',limit:1000,cursor});
+      if(!appAuthCurrent(auth) || STATE.serverMonth!==base)return;
+      const p=page.pagination;
+      if(!p || p.revision!==base.revision || page.count!==base.count || !page.rows.length)
+        throw Error('장부가 바뀌었어요. 동기화한 뒤 다시 확인해 주세요.');
+      for(const tx of page.rows){
+        if(seen.has(tx.row) || !String(tx.date).startsWith(base.ym))throw Error('내역 범위를 다시 확인해 주세요.');
+        seen.add(tx.row);rows.push(tx);
+      }
+      cursor=p.nextCursor;
+    }while(cursor && rows.length<base.count);
+    if(rows.length!==base.count || cursor)throw Error('월 내역을 다 읽지 못했어요.');
+    base.transactions=rows;
+    mergePendingTransactions();
+  }catch(e){base.loadError=e.message;}
+  finally{
+    base.loadingMore=false;
+    if(appAuthCurrent(auth) && STATE.serverMonth===base)renderList();
+  }
+}
+function resetListFilters(){
+  Object.assign(STATE.list,{type:'',category:'',unclassified:false,query:'',meaning:'',minAmount:'',maxAmount:'',pageSize:40});
+  refreshTransactionList();
+}
 /* ============ 💎 자산 스냅샷 및 맞춤 목표 컨트롤러 ============ */
 function takeAssetSnapshotNow() {
   const ym = STATE.ym || todayStr().slice(0, 7);
@@ -11137,17 +11439,23 @@ function checkAndDispatchDueNotifications() {
   if (!STATE.notifSettings || !STATE.notifSettings.enabled) return;
   if (typeof Notification === 'undefined' || Notification.permission !== 'granted') return;
 
-  const now = new Date();
-  const currentDay = now.getDate();
   const todayDateStr = todayStr();
-  const ym = STATE.ym || todayDateStr.slice(0, 7);
+  const currentDay = Number(todayDateStr.slice(8));
+  const ym = todayDateStr.slice(0,7);
+  const tomorrow=new Date(Date.parse(todayDateStr+'T00:00:00Z')+86400000).toISOString().slice(0,10);
 
   // 1. 고정비 결제 D-Day / D-1 알림
   if (STATE.notifSettings.dday !== false && Array.isArray(STATE.recurrings)) {
     STATE.recurrings.forEach(r => {
       if (r.enabled === false) return;
       const dueDay = Number(r.day || 0);
-      if (dueDay === currentDay) {
+      if(!Number.isInteger(dueDay) || dueDay<1 || dueDay>31)return;
+      const dueOn=date=>{
+        const month=date.slice(0,7);
+        return (!r.endYm || month<=r.endYm) && (!r.startYm || month>=r.startYm) &&
+          Math.min(dueDay,Number(lastDateOfYm(month).slice(8)))===Number(date.slice(8));
+      };
+      if (dueOn(todayDateStr)) {
         const notifKey = 'rec_dday_' + r.id + '_' + todayDateStr;
         if (!isAlreadyNotified(notifKey, todayDateStr)) {
           dispatchNotification('🔔 오늘 고정비 결제일 (' + (r.name || r.cat) + ')', {
@@ -11157,7 +11465,7 @@ function checkAndDispatchDueNotifications() {
           });
           markAsNotified(notifKey, todayDateStr);
         }
-      } else if (dueDay === currentDay + 1) {
+      } else if (dueOn(tomorrow)) {
         const notifKey = 'rec_d1_' + r.id + '_' + todayDateStr;
         if (!isAlreadyNotified(notifKey, todayDateStr)) {
           dispatchNotification('⏰ 내일 고정비 결제 예정 (' + (r.name || r.cat) + ')', {
@@ -11178,7 +11486,7 @@ function checkAndDispatchDueNotifications() {
     const prevYm = prevMonth === 0 ? `${Number(prevYmParts[0]) - 1}-12` : `${prevYmParts[0]}-${String(prevMonth).padStart(2, '0')}`;
     const settlementKey = 'settlement_alert_' + prevYm + '_' + todayDateStr;
     if (!isAlreadyNotified(settlementKey, todayDateStr)) {
-      if (!STATE.settlement || !STATE.settlement.isClosed) {
+      if (STATE.pendingSettlementYm===prevYm) {
         dispatchNotification('📋 ' + prevYm + ' 월초 정산 안내', {
           body: '지난달 카드 명세서 대사와 투자 평가액을 맞추고 정산을 진행해줘.',
           tag: settlementKey,
@@ -11190,7 +11498,7 @@ function checkAndDispatchDueNotifications() {
   }
 
   // 3. 예산 사용 속도 경고 — 앱을 열거나 다시 활성화했을 때만 이 기기에서 계산한다.
-  if (STATE.notifSettings.budgetAlert !== false) {
+  if (STATE.ym===ym && STATE.notifSettings.budgetAlert !== false) {
     const parts=String(ym).split('-').map(Number);
     const daysInMonth=new Date(parts[0],parts[1],0).getDate();
     budgetNotificationCandidates(currentDay,daysInMonth).slice(0,3).forEach(item => {
@@ -11213,7 +11521,7 @@ function checkAndDispatchDueNotifications() {
  * - 세로 휠 → 가로 이동(줄 끝에 닿으면 원래대로 페이지가 내려간다)
  * - 마우스로 끌어서 넘기기(끈 뒤에는 칩이 눌리지 않게 클릭 한 번을 막는다)
  */
-const HSCROLL_STRIP_SELECTOR = '.cat-scroll-bar,.template-strip,.dday-strip,.list-type-summary';
+const HSCROLL_STRIP_SELECTOR = '.cat-scroll-bar,.template-strip,.dday-strip,.list-type-summary,.housing-subtabs';
 /* Finance drafts are separate from transaction queues and scoped to the session user. */
 function financeState(){
   if(!STATE.finance)STATE.finance={plan:financeBlankPlan_(),baseRevision:0,enabled:false,loaded:false,loading:false,
@@ -11225,18 +11533,33 @@ function financePersistDraft(){
   const f=financeState();
   if(!STATE.authToken || !STATE.sessionUser)return false;
   try{
-    const text=JSON.stringify({owner:STATE.sessionUser,at:Date.now(),plan:f.plan,baseRevision:f.baseRevision,pending:f.pending});
+    try{f.validDraft=financeNormalizePlan_(f.plan);}catch(e){/* retain last validated copy */}
+    const text=JSON.stringify({owner:STATE.sessionUser,at:Date.now(),plan:f.plan,validDraft:f.validDraft,baseRevision:f.baseRevision,pending:f.pending});
     localStorage.setItem(financeDraftKey(),text);
-    return localStorage.getItem(financeDraftKey())===text;
-  }catch(e){f.error='기기 저장공간에 초안을 보관하지 못했어요. 파일로 내보내 주세요.';return false;}
+    if(localStorage.getItem(financeDraftKey())!==text)throw Error('storage');
+    f.storageError='';
+    return true;
+  }catch(e){f.storageError=f.error='기기 저장공간에 초안을 보관하지 못했어요. 파일로 내보내 주세요.';return false;}
 }
 function financeRestoreDraft(){
   const f=financeState();
   try{
     const item=JSON.parse(localStorage.getItem(financeDraftKey()) || 'null');
-    if(!item || item.owner!==STATE.sessionUser || Date.now()-item.at>7*24*3600000)return;
+    if(!item || item.owner!==STATE.sessionUser || (!item.pending && Date.now()-item.at>7*24*3600000))return;
     if(!Number.isSafeInteger(item.baseRevision) || item.baseRevision<0)return;
-    f.plan=financeNormalizePlan_(item.plan);f.baseRevision=item.baseRevision;
+    try{f.plan=financeNormalizePlan_(item.plan);}
+    catch(e){
+      if(item.pending)throw e;
+      const fallback=financeNormalizePlan_(item.validDraft || financeBlankPlan_());
+      f.plan=fallback;
+      for(const k of Object.keys(fallback)){
+        try{f.plan=financeNormalizePlan_({...f.plan,[k]:item.plan[k]});}catch(ignored){}
+      }
+      f.recovery=item.plan;
+      f.storageError='일부 미완성 입력은 마지막 유효값으로 복구했어요. 원문 파일을 확인해 주세요. '+e.message;
+    }
+    f.validDraft=f.plan && JSON.parse(JSON.stringify(f.plan));
+    f.baseRevision=item.baseRevision;
     if(item.pending){
       const p=item.pending;
       if(p.expectedRevision!==item.baseRevision || JSON.stringify(financeNormalizePlan_(p.plan))!==JSON.stringify(f.plan) || !/^[A-Za-z0-9_-]{8,100}$/.test(p.operationId))throw Error('저장 요청 확인 필요');
@@ -11261,7 +11584,7 @@ function financeLoad(){
     f.enabled=res.enabled===true;f.history=res.history || [];
     if(res.current){
       f.remote=res.current;
-      if(!f.dirty && !f.pending){f.plan=financeNormalizePlan_(res.current.plan);f.baseRevision=res.current.revision;}
+      if(!f.dirty && !f.pending){f.plan=financeNormalizePlan_(res.current.plan);f.validDraft=financeNormalizePlan_(f.plan);f.baseRevision=res.current.revision;}
       else if(res.current.revision!==f.baseRevision)f.notice='공동 계획에 새 버전이 있어요. 초안을 내보내거나 공동 계획을 확인해 주세요.';
     }else f.notice='공동 재무계획은 아직 운영에 적용되지 않았어요. 초안 작성·계산·파일 보관을 사용할 수 있어요.';
     f.actuals=null;
@@ -11276,6 +11599,8 @@ function financeLoad(){
 function financeDirty(){
   const f=financeState();f.dirty=true;f.confirmAction='';f.actuals=null;f.error='';f.notice='초안 변경 · 공동 저장 전';
   financePersistDraft();financeRenderSummary();
+  const warning=document.getElementById('finance-storage-error');
+  if(warning){warning.textContent=f.storageError || '';warning.hidden=!f.storageError;}
 }
 function financeSet(path,value){
   const f=financeState();if(f.busy || f.pending)return;
@@ -11451,7 +11776,9 @@ function housingPersistDraft(){
     return true;
   }
   try{
+    try{h.validDraft=housingNormalizePlan_(h.plan);}catch(e){/* retain last validated copy */}
     const payload={
+      validDraft:h.validDraft,
       owner:STATE.sessionUser,
       at:Date.now(),
       plan:h.plan,
@@ -11463,9 +11790,11 @@ function housingPersistDraft(){
     };
     const text=JSON.stringify(payload);
     localStorage.setItem(housingDraftKey(),text);
-    return localStorage.getItem(housingDraftKey())===text;
+    if(localStorage.getItem(housingDraftKey())!==text)throw Error('storage');
+    h.storageError='';
+    return true;
   }catch(e){
-    h.error='기기 저장공간에 주거설계 초안을 보관하지 못했어요. JSON 파일로 내보내 주세요.';
+    h.storageError=h.error='기기 저장공간에 주거설계 초안을 보관하지 못했어요. JSON 파일로 내보내 주세요.';
     return false;
   }
 }
@@ -11480,7 +11809,13 @@ function housingRestoreDraft(){
       return;
     }
     if(!Number.isSafeInteger(item.baseRevision) || item.baseRevision<0)return;
-    h.plan=housingNormalizePlan_(item.plan);
+    try{h.plan=housingNormalizePlan_(item.plan);}
+    catch(e){
+      if(hasPendingReceipt)throw e;
+      h.plan=housingNormalizePlan_(item.validDraft || housingBlankPlan_());
+      h.recovery=item.plan;
+      h.storageError='미완성 주거설계는 마지막 유효값으로 복원했어요. 원문을 확인해 주세요. '+e.message;
+    }
     h.baseRevision=item.baseRevision;
     h.queuedObservations=Array.isArray(item.queuedObservations)
       ? item.queuedObservations.map((o,i)=>housingNormalizeObservation_(o,i)) : [];
@@ -11539,6 +11874,7 @@ function housingVisible(){
 function housingOpen(subtab){
   const h=housingState();
   if(subtab)h.activeSubtab=subtab;
+  else if(!h.loaded)h.activeSubtab='summary';
   if(!h.loaded){h.loaded=true;housingRestoreDraft();}
   renderHousingPlan();
   if(!h.loading && !h.busy)housingLoad();
@@ -11564,12 +11900,12 @@ function housingLoad(){
     h.observations=Array.isArray(res.observations)?res.observations:[];
     h.obsMeta=res.obsMeta || {rowCount:0,uniqueCount:h.observations.length,shardCount:0,hasMore:false,warnings:[]};
     housingResetObservationPaging_(h);
-    housingResetObservationPaging_(h);
     h.reference=res.reference || null;
     if(res.current){
       h.remote=res.current;
       if(!h.dirty && !h.pending && !h.queuedObservations.length){
         h.plan=housingNormalizePlan_(res.current.plan);
+        h.validDraft=housingNormalizePlan_(h.plan);
         h.baseRevision=res.current.revision;
         h.lastPlanSaveStatus=res.current.revision>0?'공동 저장본 v'+res.current.revision+' 동기화됨':'아직 공동 저장 이력 없음';
       }else if(res.current.revision!==h.baseRevision){
@@ -11670,6 +12006,8 @@ function housingDirty(reRenderFull){
   h.notice='초안 변경 · 공동 저장 전';
   h.lastPlanSaveStatus='초안 변경됨 (공동 저장 전)';
   housingPersistDraft();
+  const warning=document.getElementById('housing-storage-error');
+  if(warning){warning.textContent=h.storageError || '';warning.hidden=!h.storageError;}
   if(reRenderFull)renderHousingPlan();
   else if(typeof housingRenderLiveOutputs==='function')housingRenderLiveOutputs();
   else housingRenderSummary();
@@ -12164,13 +12502,14 @@ function housingSaveObservations(){
     const committedIds=new Set(confirmedList);
     const totalAttempted=h.obsPending.items.length;
     h.queuedObservations=h.queuedObservations.filter(o=>!committedIds.has(o.id));
+    h.lastImportObsSnapshot=h.lastImportObsSnapshot.filter(o=>!committedIds.has(o.id));
     h.obsPending=null;
     h.observations=Array.isArray(res.observations)?res.observations:h.observations;
     h.obsMeta=res.obsMeta || h.obsMeta;
     housingResetObservationPaging_(h);
     const missingAfter=housingMissingImportObs_();
-    if(committedIds.size<totalAttempted || missingAfter.length>0){
-      const remainCount=(totalAttempted-committedIds.size)+missingAfter.length;
+    if(committedIds.size<totalAttempted || missingAfter.length>0 || h.queuedObservations.length){
+      const remainCount=h.queuedObservations.length+missingAfter.length;
       h.lastObsSaveStatus='관측 부분 반영 ('+committedIds.size+'/'+totalAttempted+'건 확인 · 미반영 '+remainCount+'건 남음)';
     }else{
       h.lastObsSaveStatus='관측 저장 성공 ('+committedIds.size+'건 확인 · 물리 '+h.obsMeta.rowCount+'행)';
@@ -12279,22 +12618,32 @@ function housingToggleEnabled(next){
 function housingImportFile(input){
   const file=input.files && input.files[0],h=housingState();
   if(!file || h.busy || h.pending || h.obsPending)return Promise.resolve();
-  if(file.size>250000){
-    h.error='주거설계 JSON 파일은 250KB 이하로 가져와 주세요.';
+  const ticket=h.importTicket=(h.importTicket || 0)+1;
+  h.importPreview=null;
+  h.notice='';h.confirmAction='';
+  renderHousingPlan();
+  if(file.size>HOUSING_FILE_LIMIT){
+    h.error='주거설계 파일은 128MB 이하로 가져와 주세요.';
     renderHousingPlan();
     return Promise.resolve();
   }
   const auth=appAuthSnapshot();
-  return file.text().then(text=>{
-    if(!appAuthCurrent(auth) || STATE.housing!==h)return;
+  return file.text().then(async text=>{
+    if(!appAuthCurrent(auth) || STATE.housing!==h || h.importTicket!==ticket)return;
     const raw=JSON.parse(text);
-    h.importPreview=housingParseImportPayload_(raw);
+    const archive=raw.format==='sey-housing-archive-v2';
+    const payload=archive?await housingUnpackArchive(raw):raw;
+    if(!archive && payload.scope==='complete')throw Error('전체 백업 형식을 확인해 주세요.');
+    if(!appAuthCurrent(auth) || STATE.housing!==h || h.importTicket!==ticket)return;
+    h.importPreview=housingParseImportPayload_(payload);
+    h.importPreview.scope=payload.scope || 'legacy';
     h.confirmAction='';
     h.error='';
-    h.notice='가져오기 미리보기를 준비했어요. 내용을 확인한 뒤 초안으로 적용해 주세요.';
+    h.notice=(payload.scope==='complete'?'전체 관측 검증 완료':payload.scope==='draft'?'일부 관측만 포함한 기기 초안':'이전 형식 · 관측 전체 여부 미확인')+' · 적용 전 내용을 확인해 주세요.';
+    h.activeSubtab='share';
     renderHousingPlan();
   }).catch(e=>{
-    if(appAuthCurrent(auth) && STATE.housing===h){
+    if(appAuthCurrent(auth) && STATE.housing===h && h.importTicket===ticket){
       h.error='파일 가져오기 오류: '+e.message;
       renderHousingPlan();
     }
@@ -12303,6 +12652,12 @@ function housingImportFile(input){
 function housingApplyImport(){
   const h=housingState();
   if(h.busy || h.pending || h.obsPending || !h.importPreview)return;
+  const allIncoming=(h.importPreview.observations || []).map((o,i)=>housingNormalizeObservation_(o,i));
+  const byId=new Map(allIncoming.map(o=>[o.id,JSON.stringify(o)]));
+  if(h.queuedObservations.some((o,i)=>byId.get(o.id)!==JSON.stringify(housingNormalizeObservation_(o,i)))){
+    h.error='아직 기록하지 않은 관측이 있어요. 관측을 공동 기록하거나 대기열을 정리한 뒤 적용해 주세요.';
+    renderHousingPlan();return;
+  }
   if(h.dirty && h.confirmAction!=='apply_import'){
     h.confirmAction='apply_import';
     h.notice='현재 저장하지 않은 초안 변경사항이 있어요. 먼저 JSON 내보내기로 백업하거나, 같은 적용 버튼을 한 번 더 누르면 현재 초안을 임시 보존한 뒤 교체해요.';
@@ -12319,8 +12674,7 @@ function housingApplyImport(){
       serverJsonById.set(o.id,JSON.stringify(housingNormalizeObservation_(copy,i)));
     }catch(e){}
   });
-  const allIncoming=(h.importPreview.observations || []).map((o,i)=>housingNormalizeObservation_(o,i));
-  h.lastImportObsSnapshot=allIncoming;
+  h.lastImportObsSnapshot=[];
   let skippedIdentical=0;
   const incoming=allIncoming.filter(o=>{
     if(serverJsonById.get(o.id)===JSON.stringify(o)){
@@ -12330,6 +12684,7 @@ function housingApplyImport(){
     return true;
   });
   h.queuedObservations=incoming;
+  h.lastImportObsSnapshot=incoming.slice();
   h.importPreview=null;
   h.dirty=true;
   h.confirmAction='';
@@ -12345,33 +12700,89 @@ function housingCancelImport(){
   h.confirmAction='';
   renderHousingPlan();
 }
+const HOUSING_FILE_LIMIT=128*1024*1024;
+function housingFileDownload(bundle){
+  const blob=new Blob([JSON.stringify(bundle)],{type:'application/json'});
+  if(blob.size>HOUSING_FILE_LIMIT)throw Error('파일이 128MB를 초과해요. 시트 사본을 별도로 보관해 주세요.');
+  const url=URL.createObjectURL(blob),a=document.createElement('a');
+  a.href=url;a.download='sey-housing-'+bundle.scope+'-'+todayStr()+'.json';
+  a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
 function housingExport(){
   const h=housingState();
   try{
-    const bundle={
-      format:'sey-housing-plan-v1',
-      exportedAt:new Date().toISOString(),
-      revision:h.baseRevision,
-      plan:housingNormalizePlan_(h.plan),
-      observations:housingAllObservations().map(o=>{
-        const copy={...o};
-        delete copy._queued;
-        delete copy.recordedBy;
-        delete copy.recordedAt;
-        delete copy.seq;
-        delete copy.shard;
-        delete copy.historyCount;
-        return housingNormalizeObservation_(copy,0);
-      })
-    };
-    const blob=new Blob([JSON.stringify(bundle,null,2)],{type:'application/json'});
-    const url=URL.createObjectURL(blob),a=document.createElement('a');
-    a.href=url;a.download='sey-housing-plan-'+todayStr()+'.json';a.click();
-    setTimeout(()=>URL.revokeObjectURL(url),1000);
-  }catch(e){
-    h.error=e.message;
-    renderHousingPlan();
+    const observations=housingAllObservations().map(housingNormalizeObservation_);
+    housingFileDownload({format:'sey-housing-plan-v1',scope:'draft',exportedAt:new Date().toISOString(),
+      revision:h.baseRevision,plan:housingNormalizePlan_(h.plan),observations,
+      loadedCount:h.observations.length,queuedCount:h.queuedObservations.length,physicalRows:h.obsMeta.rowCount,
+      candidateFilter:h.obsCandidateFilter || '',mayBePartial:true});
+    h.notice='기기 초안과 현재 불러온 관측 '+observations.length+'건만 내보냈어요. 전체 백업은 별도로 실행해 주세요.';
+  }catch(e){h.error=e.message;}
+  renderHousingPlan();
+}
+async function housingFileHash(value){
+  const bytes=new TextEncoder().encode(JSON.stringify(value));
+  const digest=await crypto.subtle.digest('SHA-256',bytes);
+  return Array.from(new Uint8Array(digest),n=>n.toString(16).padStart(2,'0')).join('');
+}
+// Keep the manifest and hashed parts in a single file so mobile downloads
+// cannot silently drop a part. Archive only the latest committed state per ID.
+async function housingPackArchive(current,rows,physicalRows){
+  const parts=[];
+  for(let i=0;i<rows.length;i+=200){
+    const items=rows.slice(i,i+200).map(housingNormalizeObservation_);
+    parts.push({items,hash:await housingFileHash(items)});
   }
+  const manifest={revision:current.revision,physicalRows,count:rows.length,plan:housingNormalizePlan_(current.plan),
+    hashes:parts.map(p=>p.hash),exportedAt:new Date().toISOString()};
+  return {format:'sey-housing-archive-v2',scope:'complete',manifest,parts,hash:await housingFileHash(manifest)};
+}
+async function housingUnpackArchive(raw){
+  const m=raw.manifest,rows=[],ids=new Set();
+  if(!m || !Number.isSafeInteger(m.physicalRows) || m.physicalRows<0 || !Array.isArray(raw.parts) || !Array.isArray(m.hashes) || m.hashes.length!==raw.parts.length ||
+      raw.hash!==await housingFileHash(m))throw Error('백업 목록이 손상됐거나 조각이 누락됐어요.');
+  for(const [i,p] of raw.parts.entries()){
+    if(!Array.isArray(p.items) || p.hash!==m.hashes[i] || p.hash!==await housingFileHash(p.items))throw Error('관측 조각을 검증하지 못했어요.');
+    for(const row of p.items){
+      if(!row.id || ids.has(row.id))throw Error('관측 ID가 누락되거나 중복됐어요.');
+      ids.add(row.id);rows.push(housingNormalizeObservation_(row,rows.length));
+    }
+  }
+  if(rows.length!==m.count || m.count>m.physicalRows)throw Error('관측 건수가 다릅니다.');
+  return {format:'sey-housing-plan-v1',scope:'complete',plan:m.plan,observations:rows};
+}
+async function housingExportComplete(){
+  const h=housingState(),auth=appAuthSnapshot();
+  if(h.busy || h.loading || !h.enabled || h.pending || h.obsPending || h.exporting)return;
+  h.exporting=true;h.error='';h.notice='공동 저장본과 전체 관측을 대조하고 있어요.';renderHousingPlan();
+  const active=()=>appAuthCurrent(auth) && STATE.housing===h;
+  try{
+    const start=await api('getHousingPlan');
+    if(!active())return;
+    if(!start.enabled || !start.current || start.obsMeta?.corrupted)throw Error('공동 저장본과 관측을 확인할 수 없어요.');
+    const expected=start.obsMeta.rowCount,rows=[];
+    let offset=0;
+    do{
+      const page=await api('getHousingObservations',{offset,expectedRows:expected,newestFirst:true,limit:500});
+      if(!active())return;
+      if(!page.ok || page.reset || page.totalPhysicalRows!==expected || page.offset!==offset || page.warnings?.length)
+        throw Error('관측이 변경됐거나 검증이 필요해요. 다시 시도해 주세요.');
+      rows.push(...page.items);
+      offset=page.nextOffset;
+      if(offset===null?rows.length!==page.totalCount:!page.items.length || offset!==rows.length)
+        throw Error('관측 페이지가 누락됐어요.');
+    }while(offset!==null);
+    const end=await api('getHousingPlan');
+    if(!active())return;
+    if(!end.enabled || end.current?.revision!==start.current.revision || end.obsMeta?.corrupted || end.obsMeta?.rowCount!==expected)
+      throw Error('공동 저장본이 변경됐어요. 다시 시도해 주세요.');
+    const archive=await housingPackArchive(start.current,rows,expected);
+    await housingUnpackArchive(archive);
+    if(!active())return;
+    housingFileDownload(archive);
+    h.notice='공동 계획 v'+start.current.revision+' · 최신 관측 '+rows.length+'건 검증 후 다운로드 요청 완료. 기기 초안과 변경 이력은 제외했어요.';
+  }catch(e){h.error=e.message;}
+  finally{h.exporting=false;if(active())renderHousingPlan();}
 }
 function housingKeepDraft(){
   const h=housingState();
@@ -12489,6 +12900,10 @@ function bindDesktopHScroll(){
 }
 
 function bindApp(){
+  window.addEventListener('beforeunload',event=>{
+    if(!Object.values(STATE.reviewMonths || {}).some(r=>reviewEdited(r).length))return;
+    event.preventDefault();event.returnValue='';
+  });
   document.querySelectorAll('.tab[data-view]').forEach(t=>
     t.addEventListener('click', ()=>switchView(t.dataset.view)));
 
@@ -12566,7 +12981,9 @@ function bindApp(){
   });
 
   window.addEventListener('online', () => {
+    if(!STATE.authToken)return;
     renderSyncStatus('인터넷 연결됨 · 저장 재시도 중', 'syncing');
+    if((STATE.pending || []).some(r=>r.status==='confirmed'))refreshVisibleMonth(true,{forceFull:true}).catch(()=>{});
     flushPendingQueue();
   });
   window.addEventListener('offline', () => {
@@ -12713,6 +13130,7 @@ function bindApp(){
 }
 
 document.addEventListener('DOMContentLoaded', ()=>{
+  STATE.notifSettings=loadNotifSettings();
   renderVersionMarks();
   bindApp();
   openGate();
