@@ -3,7 +3,7 @@
 <head>
 <base target="_top">
 <meta charset="utf-8">
-<meta name="app-version" content="2.3.33">
+<meta name="app-version" content="2.3.34">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <meta name="description" content="부부가 함께 쓰는 빠르고 편한 공동 가계부">
 <meta name="theme-color" content="#f5f5f7">
@@ -922,6 +922,11 @@ body.dark-mode .housing-badge.assumption,body.dark-mode .housing-badge.warn{colo
 .housing-brief-overview small{color:var(--muted)}
 .finance-alert[hidden]{display:none}
 @media(max-width:360px){.candidate-pair{grid-template-columns:1fr}}
+.tx-conflict,.rejected-tx{margin:12px 0;padding:14px;border:1px solid var(--forest);border-radius:14px;background:var(--card);color:var(--ink);overflow-wrap:anywhere;font-size:14px;line-height:1.55}
+.tx-conflict p,.rejected-tx p{margin:6px 0}
+.tx-conflict select,.tx-conflict button,.rejected-tx button,.rejected-tx input{min-height:44px;max-width:100%;margin:5px 6px 0 0;border:1px solid var(--line);border-radius:10px;background:var(--line-soft);color:var(--ink);padding:8px 10px;font-size:15px}
+.tx-conflict select{width:100%}
+.tx-conflict button:first-of-type,.rejected-tx button:first-of-type{background:var(--forest);color:#fff}
 </style>
 
   <link rel="manifest" href="/manifest.json">
@@ -1019,6 +1024,7 @@ body.dark-mode .housing-badge.assumption,body.dark-mode .housing-badge.warn{colo
     <button class="x" id="sheetX" aria-label="빠른 입력 닫기">✕</button>
   </div>
   <div class="sbody">
+    <section id="txConflict" class="tx-conflict" role="alert" tabindex="-1" hidden></section>
     <div class="field" id="templateField"><label>자주 쓰는 거래</label><div class="template-strip" id="templateChips"></div></div>
     <details class="field smart-entry-field" id="smartEntryField"><summary>한 줄 입력 · 카드 문자 붙여넣기</summary>
       <label for="smartEntryText">스마트 입력 <span class="smart-entry-optional">선택</span></label>
@@ -1195,9 +1201,9 @@ body.dark-mode .housing-badge.assumption,body.dark-mode .housing-badge.warn{colo
 /* GENERATED from client/modules.json. Edit client/; run npm run compose:client in pwa-site. */
 /* ============ 앱 글로벌 상태 (Store) ============ */
 /* @release:start — pwa-site/scripts/build-static.mjs 가 release.json 을 보고 자동으로 채운다. 손으로 고치지 말 것. */
-const APP_VERSION = '2.3.33';
-const APP_BUILT_AT = '2026-12-14T00:10:54+09:00';
-const APP_RELEASE_NOTES = [{"version":"2.3.33","date":"2026-12-14T00:10:54+09:00","notes":["시트가 연월을 날짜로 바꿔 저장해도 월 회고·마감·예산·정산에서 같은 달의 기록을 찾도록 수정했어요."]},{"version":"2.3.32","date":"2026-12-13T23:58:52+09:00","notes":["같은 장부를 여러 탭에서 열어도 저장 후 금액과 예산 사용률이 함께 갱신돼요. 주거 초안 파일에 조회한 후보 범위도 남겨요."]},{"version":"2.3.31","date":"2026-12-13T17:08:33+09:00","notes":["월 회고는 바꾼 항목만 저장하고, 같은 칸을 함께 수정하면 두 내용을 비교해 선택할 수 있어요.","홈에서 생활비 여유와 저장 상태를 먼저 확인하고, 긴 거래 목록도 월 전체 내역까지 불러와요.","주거 후보 두 곳을 나란히 비교하고 공동 계획과 관측별 최신값을 한 파일로 백업할 수 있어요.","월별 저축·투자 계획과 연결 실적을 비교하고, 새로 마감하는 달은 당시 수치도 보관해요."]},{"version":"2.3.30","date":"2026-12-08T19:46:33+09:00","notes":["작은 개선과 오류 수정"]},{"version":"2.3.29","date":"2026-12-08T19:43:25+09:00","notes":["주거설계에 매물 브리핑과 이메일 보고서 검토·채택을 추가하고, 관측한 매매 호가로 자금 계획을 비교할 수 있게 했어요."]},{"version":"2.3.28","date":"2026-12-06T23:06:25+09:00","notes":["아이폰 홈 화면 앱에서 월 이동 버튼이 상태 표시줄에 가리지 않도록 수정"]},{"version":"2.3.27","date":"2026-11-29T10:24:58+09:00","notes":["PIN 확인 후 기존 사용자 이름으로 기록할 사람을 선택"]},{"version":"2.3.26","date":"2026-11-29T09:12:39+09:00","notes":["기존 대출 약정의 원리금균등·원금균등·만기일시상환을 장기 주거 현금흐름과 순자산에 반영","상태 변경된 매물 조회 색인 및 서버 커서 적용, 격리 백업·복구의 저장값과 수식 대조"]}];
+const APP_VERSION = '2.3.34';
+const APP_BUILT_AT = '2026-12-19T15:47:27+09:00';
+const APP_RELEASE_NOTES = [{"version":"2.3.34","date":"2026-12-19T15:47:27+09:00","notes":["빠른 입력과 정기거래에서 소수점이나 음수 기호가 들어간 금액은 원문을 유지하고 확인을 요청해요.","같은 거래가 바뀌면 저장 전에 변경 내용을 비교해요. 수정할 때 기존 분류와 소수 금액을 유지해요.","저장 거절된 거래는 합계에서 빼고 홈에서 날짜를 확인해 다시 저장하거나 초안만 삭제할 수 있어요."]},{"version":"2.3.33","date":"2026-12-14T00:10:54+09:00","notes":["시트가 연월을 날짜로 바꿔 저장해도 월 회고·마감·예산·정산에서 같은 달의 기록을 찾도록 수정했어요."]},{"version":"2.3.32","date":"2026-12-13T23:58:52+09:00","notes":["같은 장부를 여러 탭에서 열어도 저장 후 금액과 예산 사용률이 함께 갱신돼요. 주거 초안 파일에 조회한 후보 범위도 남겨요."]},{"version":"2.3.31","date":"2026-12-13T17:08:33+09:00","notes":["월 회고는 바꾼 항목만 저장하고, 같은 칸을 함께 수정하면 두 내용을 비교해 선택할 수 있어요.","홈에서 생활비 여유와 저장 상태를 먼저 확인하고, 긴 거래 목록도 월 전체 내역까지 불러와요.","주거 후보 두 곳을 나란히 비교하고 공동 계획과 관측별 최신값을 한 파일로 백업할 수 있어요.","월별 저축·투자 계획과 연결 실적을 비교하고, 새로 마감하는 달은 당시 수치도 보관해요."]},{"version":"2.3.30","date":"2026-12-08T19:46:33+09:00","notes":["작은 개선과 오류 수정"]},{"version":"2.3.29","date":"2026-12-08T19:43:25+09:00","notes":["주거설계에 매물 브리핑과 이메일 보고서 검토·채택을 추가하고, 관측한 매매 호가로 자금 계획을 비교할 수 있게 했어요."]},{"version":"2.3.28","date":"2026-12-06T23:06:25+09:00","notes":["아이폰 홈 화면 앱에서 월 이동 버튼이 상태 표시줄에 가리지 않도록 수정"]},{"version":"2.3.27","date":"2026-11-29T10:24:58+09:00","notes":["PIN 확인 후 기존 사용자 이름으로 기록할 사람을 선택"]}];
 /* @release:end */
 const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbwjFv7OSDc6T4vD0nUQA5E-W1QazAEU5dowQroEXard5DCMtP0FiMRlwtIjuEfDzo8phA/exec';
 const APP_CACHE_VERSION = 5;
@@ -1750,6 +1756,9 @@ function persistPendingQueue(){
     try {
       const disk=JSON.parse(localStorage.getItem(pendingJournalKey(PENDING_ROW_PREFIX,id))||'null');
       if(disk && disk.status==='confirmed' && row.status!=='confirmed')return;
+      // A stale queued or sending tab cannot reopen an explicit refusal.
+      if(disk?.status==='rejected' && row.status!=='confirmed' &&
+         known!==JSON.stringify(disk))return;
     }catch(e){}
     changed++;
     const key=pendingJournalKey(PENDING_ROW_PREFIX,id);
@@ -1852,7 +1861,8 @@ function renderSyncStatus(message, kind){
   const awaitingSnapshot = (STATE.pending || []).filter(row => row.status === 'confirmed').length;
   const unsentOrUncertain = count - awaitingSnapshot;
   const attention = pendingAttentionCount();
-  const text = message || (attention
+  const rejected=(STATE.pending || []).filter(row=>row.status==='rejected').length;
+  const text = message || (rejected ? rejected+'건 저장 거절 · 홈에서 확인 필요' : attention
     ? attention + '건 확인 필요 · 동기화 버튼으로 수동 재시도'
     : (unsentOrUncertain ? unsentOrUncertain + '건 저장 대기/확인 중' :
       (awaitingSnapshot ? '서버 저장 확인 중' : '모든 변경 저장됨')));
@@ -5191,7 +5201,16 @@ function renderHome(){
     </div>`;
   }).join('') : '';
 
-  const waiting=(STATE.pending || []).filter(r=>r.data && String(r.data.date || '').startsWith(selectedYm));
+  const rejected=(STATE.pending || []).filter(r=>r.data && r.status==='rejected');
+  const rejectedHtml=rejected.map(r=>`<section class="rejected-tx" data-client-id="${esc(r.clientId)}">
+    <strong>저장 거절 · 장부 합계에서 제외</strong>
+    <p>${esc(r.data.date)} · ${esc(r.data.desc || r.data.cat)} · ${fmt(r.data.amount)}</p>
+    <p>${esc(r.lastError || '입력 내용을 확인해 주세요.')}</p>
+    <label>거래 날짜 <input type="date" value="${esc(r.data.date)}"></label><br>
+    <button type="button" onclick="resolveRejectedTx(this,false)">확인 후 다시 저장</button>
+    <button type="button" onclick="resolveRejectedTx(this,true)">초안 삭제</button>
+  </section>`).join('');
+  const waiting=(STATE.pending || []).filter(r=>r.status!=='rejected' && r.data && String(r.data.date || '').startsWith(selectedYm));
   const syncPanel=waiting.length?`<section class="sync-panel"><strong>저장 상태 · ${waiting.length}건</strong>
     ${waiting.slice(0,5).map(r=>`<div><span>${esc(r.data.desc || r.data.cat)} · ${fmt(r.data.amount)}</span>
     <b>${r.status==='confirmed'?'서버 접수 · 대조 중':(r.needsAttention || r.permanent)?'확인 필요':r.status==='sent'?'전송 확인 중':'기기 보관'}</b></div>`).join('')}
@@ -5200,7 +5219,8 @@ function renderHome(){
   el.innerHTML = `
     ${livingCardHtml}
     <button type="button" class="home-smart-trigger" onclick="openQuickEntryModalSmart()"><span class="home-smart-copy"><strong>✍️ 한 줄로 빠른 입력</strong><small>점심 11000 · 문자 붙여넣기</small></span><span class="home-smart-arrow" aria-hidden="true">＋</span></button>
-    ${syncPanel}
+    ${rejectedHtml}
+    ${waiting.length || !rejected.length ? syncPanel : ''}
     ${settlementEntryHtml}
     ${closedMonthHtml}
     <div class="balance">
@@ -5903,6 +5923,8 @@ function renderSpendingCalendar(){
 function renderList(){
   const el=document.getElementById('v-list');
   if(!el) return;
+  const rejectedCount=(STATE.pending || []).filter(row=>row.status==='rejected').length;
+  const recovery=rejectedCount ? '<div class="list-remote-error" role="status">저장 거절 '+rejectedCount+'건 · 합계에서 제외 <button type="button" data-show-rejected onclick="showRejectedTransactions()">홈에서 확인</button></div>' : '';
   const wholeHistory = STATE.list.scope === 'all';
   const base=STATE.serverMonth;
   const partial=!wholeHistory && base && base.ym===STATE.ym && base.count>base.transactions.length;
@@ -5918,7 +5940,7 @@ function renderList(){
     el.innerHTML=`<div class="list-scope-toggle" role="group" aria-label="검색 기간">
       <button type="button" class="on" onclick="setListScope('month')">${esc(STATE.ym || '')} 이달</button>
       <button type="button" onclick="setListScope('all')">전체 기간</button>
-    </div>${coverage}${spendingCalendarSwitchHtml()}${renderSpendingCalendar()}`;
+    </div>${recovery}${coverage}${spendingCalendarSwitchHtml()}${renderSpendingCalendar()}`;
     return;
   }
   let txs = wholeHistory ? (STATE.list.remoteRows || []) : (STATE.transactions || []);
@@ -6060,7 +6082,7 @@ function renderList(){
 
   el.innerHTML = `
     ${searchBarHtml}
-    ${coverage}
+    ${recovery}${coverage}
     ${query || selectedType || STATE.list.category || STATE.list.unclassified || (wholeHistory && (STATE.list.meaning || STATE.list.minAmount || STATE.list.maxAmount))?'<button class="btn" onclick="resetListFilters()">필터 초기화</button>':''}
     ${wholeHistory ? '' : spendingCalendarSwitchHtml()}
     ${wholeHistory ? '<div class="list-readonly-note">전체 기간 결과는 조회 전용이에요 · 수정/삭제는 해당 월로 이동해서 해주세요.</div>' : ''}
@@ -7605,6 +7627,12 @@ function appAuthCurrent(snapshot){
 }
 function invalidateAppAuth(){
   APP_AUTH_EPOCH++;
+  if(STATE.editing || STATE.txConflict){
+    STATE.editing=null;
+    clearTxConflict();
+    setTxSubmitBusy(false);
+    closeDialogSheet('sheet');
+  }
   STATE.reviewMonths={};
   STATE.finance=null;
   STATE.housing=null;
@@ -7895,6 +7923,10 @@ function handleSessionError(err, msgEl, btn){
 
 function logout(){
   if ((STATE.pending || []).some(entry => entry && entry.status !== 'confirmed')) {
+    if(STATE.pending.some(entry=>entry.status==='rejected')){
+      showRejectedTransactions();
+      return toast('홈에서 거절된 거래를 다시 저장하거나 초안을 삭제해 주세요.',true);
+    }
     toast('저장 대기 중인 입력을 먼저 동기화해줘.', true);
     flushPendingQueue();
     return;
@@ -7926,6 +7958,10 @@ function logout(){
 
 function logoutAllDevices(){
   if ((STATE.pending || []).some(entry => entry && entry.status !== 'confirmed')) {
+    if(STATE.pending.some(entry=>entry.status==='rejected')){
+      showRejectedTransactions();
+      return toast('홈에서 거절된 거래를 다시 저장하거나 초안을 삭제해 주세요.',true);
+    }
     toast('저장 대기 중인 입력을 먼저 동기화해줘.', true);
     flushPendingQueue();
     return;
@@ -8112,6 +8148,8 @@ function mergePendingTransactions(){
   STATE.recent = base.recent.slice();
   const existing = new Set([].concat(STATE.recent, STATE.transactions).map(t => String(t.clientId || t.txId || t.row)));
   (STATE.pending || []).forEach(entry => {
+    // A definitive refusal is a recoverable draft, never a ledger row.
+    if(entry.status==='rejected')return;
     // Only a fresh insert with a strictly newer commit revision proves the
     // server snapshot cannot already contain this receipt.
     if (entry.status === 'confirmed' && !(base.revision>0 && entry.insertRevision>base.revision)) return;
@@ -8174,6 +8212,7 @@ function clearPendingRetryTimer(){
 function pendingQueueStatusMessage(){
   const rows=STATE.pending || [];
   const unconfirmed=rows.filter(row => row && row.status !== 'confirmed');
+  if(unconfirmed.some(row=>row.status==='rejected'))return '저장 거절 · 홈에서 확인해 주세요';
   const attention=unconfirmed.filter(row => row.needsAttention === true || row.permanent === true).length;
   const automatic=Math.max(0,unconfirmed.length-attention);
   if (attention && automatic) return attention+'건 확인 필요 · '+automatic+'건 자동 재시도 대기';
@@ -8206,7 +8245,7 @@ function markPendingFailure(row, error, options){
 function schedulePendingRetry(){
   clearPendingRetryTimer();
   if (navigator.onLine === false || STATE.sync.inFlight) return;
-  const rows=(STATE.pending || []).filter(row => row && row.status !== 'confirmed' && row.needsAttention !== true && row.permanent !== true);
+  const rows=(STATE.pending || []).filter(row => row && row.status !== 'confirmed' && row.status !== 'rejected' && row.needsAttention !== true && row.permanent !== true);
   if (!rows.length) return;
   const now=Date.now();
   const nextAt=Math.min.apply(null,rows.map(row => Math.max(now,Number(row.nextRetryAt || 0))));
@@ -8215,13 +8254,52 @@ function schedulePendingRetry(){
     flushPendingQueue();
   },Math.max(0,nextAt-now));
 }
+function showRejectedTransactions(){
+  switchView('home');
+  document.querySelector('.rejected-tx')?.scrollIntoView({block:'center'});
+}
+
+// Recheck the persisted receipt after the confirmation prompt. Another tab
+// may already have retried it. Never cancel an uncertain or acknowledged write.
+function resolveRejectedTx(button,discard){
+  const panel=button.closest('.rejected-tx');
+  const id=panel.dataset.clientId;
+  const row=STATE.pending.find(e=>e.clientId===id);
+  if(!row || row.status!=='rejected' || STATE.sync.inFlight)return toast('저장 상태가 바뀌었어요. 동기화 후 다시 확인해 주세요.',true);
+  const date=panel.querySelector('input').value;
+  if(!discard){
+    if(!date)return toast('실제 거래 날짜를 선택해 주세요.',true);
+    if(STATE.settlement?.isClosed && date.slice(0,7)===(STATE.settlement.ym || STATE.ym)){
+      return toast('마감된 달이에요. 날짜를 확인하거나 정산을 다시 열어 주세요.',true);
+    }
+    if(navigator.onLine===false)return toast('연결을 확인한 뒤 다시 저장해 주세요.',true);
+  }
+  const message=discard ? '저장되지 않은 이 초안만 지울까요?' : date+' 날짜로 다시 저장할까요?';
+  if(!confirm((row.data.desc || row.data.cat)+' · '+fmt(row.data.amount)+'\n'+message))return;
+  const disk=readPendingStorage().find(e=>e.clientId===id);
+  if(!disk || disk.status!=='rejected' || JSON.stringify(disk)!==JSON.stringify(row)){
+    STATE.pending=loadPendingQueue();
+    mergePendingTransactions();renderAll();
+    return toast('다른 탭에서 처리한 거래예요. 최신 내용을 확인해 주세요.',true);
+  }
+  if(discard)STATE.pending=STATE.pending.filter(e=>e.clientId!==id);
+  else Object.assign(row,{data:{...row.data,date},status:'queued',attempts:0,nextRetryAt:0,
+    permanent:false,needsAttention:false,lastError:''});
+  const saved=persistPendingQueue();
+  if(!saved)STATE.pending=loadPendingQueue();
+  mergePendingTransactions();renderAll();
+  if(!saved)return toast('기기 저장 실패 · 처리 상태를 확인해 주세요.',true);
+  if(discard)return toast('거절된 초안만 지웠어요.');
+  flushPendingQueue();
+}
+
 function flushPendingQueue(options){
   const opt=options || {};
   if (!STATE.authToken || !(STATE.pending || []).length) return Promise.resolve();
   const auth=appAuthSnapshot();
   if (opt.manual === true) {
     (STATE.pending || []).forEach(row => {
-      if (row.status === 'confirmed') return;
+      if (row.status === 'confirmed' || row.status === 'rejected') return;
       row.attempts=0;
       row.lastError='';
       row.nextRetryAt=0;
@@ -8237,7 +8315,7 @@ function flushPendingQueue(options){
   }
   clearPendingRetryTimer();
   const now=Date.now();
-  const batch=STATE.pending.filter(row => row && row.status !== 'confirmed' && row.needsAttention !== true && row.permanent !== true && Number(row.nextRetryAt || 0) <= now).slice(0,50);
+  let batch=STATE.pending.filter(row => row && row.status !== 'confirmed' && row.status !== 'rejected' && row.needsAttention !== true && row.permanent !== true && Number(row.nextRetryAt || 0) <= now).slice(0,50);
   if (!batch.length) {
     renderSyncStatus(pendingQueueStatusMessage(),'pending');
     schedulePendingRetry();
@@ -8253,6 +8331,13 @@ function flushPendingQueue(options){
     STATE.sync.inFlight = false;
     renderSyncStatus('전송 상태를 기기에 기록하지 못해 저장을 보류했어.', 'pending');
     return Promise.resolve({ waiting:true });
+  }
+  // A different tab can cancel or acknowledge a receipt while this tab sleeps.
+  batch=batch.filter(row=>STATE.pending.includes(row) && row.status==='sent');
+  if(!batch.length){
+    STATE.sync.inFlight=false;
+    mergePendingTransactions();renderAll();schedulePendingRetry();
+    return Promise.resolve({waiting:true});
   }
   mergePendingTransactions();
   renderAll();
@@ -8278,7 +8363,8 @@ function flushPendingQueue(options){
       const retryable=result.retryable === true
         ? true
         : (result.retryable === false ? false : isRetryablePendingError(result.error || ''));
-      markPendingFailure(row,result.error || '입력값을 확인해줘.',retryable ? { retryable:true } : { permanent:true });
+      const definitive=result.ok===false && result.retryable===false;
+      markPendingFailure(row,result.error || '입력값을 확인해줘.',retryable ? { retryable:true } : { permanent:definitive });
     });
     batch.forEach(row => {
       if (!completed.has(row.clientId) && !answered.has(row.clientId)) {
@@ -8290,6 +8376,8 @@ function flushPendingQueue(options){
     persistPendingQueue();
     mergePendingTransactions();
     renderAll();
+    const refused=batch.filter(row=>row.status==='rejected').length;
+    if(refused)toast(refused+'건 저장 거절 · 홈에서 확인해 주세요.',true);
     renderSyncStatus(pendingQueueStatusMessage(),STATE.pending.length ? 'pending' : 'saved');
     // pending 성공 직후에는 서버 revision을 이미 받았으므로 conditional GET을 쓰면
     // 재시작 직후의 낡은 summary/cache가 남을 수 있다. 한 번은 full snapshot으로 맞춘다.
@@ -8922,6 +9010,9 @@ function renderQuickEntrySourceOptions(){
 
 function openQuickEntryModal(){
   if(!STATE.authToken){ toast('로그인이 필요해'); return; }
+  if(!STATE.editing && STATE.settlement?.isClosed && !STATE.undurableQuickTx){
+    toast('마감한 달이에요. 실제 거래 날짜를 확인해 주세요.',true);
+  }
   QUICK_TX_FORM_EPOCH++;
   openDialogSheet('sheet','#fAmount');
   
@@ -8960,7 +9051,11 @@ function openQuickEntryModal(){
     const todayYm = today.slice(0,7);
     if(STATE.ym && STATE.ym !== todayYm){
       // 다른 월 보는 중 → 해당 월 마지막 날짜로 기본값
-      dateInp.value = lastDateOfYm(STATE.ym);
+      dateInp.value = STATE.settlement?.isClosed ? '' : lastDateOfYm(STATE.ym);
+      if(STATE.settlement?.isClosed){
+        const note=document.getElementById('repeatEntryNotice');
+        if(note){note.hidden=false;note.textContent='마감한 달이에요. 입력할 거래의 실제 날짜를 선택해 주세요.';}
+      }
     } else {
       dateInp.value = today;
     }
@@ -8969,8 +9064,7 @@ function openQuickEntryModal(){
   renderFormChips();
   setTimeout(()=>{
     const amtInp = document.getElementById('fAmount');
-    if(amtInp){
-      amtInp.focus();
+    if(amtInp && document.activeElement===amtInp){
       if(amtInp.setSelectionRange) amtInp.setSelectionRange(amtInp.value.length, amtInp.value.length);
     }
   }, 100);
@@ -8995,13 +9089,18 @@ function renderFormChips(){
 
   const catMap = cfg.byType || {};
   const configuredCats = (catMap[currentType] && catMap[currentType].length) ? catMap[currentType] : null;
-  const cats = configuredCats || defaultCatsByType[currentType] || ['기타'];
-  const currentCat = (cats.indexOf(STATE.form.cat) > -1 ? STATE.form.cat : null) || cats[0] || '기타';
-  if(!STATE.form.cat || cats.indexOf(STATE.form.cat) === -1) STATE.form.cat = currentCat;
+  const cats = [...(configuredCats || defaultCatsByType[currentType] || ['기타'])];
+  const existing = STATE.editing && STATE.editing.type===currentType ? STATE.editing.cat : '';
+  const legacy=!!(existing && !cats.includes(existing));
+  if(legacy)cats.unshift(existing);
+  if(!cats.includes(STATE.form.cat)){
+    STATE.form.cat = STATE.editing ? '' : (cats[0] || '기타');
+  }
+  const currentCat=STATE.form.cat;
   const catEl = document.getElementById('catChips');
   if(catEl){
-    catEl.innerHTML = cats.map(c=>
-      `<button type="button" class="chip ${currentCat===c?'on':''}" data-v="${esc(c)}" onclick="selectFormChip('cat',this.dataset.v)">${emo(c)} ${esc(c)}</button>`
+    catEl.innerHTML = (STATE.editing && !currentCat ? '<small>미분류 · 직접 선택해 주세요</small>' : '') + cats.map(c=>
+      `<button type="button" class="chip ${currentCat===c?'on':''}" data-v="${esc(c)}" onclick="selectFormChip('cat',this.dataset.v)">${emo(c)} ${esc(c)}${legacy && c===existing?' (기존)':''}</button>`
     ).join('');
   }
 
@@ -9065,6 +9164,7 @@ function renderFormChips(){
 
 function selectFormChip(field, value){
   if(field === 'type'){
+    if(STATE.editing && value===STATE.form.type)return;
     STATE.form.type = value;
     STATE.form.typeManual = true;
     STATE.form.cat = null;
@@ -9087,7 +9187,7 @@ function applyTemplate(name){
   STATE.form.catManual = true;
   renderFormChips();
   const amtInp = document.getElementById('fAmount');
-  if(amtInp && tmpl.amount) amtInp.value = comma(tmpl.amount);
+  if(amtInp && tmpl.amount) amtInp.value = wonInputText(tmpl.amount);
   const descInp = document.getElementById('fDesc');
   if(descInp && tmpl.desc) descInp.value = tmpl.desc;
   toast(`⚡ '${name}' 템플릿 적용!`);
@@ -9104,6 +9204,7 @@ function closeQuickEntryModal(){
   // 폼 상태 완전 초기화 (편집 모드 포함)
   STATE.form = { type: null, cat: null, fixed: '변동', user: STATE.sessionUser || 'member_b', catManual: false, typeManual: false, mood: '' };
   STATE.editing = null;
+  clearTxConflict();
   const amtInp = document.getElementById('fAmount');
   const descInp = document.getElementById('fDesc');
   const memoInp = document.getElementById('fMemo');
@@ -9631,161 +9732,43 @@ function reopenSettlement(){
   });
 }
 
+// Validate the complete text before removing grouping separators.
+// Only an unchanged, pre-existing fractional amount may bypass integer input.
+function parseWonInput(raw, original){
+  const value=String(raw ?? '').trim();
+  if(Number.isFinite(original) && original>0 && original<=Number.MAX_SAFE_INTEGER &&
+      !Number.isInteger(original) && value===String(original))return original;
+  if(!/^(?:[1-9]\d*|[1-9]\d{0,2}(?:,\d{3})+)$/.test(value))return null;
+  const amount=Number(value.replace(/,/g,''));
+  return Number.isSafeInteger(amount) ? amount : null;
+}
+
+function wonInputText(amount){
+  return Number.isSafeInteger(amount) && amount>0 ? comma(amount) : String(amount ?? '');
+}
+
+function bindWonInput(input){
+  if(!input)return;
+  // Avoid interpreting a pasted decimal, sign or unit as part of an integer.
+  input.addEventListener('focus',()=>{
+    const amount=parseWonInput(input.value);
+    if(amount!==null)input.value=String(amount);
+  });
+  input.addEventListener('blur',()=>{
+    const amount=parseWonInput(input.value);
+    if(amount!==null)input.value=wonInputText(amount);
+  });
+}
+
 function addQuickAmount(val){
-  const inp = document.getElementById('fAmount');
-  const current = Number(inp.value.replace(/,/g,'')) || 0;
-  const next = current + val;
-  inp.value = comma(next);
+  const inp=document.getElementById('fAmount');
+  const current=inp.value.trim() ? parseWonInput(inp.value) : 0;
+  if(current===null || !Number.isSafeInteger(current+val))return toast('금액을 원 단위 정수로 확인해 주세요.',true);
+  inp.value=wonInputText(current+val);
 }
 
 function clearAmount(){
   document.getElementById('fAmount').value = '';
-}
-
-/* ============ ⚡ 0.001초 낙관적 UI 저장/수정 엔진 ============ */
-function submitQuickTxLegacy(closeAfter){
-  const amtInp = document.getElementById('fAmount');
-  const descInp = document.getElementById('fDesc');
-  const dateInp = document.getElementById('fDate');
-  const memoInp = document.getElementById('fMemo');
-
-  const rawAmt = amtInp ? amtInp.value.replace(/,/g,'').trim() : '';
-  const amtNum = Number(rawAmt);
-
-  if (!rawAmt || isNaN(amtNum) || amtNum <= 0) {
-    toast('금액을 입력해줘', true);
-    if(amtInp) amtInp.focus();
-    return;
-  }
-
-  const desc = descInp ? descInp.value.trim() : '';
-  const date = (dateInp && dateInp.value) ? dateInp.value : todayStr();
-  const memo = memoInp ? memoInp.value.trim() : '';
-  const type = STATE.form.type || '지출';
-  const cat = STATE.form.cat || '식비';
-  const fixed = STATE.form.fixed || '변동';
-  const user = STATE.sessionUser || 'member_b';
-  const mood = STATE.form.mood || '';
-
-  // ===== 편집 모드 =====
-  if (STATE.editing) {
-    const editRow = STATE.editing.txId || STATE.editing.row;
-    const oldTx = STATE.editing;
-    const isMonthChanged = STATE.ym && date.slice(0, 7) !== STATE.ym;
-
-    // 1. 낙관적 UI 즉시 수정
-    if (isMonthChanged) {
-      STATE.recent = STATE.recent.filter(t => String(t.row) !== String(editRow));
-      STATE.transactions = (STATE.transactions || []).filter(t => String(t.row) !== String(editRow));
-    } else {
-      const idx = STATE.recent.findIndex(t => String(t.row) === String(editRow));
-      const updatedTx = { ...oldTx, date, type, cat, amount: amtNum, desc: desc || cat, fixed, user, memo };
-      if (idx > -1) STATE.recent[idx] = updatedTx;
-      const idx2 = (STATE.transactions || []).findIndex(t => String(t.row) === String(editRow));
-      if (idx2 > -1) STATE.transactions[idx2] = updatedTx;
-    }
-
-    // 요약 수치 조정 (구-신 차이 반영)
-    if (STATE.summary) {
-      const oldAmt = Number(oldTx.amount || 0);
-      if (oldTx.type === '지출') {
-        STATE.summary.expense = Math.max(0, (STATE.summary.expense || 0) - oldAmt);
-        STATE.summary.left = (STATE.summary.left || 0) + oldAmt;
-      } else if (oldTx.type === '수입') {
-        STATE.summary.income = Math.max(0, (STATE.summary.income || 0) - oldAmt);
-        STATE.summary.left = Math.max(0, (STATE.summary.left || 0) - oldAmt);
-      } else if (oldTx.type === '저축') {
-        STATE.summary.save = Math.max(0, (STATE.summary.save || 0) - oldAmt);
-        STATE.summary.left = (STATE.summary.left || 0) + oldAmt;
-      } else if (oldTx.type === '대출상환') {
-        STATE.summary.repay = Math.max(0, (STATE.summary.repay || 0) - oldAmt);
-        STATE.summary.left = (STATE.summary.left || 0) + oldAmt;
-      }
-
-      if (!isMonthChanged) {
-        if (type === '지출') {
-          STATE.summary.expense = (STATE.summary.expense || 0) + amtNum;
-          STATE.summary.left = (STATE.summary.left || 0) - amtNum;
-        } else if (type === '수입') {
-          STATE.summary.income = (STATE.summary.income || 0) + amtNum;
-          STATE.summary.left = (STATE.summary.left || 0) + amtNum;
-        } else if (type === '저축') {
-          STATE.summary.save = (STATE.summary.save || 0) + amtNum;
-          STATE.summary.left = (STATE.summary.left || 0) - amtNum;
-        } else if (type === '대출상환') {
-          STATE.summary.repay = (STATE.summary.repay || 0) + amtNum;
-          STATE.summary.left = (STATE.summary.left || 0) - amtNum;
-        }
-      }
-    }
-
-    renderAll();
-    toast('✏️ 거래 수정 완료!');
-    if (closeAfter) closeQuickEntryModal();
-    else if(amtInp) { amtInp.value = ''; amtInp.focus(); }
-
-    // 백그라운드 수정 API 호출
-    const txData = { date, type, cat, amount: amtNum, desc: desc || cat, fixed, user, memo, spendingMood: mood };
-    api('updateTransaction', editRow, txData, STATE.ym).then(data => {
-      if (data && data.summary) {
-        STATE.summary = data.summary;
-        if (data.recent) STATE.recent = data.recent;
-        if (data.transactions) STATE.transactions = data.transactions;
-        renderAll();
-      }
-    }).catch(err => {
-      toast((err && err.message) || '⚠️ 수정 동기화 실패', true);
-    });
-    return;
-  }
-
-  // ===== 신규 추가 모드 =====
-  // 1. 낙관적 가상 트랜잭션 즉시 생성 (0.001초)
-  const syntheticTx = {
-    row: 'temp_' + Date.now(),
-    date, type, cat, amount: amtNum,
-    desc: desc || cat || '지출',
-    fixed, user, memo
-  };
-
-  // 2. 로컈 상태 즉시 반영 (Wait Time = 0ms)
-  STATE.recent.unshift(syntheticTx);
-  if (STATE.summary) {
-    const isMonthChanged = STATE.ym && date.slice(0, 7) !== STATE.ym;
-    if (!isMonthChanged) {
-      if (type === '지출') {
-        STATE.summary.expense = (STATE.summary.expense || 0) + amtNum;
-        STATE.summary.left = (STATE.summary.left || 0) - amtNum;
-      } else if (type === '수입') {
-        STATE.summary.income = (STATE.summary.income || 0) + amtNum;
-        STATE.summary.left = (STATE.summary.left || 0) + amtNum;
-      } else if (type === '저축') {
-        STATE.summary.save = (STATE.summary.save || 0) + amtNum;
-        STATE.summary.left = (STATE.summary.left || 0) - amtNum;
-      } else if (type === '대출상환') {
-        STATE.summary.repay = (STATE.summary.repay || 0) + amtNum;
-        STATE.summary.left = (STATE.summary.left || 0) - amtNum;
-      }
-    }
-  }
-
-  // 3. UI 0.001초 대기 없이 즉시 재렌더링
-  renderAll();
-  toast('⚡ 0.001초 빠른 저장 완료!');
-
-  if (closeAfter) {
-    closeQuickEntryModal();
-  } else {
-    if(amtInp) { amtInp.value = ''; amtInp.focus(); }
-    if(descInp) descInp.value = '';
-  }
-
-  // 4. 백그라운드 시트 비동기 동기화 (Background Queue Sync)
-  const txRowData = { date, type, cat, amount: amtNum, desc: syntheticTx.desc, fixed, user, memo, spendingMood: mood };
-  api('addTransactionsFast', [txRowData]).then(res => {
-  }).catch(err => {
-    toast('⚠️ 백그라운드 동기화 실패 (인터넷 확인 요망)', true);
-  });
 }
 
 function adjustSummaryOptimistic(tx, direction){
@@ -9815,11 +9798,17 @@ function adjustSummaryOptimistic(tx, direction){
 }
 
 function setTxSubmitBusy(busy, label){
+  const panel=document.getElementById('txConflict');
+  if(panel?.parentElement){
+    for(const field of panel.parentElement.children){
+      if(field!==panel)field.inert=!!STATE.txConflict || (!!busy && !!STATE.editing);
+    }
+  }
   ['submitBtn','continueBtn'].forEach(id => {
     const el = document.getElementById(id);
     if (!el) return;
     if (!el.dataset.label) el.dataset.label = el.textContent;
-    el.disabled = !!busy;
+    el.disabled = !!busy || !!STATE.txConflict;
     el.textContent = busy ? (label || '저장 중…') : el.dataset.label;
   });
 }
@@ -9867,6 +9856,8 @@ function saveUndurableQuickTx(entry, closeAfter, amtInp, descInp){
   api('addTransactionsFast', [{ clientId:entry.clientId, data:entry.data }]).then(res => {
     if(!appAuthCurrent(auth))return;
     const result=(res && res.results && res.results[0]) || null;
+    if(result?.ok===false && result.retryable===false && result.clientId===entry.clientId &&
+       STATE.undurableQuickTx===entry)STATE.undurableQuickTx=null;
     if (!result || !result.ok) throw new Error((result && result.error) || '장부 저장을 확인하지 못했어.');
     if(STATE.undurableQuickTx===entry)STATE.undurableQuickTx = null;
     const tx=result.transaction;
@@ -9902,6 +9893,76 @@ function saveUndurableQuickTx(entry, closeAfter, amtInp, descInp){
   }).finally(() => { if(appAuthCurrent(auth))setTxSubmitBusy(false); });
 }
 
+function clearTxConflict(){
+  if(STATE.txConflict){
+    STATE.txConflict=null;
+    setTxSubmitBusy(false);
+  }
+  const box=document.getElementById('txConflict');
+  if(box){box.hidden=true;box.textContent='';}
+}
+
+function showTxConflict(before,current){
+  if(!current || current.txId!==before.txId || current.row!==before.row)throw Error('거래 원본을 다시 조회해 주세요.');
+  const box=document.getElementById('txConflict');
+  const fields=[
+    ['amount','금액','fAmount'],['desc','내역','fDesc'],['date','날짜','fDate'],
+    ['source','결제수단','fSource'],['category','구분과 분류','']
+  ];
+  const display=(key,t)=>key==='category' ? t.type+' / '+(t.cat || '미분류') :
+    key==='amount' ? wonInputText(t.amount) : String(t[key] || '');
+  const changes=[];
+  for(const [key,label,id] of fields){
+    const old=display(key,before),latest=display(key,current);
+    if(old===latest)continue;
+    const input=id ? document.getElementById(id) : null;
+    let mine=input ? input.value : display(key,STATE.form);
+    if(key==='amount')mine=wonInputText(parseWonInput(mine,before.amount) ?? mine);
+    changes.push({key,label,old,latest,mine,id});
+  }
+  STATE.txConflict={current,changes};
+  box.hidden=false;
+  box.innerHTML='<strong>다른 사람이 먼저 바꿨어요. 아직 저장하지 않았어요.</strong>'+
+    (changes.length ? '' : '<p>거래의 부가 정보가 바뀌었어요. 최신 정보를 유지해요.</p>')+
+    changes.map(({label,key,old,latest,mine})=>{
+      const both=mine!==old && mine!==latest;
+      return '<p>'+label+' · 기존 '+esc(old || '없음')+' → 장부 <b>'+esc(latest || '없음')+'</b></p>'+
+        (both ? '<label>반영할 값<select data-choice="'+key+'"><option value="">직접 선택해 주세요</option>'+
+          '<option value="latest">장부 · '+esc(latest || '없음')+'</option><option value="mine">내 입력 · '+esc(mine || '없음')+'</option></select></label>' : '');
+    }).join('')+
+    '<p>내가 바꾼 나머지 항목은 유지해요. 적용 후 내용을 확인하고 저장해 주세요.</p>'+
+    '<button type="button" onclick="applyTxConflict()">입력창에 적용</button>'+
+    '<button type="button" onclick="discardTxConflict()">내 수정 취소</button>';
+  box.focus();
+  box.scrollIntoView({block:'nearest'});
+}
+
+function discardTxConflict(){
+  if(!STATE.txConflict)return;
+  closeQuickEntryModal();
+  refreshVisibleMonth(false,{forceFull:true}).catch(()=>{});
+}
+
+function applyTxConflict(){
+  const conflict=STATE.txConflict;
+  if(!conflict)return;
+  const box=document.getElementById('txConflict');
+  const missing=[...box.querySelectorAll('select')].find(sel=>!sel.value);
+  if(missing){missing.focus();return toast('같은 항목을 수정했어요. 반영할 값을 골라 주세요.',true);}
+  const latest=conflict.current;
+  for(const {key,id} of conflict.changes){
+    const choice=box.querySelector('[data-choice="'+key+'"]');
+    if(choice?.value==='mine')continue;
+    if(id)document.getElementById(id).value=key==='amount' ? wonInputText(latest.amount) : latest[key] || '';
+    else {STATE.form.type=latest.type;STATE.form.cat=latest.cat;}
+  }
+  STATE.editing={...latest};
+  clearTxConflict();
+  renderFormChips();
+  document.getElementById('fAmount')?.focus();
+  toast('변경 내용을 적용했어요. 확인 후 저장해 주세요.');
+}
+
 function submitQuickTx(closeAfter){
   const amtInp = document.getElementById('fAmount');
   const descInp = document.getElementById('fDesc');
@@ -9910,15 +9971,24 @@ function submitQuickTx(closeAfter){
   const sourceInp = document.getElementById('fSource');
   const source = sourceInp ? sourceInp.value.trim() : (STATE.editing ? STATE.editing.source || '' : '');
   if(source.length>80){ toast('결제수단/계좌는 최대 80자까지 입력해줘.',true); return; }
-  const rawAmt = amtInp ? amtInp.value.replace(/,/g,'').trim() : '';
-  const amount = Number(rawAmt);
-  if (!rawAmt || !isFinite(amount) || amount <= 0) {
-    toast('금액을 입력해줘', true);
+  if(STATE.txConflict || document.getElementById('submitBtn')?.disabled)return;
+  const amount=parseWonInput(amtInp?.value,STATE.editing?.amount);
+  if (amount===null) {
+    toast('금액은 12,500처럼 양의 원 단위 정수로 입력해 주세요.', true);
     if (amtInp) amtInp.focus();
     return;
   }
+  if(dateInp && !dateInp.value && (STATE.editing || STATE.settlement?.isClosed)){
+    dateInp.focus();
+    return toast('거래 날짜를 직접 선택해 주세요.',true);
+  }
   const date = (dateInp && dateInp.value) || todayStr();
   const type = STATE.form.type || '지출';
+  if(!STATE.editing && !STATE.undurableQuickTx && STATE.settlement?.isClosed &&
+      date.slice(0,7)===(STATE.settlement.ym || STATE.ym)){
+    return toast('마감된 달에는 추가할 수 없어요. 날짜를 바꾸거나 정산을 다시 열어 주세요.',true);
+  }
+  if(STATE.editing && !String(STATE.form.cat || '').trim())return toast('미분류 거래예요. 분류를 직접 선택한 뒤 저장해 주세요.',true);
   const cat = STATE.form.cat || '식비';
   if(!STATE.editing && !STATE.form.catManual && quickEntryCategoryAdvice((descInp && descInp.value.trim()) || cat,type).conflict){
     toast('여러 분류로 기록된 내역이야. 분류를 직접 골라줘.',true);return;
@@ -9928,7 +9998,7 @@ function submitQuickTx(closeAfter){
     type: type,
     cat: cat,
     amount: amount,
-    desc: (descInp && descInp.value.trim()) || cat,
+    desc: STATE.editing ? (descInp?.value || '') : ((descInp && descInp.value.trim()) || cat),
     source
   };
   if(!STATE.editing){
@@ -9943,13 +10013,22 @@ function submitQuickTx(closeAfter){
   }
 
   if (STATE.editing) {
-    const editRow = STATE.editing.txId || STATE.editing.row;
+    const auth=appAuthSnapshot();
+    if(!STATE.editing.txId)return toast('거래 ID가 없어 수정할 수 없어요. 원본을 확인해 주세요.',true);
     const startedYm=STATE.ym;
     const startedSeq=STATE.requestSeq;
     const editing=STATE.editing;
     setTxSubmitBusy(true, '수정 저장 중…');
     renderSyncStatus('거래 수정 저장 중', 'syncing');
-    api('updateTransaction', editRow, data, STATE.ym).then(result => {
+    api('updateTransaction', editing, data, STATE.ym).then(result => {
+      if(!appAuthCurrent(auth))return;
+      if(result?.conflict){
+        if(STATE.editing===editing)showTxConflict(editing,result.current);
+        toast('거래가 바뀌어 아직 저장하지 않았어요.',true);
+        renderSyncStatus('거래 변경 확인 필요','pending');
+        return;
+      }
+      if(!result || result.ok===false)throw Error('수정 결과를 확인하지 못했어요. 동기화해 주세요.');
       if(result && result.ym)saveMonthCache(result.ym,result);
       // An ACK belongs to the month/edit that initiated it. It cannot take
       // the user back to an old month after navigation or replace a new edit.
@@ -9958,15 +10037,16 @@ function submitQuickTx(closeAfter){
         closeQuickEntryModal();
         renderAll();
       }else if(STATE.editing===editing){
-        STATE.editing=null;
+        closeQuickEntryModal();
         toast('거래 수정은 저장됐어. 현재 월은 그대로 유지했어.');
       }
       renderSyncStatus('수정 저장 완료', 'saved');
       toast('✅ 거래 수정 완료');
     }).catch(err => {
+      if(!appAuthCurrent(auth))return;
       renderSyncStatus('수정 저장 실패', 'pending');
       toast((err && err.message) || '수정하지 못했어.', true);
-    }).finally(() => setTxSubmitBusy(false));
+    }).finally(() => {if(appAuthCurrent(auth))setTxSubmitBusy(false);});
     return;
   }
 
@@ -9998,22 +10078,21 @@ function submitQuickTx(closeAfter){
   }
   renderAll();
   renderSyncStatus('기기에 저장됨 · 장부 동기화 중', 'syncing');
-  toast(navigator.onLine === false ? '📥 오프라인 저장 완료' : '⚡ 입력 완료 · 장부 저장 중');
+  toast(navigator.onLine === false ? '📥 오프라인 저장 완료' : '기기에 보관했어요. 장부 저장 중입니다.');
 
   finishQuickTxInputs(closeAfter,amtInp,descInp);
   flushPendingQueue();
 }
 
 function editTx(row){
-  // STATE.recent에서 해당 거래 찾기
-  const tx = (STATE.recent || []).find(t => String(t.row) === String(row))
-          || (STATE.transactions || []).find(t => String(t.row) === String(row));
+  const tx = transactionForDelete(row);
   if(!tx){ toast('거래 정보를 찾을 수 없어', true); return; }
 
   // 편집 상태 세팅
-  STATE.editing = tx;
+  if(!String(tx.txId || '').trim())return toast('거래 ID가 없어 수정할 수 없어요. 원본을 확인해 주세요.',true);
+  STATE.editing = {...tx};
   STATE.form.type = tx.type || '지출';
-  STATE.form.cat  = tx.cat  || '식비';
+  STATE.form.cat  = tx.cat || '';
   STATE.form.fixed = tx.fixed || '변동';
   STATE.form.user  = STATE.sessionUser || 'member_b';
   STATE.form.mood  = tx.spendingMood || '';
@@ -10029,10 +10108,10 @@ function editTx(row){
   if(smartField) smartField.style.display='none';
 
   const dateInp = document.getElementById('fDate');
-  if(dateInp) dateInp.value = tx.date || todayStr();
+  if(dateInp) dateInp.value = tx.date || '';
 
   const amtInp = document.getElementById('fAmount');
-  if(amtInp) amtInp.value = comma(tx.amount || 0);
+  if(amtInp) amtInp.value = wonInputText(tx.amount);
 
   const descInp = document.getElementById('fDesc');
   if(descInp) descInp.value = tx.desc || '';
@@ -10047,7 +10126,7 @@ function editTx(row){
   if(continueBtn) continueBtn.style.display = 'none';
 
   renderFormChips();
-  setTimeout(()=>{ if(amtInp){ amtInp.focus(); amtInp.select(); } }, 100);
+  setTimeout(()=>{ if(amtInp && document.activeElement===amtInp)amtInp.select(); }, 100);
 }
 
 function repeatTransaction(row){
@@ -10073,7 +10152,7 @@ function repeatTransaction(row){
   const date=document.getElementById('fDate');
   const memo=document.getElementById('fMemo');
   const source=document.getElementById('fSource');
-  if(amount) amount.value=comma(tx.amount || 0);
+  if(amount) amount.value=wonInputText(tx.amount);
   if(desc) desc.value=tx.desc || '';
   // The old row may belong to a closed month. Repeating must start TODAY.
   if(date) date.value=todayStr();
@@ -10115,9 +10194,11 @@ function deleteTxPrompt(row){
     toast('이미 서버로 전송됐어. 저장 확인 후 일반 거래 삭제를 이용해줘.', true);
     return;
   }
+  if(!isTemp && !String(tx.txId || '').trim())return toast('거래 ID가 없어 삭제할 수 없어요. 원본을 확인해 주세요.',true);
   const desc=tx.desc || tx.cat || '거래';
   const amount=Number(tx.amount || 0);
-  if(!confirm(`'${desc}' (${fmt(amount)}) 거래를 삭제할까요?`)) return;
+  const amountLabel=Number.isInteger(amount) ? fmt(amount) : String(amount)+'원';
+  if(!confirm(`'${desc}' (${amountLabel}) 거래를 삭제할까요?`)) return;
   if (isTemp && tx) {
     // A sync tick may run while the confirmation dialog was open.
     if (!pendingMayBeCancelled((STATE.pending || []).find(item => item.clientId === clientId))) {
@@ -10139,8 +10220,7 @@ function deleteTxPrompt(row){
   const startedYm=STATE.ym;
   const startedSeq=STATE.requestSeq;
   const auth=appAuthSnapshot();
-  const deleteRef = (tx && tx.txId) || row;
-  api('deleteTransaction', deleteRef, startedYm).then(data => {
+  api('deleteTransaction', {...tx}, startedYm).then(data => {
     if(!appAuthCurrent(auth))return;
     if(data && data.ym)saveMonthCache(data.ym,data);
     if(STATE.ym===startedYm && STATE.requestSeq===startedSeq){
@@ -10480,7 +10560,7 @@ function applyQuickEntryText(){
         const retry=unconfirmedRecurringCreate();
         document.getElementById('rId').value = retry ? retry.id : '';
         document.getElementById('rDay').value = retry ? String(retry.day) : '';
-        document.getElementById('rAmount').value = retry ? comma(retry.amount) : '';
+        document.getElementById('rAmount').value = retry ? wonInputText(retry.amount) : '';
         document.getElementById('rDesc').value = retry ? retry.name : '';
         document.getElementById('rEnabled').checked = retry ? retry.enabled !== false : true;
         document.getElementById('rEndYmToggle').checked = !!(retry && retry.endYm);
@@ -10531,9 +10611,8 @@ function applyQuickEntryText(){
       if(!/^\d{1,2}$/.test(day) || Number(day)<1 || Number(day)>31) return toast('결제일은 1~31 사이 정수로 입력하세요.', true);
       // Validate BEFORE writing a durable createOnly receipt. Invalid / zero
       // amounts must not poison the retry draft with an unsendable stable ID.
-      if(!/^(?:[1-9]\d*|[1-9]\d{0,2}(?:,\d{3})+)$/.test(amtStr) ||
-          !Number.isSafeInteger(Number(amtStr.replace(/,/g,''))) ||
-          Number(amtStr.replace(/,/g,''))<=0)
+      const amount=parseWonInput(amtStr,STATE.editingRecurring?.amount);
+      if(amount===null)
         return toast('금액은 0보다 큰 안전한 원 단위 정수로 입력하세요.',true);
       if(!desc) return toast('내역(이름)을 입력하세요.', true);
       if(!['지출','수입','저축','대출상환'].includes(STATE.form.rType) || !STATE.form.rCat)
@@ -10552,7 +10631,7 @@ function applyQuickEntryText(){
         name: desc,
         type: STATE.form.rType,
         cat: STATE.form.rCat,
-        amount: Number(amtStr.replace(/,/g, '')),
+        amount,
         day: Number(day),
         enabled: enabled,
         endYm: endYm
@@ -10612,7 +10691,7 @@ function applyQuickEntryText(){
       STATE.editingRecurring = rec;
       document.getElementById('rId').value = rec.id;
       document.getElementById('rDay').value = rec.day || '';
-      document.getElementById('rAmount').value = comma(rec.amount || 0);
+      document.getElementById('rAmount').value = wonInputText(rec.amount);
       document.getElementById('rDesc').value = rec.name || '';
       document.getElementById('rEnabled').checked = rec.enabled !== false;
       
@@ -12944,14 +13023,7 @@ function bindApp(){
   const budgetSubmitBtn = document.getElementById('budgetSubmitBtn');
   if(budgetSubmitBtn) budgetSubmitBtn.addEventListener('click', submitBudget);
   
-  const rAmount = document.getElementById('rAmount');
-  if(rAmount) {
-    rAmount.addEventListener('input', e => {
-      const raw = e.target.value.replace(/[^0-9]/g, '');
-      if (!raw) { e.target.value = ''; return; }
-      e.target.value = Number(raw).toLocaleString('en-US');
-    });
-  }
+  bindWonInput(document.getElementById('rAmount'));
   const prevM = document.getElementById('prevM');
   if(prevM) prevM.addEventListener('click', ()=>changeMonth(-1));
   const nextM = document.getElementById('nextM');
@@ -13036,19 +13108,11 @@ function bindApp(){
     });
   }
 
-  // 금액 입력 시 3자리 콤마(,) 실시간 자동 생성
   const fAmount = document.getElementById('fAmount');
+  bindWonInput(fAmount);
   if(fAmount) {
-    fAmount.addEventListener('input', e => {
-      const raw = e.target.value.replace(/[^0-9]/g, '');
-      if (!raw) {
-        e.target.value = '';
-        return;
-      }
-      const num = Number(raw);
-      e.target.value = num.toLocaleString('en-US');
-    });
     fAmount.addEventListener('keydown', e => {
+      if(e.isComposing || e.keyCode===229)return;
       if(e.key === 'Enter') {
         e.preventDefault();
         const fDesc = document.getElementById('fDesc');
@@ -13062,7 +13126,7 @@ function bindApp(){
       const val = e.target.value.trim();
       const hint = document.getElementById('recommendBox');
       if(hint) hint.textContent='';
-      if(!val || STATE.form.catManual) return;
+      if(!val || STATE.editing || STATE.form.catManual) return;
       const dict=(STATE.descDict || {})[val];
       if(dict && dict.type && !STATE.form.typeManual && availableQuickEntryCategories(dict.type).includes(dict.cat)){
         STATE.form.type=dict.type;
@@ -13078,6 +13142,7 @@ function bindApp(){
     });
 
     fDesc.addEventListener('keydown', e => {
+      if(e.isComposing || e.keyCode===229)return;
       if(e.key === 'Enter') {
         e.preventDefault();
         submitQuickTx(true);
@@ -13120,7 +13185,7 @@ function bindApp(){
     }
     if (event.key !== 'Tab') return;
     const focusable = Array.from(active.querySelectorAll('button:not(:disabled),input:not(:disabled),select:not(:disabled),textarea:not(:disabled),[tabindex]:not([tabindex="-1"])'))
-      .filter(el => el.offsetParent !== null);
+      .filter(el => el.offsetParent !== null && !el.closest('[inert]'));
     if (!focusable.length) return;
     const first = focusable[0], last = focusable[focusable.length - 1];
     if (!active.contains(document.activeElement)) { event.preventDefault(); first.focus(); return; }
