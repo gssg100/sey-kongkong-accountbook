@@ -3,7 +3,7 @@
 <head>
 <base target="_top">
 <meta charset="utf-8">
-<meta name="app-version" content="2.3.34">
+<meta name="app-version" content="3.0.0">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <meta name="description" content="부부가 함께 쓰는 빠르고 편한 공동 가계부">
 <meta name="theme-color" content="#f5f5f7">
@@ -927,6 +927,249 @@ body.dark-mode .housing-badge.assumption,body.dark-mode .housing-badge.warn{colo
 .tx-conflict select,.tx-conflict button,.rejected-tx button,.rejected-tx input{min-height:44px;max-width:100%;margin:5px 6px 0 0;border:1px solid var(--line);border-radius:10px;background:var(--line-soft);color:var(--ink);padding:8px 10px;font-size:15px}
 .tx-conflict select{width:100%}
 .tx-conflict button:first-of-type,.rejected-tx button:first-of-type{background:var(--forest);color:#fff}
+
+/* Daily ledger, shared controls and responsive workspaces */
+:root{--ink:#152f29;--forest:#156047;--bg:#f3f6f4;--line:#d8e2dd;--line-soft:#edf3ef;--muted:#556960;--income:#10744f;--expense:#b23c30;--gold:#946012;--on-accent:#fff;--shadow:0 4px 18px #102e2010;--r:19px;--r-sm:12px}
+body.dark-mode{--ink:#edf5ef;--forest:#8ad8ae;--on-accent:#092b1e;--bg:#0f1715;--card:#1a2522;--line-soft:#26362f;--line:#40534b;--muted:#b2c3ba;--expense:#ff9889;--income:#88e2b4;--gold:#ffd187;color-scheme:dark}
+body{font-variant-numeric:tabular-nums;word-break:keep-all;overflow-wrap:anywhere;letter-spacing:-.018em}
+button,select,summary{touch-action:manipulation}
+button,summary{cursor:pointer;letter-spacing:inherit}
+button:disabled{cursor:default}
+[hidden]{display:none!important}
+header.top{border-bottom:1px solid var(--line);border-radius:0;box-shadow:none}
+.top .theme-btn{font-size:22px}
+.tab .ic svg{width:22px;height:22px;display:block}
+.desktop-nav .ic svg{width:17px;height:17px}
+.tabbar .tab{font-size:12px;font-weight:700;gap:4px}
+.tabbar .add,.desktop-add{color:var(--on-accent);box-shadow:0 5px 14px #0d46352b}
+.desktop-nav .tab{min-height:44px}
+.card,.mini,.fold,.more-grid,.finance-card{border:1px solid var(--line);box-shadow:none}
+.btn,.text-action,.sheet button,.finance-home-link,.settlement-card button,.cat-scroll-chip,.rejected-tx button,.chip,.app-info-card button,.theme-btn,.monthnav button,.tx button,.step-nav button,.fold>summary{min-height:44px}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:9px 13px;background:var(--line-soft);border-radius:12px;color:var(--ink);font-size:14px;font-weight:750}
+.sheet .btn{font-size:15px;min-height:48px}
+.sheet .sbody{overscroll-behavior:contain}
+.sheet .field{margin-bottom:12px}
+.sheet .field label,.subnote{font-size:13px;color:var(--muted);line-height:1.6}
+.sheet .amount-wrap input{font-size:30px}
+.sheet #catChips{flex-wrap:wrap;max-height:27vh;overflow:auto}
+#catExpand{font-size:13px}
+#sheet .quick-meta{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.quick-meta input{min-width:0;width:100%;padding-inline:8px}
+input[aria-invalid=true]{outline:2px solid var(--expense)!important}
+.sheet .budget-del-btn{width:48px;font-size:13px;color:var(--expense);font-weight:700}
+.sheet .budget-edit-inp{min-height:46px;min-width:0;max-width:44%;font-size:16px}
+.sheet .budget-edit-label{min-width:0;flex-wrap:wrap}
+#budgetChange{text-align:center;padding:6px}
+#assetSubItemsContainer input{min-width:0}
+body.dark-mode :is(#assetEditSubmitBtn,#budgetSubmitBtn,#recSubmitBtn,.tx-sheet-actions .submit,.chip.on,.quick-main,.tx-conflict button:first-of-type,.rejected-tx button:first-of-type,.settlement-step,.primary,.budget-edit-row.is-removed .budget-del-btn,.fab,.btn[style*="var(--forest)"],button[style*="var(--expense)"],.cat-scroll-chip.on,#gateBtn){color:var(--on-accent)!important}
+body.dark-mode #assetEditSubmitBtn{background:var(--forest)!important}
+body.dark-mode :is(.home-smart-trigger,.desktop-add,.tabbar .add){color:var(--on-accent)}
+:is(.text-action,.btn,.tab,.more-item,.tx button):hover{filter:brightness(.94)}
+.fold{background:var(--card);padding:3px 16px;margin:10px 0;border-radius:16px}
+.fold>summary{display:flex;align-items:center;gap:10px;justify-content:space-between;font-weight:750;list-style:none}
+.fold>summary::after{content:'＋';color:var(--forest);font-size:17px}
+.fold[open]>summary::after{content:'−'}
+.fold[open]{padding-bottom:12px}
+.fold .card,.fold .finance-section{margin:6px 0;padding:10px 0!important;border:0;box-shadow:none}
+#v-home .home-sync-note{margin:0 2px 9px;font-size:12px;text-align:right}
+#v-home .living-allowance{border-radius:22px;padding:18px 20px 3px;margin:0 0 10px;background:linear-gradient(118deg,#113c34,#1b624a)}
+#v-home .living-allowance h3{margin-bottom:4px;font-size:14px}
+#v-home .living-allowance .living-result strong{font-size:clamp(24px,7.6vw,34px);letter-spacing:-.04em}
+#v-home .living-allowance .living-result span{font-size:12px}
+#v-home .living-allowance .living-cadence div{padding:9px 10px}
+#v-home .living-allowance .living-cadence strong{font-size:15px;color:#dcf8cd}
+#v-home .living-allowance .living-cadence span{font-size:12px}
+#v-home .living-details{border-color:#ffffff38}
+#v-home .living-details[open]{padding-bottom:15px}
+#v-home .living-caution{font-size:12px;margin-top:8px}
+#v-home .living-warnings{color:#ffe0ac}
+#v-home .summary-grid{margin:0 0 12px;gap:7px}
+#v-home .mini{padding:10px 5px;border-radius:14px}
+#v-home .mini .v{font-size:clamp(13px,3.4vw,17px);white-space:normal;overflow-wrap:anywhere}
+.entry-pair{display:grid;grid-template-columns:1fr 1.18fr;gap:9px}
+.entry-pair button{display:flex;justify-content:center;align-items:center;margin:0;min-height:56px;border-radius:15px;font-size:15px;font-weight:800}
+.quick-main{background:var(--forest);color:var(--on-accent)}
+#v-home .entry-pair .home-smart-trigger{background:var(--card);border:1px solid var(--line);color:var(--forest);padding:6px;text-align:center}
+.entry-pair small{color:var(--muted);font-size:12px}
+.home-section-head{margin:9px 3px 4px}
+.home-section-head .sec-title,.sec-title{font-size:17px;font-weight:800}
+.dashboard>section,.dashboard .card{min-width:0}
+.budget-card{padding:14px 16px}
+.budget-card .budget-gauge-head{flex-wrap:wrap}
+.home-deeper .plan-shortcuts{gap:8px}
+.home-deeper .finance-home-link{padding:12px 15px;text-align:left}
+.home-manage .settlement-entry{margin:14px 0 0}
+.tx-card{padding:3px 14px;margin:0;overflow:visible}
+.tx-card .tx,.spending-day-detail .tx{position:relative;gap:6px;padding:11px 0;flex-wrap:wrap}
+.tx .mid{min-width:48px}
+.tx .mid .s{gap:3px}
+.tx .mid .s .tag{max-width:100%;font-size:11px}
+.tx .ico{height:36px;width:36px;border-radius:12px}
+.tx .amt{font-size:15px;max-width:100%;white-space:normal;overflow-wrap:anywhere}
+.tx :is(.edit-tx-btn,.del-tx-btn,.repeat-tx-btn),.tx-tools summary{min-width:44px;min-height:44px;font-size:13px;font-weight:700;margin:0;padding:7px;border-radius:11px;display:flex;align-items:center;justify-content:center}
+.tx-tools summary{list-style:none;color:var(--muted);letter-spacing:1px}
+.tx-tools[open] summary,.tx .edit-tx-btn{color:var(--forest);background:var(--line-soft)}
+.tx-tools>div{display:flex;position:absolute;right:0;top:calc(100% - 8px);z-index:8;background:var(--card);padding:5px;box-shadow:0 6px 26px #001f1830;border-radius:14px;border:1px solid var(--line)}
+.tx-tools .repeat-tx-btn span{display:inline}
+.tx-tools .del-tx-btn{color:var(--expense);min-width:65px}
+#v-list{max-width:920px;margin:auto}
+.scope-line,.list-toolbar,.list-toolbar .list-head,.step-nav,.bulk-actions{display:flex;align-items:center;gap:6px;justify-content:space-between;flex-wrap:wrap}
+.scope-line>div{margin:0;flex:auto;padding:2px;gap:2px}
+.scope-line button{flex:auto;min-height:44px;font-size:12px;padding:5px 6px}
+.list-search-wrap{margin:9px 0 0}
+.list-search-inp{border:1px solid var(--line);font-size:16px;height:46px}
+.list-toolbar{margin:6px 0}
+.list-toolbar .list-head{margin:0!important}
+.list-toolbar .list-head .sec-title{font-size:0;gap:0!important}
+.list-toolbar .user-switch-chip{min-height:44px;font-size:13px!important}
+.list-toolbar .list-count{font-size:12px!important}
+.filter-fold[open]{width:100%;padding:0 12px 10px;border-radius:15px;background:var(--card);border:1px solid var(--line)}
+.filter-fold summary{display:flex;min-height:44px;align-items:center;gap:7px;color:var(--forest);font-weight:750;font-size:14px;padding:0 6px}
+.filter-fold .list-type-summary{margin:0 0 6px}
+.list-output .date-group-header{margin:0;padding:10px 2px}
+.month-jump{min-height:44px;color:var(--forest);font-weight:800}
+.bulk-actions{position:sticky;bottom:calc(75px + var(--safe-b));background:var(--card);border:1px solid var(--forest);padding:9px 12px;border-radius:15px;z-index:12;box-shadow:var(--shadow);font-size:13px}
+.bulk-actions button{min-height:44px;padding:9px;color:var(--forest);font-weight:800}
+.asset-overview,.menu-groups{display:grid;gap:12px}
+#v-asset .total-asset{margin:0;padding:22px;background:#123e35;color:#fff;text-align:left;border:none;border-radius:20px}
+#v-asset .total-asset :is(.v,.l,div){color:white!important}
+#v-asset .total-asset .v{font-size:30px}
+.asset-split{display:flex;gap:14px;justify-content:space-between;margin-top:16px;border-top:1px solid #ffffff40;padding-top:14px;font-size:13px}
+.asset-split b{display:block;font-size:16px}
+.asset-goal-card{width:100%;text-align:left}
+.asset-trend{display:flex;align-items:center;gap:10px;font-size:13px;padding:7px 0}
+.asset-trend div{flex:1;background:var(--line-soft);border-radius:6px}
+.asset-trend i{display:block;height:10px;border-radius:6px}
+.asset-ring{display:flex;gap:3px;border-radius:8px;overflow:hidden}
+.asset-ring span{background:#20745e;height:12px}
+.asset-ring span:nth-child(2){background:#92b98b}.asset-ring span:nth-child(3){background:#d69848}.asset-ring span:nth-child(4){background:#6188ae}.asset-ring span:nth-child(5){background:#966da1}
+#v-asset .wallet-card{padding:16px;border-radius:16px;box-shadow:none;margin:0;transform:none}
+.page-title{font-size:24px;margin:0 0 12px}
+.menu-groups h3,#v-more .sec-title{font-size:14px;color:var(--muted);margin:10px 2px}
+#v-more .more-grid{display:block;border-radius:18px;overflow:hidden;margin:0;background:var(--card)}
+#v-more .more-item{display:flex;align-items:center;flex-direction:row;justify-content:flex-start;width:100%;min-height:56px;padding:9px 16px;color:var(--ink);font-size:15px;gap:12px;border-radius:0;box-shadow:none}
+#v-more .more-item+.more-item{border-top:1px solid var(--line-soft)}
+.more-item::after{content:'›';font-size:22px;color:var(--muted);margin-left:auto}
+#v-more .more-icon{margin:0;font-size:18px}
+#v-more .more-badge{position:static}
+#v-more .fold{margin:6px 0}
+.ai-history-item{display:block;width:100%;text-align:left}
+.step-nav{margin:10px 0;background:var(--line-soft);border-radius:14px;padding:4px;gap:3px}
+.step-nav button{flex:1;border-radius:11px;font-size:14px;font-weight:750}
+.step-nav button[aria-pressed=true]{background:var(--forest);color:var(--on-accent)}
+#v-settlement .settlement-hero{padding:15px;margin:0}
+#v-settlement .settlement-metrics{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+#v-settlement .settlement-metrics div{padding:9px}
+.settlement-section-head{flex-wrap:wrap}
+.settlement-card{padding:15px}
+.settlement-tx-row{min-width:0}
+.settlement-tx-row:disabled{opacity:.65}
+.preview-lines{max-height:260px;overflow:auto;overflow-wrap:anywhere}
+.preview-lines p{padding:8px;border-top:1px solid var(--line)}
+.preview-lines [role=alert]{color:var(--expense)}
+.settlement-savebar{flex-wrap:wrap}
+.housing-index{display:none}
+.candidate-diff{display:grid;gap:4px;margin:14px 0;padding:16px;background:var(--line-soft);border-radius:14px;color:var(--forest)}
+#v-finance .finance-card{padding:15px}
+#v-finance .finance-card strong{font-size:22px}
+#v-finance .finance-card small{font-size:13px}
+@media(max-width:1099px){
+ #v-housing .housing-subtabs{display:none}
+ .housing-index{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:14px;font-weight:700;margin:10px 0}
+ .housing-index select{min-width:0;flex:1;min-height:48px;border-radius:12px;background:var(--card);color:var(--ink);border:1px solid var(--line);padding:8px}
+}
+@media(min-width:768px){
+ .asset-overview,.menu-groups,.wallet-card-stack{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+ .asset-overview{align-items:center}
+ .scope-line{justify-content:flex-start;gap:16px}
+ .scope-line>div{flex:0 1 285px}
+ .scope-line button{font-size:14px}
+ .bulk-actions{bottom:16px}
+ .tx-card{padding:6px 20px}
+ .tx-card .tx{gap:14px}
+ .tx .amt{font-size:17px}
+}
+@media(min-width:1000px){
+ #v-home{max-width:1120px}
+ .dashboard{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:12px 24px;align-items:start}
+ .home-manage{grid-area:2/1}
+ .home-daily{grid-area:1/2/3/3}
+ .home-deeper{grid-area:3/1/4/3}
+ .plan-shortcuts{grid-template-columns:1fr 1fr}
+ .home-manage .settlement-entry{margin-top:0}
+ #v-home .living-allowance{padding:22px 24px 6px}
+ #v-home .living-allowance .living-result strong{font-size:34px}
+ #v-home .mini{padding:14px 8px}
+ #v-home .mini .v{font-size:17px}
+ #v-home .home-sync-note{text-align:left}
+}
+@media(max-width:420px){
+ .tx-card{padding-inline:10px}
+ .tx-card .tx{gap:4px}
+ #v-home .living-allowance{padding:14px 15px 2px}
+ .entry-pair small{font-size:11px}
+ .scope-line .spending-view-switch button{font-size:12px;padding:4px}
+ .scope-line button{font-size:12px;padding:4px}
+ #v-settlement .settlement-metrics span{font-size:11px}
+ #sheet .field{margin-bottom:10px}
+ .sheet .quick-meta input{font-size:15px}
+}
+@media(max-width:365px){
+ .scope-line{gap:3px}
+ .scope-line .spending-view-switch button,.scope-line button{font-size:11px;padding:4px 3px}
+ .tx .ico{display:none}
+ #sheet .quick-meta{grid-template-columns:1fr}
+ .sheet .budget-edit-inp{padding:8px 5px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+.asset-goal-head{gap:10px;align-items:center}.asset-goal-head b{display:block;font-size:18px}.asset-goal-head .pct{white-space:nowrap}
+#v-asset .asset-actions-bar button{font-size:13px;padding:8px;min-height:48px}
+#v-recurring .primary{background:var(--forest);color:var(--on-accent)}
+#v-recurring .home-section-head h2{margin:0}
+#v-recurring .theme-btn{min-height:44px}
+#v-recurring .tx{flex-wrap:wrap}
+.settlement-card .warn{color:var(--expense)}
+#v-transfers .transfer-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.transfer-form label,.transfer-form input{min-width:0;width:100%}
+#v-transfers .transfer-form :is(.account-send,.account-receive){grid-row:2}
+.transfer-form label:first-child,.transfer-form label:has(#internalTransferAmount),.transfer-submit-row,.transfer-wide{grid-column:1/-1}
+.transfer-form .account-send:after{content:'→';position:absolute;right:0;top:0;color:var(--forest)}
+.transfer-form .account-send{position:relative}
+.transfer-form .transfer-submit{min-height:46px;color:var(--on-accent)}
+body.dark-mode .settlement-entry{background:#302817;border-color:#6b5729;color:#ffe3ac}
+body.dark-mode .settlement-entry :is(strong,span,small){color:#ffe3ac}
+body.dark-mode :is(.settlement-savebar .primary,.transfer-submit,.budget-del-btn,.transfer-submit-row button){color:var(--on-accent)}
+body.dark-mode .sheet .budget-del-btn:not(.is-removed *){color:var(--expense)}
+#v-home .plan-shortcuts{display:grid}
+@media(min-width:1000px){.home-deeper .plan-shortcuts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:375px){
+ #v-home .living-cadence div{padding:6px}
+ #v-home .living-allowance .living-cadence span{font-size:11px}
+ #v-home .living-allowance .living-result strong{font-size:23px}
+ .tx-card .tx{padding:7px 0}
+ .entry-pair small{display:none}
+ .entry-pair button{min-height:46px;font-size:14px}
+}
+
+#gate{background:radial-gradient(ellipse at top,#deefe5,transparent 68%),var(--bg);overflow-y:auto;justify-content:safe center}
+#gate>*{flex-shrink:0}
+#gate .logo{line-height:1;margin-bottom:14px}
+#gate #pin,#gate #gateBtn{width:min(100%,305px);border-radius:15px}
+#gate #pin:focus{box-shadow:0 0 0 4px #26816425}
+#gate #gateBtn,.tx-sheet-actions .submit{box-shadow:0 5px 16px #153d2820}
+#gate .gate-users input:checked+span{color:var(--on-accent)}
+#gate #gateMsg{height:auto;min-height:20px;max-width:345px}
+#gateBack,.auto-login-label{min-height:44px}
+#v-home .living-allowance .living-cadence span{line-height:1.4}
+#v-list .search-controls{position:sticky;top:60px;background:var(--bg);padding-bottom:5px;z-index:9}
+#v-list .search-controls[data-mode=all]{position:static}
+#v-list .tx-tools>div{z-index:10}
+#v-list .date-group-header{scroll-margin-top:200px}
+#v-list .search-clear-btn{width:44px;height:44px}
+@media(min-width:768px){#v-list .search-controls{top:82px}}
+@media(max-height:600px){#v-list .search-controls{position:static}#gate{padding-block:12px}#gate .logo{display:none}}
+.step-nav{scroll-margin-top:74px}
 </style>
 
   <link rel="manifest" href="/manifest.json">
@@ -938,9 +1181,9 @@ body.dark-mode .housing-badge.assumption,body.dark-mode .housing-badge.warn{colo
 
 <!-- PIN 게이트 -->
 <div id="gate" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
-  <div class="logo">🌿</div>
+  <div class="logo" aria-hidden="true"><svg width="64" height="64" viewBox="0 0 64 64" fill="none"><rect width="64" height="64" rx="21" fill="#155942"/><path d="M31 47V32C19 34 13 26 14 16c11 0 17 6 17 16 0-11 6-17 19-17 0 12-8 18-19 17" fill="#ccf1c8" stroke="#ccf1c8" stroke-width="3" stroke-linecap="round"/><path d="M22 48h20" stroke="#ccf1c8" stroke-width="3" stroke-linecap="round"/></svg></div>
   <h1 id="gateTitle">sey콩콩 가계부</h1>
-  <p id="gatePrompt">우리 둘의 장부 · 먼저 PIN을 입력해줘</p>
+  <p id="gatePrompt">공동 장부를 열려면 PIN을 입력해 주세요.</p>
   <fieldset id="gateUsers" class="gate-users" aria-label="기록할 사람 선택" hidden>
     <label><input type="radio" name="gateUser" value="member_a"><span id="gateLabelA"></span></label>
     <label><input type="radio" name="gateUser" value="member_b"><span id="gateLabelB"></span></label>
@@ -950,7 +1193,7 @@ body.dark-mode .housing-badge.assumption,body.dark-mode .housing-badge.warn{colo
   <div id="gateRemember" class="auto-login-wrap" hidden>
     <label class="auto-login-label">
       <input type="checkbox" id="autoLogin" checked>
-      <span class="chk-text">🔒 자동 로그인 유지</span>
+      <span class="chk-text">이 기기에서 자동 로그인 유지</span>
     </label>
   </div>
   <button id="gateBtn">PIN 확인</button>
@@ -970,10 +1213,10 @@ body.dark-mode .housing-badge.assumption,body.dark-mode .housing-badge.warn{colo
       </div>
 
       <div class="desktop-nav">
-        <button class="tab active" data-view="home"><span class="ic" aria-hidden="true">🏠</span>홈</button>
-        <button class="tab" data-view="list"><span class="ic" aria-hidden="true">🧾</span>내역</button>
-        <button class="tab" data-view="asset"><span class="ic" aria-hidden="true">💎</span>자산</button>
-        <button class="tab" data-view="more"><span class="ic" aria-hidden="true">📋</span>더보기</button>
+        <button class="tab active" data-view="home" aria-current="page"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 10 12 3l9 7v11h-6v-7H9v7H3Z"/></svg></span>홈</button>
+        <button class="tab" data-view="list"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M5 3h14v18l-3-2-4 2-4-2-3 2ZM9 8h6M9 13h6"/></svg></span>내역</button>
+        <button class="tab" data-view="asset"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M20 8H5a2 2 0 0 1 0-4h13v4M3 6v12a2 2 0 0 0 2 2h15V8M21 12h-6v4h6Z"/></svg></span>자산</button>
+        <button class="tab" data-view="more"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg></span>더보기</button>
         <button class="desktop-add" id="desktopAddBtn">+ 빠른 입력</button>
       </div>
 
@@ -983,8 +1226,8 @@ body.dark-mode .housing-badge.assumption,body.dark-mode .housing-badge.warn{colo
           <div class="mlabel" id="mLabel">2026-08</div>
           <button id="nextM" aria-label="다음 달">&gt;</button>
         </div>
-        <button id="syncBtn" class="theme-btn" title="동기화" aria-label="최신 장부 동기화">🔄</button>
-        <button id="themeBtn" class="theme-btn" title="다크 모드" aria-label="화면 테마 전환">🌙</button>
+        <button id="syncBtn" class="theme-btn" title="동기화" aria-label="최신 장부 동기화">↻</button>
+        <button id="themeBtn" class="theme-btn" title="다크 모드" aria-label="화면 테마 전환">◐</button>
         <div class="who" id="headerWho">공동 가계부</div>
       </div>
     </div>
@@ -1007,11 +1250,11 @@ body.dark-mode .housing-badge.assumption,body.dark-mode .housing-badge.warn{colo
   </main>
 
   <nav class="tabbar" aria-label="주요 메뉴">
-    <button class="tab active" data-view="home"><span class="ic">🏠</span>홈</button>
-    <button class="tab" data-view="list"><span class="ic">🧾</span>내역</button>
+    <button class="tab active" data-view="home" aria-current="page"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 10 12 3l9 7v11h-6v-7H9v7H3Z"/></svg></span>홈</button>
+    <button class="tab" data-view="list"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M5 3h14v18l-3-2-4 2-4-2-3 2ZM9 8h6M9 13h6"/></svg></span>내역</button>
     <button class="add" id="addBtn" aria-label="빠른 거래 입력">+</button>
-    <button class="tab" data-view="asset"><span class="ic">💎</span>자산</button>
-    <button class="tab" data-view="more"><span class="ic">📋</span>더보기</button>
+    <button class="tab" data-view="asset"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M20 8H5a2 2 0 0 1 0-4h13v4M3 6v12a2 2 0 0 0 2 2h15V8M21 12h-6v4h6Z"/></svg></span>자산</button>
+    <button class="tab" data-view="more"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg></span>더보기</button>
   </nav>
 </div>
 
@@ -1046,8 +1289,8 @@ body.dark-mode .housing-badge.assumption,body.dark-mode .housing-badge.warn{colo
     </div>
     <div class="field"><label id="descLabel" for="fDesc">내역</label><input class="in-text" id="fDesc" type="text" placeholder="예: 점심, 커피, 마트"><div class="recommend-box" id="recommendBox"></div></div>
     <div class="repeat-entry-notice" id="repeatEntryNotice" role="status" hidden></div>
-    <div class="field"><label>분류</label><div class="chips compact-chips" id="typeChips"></div><div class="chips compact-chips" id="catChips"></div></div>
-    <div class="row2">
+    <div class="field"><label>분류</label><div class="chips compact-chips" id="typeChips"></div><div class="chips compact-chips" id="catChips"></div><button type="button" id="catExpand" class="text-action" hidden onclick="STATE.form.expanded=!STATE.form.expanded;renderFormChips()">전체 분류</button></div>
+    <div class="row2 quick-meta">
       <div class="field"><label for="fDate">날짜</label><input class="in-text" id="fDate" type="date"></div>
       <div class="field"><label for="fSource">결제수단 / 계좌 (선택)</label><input class="in-text" id="fSource" type="text" list="fSourceOptions" maxlength="80" placeholder="예: 생활비 통장" autocomplete="off"><datalist id="fSourceOptions"></datalist></div>
     </div>
@@ -1063,8 +1306,8 @@ body.dark-mode .housing-badge.assumption,body.dark-mode .housing-badge.warn{colo
 <div class="sheet" id="recSheet" role="dialog" aria-modal="true" aria-labelledby="recSheetTitle" aria-hidden="true">
   <div class="grip"></div>
   <div class="shead">
-    <h2 id="recSheetTitle">새 고정거래 추가</h2>
-    <button class="x" id="recSheetX" aria-label="고정거래 창 닫기">✕</button>
+    <h2 id="recSheetTitle">새 정기거래 추가</h2>
+    <button class="x" id="recSheetX" aria-label="정기거래 창 닫기">✕</button>
   </div>
   <div class="sbody">
     <input type="hidden" id="rId">
@@ -1073,7 +1316,7 @@ body.dark-mode .housing-badge.assumption,body.dark-mode .housing-badge.warn{colo
       <div class="label">결제일 / 입금일</div>
       <div style="display:flex; align-items:center; gap:8px;">
         <span>매월</span>
-        <input type="number" id="rDay" placeholder="일(1~31)" class="inp" style="width:100px; text-align:center;">
+        <input type="number" id="rDay" aria-label="매월 실행일" placeholder="일(1~31)" class="inp" style="width:100px; text-align:center;">
         <span>일</span>
       </div>
     </div>
@@ -1090,12 +1333,12 @@ body.dark-mode .housing-badge.assumption,body.dark-mode .housing-badge.warn{colo
 
     <div class="f-grp">
       <div class="label">금액</div>
-      <input type="tel" id="rAmount" class="inp" placeholder="얼마인가요?">
+      <input type="tel" id="rAmount" aria-label="정기거래 금액" class="inp" placeholder="얼마인가요?">
     </div>
 
     <div class="f-grp">
       <div class="label">내역 (이름)</div>
-      <input type="text" id="rDesc" class="inp" placeholder="예: 넷플릭스, 관리비, 월급">
+      <input type="text" id="rDesc" aria-label="정기거래 내역" class="inp" placeholder="예: 넷플릭스, 관리비, 월급">
     </div>
     
     <div class="f-grp" style="display:flex; justify-content:space-between; align-items:center;">
@@ -1107,7 +1350,7 @@ body.dark-mode .housing-badge.assumption,body.dark-mode .housing-badge.warn{colo
     </div>
     <div id="rEndYmContainer" style="display:none; align-items:center; gap:8px; margin-bottom:16px; background:var(--card); padding:12px; border-radius:12px; border:1px solid var(--line-soft);">
       <span>만료월:</span>
-      <input type="month" id="rEndYm" class="inp" style="flex:1;">
+      <input type="month" id="rEndYm" aria-label="정기거래 종료월" class="inp" style="flex:1;">
     </div>
     
     <div class="f-grp" style="display:flex; justify-content:space-between; align-items:center;">
@@ -1180,7 +1423,7 @@ body.dark-mode .housing-badge.assumption,body.dark-mode .housing-badge.warn{colo
   <div class="sbody">
     <div style="display:flex; gap:8px; margin-bottom:14px;">
       <button class="btn" id="budgetRecBtn" style="flex:1; background:var(--line-soft); color:var(--forest); font-size:12.5px; font-weight:700; padding:10px 6px;">💡 자동 추천 받기</button>
-      <button class="btn" id="budgetCopyBtn" style="flex:1; background:var(--line-soft); color:var(--muted); font-size:12.5px; font-weight:700; padding:10px 6px;">📋 전월 예산 복사</button>
+      <button class="btn" id="budgetCopyBtn" style="flex:1; background:var(--line-soft); color:var(--muted); font-size:12.5px; font-weight:700; padding:10px 6px;">📋 전월 예산 미리보기</button>
     </div>
     <div id="budgetItemsContainer">
       <!-- 카테고리별 예산 입력 폼 동적 렌더링 -->
@@ -1190,6 +1433,7 @@ body.dark-mode .housing-badge.assumption,body.dark-mode .housing-badge.warn{colo
       <div class="v" id="budgetTotalVal" style="color:var(--forest);">₩0</div>
     </div>
     <div>
+      <p id="budgetChange" class="subnote" role="status"></p>
       <button class="btn" id="budgetSubmitBtn" style="width:100%; background:var(--forest); color:#fff; font-weight:800;">예산 저장하기</button>
     </div>
   </div>
@@ -1201,9 +1445,9 @@ body.dark-mode .housing-badge.assumption,body.dark-mode .housing-badge.warn{colo
 /* GENERATED from client/modules.json. Edit client/; run npm run compose:client in pwa-site. */
 /* ============ 앱 글로벌 상태 (Store) ============ */
 /* @release:start — pwa-site/scripts/build-static.mjs 가 release.json 을 보고 자동으로 채운다. 손으로 고치지 말 것. */
-const APP_VERSION = '2.3.34';
-const APP_BUILT_AT = '2026-12-19T15:47:27+09:00';
-const APP_RELEASE_NOTES = [{"version":"2.3.34","date":"2026-12-19T15:47:27+09:00","notes":["빠른 입력과 정기거래에서 소수점이나 음수 기호가 들어간 금액은 원문을 유지하고 확인을 요청해요.","같은 거래가 바뀌면 저장 전에 변경 내용을 비교해요. 수정할 때 기존 분류와 소수 금액을 유지해요.","저장 거절된 거래는 합계에서 빼고 홈에서 날짜를 확인해 다시 저장하거나 초안만 삭제할 수 있어요."]},{"version":"2.3.33","date":"2026-12-14T00:10:54+09:00","notes":["시트가 연월을 날짜로 바꿔 저장해도 월 회고·마감·예산·정산에서 같은 달의 기록을 찾도록 수정했어요."]},{"version":"2.3.32","date":"2026-12-13T23:58:52+09:00","notes":["같은 장부를 여러 탭에서 열어도 저장 후 금액과 예산 사용률이 함께 갱신돼요. 주거 초안 파일에 조회한 후보 범위도 남겨요."]},{"version":"2.3.31","date":"2026-12-13T17:08:33+09:00","notes":["월 회고는 바꾼 항목만 저장하고, 같은 칸을 함께 수정하면 두 내용을 비교해 선택할 수 있어요.","홈에서 생활비 여유와 저장 상태를 먼저 확인하고, 긴 거래 목록도 월 전체 내역까지 불러와요.","주거 후보 두 곳을 나란히 비교하고 공동 계획과 관측별 최신값을 한 파일로 백업할 수 있어요.","월별 저축·투자 계획과 연결 실적을 비교하고, 새로 마감하는 달은 당시 수치도 보관해요."]},{"version":"2.3.30","date":"2026-12-08T19:46:33+09:00","notes":["작은 개선과 오류 수정"]},{"version":"2.3.29","date":"2026-12-08T19:43:25+09:00","notes":["주거설계에 매물 브리핑과 이메일 보고서 검토·채택을 추가하고, 관측한 매매 호가로 자금 계획을 비교할 수 있게 했어요."]},{"version":"2.3.28","date":"2026-12-06T23:06:25+09:00","notes":["아이폰 홈 화면 앱에서 월 이동 버튼이 상태 표시줄에 가리지 않도록 수정"]},{"version":"2.3.27","date":"2026-11-29T10:24:58+09:00","notes":["PIN 확인 후 기존 사용자 이름으로 기록할 사람을 선택"]}];
+const APP_VERSION = '3.0.0';
+const APP_BUILT_AT = '2026-12-21T00:47:13+09:00';
+const APP_RELEASE_NOTES = [{"version":"3.0.0","date":"2026-12-21T00:47:13+09:00","notes":["홈에서 생활비와 최근 거래를 함께 확인하고 PC에서는 두 열로 볼 수 있어요.","전체 기간 검색과 소비 달력, 순자산 비교, 예산 미리보기를 개선했어요.","월 정산을 네 단계로 나누고 금액과 작성 중인 초안을 보호해요.","재무계획과 주거 비교를 정리하고 입력창과 다크 모드의 가독성을 높였어요."]},{"version":"2.3.34","date":"2026-12-19T15:47:27+09:00","notes":["빠른 입력과 정기거래에서 소수점이나 음수 기호가 들어간 금액은 원문을 유지하고 확인을 요청해요.","같은 거래가 바뀌면 저장 전에 변경 내용을 비교해요. 수정할 때 기존 분류와 소수 금액을 유지해요.","저장 거절된 거래는 합계에서 빼고 홈에서 날짜를 확인해 다시 저장하거나 초안만 삭제할 수 있어요."]},{"version":"2.3.33","date":"2026-12-14T00:10:54+09:00","notes":["시트가 연월을 날짜로 바꿔 저장해도 월 회고·마감·예산·정산에서 같은 달의 기록을 찾도록 수정했어요."]},{"version":"2.3.32","date":"2026-12-13T23:58:52+09:00","notes":["같은 장부를 여러 탭에서 열어도 저장 후 금액과 예산 사용률이 함께 갱신돼요. 주거 초안 파일에 조회한 후보 범위도 남겨요."]},{"version":"2.3.31","date":"2026-12-13T17:08:33+09:00","notes":["월 회고는 바꾼 항목만 저장하고, 같은 칸을 함께 수정하면 두 내용을 비교해 선택할 수 있어요.","홈에서 생활비 여유와 저장 상태를 먼저 확인하고, 긴 거래 목록도 월 전체 내역까지 불러와요.","주거 후보 두 곳을 나란히 비교하고 공동 계획과 관측별 최신값을 한 파일로 백업할 수 있어요.","월별 저축·투자 계획과 연결 실적을 비교하고, 새로 마감하는 달은 당시 수치도 보관해요."]},{"version":"2.3.30","date":"2026-12-08T19:46:33+09:00","notes":["작은 개선과 오류 수정"]},{"version":"2.3.29","date":"2026-12-08T19:43:25+09:00","notes":["주거설계에 매물 브리핑과 이메일 보고서 검토·채택을 추가하고, 관측한 매매 호가로 자금 계획을 비교할 수 있게 했어요."]},{"version":"2.3.28","date":"2026-12-06T23:06:25+09:00","notes":["아이폰 홈 화면 앱에서 월 이동 버튼이 상태 표시줄에 가리지 않도록 수정"]}];
 /* @release:end */
 const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbwjFv7OSDc6T4vD0nUQA5E-W1QazAEU5dowQroEXard5DCMtP0FiMRlwtIjuEfDzo8phA/exec';
 const APP_CACHE_VERSION = 5;
@@ -2494,6 +2738,13 @@ function hydrateSettlementDraft(ym, sharedDraft){
   const local = (STATE.settlementDraft && STATE.settlementDraft.ym === ym)
     ? cloneSettlementDraft(ym,STATE.settlementDraft)
     : loadSettlementDraft(ym);
+  // A month refresh may finish after a newer shared draft acknowledgement.
+  // Only a real, current draft (including an explicit empty one) may replace that copy.
+  if(!sharedDraft || Number(shared.revision||0)<Math.max(Number(previousBase?.revision||0),Number(local.revision||0))){
+    STATE.settlementDraft=local;
+    if(local.unsynced && STATE.authToken && !meta.inFlight)scheduleSettlementDraftSync(local);
+    return local;
+  }
   const hasLocalWork=meta.dirty || !!meta.inFlight;
   // 이 기기에 서버로 못 보낸 편집이 남아 있을 때만 합친다. 이미 동기화된 옛 사본까지 합치면
   // 다른 기기에서 지운 행(이미 확정 저장한 행 포함)이 되살아나 서버로 다시 올라갔다.
@@ -2533,6 +2784,15 @@ function syncSettlementDraftNow(ym){
   if (meta.inFlight) return meta.inFlight;
   const drain = () => {
     const latest=settlementDraftForSync(ym);
+    const groups=[latest.holdings||[],latest.investments||[],latest.reconciliations||[]];
+    if((latest.rows||[]).length>300 || latest.rows?.some(r=>r.invalidAmount) ||
+        groups.some(items=>items.some(r=>r.invalidFields)) || groups[0].length>300 || groups[1].length>80 || groups[2].length>80 ||
+        groups[0].some(r=>!r.account?.trim() || !(r.name?.trim() || r.ticker?.trim()) || r.account.length>80 || r.name?.length>100 || r.ticker?.length>24) ||
+        groups[1].some(r=>!r.account?.trim() || r.account.length>80)){
+      meta.dirty=true;
+      STATE.settlementDraftSync={state:'pending',error:'공유 대기 · 금액, 계좌명, 종목명과 건수를 확인해 주세요.'};
+      return Promise.resolve(null);
+    }
     const sentGeneration=meta.generation;
     meta.dirty=false;
     const snapshot=cloneSettlementDraft(ym,latest);
@@ -2541,7 +2801,8 @@ function syncSettlementDraftNow(ym){
       snapshot.updatedAt=Number(meta.serverBase.updatedAt || 0)+1;
     }
     STATE.settlementDraftSync = { state:'syncing', updatedAt:Number(snapshot.updatedAt || 0), generation:sentGeneration };
-    return api('saveSettlementDraft',ym,snapshot,STATE.sessionUser || 'member_b').then(res => {
+    const request={...snapshot,pasteText:'',importPreview:null};
+    return api('saveSettlementDraft',ym,request,STATE.sessionUser || 'member_b').then(res => {
       const serverDraft=res && res.draft;
       const current=settlementDraftForSync(ym);
       const changedWhileSaving=meta.generation !== sentGeneration || meta.dirty;
@@ -2595,6 +2856,7 @@ function saveSettlementDraft(draft, options){
   draft.cleared = false;
   draft.unsynced = true;
   STATE.settlementDraft = draft;
+  STATE.settlementDraftSync={state:'pending'};
   const saved=safeSet(settlementDraftKey(draft.ym), JSON.stringify(draft), { keepYm: draft.ym, critical: true });
   const meta=settlementDraftSyncMeta(draft.ym);
   meta.generation++;
@@ -4757,7 +5019,7 @@ function settlementDedupeKey(row){
   return [String(row.date || ''),compact(row.type),compact(row.cat),compact(row.desc),Number(row.amount || 0),compact(row.source)].join('\u001f');
 }
 function settlementSourceKinds(settlement, draft){
-  const kinds = {};
+  const kinds = Object.create(null);
   (settlement.reconciliations || []).forEach(row => { if(row && row.source) kinds[row.source] = row.kind || 'card'; });
   (draft.reconciliations || []).forEach(row => { if(row && row.source) kinds[row.source] = row.kind || 'card'; });
   return kinds;
@@ -4769,7 +5031,7 @@ function settlementDraftAmountForKind(row, kind){
   return row.type === '지출' ? amount : 0;
 }
 function settlementSourceTotals(settlement, draft){
-  const map = {};
+  const map = Object.create(null);
   const kinds = settlementSourceKinds(settlement, draft);
   (settlement.sourceTotals || []).forEach(item => {
     map[item.source] = { source:item.source, kind:item.kind || kinds[item.source] || 'card', total:Number(item.total || 0), count:Number(item.count || 0), formula:item.formula || reconciliationFormulaLabel(item.kind) };
@@ -4788,7 +5050,7 @@ function settlementSourceTotals(settlement, draft){
 }
 
 function mergedReconciliations(settlement, draft){
-  const map = {};
+  const map = Object.create(null);
   (settlement.reconciliations || []).forEach(row => { map[row.source] = Object.assign({}, row); });
   (draft.reconciliations || []).forEach(row => {
     if (!row || !row.source) return;
@@ -4809,16 +5071,20 @@ function mergedReconciliations(settlement, draft){
   return Object.keys(map).sort().map(key => map[key]);
 }
 
+// Keep the draft's order during typing. Sorting by a half-entered name would redirect the next keystroke.
+function settlementNumericAttrs(row,field,display){
+  const raw=row.invalidFields?.[field];
+  return `aria-invalid="${raw!==undefined}" value="${esc(raw??display)}"`;
+}
 function mergedInvestments(settlement, draft){
-  const map = {};
-  (settlement.investments || []).forEach(row => { map[row.account] = Object.assign({}, row); });
-  (draft.investments || []).forEach((row,index) => {
-    if (!row) return;
-    const key = row.account || ('__draft_investment_'+index);
-    map[key] = Object.assign({}, map[key] || {}, row);
+  const key=row=>row.account;
+  const saved=new Map((settlement.investments||[]).map(row=>[key(row),row]));
+  const rows=(draft.investments||[]).filter(Boolean).map(row=>{
+    const original=saved.get(key(row));
+    saved.delete(key(row));
+    return {...original,...row};
   });
-  return Object.keys(map).sort().map(key => {
-    const row = map[key];
+  return rows.concat([...saved.values()]).map(row=>{
     const previousValue = Number(row.previousValue || 0);
     const netContribution = Number(row.netContribution || 0);
     const endValue = Number(row.endValue || 0);
@@ -4827,11 +5093,14 @@ function mergedInvestments(settlement, draft){
 }
 
 function mergedInvestmentHoldings(settlement, draft){
-  const map = {};
-  (settlement.investmentHoldings || []).forEach(row => { map[[row.account,row.ticker,row.name].join('|')] = Object.assign({}, row); });
-  (draft.holdings || []).forEach((row,index) => { if(row) { const key=(row.account && (row.ticker || row.name)) ? [row.account,row.ticker,row.name].join('|') : '__draft_holding_'+index; map[key] = Object.assign({}, map[key] || {}, row); } });
-  return Object.keys(map).sort().map(key => {
-    const row = map[key];
+  const key=row=>[row.account,row.ticker,row.name].join("|");
+  const saved=new Map((settlement.investmentHoldings||[]).map(row=>[key(row),row]));
+  const rows=(draft.holdings||[]).filter(Boolean).map(row=>{
+    const original=saved.get(key(row));
+    saved.delete(key(row));
+    return {...original,...row};
+  });
+  return rows.concat([...saved.values()]).map(row=>{
     const quantity = Number(row.quantity || 0), averagePrice = Number(row.averagePrice || 0), endPrice = Number(row.endPrice || 0);
     const endValueManual = row.endValueManual !== false && row.endValue != null && String(row.endValue) !== '';
     const endValue = endValueManual ? Number(row.endValue || 0) : quantity * endPrice;
@@ -4843,7 +5112,7 @@ function settlementTxRow(row, index){
   const type = row.type || '지출';
   const cats = settlementCategories(type, row.cat || '');
   const types = ((STATE.config && STATE.config.types) || ['지출','수입','저축','대출상환']);
-  return `<div class="settlement-tx-row" data-draft-index="${index}">
+  return `<fieldset class="settlement-tx-row" data-draft-index="${index}" ${STATE.settlementSending?.ids?.has(row.clientId)?'disabled':''}>
     <div class="settlement-row-top"><strong>${index + 1}</strong><button type="button" class="settlement-remove" onclick="removeSettlementDraftRow(${index})" aria-label="${index + 1}번 초안 행 삭제">삭제</button></div>
     <div class="settlement-grid settlement-grid-main">
       <label>날짜<input type="date" value="${esc(row.date || lastDateOfYm(STATE.ym))}" onchange="updateSettlementDraftRow(${index},'date',this.value)"></label>
@@ -4851,9 +5120,9 @@ function settlementTxRow(row, index){
       <label>구분<select onchange="changeSettlementDraftType(${index},this.value)">${types.map(t=>`<option value="${esc(t)}" ${t===type?'selected':''}>${esc(t)}</option>`).join('')}</select></label>
       <label>분류<select onchange="updateSettlementDraftRow(${index},'cat',this.value)">${cats.map(c=>`<option value="${esc(c)}" ${c===(row.cat || cats[0])?'selected':''}>${esc(c)}</option>`).join('')}</select></label>
       <label class="settlement-desc">내역<input type="text" value="${esc(row.desc || '')}" placeholder="예: 마트, 카드 결제" oninput="updateSettlementDraftRow(${index},'desc',this.value)"></label>
-      <label>금액<input inputmode="numeric" value="${row.amount ? comma(row.amount) : ''}" placeholder="0" oninput="updateSettlementAmount(${index},this)"></label>
+      <label>금액<input inputmode="numeric" value="${esc(row.invalidAmount || (row.amount ? comma(row.amount) : ''))}" aria-invalid="${!!row.invalidAmount}" placeholder="0" oninput="updateSettlementAmount(${index},this)"></label>
     </div>
-  </div>`;
+  </fieldset>`;
 }
 
 /** 정산 전용 화면. 홈을 대신하지 않고 따로 연다. */
@@ -4898,21 +5167,21 @@ function renderSettlementHome(el){
   const recurringCount = (settlement.recurringCandidates || []).length;
   const statusLabel = settlement.isClosed ? '마감 완료' : '정산 중';
   const syncState = (STATE.settlementDraftSync || {}).state;
-  const sharedStatus = syncState === 'syncing' ? '공유 초안 저장 중' : syncState === 'pending' ? '이 기기에 안전 저장됨 · 연결되면 공유' : '두 기기에 공유 저장됨';
+  const sharedStatus = syncState === 'syncing' ? '공유 초안 저장 중' : syncState === 'pending' ? (STATE.settlementDraftSync.error || '이 기기에 저장됨 · 공유 대기 중') : syncState==='saved'?'공유 저장 완료':'공유 상태 확인 중';
   const sourceHtml = sourceTotals.length ? sourceTotals.map(item => `<div class="settlement-source"><span>${esc(item.source)}</span><strong>${fmt(item.total)}</strong><small>${esc(reconciliationKindLabel(item.kind))} · ${item.count}건</small></div>`).join('') : '<div class="settlement-empty-inline">출처를 적으면 카드·계좌별 합계를 바로 대사할 수 있어요.</div>';
   const draftHtml = draft.rows.length ? draft.rows.map(settlementTxRow).join('') : `<div class="settlement-empty"><strong>아직 작성한 거래가 없어요.</strong><span>행을 추가하거나 카드·계좌 내역을 붙여넣어 시작해줘.</span></div>`;
   const reconHtml = reconRows.length ? reconRows.map((row,index) => `<div class="recon-row">
     <div><strong>${esc(row.source)}</strong><small>${esc(row.formula || reconciliationFormulaLabel(row.kind))} · 입력 ${fmt(row.enteredTotal || 0)}</small></div>
     <label>대사 기준<select onchange="changeSettlementReconKind(${index},this.value)">${['card','account','cash','investment'].map(kind=>`<option value="${kind}" ${kind===(row.kind || 'card')?'selected':''}>${reconciliationKindLabel(kind)}</option>`).join('')}</select></label>
-    <label>명세서 합계<input inputmode="numeric" value="${row.statementProvided ? comma(row.statementTotal) : ''}" placeholder="0" oninput="updateSettlementRecon(${index},'statementTotal',this.value)"></label>
+    <label>명세서 합계<input inputmode="text" ${settlementNumericAttrs(row,'statementTotal',row.statementProvided ? comma(row.statementTotal) : '')} placeholder="0" oninput="updateSettlementRecon(${index},'statementTotal',this)"></label>
     <label class="recon-reason">차이 사유<input value="${esc(row.reason || '')}" placeholder="차이가 있으면 사유" oninput="updateSettlementRecon(${index},'reason',this.value)"></label>
     <div class="recon-diff ${row.status==='일치'?'ok':row.status==='차이'?'warn':''}">${row.status==='일치'?'일치':row.difference==null?'입력 필요':'차이 '+fmt(row.difference)}</div>
   </div>`).join('') : '<div class="settlement-empty-inline">먼저 거래 행에 출처/계좌를 적어줘.</div>';
   const investmentHtml = investmentRows.length ? investmentRows.map((row,index) => `<div class="investment-row">
     <input aria-label="투자계좌" value="${esc(row.account || '')}" placeholder="예: 해외주식" oninput="updateSettlementInvestment(${index},'account',this.value)">
-    <label>전월말<input inputmode="numeric" value="${row.previousValue ? comma(row.previousValue) : ''}" placeholder="0" oninput="updateSettlementInvestmentAmount(${index},'previousValue',this)"></label>
-    <label>순입금<input inputmode="numeric" value="${row.netContribution ? comma(row.netContribution) : ''}" placeholder="0" oninput="updateSettlementInvestmentAmount(${index},'netContribution',this)"></label>
-    <label>월말값<input inputmode="numeric" value="${row.endValue ? comma(row.endValue) : ''}" placeholder="0" oninput="updateSettlementInvestmentAmount(${index},'endValue',this)"></label>
+    <label>전월말<input inputmode="numeric" ${settlementNumericAttrs(row,'previousValue',row.previousValue ? comma(row.previousValue) : '')} placeholder="0" oninput="updateSettlementInvestmentAmount(${index},'previousValue',this)"></label>
+    <label>순입금<input inputmode="text" ${settlementNumericAttrs(row,'netContribution',row.netContribution ? comma(row.netContribution) : '')} placeholder="0" oninput="updateSettlementInvestmentAmount(${index},'netContribution',this)"></label>
+    <label>월말값<input inputmode="numeric" ${settlementNumericAttrs(row,'endValue',row.endValue ? comma(row.endValue) : '')} placeholder="0" oninput="updateSettlementInvestmentAmount(${index},'endValue',this)"></label>
     <strong class="valuation ${row.valuationChange<0?'minus':''}">${row.valuationChange>=0?'+':''}${fmt(row.valuationChange)}</strong>
     <button type="button" class="settlement-remove" onclick="removeSettlementInvestment(${index})" aria-label="투자 계좌 삭제">삭제</button>
   </div>`).join('') : '<div class="settlement-empty-inline">증권계좌별 월말 평가액을 입력하면 투자금과 수익 변동을 분리해줘요.</div>';
@@ -4920,47 +5189,59 @@ function renderSettlementHome(el){
     <input aria-label="투자계좌" value="${esc(row.account || '')}" placeholder="계좌" oninput="updateSettlementHolding(${index},'account',this.value)">
     <input aria-label="종목코드" value="${esc(row.ticker || '')}" placeholder="티커" oninput="updateSettlementHolding(${index},'ticker',this.value)">
     <input aria-label="종목명" value="${esc(row.name || '')}" placeholder="종목명" oninput="updateSettlementHolding(${index},'name',this.value)">
-    <label>수량<input inputmode="decimal" value="${row.quantity || ''}" placeholder="0" oninput="updateSettlementHoldingNumber(${index},'quantity',this)"></label>
-    <label>평단<input inputmode="numeric" value="${row.averagePrice ? comma(row.averagePrice) : ''}" placeholder="0" oninput="updateSettlementHoldingNumber(${index},'averagePrice',this)"></label>
-    <label>월말가<input inputmode="numeric" value="${row.endPrice ? comma(row.endPrice) : ''}" placeholder="0" oninput="updateSettlementHoldingNumber(${index},'endPrice',this)"></label>
+    <label>수량<input inputmode="decimal" ${settlementNumericAttrs(row,'quantity',row.quantity ? String(row.quantity) : '')} placeholder="0" oninput="updateSettlementHoldingNumber(${index},'quantity',this)"></label>
+    <label>평단<input inputmode="decimal" ${settlementNumericAttrs(row,'averagePrice',row.averagePrice ? String(row.averagePrice) : '')} placeholder="0" oninput="updateSettlementHoldingNumber(${index},'averagePrice',this)"></label>
+    <label>월말가<input inputmode="decimal" ${settlementNumericAttrs(row,'endPrice',row.endPrice ? String(row.endPrice) : '')} placeholder="0" oninput="updateSettlementHoldingNumber(${index},'endPrice',this)"></label>
     <strong class="valuation ${row.profit<0?'minus':''}">${row.profit>=0?'+':''}${fmt(row.profit)}</strong>
     <button type="button" class="settlement-remove" onclick="removeSettlementHolding(${index})">삭제</button>
   </div>`).join('') : '<div class="settlement-empty-inline">계좌 총액만 입력해도 되고, 필요할 때만 종목별로 남겨둘 수 있어요.</div>';
   const preview = draft.importPreview;
-  const previewHtml = preview ? `<div class="settlement-import-preview"><strong>가져오기 미리보기</strong><span>새 거래 ${preview.rows.length}건 · 중복 의심 ${preview.duplicates.length}건 · 형식 제외 ${preview.skipped}건</span><div>${preview.rows.slice(0,4).map(row=>`${esc(row.date)} ${esc(row.desc)} ${fmt(row.amount)}`).join('<br>')}${preview.rows.length>4?'<br>…':''}</div><div class="settlement-actions"><button type="button" onclick="applySettlementPastePreview(false)">새 거래만 초안에 추가</button>${preview.duplicates.length?'<button type="button" onclick="applySettlementPastePreview(true)">중복 의심도 포함</button>':''}<button type="button" onclick="clearSettlementPastePreview()">취소</button></div></div>` : '';
+  const previewHtml = preview ? `<div class="settlement-import-preview">
+    <strong>가져오기 미리보기</strong>
+    <span>신규 ${preview.rows.length}건 · 중복 의심 ${preview.duplicates.length}건 · 확인 필요 ${preview.skipped}건</span>
+    <b>신규 금액 합계 ${fmt(preview.rows.reduce((n,row)=>n+row.amount,0))} · 구분과 분류를 확인해 주세요.</b>
+    <div class="preview-lines">${(preview.issues||[]).map(issue=>`<p role="alert">${issue.line}행 · ${esc(issue.reason)}<br>${esc(issue.raw)}</p>`).join('')}
+      ${preview.rows.concat(preview.duplicates).map((row,i)=>`<p>${i>=preview.rows.length?'중복 의심 · ':''}${esc(row.date)} · ${esc(row.desc)} · ${esc(row.type)} / ${esc(row.cat)} · ${fmt(row.amount)}</p>`).join('')}</div>
+    <div class="settlement-actions">${preview.skipped?'원문을 고친 뒤 다시 미리보기 해주세요.':`<button type="button" onclick="applySettlementPastePreview(false)">새 거래만 초안에 추가</button>${preview.duplicates.length?'<button type="button" onclick="applySettlementPastePreview(true)">중복 의심도 포함</button>':''}`}<button type="button" onclick="clearSettlementPastePreview()">취소</button></div></div>` : '';
+  const step=STATE.settlementSteps?.[STATE.ym] || 1;
   const batchHtml = (settlement.batches || []).length ? `<details class="settlement-batches"><summary>이번 정산에서 확정한 묶음 ${(settlement.batches || []).length}개</summary>${(settlement.batches || []).map(batch=>`<div class="settlement-batch"><div><strong>${batch.count}건 · ${fmt(batch.amount)}</strong><span>${esc((batch.sources || []).join(', ') || '출처 없음')}</span></div><button type="button" data-batch-id="${esc(batch.id == null ? '' : batch.id)}" onclick="revertSettlementBatch(this.dataset.batchId)">이 묶음 되돌리기</button></div>`).join('')}</details>` : '';
   el.innerHTML = `
     <section class="settlement-hero">
-      <div class="settlement-eyebrow">${settlement.currentYm || STATE.currentYm || todayStr().slice(0,7)} 기준 · 지난달 정산</div>
+      <div class="settlement-eyebrow">${settlement.currentYm || STATE.currentYm || todayStr().slice(0,7)} 기준 · 월 정산</div>
       <div class="settlement-title-line"><h1>${STATE.ym} 정산</h1><span class="settlement-status ${settlement.isClosed?'closed':''}">${statusLabel}</span></div>
       <p>거래를 모아 입력하고, 카드·계좌와 투자 월말값까지 맞춘 뒤 한 번에 마감해요.</p>
       <div class="settlement-metrics"><div><span>확정 거래</span><strong>${settlement.transactionCount || 0}건</strong></div><div><span>작성 초안</span><strong>${draft.rows.length}건</strong></div><div><span>대사 일치</span><strong>${matchingRecon}/${reconRows.length}</strong></div></div>
     </section>
 
-    <section class="settlement-card">
+    <nav class="step-nav" aria-label="월 정산 단계">${['거래','대사','자산','마감'].map((label,i)=>`<button type="button" aria-pressed="${step===i+1}" onclick="goSettlementStep(${i+1})">${i+1} ${label}</button>`).join('')}</nav>
+    <section data-step="1" ${step===1?'':'hidden'} class="settlement-card">
       <div class="settlement-section-head"><div><span class="settlement-step">1</span><h2>거래 한꺼번에 입력</h2></div><div class="settlement-actions"><button type="button" onclick="refreshSettlementWorkspace()">공유 초안 불러오기</button><button type="button" onclick="addSettlementDraftRow()">행 추가</button><button type="button" onclick="loadRecurringSettlementDrafts()" ${recurringCount?'':'disabled'}>정기거래 ${recurringCount ? recurringCount+'건' : '없음'}</button></div></div>
-      <details class="settlement-paste" ${preview?'open':''}><summary>카드·계좌 내역 붙여넣기</summary><p>탭·쉼표·세미콜론 형식 모두 인식해요. 첫 행에 날짜·내역·금액 같은 제목이 있으면 자동으로 읽습니다.</p><textarea id="settlementPaste" placeholder="날짜&#9;출처&#9;내역&#9;금액&#10;2026-08-02&#9;신한카드&#9;마트&#9;52,300"></textarea><button type="button" onclick="previewSettlementPaste()">가져오기 미리보기</button>${previewHtml}</details>
+      <details class="settlement-paste" ${preview||draft.pasteText?'open':''}><summary>카드·계좌 내역 붙여넣기</summary><p>엑셀에서 탭으로 복사하세요. 날짜·출처·내역·금액·구분·분류를 첫 행에 적으면 정확해요. 구분을 비우면 입금 열은 수입으로, 나머지는 지출로 해석해요.</p><textarea id="settlementPaste" placeholder="날짜&#9;출처&#9;내역&#9;금액&#10;2026-08-02&#9;신한카드&#9;마트&#9;52,300" oninput="rememberSettlementPaste(this.value)">${esc(draft.pasteText||'')}</textarea><button type="button" onclick="previewSettlementPaste()">가져오기 미리보기</button>${previewHtml}</details>
+      ${STATE.settlementResult?.ym===STATE.ym?`<p class="subnote ${STATE.settlementResult.warning?'warn':''}" role="status">${esc(STATE.settlementResult.message)}</p>`:''}
       <div class="settlement-draft-list">${draftHtml}</div>
       ${batchHtml}
-      <div class="settlement-savebar"><div>초안 ${draft.rows.length}건 · ${sharedStatus}</div><button type="button" class="primary" onclick="submitSettlementDraft()" ${draft.rows.length?'':'disabled'}>거래 ${draft.rows.length}건 확정 저장</button></div>
+      <div class="settlement-savebar"><div>초안 ${draft.rows.length}건 · ${esc(sharedStatus)}</div><button type="button" class="primary" onclick="submitSettlementDraft()" ${draft.rows.length&&!STATE.settlementSending?'':'disabled'}>${STATE.settlementSending?'저장 확인 중…':'거래 '+draft.rows.length+'건 확정 저장'}</button></div>
+      <div class="settlement-actions bottom"><button type="button" onclick="goSettlementStep(2)">다음 · 카드·계좌 대사 ›</button></div>
     </section>
 
-    <section class="settlement-card">
+    <section data-step="2" ${step===2?'':'hidden'} class="settlement-card">
       <div class="settlement-section-head"><div><span class="settlement-step">2</span><h2>카드·계좌 대사</h2></div><button type="button" onclick="saveSettlementReconciliations()">대사 저장</button></div>
       <div class="settlement-source-list">${sourceHtml}</div>
       <div class="recon-list">${reconHtml}</div>
+      <div class="settlement-actions bottom"><button type="button" onclick="goSettlementStep(3)">다음 · 투자·자산 ›</button></div>
     </section>
 
-    <section class="settlement-card">
+    <section data-step="3" ${step===3?'':'hidden'} class="settlement-card">
       <div class="settlement-section-head"><div><span class="settlement-step">3</span><h2>투자·자산 월말값</h2></div><button type="button" onclick="addSettlementInvestment()">계좌 추가</button></div>
       <p class="settlement-help">순입금과 월말 평가액을 분리해 생활비와 투자 수익을 섞지 않아요.</p>
       <div class="investment-list">${investmentHtml}</div>
       <div class="investment-total"><span>투자 월말 합계 ${fmt(investmentTotal)}</span><strong class="${valuationChange<0?'minus':''}">평가증감 ${valuationChange>=0?'+':''}${fmt(valuationChange)}</strong></div>
       <div class="settlement-actions bottom"><button type="button" onclick="saveSettlementInvestments()">투자 월말값 저장</button><button type="button" onclick="syncSettlementInvestmentsToAssets()">자산현황에 반영</button></div>
       <details class="settlement-holdings"><summary>종목별 월말 기록 ${holdingRows.length ? holdingRows.length+'개' : ''}</summary><p>계좌 총액과 별도로 종목 수량·평단·월말가를 기록해두면 다음 결산 때 비교가 쉬워요.</p><div class="holding-list">${holdingHtml}</div><div class="settlement-actions bottom"><button type="button" onclick="addSettlementHolding()">종목 추가</button><button type="button" onclick="saveSettlementHoldings()">종목 기록 저장</button></div></details>
+      <div class="settlement-actions bottom"><button type="button" onclick="goSettlementStep(4)">다음 · 마감 확인 ›</button></div>
     </section>
 
-    <section class="settlement-card settlement-close-card">
+    <section data-step="4" ${step===4?'':'hidden'} class="settlement-card settlement-close-card">
       <div class="settlement-section-head"><div><span class="settlement-step">4</span><h2>${STATE.ym} 마감</h2></div></div>
       <p>마감 전 확인 항목을 남겨두면, 다음 달에 다시 봐도 결산 기준이 분명해요.</p>
       <div class="settlement-checklist">
@@ -5035,14 +5316,15 @@ function renderHome(){
   }).join('') : `<div class="empty"><span class="e">🍃</span>이번 달 지출이 아직 없어</div>`;
 
   const monthRows = STATE.transactions || [];
-  let recent5 = monthRows.slice(0,5).map(txRow).join('') ||
+  let recent5 = monthRows.slice(0,5).map(row=>txRow(row,'home')).join('') ||
     `<div class="empty"><span class="e">📭</span>아직 입력된 거래가 없어</div>`;
 
   // Calendar-local Seoul dates: UTC or host timezone may differ at midnight.
   const today = todayStr();
   const currentDay = Number(today.slice(8,10));
   const lastDay = new Date(Number(today.slice(0,4)), Number(today.slice(5,7)), 0).getDate();
-  const allowance = isCurrentMonth && typeof calculateLivingAllowance === 'function'
+  const partial=STATE.serverMonth?.ym===selectedYm && STATE.serverMonth.count>STATE.serverMonth.transactions.length;
+  const allowance = isCurrentMonth && !partial && typeof calculateLivingAllowance === 'function'
     ? calculateLivingAllowance({
       ym: selectedYm, today, summary: s, recurrings: STATE.recurrings || [],
       transactions: monthRows, recurringStatus: STATE.recurringStatus
@@ -5099,15 +5381,15 @@ function renderHome(){
     pendingItems.length || Number(allowance.unconfirmedIncome) > 0 ? '전송 대기 거래가 있어요.' : ''
   ].filter(Boolean) : [];
   const livingCardHtml = hasAllowance ? `<section class="living-allowance" aria-labelledby="livingAllowanceTitle">
-    <h3 id="livingAllowanceTitle">💰 예정 반영 생활비 여유 <small>(추정)</small></h3>
+    <h3 id="livingAllowanceTitle">예정 반영 생활비 여유 <small>(추정)</small></h3>
     <div class="living-result ${Number(allowance.availableNow) < 0 ? 'negative' : ''}">${allowanceAdjusted ?
       `<strong>${fmt(Number(allowance.availableNow) || 0)}</strong><span>예약 금액을 제외한 여유</span>` :
       `<strong>${fmt(Number(allowance.availableNow) || 0)}</strong><span>예약 차감 없이 기록 잔액과 같아요.</span>`}</div>
     <div class="living-cadence ${Number(allowance.daysRemaining) <= 7 ? 'single' : ''}">
-      <div><span>남은 ${Number(allowance.daysRemaining) || 0}일 기준 · 하루 사용 가능</span><strong>${fmt(Math.max(0, Number(allowance.perDay) || 0))}</strong></div>
+      <div><span>하루 사용 가능 · ${Number(allowance.daysRemaining) || 0}일</span><strong>${fmt(Math.max(0, Number(allowance.perDay) || 0))}</strong></div>
       ${Number(allowance.daysRemaining) > 7 ? `<div><span>앞으로 최대 7일 사용 가능</span><strong>${fmt(Math.max(0, Number(allowance.perWeek) || 0))}</strong></div>` : ''}
     </div>
-    ${allowanceNotices.length ? `<p class="living-caution warn" role="status">⚠️ ${esc(allowanceNotices.join(' · '))}</p>` : ''}
+    ${allowanceNotices.length ? `<p class="living-caution warn" role="status">${esc(allowanceNotices.join(' · '))}</p>` : ''}
     <details class="living-details" id="livingAllowanceDetails" data-ym="${esc(selectedYm)}" ${keepLivingDetailsOpen?'open':''}>
       <summary>계산 내역 · 주의사항</summary>
       <dl class="living-flow">
@@ -5216,51 +5498,68 @@ function renderHome(){
     <b>${r.status==='confirmed'?'서버 접수 · 대조 중':(r.needsAttention || r.permanent)?'확인 필요':r.status==='sent'?'전송 확인 중':'기기 보관'}</b></div>`).join('')}
     <small>접수한 거래는 다시 입력하지 마세요. ${waiting.some(r=>r.status==='confirmed' && !STATE.transactions.some(t=>t.clientId===r.clientId))?'일부 접수 금액은 장부 조회 후 합계에서 확인할 수 있어요.':''}</small>
     <button type="button" onclick="refreshVisibleMonth(false,{forceFull:true}).catch(()=>{})">장부 다시 조회</button></section>`:`<p class="home-sync-note">${STATE.lastSyncAt?'장부 조회 '+esc(new Date(STATE.lastSyncAt).toLocaleString('ko-KR',{timeZone:'Asia/Seoul',month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',hour12:false}))+' · ':''}선택 월 저장 대기 없음</p>`;
-  el.innerHTML = `
-    ${livingCardHtml}
-    <button type="button" class="home-smart-trigger" onclick="openQuickEntryModalSmart()"><span class="home-smart-copy"><strong>✍️ 한 줄로 빠른 입력</strong><small>점심 11000 · 문자 붙여넣기</small></span><span class="home-smart-arrow" aria-hidden="true">＋</span></button>
-    ${rejectedHtml}
-    ${waiting.length || !rejected.length ? syncPanel : ''}
-    ${settlementEntryHtml}
-    ${closedMonthHtml}
-    <div class="balance">
+  const balanceHtml=`    <div class="balance">
       <div class="lab">${isCurrentMonth ? '이번 달 남은 돈' : isPastMonth ? monthLabel + ' 결산 잔액' : monthLabel + ' 계획 잔액'}</div>
       <div class="big ${minus?'minus':''}">${fmt(s.left)}</div>
       <p class="balance-note">장부 기록 기준 · 은행 계좌 잔액과 다를 수 있어요</p>
       <div class="rate">저축률 ${s.savingRate}%${minus?' · 현금흐름 마이너스':''}</div>
     </div>
-    <div class="summary-grid">
+`;
+  el.innerHTML = `
+    ${rejectedHtml}
+    ${waiting.length || !rejected.length ? syncPanel : ''}
+    <div class="dashboard">
+    <section class="home-money">
+      ${closedMonthHtml}
+      ${livingCardHtml || balanceHtml}
+      ${partial?`<aside role="status" class="list-remote-error">${STATE.serverMonth.transactions.length} / ${STATE.serverMonth.count}건 수신 · 전체 내역 확인 후 생활비를 계산해요.
+        <button class="btn" onclick="loadRemainingMonth()" ${STATE.serverMonth.loadingMore?'disabled':''}>남은 내역 확인</button></aside>`:''}
+          <div class="summary-grid">
       <div class="mini"><div class="l">수입</div><div class="v in">${fmt(s.income)}</div></div>
       <div class="mini"><div class="l">지출</div><div class="v out">${fmt(s.expense)}</div></div>
       <div class="mini"><div class="l">저축·투자</div><div class="v sv">${fmt(s.save || 0)}</div></div>
     </div>
 
-    <div class="plan-shortcuts">
+
+    </section>
+    <section class="home-daily">
+      <div class="entry-pair">
+        <button class="quick-main" onclick="openQuickEntryModal()">＋ 거래 입력</button>
+        <button type="button" class="home-smart-trigger" onclick="openQuickEntryModalSmart()"><span class="home-smart-copy"><strong>한 줄로 빠른 입력</strong><small>점심 11000 · 문자 붙여넣기</small></span></button>
+      </div>
+      <div class="home-section-head">
+        <div class="sec-title">최근 거래</div>
+        <button class="text-action" onclick="openMonthList()">전체 내역 ›</button>
+      </div>
+      <div class="card tx-card">${recent5}</div>
+    </section>
+    <section class="home-manage">
+      ${settlementEntryHtml}
+      <div class="home-section-head"><div class="sec-title">${isCurrentMonth?'이번 달':monthLabel} 예산</div><button class="text-action" onclick="openBudgetModal()">예산 관리 ›</button></div>
+      <div class="card budget-card">${budgetGaugesHtml || '<p class="subnote">분류별 예산을 설정하면 사용률을 볼 수 있어요.</p>'}</div>
+    </section>
+    <section class="home-deeper">
+        <div class="plan-shortcuts">
       <button class="finance-home-link" onclick="switchView('finance')">🎯 우리 재무계획 · 목표와 보증금 확인 <span aria-hidden="true">↗</span></button>
       <button class="finance-home-link" onclick="switchView('housing')">🏡 장기 주거설계 · 후보 비교와 20년 순자산 <span aria-hidden="true">↗</span></button>
     </div>
 
-    <div class="home-section-head">
-      <div class="sec-title">최근 거래</div>
-      <button class="text-action" onclick="switchView('list')">전체 내역</button>
-    </div>
-    <div class="card">${recent5}</div>
-
     <details class="insight-panel" id="homeInsights" ${keepInsightsOpen?'open':''}>
       <summary>${isCurrentMonth ? '이번 달 분석 보기' : monthLabel + ' 상세 보기'}</summary>
       <div class="insight-body">
+        ${hasAllowance?balanceHtml:''}
         <div class="insight-block">${currentInsightHtml}</div>
-        ${isCurrentMonth ? `<div class="insight-block">
+        ${isCurrentMonth && !partial ? `<div class="insight-block">
           <div class="insight-title">다가오는 고정비</div>
           <div class="dday-strip" role="list" aria-label="이번 달 정기거래 기록과 예약 상태">${ddayChipsHtml}</div>
           ${ddayWarning}
           <button class="text-action" onclick="switchView('recurring')" style="margin-top:10px">정기거래 관리</button>
         </div>` : ''}
-        ${budgetGaugesHtml ? `<div class="insight-block"><div class="insight-title">카테고리 예산</div>${budgetGaugesHtml}</div>` : ''}
         <div class="insight-block"><div class="insight-title">지출 TOP 3</div><div class="bars">${bars}</div></div>
         <div class="insight-block"><div class="insight-title">수입원 분석</div><div class="bars">${incomeBars}</div></div>
       </div>
     </details>
+    </section></div>
   `;
 }
 
@@ -5375,7 +5674,7 @@ function renderTransfers(){
       <div><h1>↔ 계좌간 이체</h1><p>${esc(ym)} · 별도 내부이체 원장</p></div>
       <button class="transfer-refresh" type="button" onclick="loadInternalTransfers()" ${offline||loading||store.busy?'disabled':''} aria-label="이 달의 내부이체 다시 조회">⟳ 새로고침</button>
     </header>
-    <p class="transfer-disclaimer">내부이체는 수입·지출·저축에 추가되지 않고 별도로 기록돼요. 결제수단별 숫자는 확정 기록을 기준으로 한 이번 달의 흐름이며 실제 계좌 잔액, 카드 청구액 또는 은행 자동연동 내역이 아니에요.</p>
+    <details class="fold"><summary>내부이체 · 수입과 지출에서 제외</summary><p class="transfer-disclaimer">내부이체는 수입·지출·저축에 추가되지 않고 별도로 기록돼요. 결제수단별 숫자는 확정 기록을 기준으로 한 이번 달의 흐름이며 실제 계좌 잔액, 카드 청구액 또는 은행 자동연동 내역이 아니에요.</p></details>
     ${closed?`<p class="settlement-close-warn" role="status">🔒 ${esc(ym)}월은 마감돼 이체 추가·삭제가 제한돼요. 변경하려면 월 정산에서 다시 열어줘.</p>`:''}
     ${offline?'<p class="transfer-status error" role="alert">온라인 연결 필요 · 내부이체 조회·저장은 온라인에서만 가능해요.</p>':''}
     ${!receiptState.ok?'<p class="transfer-status error" role="alert">이전 이체 요청 기록을 안전하게 읽지 못했어요. 저장을 차단했으니 브라우저 저장소를 확인해줘.</p>':''}
@@ -5389,8 +5688,8 @@ function renderTransfers(){
       <h2 id="transferNewHeading">새 이체 기록</h2>
       <form class="transfer-form" onsubmit="submitInternalTransfer(event)" autocomplete="off">
         <label>이체 날짜<input id="internalTransferDate" name="date" type="date" required min="${esc(ym)}-01" max="${esc(lastDateOfYm(ym))}" value="${esc(draft.date)}" oninput="updateInternalTransferDraft('date',this.value)" ${actionBlocked?'disabled':''}></label>
-        <label>보내는 계좌<input id="internalTransferFrom" name="fromAccount" type="text" required maxlength="80" list="internalTransferAccountNames" placeholder="예: 주거래 통장" value="${esc(draft.fromAccount)}" oninput="updateInternalTransferDraft('fromAccount',this.value)" ${actionBlocked?'disabled':''}></label>
-        <label>받는 계좌<input id="internalTransferTo" name="toAccount" type="text" required maxlength="80" list="internalTransferAccountNames" placeholder="예: 저축 통장" value="${esc(draft.toAccount)}" oninput="updateInternalTransferDraft('toAccount',this.value)" ${actionBlocked?'disabled':''}></label>
+        <label class="account-send">보내는 계좌<input id="internalTransferFrom" name="fromAccount" type="text" required maxlength="80" list="internalTransferAccountNames" placeholder="예: 주거래 통장" value="${esc(draft.fromAccount)}" oninput="updateInternalTransferDraft('fromAccount',this.value)" ${actionBlocked?'disabled':''}></label>
+        <label class="account-receive">받는 계좌<input id="internalTransferTo" name="toAccount" type="text" required maxlength="80" list="internalTransferAccountNames" placeholder="예: 저축 통장" value="${esc(draft.toAccount)}" oninput="updateInternalTransferDraft('toAccount',this.value)" ${actionBlocked?'disabled':''}></label>
         <datalist id="internalTransferAccountNames">${getSourceNames().map(name=>`<option value="${esc(name)}"></option>`).join('')}</datalist>
         <label>이체 금액 (원)<input id="internalTransferAmount" name="amount" type="text" inputmode="numeric" pattern="[0-9,]+" required placeholder="예: 100000" value="${esc(draft.amount)}" oninput="updateInternalTransferDraft('amount',this.value)" ${actionBlocked?'disabled':''}></label>
         <label class="transfer-wide">메모 (선택)<input id="internalTransferMemo" name="memo" type="text" maxlength="300" placeholder="예: 적금 계좌로 이동" value="${esc(draft.memo)}" oninput="updateInternalTransferDraft('memo',this.value)" ${actionBlocked?'disabled':''}></label>
@@ -5470,20 +5769,20 @@ function renderMore(){
   ` : '';
 
   el.innerHTML = `
-    <div class="sec-title" style="margin-top:8px">메뉴</div>
-    <div class="more-grid">
-      <button class="more-item" onclick="switchView('finance')"><span class="more-icon">🎯</span>재무계획</button>
-      <button class="more-item" onclick="switchView('housing')"><span class="more-icon">🏡</span>주거설계</button>
+    <h2 class="page-title">더보기</h2>
+    <div class="menu-groups"><section><h3>월 관리</h3><div class="more-grid">
       <button class="more-item" onclick="openSettlement()"><span class="more-icon">🧾</span>월 정산${STATE.pendingSettlementYm ? ' <small class="more-badge">남음</small>' : ''}</button>
-      <button class="more-item" onclick="switchView('review')"><span class="more-icon">📋</span>월정리 · 회고</button>
       <button class="more-item" onclick="openBudgetModal()"><span class="more-icon">🎯</span>예산 관리</button>
       <button class="more-item" onclick="switchView('recurring')"><span class="more-icon">🔁</span>정기거래</button>
-      <button class="more-item" onclick="switchView('transfers')"><span class="more-icon" aria-hidden="true">↔️</span>계좌간 이체</button>
+      <button class="more-item" onclick="switchView('review')"><span class="more-icon">📋</span>월정리 · 회고</button>
       ${STATE.aiReady ? '<button class="more-item" onclick="switchView(\'ai\')"><span class="more-icon">🤖</span>AI 분석</button>' : ''}
-    </div>
-
-    ${renderAppInfoCard()}
-
+    </div></section><section><h3>자산과 계획</h3><div class="more-grid">
+      <button class="more-item" onclick="switchView('transfers')"><span class="more-icon" aria-hidden="true">↔️</span>계좌간 이체</button>
+      <button class="more-item" onclick="switchView('finance')"><span class="more-icon">🎯</span>재무계획</button>
+      <button class="more-item" onclick="switchView('housing')"><span class="more-icon">🏡</span>주거설계</button>
+    </div></section></div>
+    <h3 class="sec-title">설정</h3>
+    <details class="fold"><summary>알림 · ${badgeText}</summary>
     <div class="notif-card">
       <div class="notif-head">
         <div class="notif-title">
@@ -5520,9 +5819,10 @@ function renderMore(){
       ${notifHistoryHtml}
     </div>
 
+    </details>
     ${pwaTipHtml}
     
-    <div class="sec-title" style="margin-top:24px">데이터 백업 및 안전</div>
+    <details class="fold" ${STATE.backup?.result?'open':''}><summary>데이터 백업 및 안전</summary>
     <div class="card" style="padding:16px;">
       <div style="font-size:14px; font-weight:800; margin-bottom:6px; color:var(--ink)">💾 구글 드라이브 장부 사본 백업</div>
       <p style="font-size:12.5px; color:var(--muted); margin:0 0 12px 0; line-height:1.5;">가계부 전체 시트를 Drive의 별도 파일로 복사하고 시트 구성을 확인해요. 생성 여부가 불확실하면 파일을 먼저 확인해줘.</p>
@@ -5532,7 +5832,7 @@ function renderMore(){
       <div id="backupResult" aria-live="polite">${backupStatusHtml((STATE.backup || {}).result)}</div>
     </div>
 
-    <div class="sec-title" style="margin-top:24px">계정 및 보안</div>
+    </details><details class="fold"><summary>계정 및 보안</summary>
     <div class="card" style="padding:12px;">
       <button onclick="logout()" style="width:100%; padding:12px; font-size:14px; font-weight:800; color:var(--expense); display:flex; align-items:center; justify-content:center; gap:8px;">
         <span>🚪</span> 로그아웃 (자동 로그인 해제)
@@ -5541,6 +5841,8 @@ function renderMore(){
         <span>🔐</span> 모든 기기 로그아웃
       </button>
     </div>
+    </details>
+    ${renderAppInfoCard()}
   `;
 }
 
@@ -5559,15 +5861,16 @@ function renderRecurring() {
     </div>`;
   } else {
     bannerHtml = `<div style="background:rgba(255,59,48,0.15); color:#d70015; padding:12px; border-radius:12px; font-size:13px; font-weight:700; display:flex; flex-direction:column; gap:8px; margin-bottom:16px;">
-      <div style="display:flex; align-items:center; gap:8px;">🚨 로봇 자동 입력이 꺼져 있어요!</div>
-      <button onclick="toggleRecurringTrigger(true)" class="theme-btn" style="background:var(--expense); color:#fff; width:100%; border-radius:8px; padding:10px;">로봇 켜기 (자동 입력 시작)</button>
+      <div style="display:flex; align-items:center; gap:8px;">정기거래 자동 입력이 꺼져 있어요.</div>
+      <button onclick="toggleRecurringTrigger(true)" class="theme-btn" style="background:var(--expense); color:#fff; width:100%; border-radius:8px; padding:10px;">자동 입력 시작</button>
     </div>`;
   }
   
   const incomes = recurrings.filter(r => r.type === '수입');
   const expenses = recurrings.filter(r => r.type !== '수입');
   const displayYm = STATE.ym || todayStr().slice(0,7);
-  const recurringAllowance = displayYm === todayStr().slice(0,7) && typeof calculateLivingAllowance === 'function'
+  const partial=STATE.serverMonth?.ym===displayYm && STATE.serverMonth.count>STATE.serverMonth.transactions.length;
+  const recurringAllowance = !partial && displayYm === todayStr().slice(0,7) && typeof calculateLivingAllowance === 'function'
     ? calculateLivingAllowance({ym: displayYm,today:todayStr(),summary:STATE.summary || {},
       recurrings,transactions:STATE.transactions || [],recurringStatus:status}) : null;
   const recordedIds = new Set((recurringAllowance && recurringAllowance.settledItems || []).map(item=>String(item.id || '')));
@@ -5649,7 +5952,8 @@ function renderRecurring() {
   };
 
   el.innerHTML = `
-    <div class="sec-title" style="margin-top:8px">고정지출 / 수입 관리</div>
+    <div class="home-section-head"><h2 class="page-title">정기거래</h2><button class="btn primary" onclick="openRecurringModal()">＋ 새 정기거래 추가</button></div>
+    ${partial?'<p class="subnote">기록을 모두 불러온 뒤 자동 입력 여부를 대조해 주세요.</p>':''}
     ${bannerHtml}
     ${recurringSummaryHtml}
     
@@ -5663,8 +5967,7 @@ function renderRecurring() {
       ${incomes.length ? incomes.map(renderItem).join('') : '<div style="padding:20px;text-align:center;color:var(--muted);font-size:13px;background:var(--card);border-radius:12px;">등록된 고정 수입이 없습니다.</div>'}
     </div>
     
-    <div style="height:80px;"></div>
-    <button class="fab" onclick="openRecurringModal()" style="bottom:80px;">+ 새 고정거래 추가</button>
+
   `;
 }
 
@@ -5672,11 +5975,11 @@ function formatDateTitle(dateStr){
   if(!dateStr) return '날짜 미지정';
   const today = todayStr();
   if(dateStr === today) return '오늘';
-  const yesterday = new Date(); yesterday.setDate(yesterday.getDate()-1);
+  const yesterday=new Date(today+'T00:00:00Z'); yesterday.setUTCDate(yesterday.getUTCDate()-1);
   if(dateStr === yesterday.toISOString().slice(0,10)) return '어제';
   const d = new Date(dateStr);
   const days = ['일','월','화','수','목','금','토'];
-  const dayName = isNaN(d.getDay()) ? '' : ' ' + days[d.getDay()] + '요일';
+  const dayName = isNaN(d.getDay()) ? '' : ' ' + days[d.getUTCDay()] + '요일';
   const parts = dateStr.split('-');
   if(parts.length===3) return `${Number(parts[1])}월 ${Number(parts[2])}일${dayName}`;
   return dateStr;
@@ -5694,11 +5997,11 @@ function catColorClass(cat){
   return 'ico-default';
 }
 
-function txRow(t){
+function txRow(t,context){
   const sign = t.type==='수입' ? '+' : '-';
   const cls = t.type==='수입' ? 'in' : 'out';
   const icoColor = catColorClass(t.cat);
-  const readOnlyHistory = (STATE.list && STATE.list.scope === 'all') ||
+  const readOnlyHistory = (context!=='home' && STATE.list && STATE.list.scope === 'all') ||
     !!(STATE.settlement && STATE.settlement.isClosed && String(t.date || '').slice(0,7) === STATE.ym);
   // Server rows are numeric; pending rows and transaction IDs use safe token
   // characters. Never interpolate a raw provider/user value into inline JS.
@@ -5708,24 +6011,24 @@ function txRow(t){
   const tempEntry = isTemp ? (STATE.pending || []).find(row => row.clientId === (t.clientId || t.txId)) : null;
   const canCancelPending = isTemp && tempEntry && (tempEntry.status === 'queued' || tempEntry.status === 'rejected' || (!tempEntry.status && Number(tempEntry.attempts || 0) === 0));
   const repeatBtn = isTemp ? '' : `<button type="button" class="repeat-tx-btn" data-repeat-row="${esc(safeRow)}" title="이 거래를 오늘 날짜로 다시 입력" aria-label="${esc(t.desc || t.cat || '거래')} 다시 입력">↻ <span>다시 입력</span></button>`;
-  const editBtn = readOnlyHistory || isTemp ? '' : `<button type="button" class="edit-tx-btn" data-edit-row="${esc(safeRow)}" title="수정" aria-label="${esc(t.desc || t.cat || '거래')} 수정" onclick="event.stopPropagation(); editTx(this.dataset.editRow)">✏️</button>`;
-  const delBtn  = readOnlyHistory || (isTemp && !canCancelPending) ? '' : `<button type="button" class="del-tx-btn" data-delete-row="${esc(safeRow)}" title="${isTemp?'저장 대기 취소':'삭제'}" aria-label="${isTemp?'저장 대기 취소':'거래 삭제'}">${isTemp?'✕':'🗑️'}</button>`;
+  const editBtn = readOnlyHistory || isTemp ? '' : `<button type="button" class="edit-tx-btn" data-edit-row="${esc(safeRow)}" title="수정" aria-label="${esc(t.desc || t.cat || '거래')} 수정" onclick="event.stopPropagation(); editTx(this.dataset.editRow)">수정</button>`;
+  const delBtn  = readOnlyHistory || (isTemp && !canCancelPending) ? '' : `<button type="button" class="del-tx-btn" data-delete-row="${esc(safeRow)}" title="${isTemp?'저장 대기 취소':'삭제'}" aria-label="${isTemp?'저장 대기 취소':'거래 삭제'}">${isTemp?'취소':'삭제'}</button>`;
   const pendingLabel = t.syncState === 'confirmed' ? '서버 저장 확인 중' : t.syncState === 'sending' ? '전송됨 · 취소 불가' : t.syncState === 'attention' ? '확인 필요' : (t.syncState === 'error' ? '재시도 대기' : '저장 대기');
   const pendingBadge = isTemp ? `<span class="sync-badge ${t.syncState==='pending'?'':'error'}">${pendingLabel}</span>` : '';
-  const bulkActive = STATE.bulkMode && !readOnlyHistory;
+  const bulkActive = context!=='home' && STATE.bulkMode && !readOnlyHistory;
   let actionHtml = '';
   if (bulkActive) {
     if (isTemp) actionHtml = pendingBadge;
     else {
       const isChecked = STATE.bulkSelection && STATE.bulkSelection.has(txRef);
       actionHtml = `<div style="padding:10px 10px 10px 0; display:flex; align-items:center;">
-        <input type="checkbox" data-row="${txRef}" ${isChecked?'checked':''} style="width:20px;height:20px;accent-color:var(--forest);" onclick="event.stopPropagation(); toggleBulkSelect('${txRef}', this.checked)">
+        <input type="checkbox" aria-label="${esc(t.desc||t.cat)} 선택" data-row="${txRef}" ${isChecked?'checked':''} style="width:20px;height:20px;accent-color:var(--forest);" onclick="event.stopPropagation(); toggleBulkSelect('${txRef}', this.checked)">
       </div>`;
     }
   } else {
     actionHtml = `${pendingBadge}
     <div class="amt ${cls}">${sign}${comma(t.amount)}</div>
-    ${repeatBtn}${editBtn}${delBtn}`;
+    ${editBtn}${isTemp?delBtn:readOnlyHistory?repeatBtn:`<details class="tx-tools"><summary aria-label="${esc(t.desc||'거래')} 추가 작업">•••</summary><div>${repeatBtn}${delBtn}</div></details>`}`;
   }
 
   return `<div class="tx" data-row="${esc(safeRow)}" ${bulkActive && !isTemp ? `onclick="const cb=this.querySelector('input[type=checkbox]'); if(cb) { cb.checked=!cb.checked; toggleBulkSelect('${txRef}', cb.checked); }"` : ''}>
@@ -5736,11 +6039,11 @@ function txRow(t){
         <span class="tag">${esc(t.cat || '미분류')}</span>${t.source ? `<span class="tag source-tag">${esc(t.source)}</span>` : ''}
       </div>
     </div>
-    ${bulkActive ? '' : actionHtml}
+    ${bulkActive ? `<div class="amt ${cls}">${sign}${comma(t.amount)}</div>` : actionHtml}
   </div>`;
 }
 
-function txGroupedRows(list, sumType){
+function txGroupedRows(list, sumType, wholeHistory=false){
   if(!list || !list.length) return '';
   // 구분을 골랐으면 날짜별 합계도 그 구분 기준으로 보여준다. (수입을 보는데 "지출 0원"이 뜨지 않게)
   const dayType = sumType || '지출';
@@ -5755,7 +6058,7 @@ function txGroupedRows(list, sumType){
   return dates.map(d=>{
     const g = groups[d];
     const header = `<div class="date-group-header">
-      <span class="date-title">${esc(formatDateTitle(d))}</span>
+      <span class="date-title">${wholeHistory && /^\d{4}-\d{2}-\d{2}$/.test(d)?`<button type="button" class="month-jump" data-ym="${esc(d.slice(0,7))}" onclick="openResultMonth(this.dataset.ym)">${esc(d)} · 월 이동 ›</button>`:esc(formatDateTitle(d))}</span>
       <span class="date-total">${g.daySum > 0 ? esc(dayType) + ' ' + comma(g.daySum) + '원' : ''}</span>
     </div>`;
     const rowsHtml = g.rows.map(txRow).join('');
@@ -5911,12 +6214,12 @@ function renderSpendingCalendar(){
       ${leadingCells}${dayCells}
     </div>
     <div class="spending-heat-legend" aria-label="지출 금액 상대 강도, 0에서 4단계"><span>지출 적음</span>${[0,1,2,3,4].map(i=>`<i class="heat-${i}" aria-hidden="true"></i>`).join('')}<span>많음</span></div>
-    ${weeksHtml}${topCatsHtml}${topDayHtml}
     <section class="spending-day-detail" aria-live="polite" aria-label="선택한 날짜의 거래">
       <div class="spending-detail-heading"><h3>${esc(selected)} 거래</h3><span>${selectedRows.length}건</span></div>
       <div class="spending-detail-totals">${dailyTotals}</div>
       ${dailyRows}
     </section>
+    <details class="fold"><summary>주간 요약 · 지출 순위</summary>${weeksHtml}${topCatsHtml}${topDayHtml}</details>
   </section>`;
 }
 
@@ -5926,6 +6229,10 @@ function renderList(){
   const rejectedCount=(STATE.pending || []).filter(row=>row.status==='rejected').length;
   const recovery=rejectedCount ? '<div class="list-remote-error" role="status">저장 거절 '+rejectedCount+'건 · 합계에서 제외 <button type="button" data-show-rejected onclick="showRejectedTransactions()">홈에서 확인</button></div>' : '';
   const wholeHistory = STATE.list.scope === 'all';
+  if(wholeHistory && STATE.authToken && STATE.list.remoteRevision!==undefined &&
+     STATE.list.remoteRevision!==Number(STATE.revision||0)){
+    requestWholeHistoryTransactions({skipRender:true});
+  }
   const base=STATE.serverMonth;
   const partial=!wholeHistory && base && base.ym===STATE.ym && base.count>base.transactions.length;
   const coverage=partial?`<div class="list-remote-error" role="status">일부 내역 기준 · 전체 ${base.count}건 중 ${base.transactions.length}건 수신
@@ -6037,7 +6344,7 @@ function renderList(){
 
   const rows = STATE.list.remoteLoading && wholeHistory && !visibleRows.length
     ? `<div class="empty"><span class="e">⏳</span>전체 기간 거래를 찾는 중…</div>`
-    : (visibleRows.length ? txGroupedRows(visibleRows, selectedType) : `<div class="empty"><span class="e">📭</span>조건에 맞는 거래가 없어</div>`);
+    : (visibleRows.length ? txGroupedRows(visibleRows, selectedType, wholeHistory) : `<div class="empty"><span class="e">📭</span>조건에 맞는 거래가 없어</div>`);
   const loadMore = (wholeHistory ? remoteReady && STATE.list.remoteHasMore : visibleRows.length < totalCount) && !(wholeHistory && STATE.list.remoteLoading)
     ? `<button type="button" class="list-more-btn" onclick="loadMoreTransactions()">다음 40건 보기 <span>${visibleRows.length}/${totalCount}</span></button>`
     : '';
@@ -6045,21 +6352,22 @@ function renderList(){
   const listHeadHtml = `
     <div class="list-head" style="display:flex;align-items:center;justify-content:space-between;margin:16px 4px 12px">
       <div class="sec-title" style="margin:0; display:flex; align-items:center; gap:8px;">${wholeHistory ? '전체 기간 거래' : '거래 내역'}
-        ${wholeHistory ? '' : `<button class="user-switch-chip ${STATE.bulkMode?'on':''}" style="font-size:11px; padding:4px 8px; margin:0;" onclick="toggleBulkMode()" ${STATE.settlement && STATE.settlement.isClosed?'disabled':''}>☑️ 일괄 편집</button>`}
+        ${wholeHistory ? '' : `<button class="user-switch-chip ${STATE.bulkMode?'on':''}" style="font-size:11px; padding:4px 8px; margin:0;" onclick="toggleBulkMode()" ${STATE.settlement && STATE.settlement.isClosed?'disabled':''}>${STATE.bulkMode?'선택 종료':'일괄 편집'}</button>`}
       </div>
       <div class="list-count" style="font-size:13px;font-weight:800;color:var(--muted);background:var(--line-soft);padding:3px 10px;border-radius:999px">${totalCount}건${wholeHistory ? ' · '+visibleRows.length+'건 표시 중' : ''}</div>
     </div>
   `;
 
-  const searchBarHtml = `
+  const searchBarHtml = `<div class="scope-line">
     <div class="list-scope-toggle" role="group" aria-label="검색 기간">
       <button type="button" class="${wholeHistory?'':'on'}" onclick="setListScope('month')">${esc(STATE.ym || '')} 이달</button>
       <button type="button" class="${wholeHistory?'on':''}" onclick="setListScope('all')">전체 기간</button>
     </div>
-    <div class="list-search-wrap">
+    ${wholeHistory?'':spendingCalendarSwitchHtml()}
+    </div><div class="list-search-wrap">
       <span class="search-ic">🔍</span>
-      <input type="text" id="listSearchInput" class="list-search-inp" placeholder="${wholeHistory?'전체 기간에서 내역, 카테고리, 메모 검색':'이달 내역, 카테고리, 메모 검색'}" value="${esc(STATE.list.query || '')}" oninput="handleListSearch(this.value)">
-      ${query ? `<button type="button" class="search-clear-btn" onclick="clearListSearch()" aria-label="검색어 지우기">✕</button>` : ''}
+      <input type="text" id="listSearchInput" aria-label="거래 검색" class="list-search-inp" placeholder="${wholeHistory?'전체 기간에서 내역, 카테고리, 메모 검색':'이달 내역, 카테고리, 메모 검색'}" value="${esc(STATE.list.query || '')}" oncompositionstart="STATE.list.composing=true" oncompositionend="STATE.list.composing=false;handleListSearch(this.value)" oninput="if(!event.isComposing)handleListSearch(this.value)">
+      <button ${query?'':'hidden'} type="button" class="search-clear-btn" onclick="clearListSearch()" aria-label="검색어 지우기">✕</button>
     </div>
     ${wholeHistory ? `<div class="list-global-filters">
       <label>소비성격
@@ -6067,39 +6375,53 @@ function renderList(){
           ${['','필수소비','계획소비','충동소비','감성소비','투자성'].map(v=>`<option value="${esc(v)}" ${STATE.list.meaning===v?'selected':''}>${v||'전체'}</option>`).join('')}
         </select>
       </label>
-      <label>최소 금액<input type="text" inputmode="numeric" placeholder="0" value="${esc(STATE.list.minAmount || '')}" oninput="updateWholeHistoryFilter('minAmount',this.value)"></label>
-      <label>최대 금액<input type="text" inputmode="numeric" placeholder="제한 없음" value="${esc(STATE.list.maxAmount || '')}" oninput="updateWholeHistoryFilter('maxAmount',this.value)"></label>
+      <label>최소 금액<input type="text" inputmode="numeric" id="listMin" placeholder="0" value="${esc(STATE.list.minAmount || '')}" oninput="updateWholeHistoryFilter('minAmount',this.value)"></label>
+      <label>최대 금액<input type="text" inputmode="numeric" id="listMax" placeholder="제한 없음" value="${esc(STATE.list.maxAmount || '')}" oninput="updateWholeHistoryFilter('maxAmount',this.value)"></label>
     </div>` : ''}
     ${wholeHistory && STATE.list.remoteError ? `<div class="list-remote-error" role="alert">${esc(STATE.list.remoteError)} <button type="button" onclick="requestWholeHistoryTransactions()">다시 시도</button></div>` : ''}
   `;
 
-  const bulkBarHtml = !wholeHistory && STATE.bulkMode && !(STATE.settlement && STATE.settlement.isClosed) ? `
-    <div style="position:fixed; bottom:80px; left:20px; right:20px; background:var(--ink); color:#fff; border-radius:16px; padding:16px; display:flex; justify-content:space-between; align-items:center; z-index:9000; box-shadow:0 8px 30px rgba(0,0,0,0.3);">
-      <div style="font-weight:700;">${STATE.bulkSelection ? STATE.bulkSelection.size : 0}건 선택됨</div>
-      <button style="background:var(--forest); color:#fff; border:none; padding:8px 16px; border-radius:8px; font-weight:700;" onclick="openBulkCatModal()">카테고리 변경</button>
-    </div>
-  ` : '';
-
-  el.innerHTML = `
-    ${searchBarHtml}
+  const picked=(STATE.transactions||[]).filter(row=>STATE.bulkSelection?.has(String(row.txId||row.row)));
+  const bulkBarHtml=!wholeHistory && STATE.bulkMode && !STATE.settlement?.isClosed?`
+    <div class="bulk-actions"><strong>${picked.length}건 선택 · ${fmt(picked.reduce((sum,t)=>sum+t.amount,0))}</strong>
+      <button onclick="toggleBulkMode()">취소</button><button onclick="openBulkCatModal()" ${picked.length?'':'disabled'}>분류 변경</button></div>`:'';
+  const filtered=query || selectedType || STATE.list.category || STATE.list.unclassified || (wholeHistory && (STATE.list.meaning || STATE.list.minAmount || STATE.list.maxAmount));
+  const pills=[selectedType,selectedCategoryLabel].filter(Boolean).map(esc).join(' · ');
+  const controls=`<div class="search-controls" data-mode="${wholeHistory?'all':'month'}">${searchBarHtml}</div>`;
+  const result=`
     ${recovery}${coverage}
-    ${query || selectedType || STATE.list.category || STATE.list.unclassified || (wholeHistory && (STATE.list.meaning || STATE.list.minAmount || STATE.list.maxAmount))?'<button class="btn" onclick="resetListFilters()">필터 초기화</button>':''}
-    ${wholeHistory ? '' : spendingCalendarSwitchHtml()}
+    ${STATE.list.returnSearch?'<button class="btn" onclick="returnToSearch()">‹ 전체 검색으로 복귀</button>':''}
     ${wholeHistory ? '<div class="list-readonly-note">전체 기간 결과는 조회 전용이에요 · 수정/삭제는 해당 월로 이동해서 해주세요.</div>' : ''}
-    ${!wholeHistory && STATE.settlement && STATE.settlement.isClosed ? '<p class="list-readonly-note">🔒 마감된 달이에요. 미분류 내역을 확인할 수 있고, 수정은 월 정산에서 다시 연 뒤 가능해요.</p>' : ''}
-    ${typeChipsHtml}
-    ${wholeHistory ? `<p class="list-readonly-note" role="status">${remoteFacets ? '구분별 합계는 구분·분류 선택 전 검색 결과 전체 기준이에요. 날짜별 소계는 표시 중인 거래 기준이에요.' : STATE.list.remoteLoading ? '전체 합계를 확인하고 있어요…' : '전체 합계를 확인할 수 없어요. 서버 업데이트 후 새로고침해줘.'}</p>` : ''}
-    ${wholeHistory && !STATE.list.remoteLoading && !STATE.list.remotePagingSupported && visibleRows.length<totalCount ? '<p class="list-remote-error" role="status">이어서 조회하려면 앱과 서버 업데이트가 필요해요. 새로고침 후 다시 확인해줘.</p>' : ''}
-    <div class="cat-scroll-bar ${STATE.list.expandCats?'':'compact'}" style="margin-top:4px">${filterChipsHtml}</div>
-    ${cats.length>4?`<button type="button" class="text-action" aria-expanded="${!!STATE.list.expandCats}" onclick="STATE.list.expandCats=!STATE.list.expandCats;renderList()">${STATE.list.expandCats?'분류 접기':'전체 분류 보기'}</button>`:''}
+    ${!wholeHistory && STATE.settlement?.isClosed ? '<p class="list-readonly-note">마감된 달이에요. 수정은 월 정산에서 다시 연 뒤 가능해요.</p>' : ''}
+    <div class="list-toolbar">
+      <details class="filter-fold" ${STATE.list.showFilters?'open':''} ontoggle="if(this.isConnected)STATE.list.showFilters=this.open">
+        <summary>${pills||'필터 · 합계'} <span>⌄</span></summary>
+        ${typeChipsHtml}
+        ${wholeHistory ? `<p class="list-readonly-note" role="status">${remoteFacets ? '구분별 합계는 구분·분류 선택 전 검색 결과 전체 기준이에요. 날짜별 소계는 표시 중인 거래 기준이에요.' : STATE.list.remoteLoading ? '전체 합계를 확인하고 있어요…' : '전체 합계를 확인할 수 없어요. 서버 업데이트 후 새로고침해줘.'}</p>` : ''}
+        <div class="cat-scroll-bar ${STATE.list.expandCats?'':'compact'}">${filterChipsHtml}</div>
+        ${cats.length>4?`<button type="button" class="text-action" aria-expanded="${!!STATE.list.expandCats}" onclick="STATE.list.expandCats=!STATE.list.expandCats;renderList()">${STATE.list.expandCats?'분류 접기':'전체 분류 보기'}</button>`:''}
+      </details>
+      ${filtered?'<button class="btn reset-filters" onclick="resetListFilters()">필터 초기화</button>':''}
+      ${listHeadHtml}
+    </div>
+    ${wholeHistory && !STATE.list.remoteLoading && !STATE.list.remotePagingSupported && visibleRows.length<totalCount ? '<p class="list-remote-error" role="status">이어서 조회하려면 앱과 서버 업데이트가 필요해요. 새로고침해줘.</p>' : ''}
     ${catTotalHtml}
-    ${listHeadHtml}
-    <div class="card">${rows}</div>
-    ${loadMore}
-    ${bulkBarHtml}
-  `;
+    <div class="card tx-card">${rows}</div>
+    ${loadMore}${bulkBarHtml}`;
+  const active=document.activeElement;
+  const previous=el.querySelector?.('.search-controls');
+  const output=el.querySelector?.('.list-output');
+  // Keep the actual input node, including IME state and caret, across remote responses.
+  if(previous && output && previous.dataset.mode===(wholeHistory?'all':'month') &&
+      active && previous.contains(active) && active.tagName==='INPUT'){
+    output.innerHTML=result;
+    const clear=previous.querySelector('.search-clear-btn');
+    if(clear)clear.hidden=!STATE.list.query;
+    const error=previous.querySelector('.list-remote-error');
+    if(error)error.remove();
+    if(wholeHistory && STATE.list.remoteError)previous.insertAdjacentHTML('beforeend',`<div class="list-remote-error" role="alert">${esc(STATE.list.remoteError)} <button onclick="requestWholeHistoryTransactions()">다시 시도</button></div>`);
+  }else el.innerHTML=controls+'<div class="list-output">'+result+'</div>';
 }
-
 function renderAsset(){
   const el=document.getElementById('v-asset');
   if(!el) return;
@@ -6118,7 +6440,15 @@ function renderAsset(){
   ];
 
   const snaps = STATE.assetSnapshots || [];
-  const lastSnap = snaps.length > 0 ? snaps[snaps.length - 1] : null;
+  const todayYm=todayStr().slice(0,7);
+  const [year,month]=todayYm.split('-').map(Number);
+  const prev=month===1?(year-1)+'-12':year+'-'+String(month-1).padStart(2,'0');
+  const latest=new Map();
+  for(const snap of snaps)if(snap.ym && !latest.has(snap.ym))latest.set(snap.ym,snap);
+  const lastSnap=latest.get(prev);
+  const trend=[...latest.values()].sort((a,b)=>a.ym.localeCompare(b.ym)).slice(-6);
+  const max=Math.max(1,...trend.map(r=>Math.abs(r.total)));
+  const gross=assetDefs.filter(d=>!d.debt).reduce((n,d)=>n+Number(items[d.key]?.value||0),0);
 
   const walletCardsHtml = assetDefs.map(d=>{
     const item = items[d.key] || { value:0, subItems:[] };
@@ -6158,12 +6488,12 @@ function renderAsset(){
         <div>
           <div class="wallet-head">
             <div class="wallet-icon">${d.icon}</div>
-            <div style="font-size:13px;font-weight:800;color:var(--muted)">${d.label}</div>
+            <div style="font-size:13px;font-weight:800;color:var(--muted)">${d.label}${!d.debt&&gross?' · '+Math.round(curVal/gross*100)+'%':''}</div>
           </div>
           <div class="wallet-val" style="${d.debt?'color:var(--expense)':''}">${fmt(curVal)}</div>
           ${diffHtml}
         </div>
-        <div style="font-size:12px; color:var(--muted); opacity:0.6;">✏️ 수정</div>
+        <div style="font-size:12px; color:var(--muted); opacity:0.6;">수정 ›</div>
       </div>
       ${subsHtml}
       ${canRestore ? `<div class="wallet-hint">📋 한 줄로 합쳐져 있어요 · 눌러서 원본 세부항목 불러오기</div>` : ''}
@@ -6179,29 +6509,35 @@ function renderAsset(){
   }
 
   el.innerHTML=`
-    <div class="asset-goal-card" onclick="editAssetGoal()" style="cursor:pointer;" title="클릭하여 목표 금액 변경">
+    <div class="asset-overview">
+    <div class="card total-asset">
+      <div class="l">오늘의 순자산 · ${esc(todayStr())}</div>
+      <div class="v">${fmt(curTotal)}</div>
+      <div>${lastSnap?esc(prev)+' 기준'+(totalDiffHtml||' · 변동 없음'):'전월 기록 없음'}</div>
+      <div class="asset-split"><span>총자산 <b>${fmt(gross)}</b></span><span>대출 <b>${fmt(items.debt?.value||0)}</b></span></div>
+    </div>
+    <div>
+    <button type="button" class="asset-goal-card" onclick="editAssetGoal()" style="cursor:pointer;" title="클릭하여 목표 금액 변경">
       <div class="asset-goal-head">
-        <span>📈 올해 순자산 목표 (₩${comma(goal)}) ✏️</span>
+        <span>순자산 목표 · 이 기기 <b>${fmt(goal)}</b></span>
         <span class="pct">${goalPct}% 달성</span>
       </div>
       <div class="asset-goal-track">
         <div class="asset-goal-fill" style="width:${goalPct}%"></div>
       </div>
-    </div>
+    </button>
     <div class="asset-actions-bar">
-      <button type="button" class="btn-snapshot" onclick="takeAssetSnapshotNow()">
-        📸 이번 달(${STATE.ym || todayStr().slice(0,7)}) 순자산 스냅샷 기록하기
+      <button type="button" class="btn-snapshot" onclick="takeAssetSnapshotNow()" ${STATE.ym!==todayYm?'disabled':''}>
+        순자산 스냅샷 기록하기
       </button>
+      <button class="btn-snapshot" onclick="switchView('transfers')">계좌 간 이체 ›</button>
     </div>
-    <div class="sec-title"> 애플 월렛 자산 현황</div>
-    <div class="card" style="margin-bottom:16px">
-      <div class="total-asset">
-        <div class="l">순자산 (자산 - 대출)</div>
-        <div class="v">${fmt(curTotal)}</div>
-        ${totalDiffHtml}
-      </div>
-    </div>
-    <div class="sec-title">세부 자산 (터치하여 금액 수정)</div>
+    ${STATE.ym!==todayYm?`<p class="subnote">자산은 현재 기준이에요. <button class="text-action" onclick="changeMonth(monthsBetween(STATE.ym,todayStr().slice(0,7)))">현재 월로 이동</button></p>`:''}
+    </div></div>
+    ${trend.length?`<details class="fold" open><summary>순자산 추이 · 최근 기록에서 월별 마지막 값</summary>
+      ${trend.map(r=>`<div class="asset-trend"><span>${esc(r.ym)}</span><div><i style="width:${100*Math.abs(r.total)/max}%;background:var(--${r.total<0?'expense':'forest'})"></i></div><b>${fmt(r.total)}</b></div>`).join('')}</details>`:''}
+    <div class="home-section-head"><div class="sec-title">자산 구성</div><button class="text-action" onclick="switchView('finance')">재무계획 ›</button></div>
+    <div class="asset-ring" role="img" aria-label="총자산 중 대출을 제외한 자산 항목별 비중">${assetDefs.filter(d=>!d.debt && items[d.key]?.value>0).map(d=>`<span title="${d.label}" style="width:${items[d.key].value/gross*100}%"></span>`).join('')}</div>
     <div class="wallet-card-stack">${walletCardsHtml}</div>
   `;
 }
@@ -6233,10 +6569,10 @@ function renderAi(){
     historyListHtml = history.map((h, idx) => {
       const summaryText = (h.coaching || '').split('\n')[0] || '분석 리포트';
       return `
-        <div class="ai-history-item" onclick="showAiHistoryDetail(${idx})">
+        <button type="button" class="ai-history-item" onclick="showAiHistoryDetail(${idx})">
           <div class="ai-history-date">📅 ${esc(h.ym)} (${esc(h.when || '')})</div>
           <div class="ai-history-summary">${esc(summaryText)}</div>
-        </div>
+        </button>
       `;
     }).join('');
   } else {
@@ -6322,30 +6658,30 @@ function renderReview(){
           <p>공동본 · ${esc(r.base[key] || '(비어 있음)')}</p><p>내 초안 · ${esc(r.draft[key] || '(비어 있음)')}</p>
           <button class="btn" onclick="resolveReview('${key}',true)">공동본 선택</button>
           <button class="btn" onclick="resolveReview('${key}',false)">내 초안 유지</button></aside>`).join('')}
-      <div style="font-size:16px; font-weight:900; margin-bottom:16px;">✍️ 부부 소비 회고 작성</div>
+      <div class="home-section-head"><h3>부부 소비 회고</h3><button type="button" class="text-action" onclick="openSettlement(STATE.ym)">월 정산 ›</button></div>
       
       <div class="review-field">
-        <label>👏 이번 달 가장 뿌듯하고 좋았던 소비</label>
+        <label for="revGood">👏 이번 달 가장 뿌듯하고 좋았던 소비</label>
         <textarea id="revGood" class="review-textarea" placeholder="예: 가족 생일 식사, 꼭 필요했던 책 구매">${esc(curReview.goodSpending || '')}</textarea>
       </div>
 
       <div class="review-field">
-        <label>💭 조금 아쉬웠거나 줄일 수 있었던 소비</label>
+        <label for="revRegret">💭 조금 아쉬웠거나 줄일 수 있었던 소비</label>
         <textarea id="revRegret" class="review-textarea" placeholder="예: 잦은 배달음식, 충동구매한 옷">${esc(curReview.regretSpending || '')}</textarea>
       </div>
 
       <div class="review-field">
-        <label>🤙 다음 달 우리 부부의 약속</label>
+        <label for="revPromise">🤙 다음 달 우리 부부의 약속</label>
         <textarea id="revPromise" class="review-textarea" placeholder="예: 외식 주 2회로 줄이기, 식비 예산 50만원 지키기">${esc(curReview.promiseNext || '')}</textarea>
       </div>
 
       <div class="row2">
         <div class="review-field">
-          <label>🧔 ${esc(typeof memberLabel==='function'?memberLabel('a'):'구성원 A')} 한줄평</label>
+          <label for="revJisoo">🧔 ${esc(typeof memberLabel==='function'?memberLabel('a'):'구성원 A')} 한줄평</label>
           <textarea id="revJisoo" class="review-textarea" style="height:60px;" placeholder="${esc(typeof memberLabel==='function'?memberLabel('a'):'구성원 A')}의 코멘트">${esc(curReview.jisooComment || '')}</textarea>
         </div>
         <div class="review-field">
-          <label>👧 ${esc(typeof memberLabel==='function'?memberLabel('b'):'구성원 B')} 한줄평</label>
+          <label for="revHayoung">👧 ${esc(typeof memberLabel==='function'?memberLabel('b'):'구성원 B')} 한줄평</label>
           <textarea id="revHayoung" class="review-textarea" style="height:60px;" placeholder="${esc(typeof memberLabel==='function'?memberLabel('b'):'구성원 B')}의 코멘트">${esc(curReview.hayoungComment || curReview.hakongComment || '')}</textarea>
         </div>
       </div>
@@ -6371,7 +6707,7 @@ function renderBudgetItems(items){
   const container = document.getElementById('budgetItemsContainer');
   if(!container) return;
 
-  const itemMap = {};
+  const itemMap = Object.create(null);
   (items || []).forEach(it => {
     const key = it.category || it.cat;
     if (key) itemMap[key] = Number(it.budget || it.target || 0);
@@ -6409,10 +6745,10 @@ function renderBudgetItems(items){
           <span>${emo(c)}</span>
           <span>${esc(c)}${orphan ? ' <small class="budget-orphan-tag">설정에 없음</small>' : ''}</span>
         </div>
-        <input type="text" class="budget-edit-inp" data-cat="${esc(c)}" ${isRemoved ? 'disabled' : ''}
+        <input type="text" class="budget-edit-inp" inputmode="numeric" aria-label="${esc(c)} 예산 금액" data-cat="${esc(c)}" ${isRemoved ? 'disabled' : ''}
                value="${val ? val.toLocaleString('en-US') : ''}" placeholder="0" oninput="handleBudgetInput(this)">
         <button type="button" class="budget-del-btn" data-cat="${esc(c)}" title="${isRemoved ? '삭제 취소' : '이 예산 삭제'}"
-                aria-label="${esc(c)} 예산 ${isRemoved ? '삭제 취소' : '삭제'}" onclick="toggleBudgetRemove(this)">${isRemoved ? '↩︎' : '🗑'}</button>
+                aria-label="${esc(c)} 예산 ${isRemoved ? '삭제 취소' : '삭제'}" onclick="toggleBudgetRemove(this)">${isRemoved ? '복구' : '삭제'}</button>
       </div>
     `;
   }).join('');
@@ -6465,6 +6801,8 @@ function renderFinancePlan(){
   if(f.actuals && Number(STATE.revision)>Number(f.actuals.ledgerRevision)){
     f.actuals=null;f.notice='원장이 변경됐어요. 거래 조회를 새로고침해 주세요.';
   }
+  const folds=Array.from(el.querySelectorAll?.('details[data-group][open]')||[],n=>n.dataset.group);
+  const missing=[['현재 현금 기준일',p.baseline.date],['사용 가능한 현금',p.baseline.cash],['추가 납부액',p.deposit.amount],['보증금 납부일',p.deposit.date]].find(([,value])=>value===null || value===undefined || value==='');
   const kinds=[['income','수입'],['expense','소비·특별지출'],['saving','적금 납입'],['investment','투자 납입'],['cash-saving','현금저축 배분'],['deposit','보증금 납부'],['borrow','차입'],['repayment','원금상환'],['withdrawal','적립금 인출']];
   const funds=[['unknown','재원 미확인'],['new','올해 새로 번 돈'],['existing','기존 자산'],['borrowed','빌린 돈']];
   const modeBar=typeof housingModeTabsHtml==='function'?housingModeTabsHtml('finance'):'';
@@ -6477,6 +6815,7 @@ function renderFinancePlan(){
     <div id="finance-summary">${financeSummaryHtml()}</div>
     <div class="finance-actions"><button class="btn primary" onclick="financeSave()" ${!f.enabled || f.busy || f.loading?'disabled':''}>${f.busy?'저장 확인 중…':f.pending?'같은 요청으로 저장 확인':'공동 계획 저장'}</button><button class="btn" onclick="financeKeepDraft()">이 기기에 보관</button><button class="btn" onclick="financeExport()">파일 내보내기</button>${f.remote?'<button class="btn" onclick="financeUseRemote()">공동 저장본 사용</button>':''}</div>
     ${f.pending?'<p class="finance-alert">이전 저장 결과 확인 중이에요. 같은 요청으로 확인할 때까지 편집을 잠시 멈춰요.</p>':''}
+    <details class="fold" data-group="base" ${folds.includes('base') || f.importPreview?'open':''}><summary>기준값과 시나리오 ${missing?' · '+missing[0]+' 확인':''}</summary>
     <fieldset class="finance-section" ${disabled?'disabled':''}><legend>기준값과 시나리오</legend><div class="finance-grid">
       ${financeInput('계획 이름','title',p.title)}${financeInput('목표 연도','goal.year',p.goal.year,'number')}${financeInput('연간 목표액 (원)','goal.amount',p.goal.amount,'number')}
       ${financeInput('근거와 검토 메모','notes',p.notes)}
@@ -6487,7 +6826,8 @@ function renderFinancePlan(){
       <p class="finance-caption">입력된 예정 금액은 실제 입금으로 등록되지 않아요. 같은 날 입금은 보증금 납부 재원에서 보수적으로 제외해요. 지역상품권·바우처도 현금에 더하지 않아요.</p>
       <label>계획 JSON 가져오기 (미리보기 후 공동 저장)<input type="file" accept=".json,application/json" onchange="financeImportFile(this)"></label>
       ${f.importPreview?`<aside class="finance-alert"><strong>가져오기 미리보기: ${esc(f.importPreview.title)}</strong><p>${f.importPreview.goal.year}년 목표 ${financeMoney(f.importPreview.goal.amount)} · 이벤트 ${f.importPreview.events.length}개 · 현재 현금 ${financeMoney(f.importPreview.baseline.cash)}</p><p>적용하면 이 기기의 초안을 바꿔요. 공동 계획은 저장 전까지 유지돼요.</p><button class="btn" onclick="financeApplyImport()">확인한 파일을 초안으로 적용</button></aside>`:''}
-    </fieldset>
+    </fieldset></details>
+    <details class="fold" data-group="events" ${folds.includes('events')?'open':''}><summary>예정 이벤트 · ${p.events.length}개</summary>
     <fieldset class="finance-section" ${disabled?'disabled':''}><legend>예정 이벤트 · ${p.events.length}개</legend><p class="finance-caption">확정은 근거 상태예요. 실제 실적은 아래에서 서버 거래에 연결해야 해요. 현금저축 배분은 현금 유출 없이 납입 계획에만 표시해요.</p>
       <div class="finance-events">${p.events.map((e,i)=>`<article class="finance-event"><div class="finance-grid">
         <label>이름<input value="${esc(e.title)}" maxlength="100" oninput="financeEventSet(${i},'title',this.value)"></label>
@@ -6500,12 +6840,12 @@ function renderFinancePlan(){
         <label>지원체계 적용<select onchange="financeEventSet(${i},'branch',this.value)">${financeOptions([['all','공통'],['existing','기존 체계만'],['new','신규 체계만']],e.branch)}</select></label>
         <label>출처·확인일<input value="${esc(e.evidence)}" maxlength="240" oninput="financeEventSet(${i},'evidence',this.value)"></label>
         <label class="finance-check"><input type="checkbox" ${e.enabled?'checked':''} onchange="financeEventSet(${i},'enabled',this.checked)">이 이벤트 반영</label></div><button class="btn" onclick="financeRemoveEvent(${i})">계획에서 제거</button></article>`).join('') || '<p>계획 파일을 가져오거나 새 이벤트를 추가해 주세요.</p>'}</div>
-      <button class="btn" onclick="financeAddEvent()">+ 이벤트 추가</button></fieldset>
-    <section class="finance-section"><h3>실제 거래 연결</h3><p class="finance-caption">거래는 수정하지 않고 계획과 연결만 해요. 새로 번 돈인지 확인한 납입만 실적에 포함돼요. 투자계좌 입금과 매수 중 하나만 연결해 주세요.</p>
+      <button class="btn" onclick="financeAddEvent()">+ 이벤트 추가</button></fieldset></details>
+    <details class="fold" data-group="links" ${folds.includes('links')?'open':''}><summary>실제 거래 연결 · ${p.links.length}건</summary><section class="finance-section"><p class="finance-caption">거래는 수정하지 않고 계획과 연결만 해요. 새로 번 돈인지 확인한 납입만 실적에 포함돼요. 투자계좌 입금과 매수 중 하나만 연결해 주세요.</p>
       ${p.links.map((l,i)=>`<p class="finance-link">${esc((p.events.find(e=>e.id===l.eventId)||{}).title || '이벤트 없음')} · ${esc(l.source==='transfer'?'이체':'거래')}<button class="btn" onclick="financeUnlink(${i})" ${disabled?'disabled':''}>연결 해제</button></p>`).join('')}
       ${f.dirty?'<p>실적을 조회하려면 초안을 먼저 공동 저장해 주세요.</p>':!f.enabled?'<p>공동 저장을 적용하면 서버에서 실적을 조회할 수 있어요.</p>':`<div class="finance-actions"><label>내역 검색<input value="${esc(f.query)}" onchange="financeState().query=this.value"></label><button class="btn" onclick="financeLoadActuals(0)" ${f.actualsLoading?'disabled':''}>${f.actualsLoading?'조회 중…':'거래 조회'}</button></div>`}
       ${!f.dirty && f.actuals?`<p class="finance-caption">전체 ${f.actuals.count}건 · 미연결 ${f.actuals.unlinkedCount}건 · 조회 결과 ${f.actuals.filteredCount}건</p>${f.actuals.candidates.map((t,i)=>`<article class="finance-event"><strong>${esc(t.date)} · ${esc(t.title)}</strong><p>${esc(t.type)} · ${financeMoney(t.amount)}${t.legacy?' · 과거 식별값 변경 시 재연결 필요':''}</p><div class="finance-actions"><label>계획 이벤트<select id="finance-link-${i}"><option value="">선택</option>${p.events.map(e=>`<option value="${esc(e.id)}">${esc(e.title)} · ${esc(e.date)}</option>`).join('')}</select></label><label>실제 재원<select id="finance-funding-${i}">${financeOptions(funds,'unknown')}</select></label><button class="btn" onclick="financeLinkCandidate(${i})">초안에 연결</button></div></article>`).join('')}<div class="finance-actions">${f.offset>0?`<button class="btn" onclick="financeLoadActuals(${Math.max(0,f.offset-40)})">이전 40건</button>`:''}${f.actuals.nextOffset!==null?`<button class="btn" onclick="financeLoadActuals(${f.actuals.nextOffset})">다음 40건</button>`:''}</div>`:''}
-    </section><details class="finance-section"><summary>공동 수정 이력</summary>${f.history.map(h=>`<p>버전 ${h.revision} · ${esc(h.user)} · ${esc(h.at)}</p>`).join('') || '<p>공동 저장 후 이력이 남아요. 사용자 이름은 현재 PIN 로그인에서 선택한 사용자 기준이에요.</p>'}</details>`;
+    </section></details><details class="finance-section"><summary>공동 수정 이력</summary>${f.history.map(h=>`<p>버전 ${h.revision} · ${esc(h.user)} · ${esc(h.at)}</p>`).join('') || '<p>공동 저장 후 이력이 남아요. 사용자 이름은 현재 PIN 로그인에서 선택한 사용자 기준이에요.</p>'}</details>`;
 }
 function housingMemberLabel_(slot){
   if(typeof memberLabel==='function')return memberLabel(slot);
@@ -7083,11 +7423,20 @@ function renderHousingPlan(){
     </aside>`:''}
     <p id="housing-storage-error" class="finance-alert" role="alert" ${h.storageError?'':'hidden'}>${esc(h.storageError || '')}</p>
     ${h.recovery?'<button class="btn" onclick="downloadRecoveryDraft(\'housing\')">입력 원문 보관</button>':''}
+    <label class="housing-index">주거설계 목차<select onchange="housingSetSubtab(this.value)">${subtabs.map(([key,label])=>`<option value="${key}" ${sub===key?'selected':''}>${esc(label)}</option>`).join('')}</select></label>
     <nav class="housing-subtabs" aria-label="주거설계 세부 섹션">
       ${subtabs.map(([key,label])=>`<button type="button" class="housing-subtab ${sub===key?'active':''}" onclick="housingSetSubtab('${key}')">${esc(label)}</button>`).join('')}
     </nav>
     ${sub==='summary'?`<section class="card housing-brief-overview">
       <h3>후보 나란히 보기</h3><p>자산 기준일 ${esc(p.baseline.asOfDate || '미확정')} · 가용 자기자본 ${housingMoneyText(bundle.readiness?.usableEquity)}</p>
+      ${(()=>{const [a,b]=[0,1].map(i=>(evals.find(e=>e.candidate.id===h.compareIds?.[i])||evals[i])?.candidate);
+        if(!a||!b)return '';
+        if(a.id===b.id)return '<p class="finance-alert">서로 다른 후보를 골라 주세요.</p>';
+        const diff=(name,x,y)=>Number.isFinite(x)&&Number.isFinite(y)?name+' · '+(x===y?'같음':'후보 '+(x<y?'1':'2')+'이 '+housingMoneyText(Math.abs(x-y))+' 낮음'):name+' · 값 확인 필요';
+        const bothRent=a.kind==='rent' && b.kind==='rent';
+        const prices=bothRent?diff('보증금',a.deposit,b.deposit):a.kind==='rent'||b.kind==='rent'?'매매와 임대는 가격 기준이 달라요.':diff('매매가',a.targetPrice,b.targetPrice);
+        return `<div class="candidate-diff"><strong>${prices}</strong><span>${diff('월 주거비 가정',a.monthlyHousingCost,b.monthlyHousingCost)}</span>${[a,b].some(x=>x.layoutEvidence!=='confirmed')?'<span>구조가 미확정인 후보가 있어요. 평면도를 확인해 주세요.</span>':''}</div>`;
+      })()}
       <div class="candidate-pair">${[0,1].map(i=>{
         const chosen=evals.find(e=>e.candidate.id===h.compareIds?.[i]) || evals[i];
         if(!chosen)return '<button class="btn" onclick="housingSetSubtab(&quot;candidates&quot;)">후보 설정하기</button>';
@@ -7674,6 +8023,8 @@ function setBackgroundInert(inert){
 function focusDialogControl(sheet, preferredSelector){
   if(!sheet) return;
   setTimeout(()=>{
+    if(!sheet.classList?.contains?.('on'))return;
+    if(sheet.contains?.(document.activeElement) && document.activeElement?.matches?.('input,textarea,select'))return;
     let target=preferredSelector ? sheet.querySelector(preferredSelector) : null;
     if(!target) target=sheet.querySelector('input:not([type="hidden"]):not(:disabled),select:not(:disabled),textarea:not(:disabled),button:not(:disabled),[tabindex]:not([tabindex="-1"])');
     if(target && typeof target.focus==='function') target.focus();
@@ -7686,6 +8037,7 @@ function openDialogSheet(sheetId, preferredSelector){
   const sheet=document.getElementById(sheetId);
   if(overlay) overlay.classList.add('on');
   if(sheet) sheet.classList.add('on');
+  if(typeof trackDialogHistory==='function')trackDialogHistory(sheetId);
   setBackgroundInert(true);
   focusDialogControl(sheet,preferredSelector);
   return sheet;
@@ -7699,6 +8051,7 @@ function closeDialogSheet(sheetId){
     if(overlay) overlay.classList.remove('on');
     setBackgroundInert(false);
     restoreDialogTrigger();
+    if(typeof finishDialogHistory==='function')finishDialogHistory(sheetId);
   }
 }
 
@@ -7709,8 +8062,8 @@ function setLoginGateStep(labels){
   const pin = document.getElementById('pin');
   const btn = document.getElementById('gateBtn');
   document.getElementById('gatePrompt').textContent = showUsers
-    ? '누가 기록하는지 골라줘'
-    : '우리 둘의 장부 · 먼저 PIN을 입력해줘';
+    ? '기록할 사람을 선택해 주세요.'
+    : '공동 장부를 열려면 PIN을 입력해 주세요.';
   document.getElementById('gateLabelA').textContent = showUsers ? '🧔 ' + labels.a : '';
   document.getElementById('gateLabelB').textContent = showUsers ? '👧 ' + labels.b : '';
   document.getElementById('gatePinLabel').hidden = showUsers;
@@ -7922,6 +8275,7 @@ function handleSessionError(err, msgEl, btn){
 }
 
 function logout(){
+  if(STATE.settlementSending || STATE.settlementClosing)return toast('정산 저장이 끝난 뒤 다시 시도해 주세요.',true);
   if ((STATE.pending || []).some(entry => entry && entry.status !== 'confirmed')) {
     if(STATE.pending.some(entry=>entry.status==='rejected')){
       showRejectedTransactions();
@@ -7957,6 +8311,7 @@ function logout(){
 }
 
 function logoutAllDevices(){
+  if(STATE.settlementSending || STATE.settlementClosing)return toast('정산 저장이 끝난 뒤 다시 시도해 주세요.',true);
   if ((STATE.pending || []).some(entry => entry && entry.status !== 'confirmed')) {
     if(STATE.pending.some(entry=>entry.status==='rejected')){
       showRejectedTransactions();
@@ -8921,9 +9276,17 @@ function renderAll(){
 }
 
 function switchView(v){
+  if(STATE.settlementClosing && v!=='settlement')return toast('정산 마감 중이에요. 완료 후 이동해 주세요.',true);
   const moreChildren = ['ai','review','recurring','settlement','transfers','finance','housing'];
   const tabView = moreChildren.indexOf(v) > -1 ? 'more' : v;
-  document.querySelectorAll('.tab[data-view]').forEach(t=>t.classList.toggle('active', t.dataset.view===tabView));
+  document.querySelectorAll('.tab[data-view]').forEach(t=>{
+    t.classList.toggle('active',t.dataset.view===tabView);
+    if(t.dataset.view===tabView)t.setAttribute?.('aria-current','page');else t.removeAttribute?.('aria-current');
+  });
+  const current=document.querySelector('.view.on');
+  trackViewHistory(v,current?.id?.slice(2));
+  if(current?.id==='v-list')STATE.list.scrollY=window.scrollY;
+  if(v!=='list' && STATE.bulkMode){STATE.bulkMode=false;STATE.bulkSelection?.clear();}
   ['home','list','recurring','asset','ai','review','more','settlement','transfers','finance','housing'].forEach(name=>{
     const view = document.getElementById('v-'+name);
     if (view) view.classList.toggle('on', name===v);
@@ -8933,7 +9296,7 @@ function switchView(v){
   if(v==='transfers')loadInternalTransfers();
   if(v==='finance')financeOpen();
   if(v==='housing')housingOpen();
-  window.scrollTo(0,0);
+  window.scrollTo(0,v==='list' && current?.id!=='v-list'?STATE.list.scrollY||0:0);
 }
 
 function shiftYmClient(ym, delta){
@@ -8985,7 +9348,7 @@ function attemptSafeWorkerUpgrade(){
   if(housing && (housing.dirty || housing.busy || housing.pending || housing.obsPending))return false;
   let receipt;
   try{receipt=readInternalTransferReceipt();}catch(e){return false;}
-  if(document.querySelector('.sheet.on') || transfer.busy || anyDraft || changed ||
+  if(STATE.settlementSending || STATE.settlementClosing || document.querySelector('.sheet.on') || transfer.busy || anyDraft || changed ||
       transfer.pendingSave || !receipt.ok || receipt.receipt || STATE.undurableQuickTx || STATE.recurringSaveInFlight) return false;
   try{sessionStorage.setItem(key,'1');}catch(e){return false;}
   PENDING_SHELL_REFRESH_CACHE='';
@@ -8993,6 +9356,62 @@ function attemptSafeWorkerUpgrade(){
   return true;
 }
 
+
+// Browser history contains only route names. The embedded Apps Script host owns its own history.
+let restoringRoute=false,closingDialogRoute=false;
+function canTrackRoute(){
+  return typeof window!=='undefined' && window.top===window && typeof history!=='undefined' &&
+    typeof history.pushState==='function' && !!STATE.authToken;
+}
+function trackViewHistory(view,previous){
+  if(!canTrackRoute() || restoringRoute || closingDialogRoute || view===previous)return;
+  try{
+    if(!history.state?.ledgerView)history.replaceState({ledgerView:previous||'home'},'');
+    history.pushState({ledgerView:view},'');
+  }catch(e){/* Some installed webviews restrict same-document navigation. */}
+}
+function trackDialogHistory(id){
+  if(!canTrackRoute() || restoringRoute || closingDialogRoute || history.state?.ledgerSheet)return;
+  const view=document.querySelector('.view.on')?.id.slice(2)||'home';
+  try{
+    history.replaceState({ledgerView:view},'');
+    history.pushState({ledgerView:view,ledgerSheet:id},'');
+  }catch(e){/* Standard close controls remain available. */}
+}
+function finishDialogHistory(id){
+  if(canTrackRoute() && !restoringRoute && history.state?.ledgerSheet===id){
+    try{
+      closingDialogRoute=true;
+      history.back();
+    }catch(e){closingDialogRoute=false;}
+  }
+}
+function onLedgerBack(event){
+  const closed=closingDialogRoute;
+  closingDialogRoute=false;
+  if(!canTrackRoute())return;
+  const view=document.querySelector('.view.on')?.id.slice(2)||'home';
+  const sheet=document.querySelector('.sheet.on');
+  if(closed){
+    if(event.state?.ledgerView!==view)trackViewHistory(view,event.state?.ledgerView);
+    if(sheet)trackDialogHistory(sheet.id);
+    return;
+  }
+  if(STATE.settlementClosing && !sheet){
+    history.pushState({ledgerView:view},'');
+    return;
+  }
+  restoringRoute=true;
+  try{
+    if(sheet){
+      closeActiveSheet();
+      if(sheet.classList.contains('on'))history.pushState({ledgerView:view,ledgerSheet:sheet.id},'');
+      return;
+    }
+    const next=event.state?.ledgerView;
+    if(next && next!==view && ['home','list','asset','more','recurring','ai','review','settlement','transfers','finance','housing'].includes(next))switchView(next);
+  }finally{restoringRoute=false;}
+}
 function renderQuickEntrySourceOptions(){
   const options=document.getElementById('fSourceOptions');
   if(!options)return;
@@ -9015,6 +9434,8 @@ function openQuickEntryModal(){
   }
   QUICK_TX_FORM_EPOCH++;
   openDialogSheet('sheet','#fAmount');
+  const quickDialog=document.getElementById('sheet');
+  if(quickDialog?.dataset)quickDialog.dataset.changed='';
   
   const titleEl = document.getElementById('sheetTitle');
   const isSettlementMonth = STATE.settlement && !STATE.settlement.isClosed && STATE.settlement.ym === STATE.ym && STATE.ym !== todayStr().slice(0,7);
@@ -9030,6 +9451,7 @@ function openQuickEntryModal(){
     if(hint) hint.textContent = '';
     
     STATE.form.type = STATE.form.type || '지출';
+    STATE.form.expanded=false;
     STATE.form.cat = null;
     STATE.form.fixed = '변동';
     STATE.form.user = STATE.sessionUser || 'member_b';
@@ -9099,7 +9521,15 @@ function renderFormChips(){
   const currentCat=STATE.form.cat;
   const catEl = document.getElementById('catChips');
   if(catEl){
-    catEl.innerHTML = (STATE.editing && !currentCat ? '<small>미분류 · 직접 선택해 주세요</small>' : '') + cats.map(c=>
+    const expand=document.getElementById('catExpand');
+    if(expand){
+      expand.hidden=cats.length<=6;
+      expand.setAttribute?.('aria-expanded',String(!!STATE.form.expanded));
+      expand.textContent=STATE.form.expanded?'분류 접기':'전체 분류 '+cats.length+'개 보기';
+    }
+    const choices=!expand || cats.length<=6 || STATE.form.expanded ? cats :
+      [...new Set([currentCat,...(STATE.transactions||[]).filter(t=>t.type===currentType).map(t=>t.cat),...cats].filter(cat=>cat && cats.includes(cat)))].slice(0,6);
+    catEl.innerHTML = (STATE.editing && !currentCat ? '<small>미분류 · 직접 선택해 주세요</small>' : '') + choices.map(c=>
       `<button type="button" class="chip ${currentCat===c?'on':''}" data-v="${esc(c)}" onclick="selectFormChip('cat',this.dataset.v)">${emo(c)} ${esc(c)}${legacy && c===existing?' (기존)':''}</button>`
     ).join('');
   }
@@ -9167,6 +9597,7 @@ function selectFormChip(field, value){
     if(STATE.editing && value===STATE.form.type)return;
     STATE.form.type = value;
     STATE.form.typeManual = true;
+    STATE.form.expanded=false;
     STATE.form.cat = null;
     STATE.form.catManual = false;
     renderFormChips();
@@ -9229,6 +9660,19 @@ function closeQuickEntryModal(){
 }
 
 /* ============ 월초 일괄정산 작업대 ============ */
+function goSettlementStep(step){
+  if(!checkLedgerFields('#v-settlement') || STATE.settlementClosing)return;
+  (STATE.settlementSteps ||= {})[STATE.ym]=step;
+  renderSettlementView();
+  document.querySelector('.step-nav')?.scrollIntoView({block:'start'});
+}
+function rememberSettlementPaste(value){
+  const draft=settlementDraftState();
+  draft.pasteText=value;
+  draft.importPreview=null;
+  document.querySelector('.settlement-import-preview')?.remove();
+  storeSettlementDraftLocal(draft.ym,draft);
+}
 function settlementDraftState(){
   return settlementDraftForCurrent();
 }
@@ -9261,6 +9705,7 @@ function persistSettlementDraftAndRender(){
 
 function addSettlementDraftRow(data){
   const draft = settlementDraftState();
+  if(draft.rows.length>=300)return toast('한 번에 초안 300건까지 입력할 수 있어요.',true);
   draft.rows.push(settlementRowSeed(data));
   persistSettlementDraftAndRender();
 }
@@ -9280,9 +9725,17 @@ function updateSettlementDraftRow(index, field, value){
 }
 
 function updateSettlementAmount(index, input){
-  const raw = String(input.value || '').replace(/[^0-9]/g, '');
-  input.value = raw ? Number(raw).toLocaleString('en-US') : '';
-  updateSettlementDraftRow(index, 'amount', raw ? Number(raw) : 0);
+  const amount=ledgerNumberField(input);
+  const row=settlementDraftState().rows[index];
+  if(!row)return;
+  if(amount===null){
+    row.amount=0;
+    row.invalidAmount=input.value;
+  }else{
+    delete row.invalidAmount;
+    row.amount=amount;
+  }
+  saveSettlementDraft(settlementDraftState());
 }
 
 function changeSettlementDraftType(index, type){
@@ -9303,7 +9756,7 @@ function loadRecurringSettlementDrafts(){
   let added = 0;
   candidates.forEach(candidate => {
     const key = [candidate.date, candidate.desc, Number(candidate.amount || 0)].join('|');
-    if (existing.has(key)) return;
+    if (existing.has(key) || draft.rows.length>=300) return;
     draft.rows.push(settlementRowSeed(candidate));
     existing.add(key);
     added++;
@@ -9330,42 +9783,45 @@ function settlementImportDate(value){
   const match=text.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);
   return match ? match[1]+'-'+pad(match[2])+'-'+pad(match[3]) : '';
 }
-function settlementImportNumber(value){
-  const text=String(value || '').trim();
-  const negative=/^\(.*\)$/.test(text) || text.indexOf('-')>-1;
-  const number=Number(text.replace(/[^0-9.]/g,''));
-  return isFinite(number) ? (negative ? -number : number) : 0;
-}
 function parseSettlementPasteText(text){
-  const lines=String(text || '').split(/\r?\n/).map(line=>line.trim()).filter(Boolean);
-  if(!lines.length) return { rows:[], skipped:0 };
-  const delimiter=lines[0].indexOf('\t')>-1 ? '\t' : (lines[0].split(';').length > lines[0].split(',').length ? ';' : ',');
+  const lines=String(text || '').split(/\r?\n/).filter(line=>line.trim());
+  const rows=[],issues=[];
+  if(!lines.length)return {rows,issues,skipped:0};
+  const delimiter=lines[0].includes('\t')?'\t':lines[0].includes(';')?';':',';
   const matrix=lines.map(line=>splitSettlementDelimitedLine(line,delimiter));
-  const header=matrix[0].map(value=>String(value).toLowerCase().replace(/\s/g,''));
-  const findHeader=patterns=>header.findIndex(value=>patterns.some(pattern=>value.indexOf(pattern)>-1));
-  const hasHeader=header.some(value=>/날짜|일자|거래일|승인일|date|내역|적요|가맹점|금액|amount/.test(value));
-  const dateIndex=hasHeader ? findHeader(['날짜','일자','거래일','승인일','date']) : 0;
-  const sourceIndex=hasHeader ? findHeader(['출처','카드','계좌','source']) : (matrix[0].length >= 4 ? 1 : -1);
-  const descIndex=hasHeader ? findHeader(['내역','적요','가맹점','내용','merchant','description']) : (matrix[0].length >= 4 ? 2 : 1);
-  const amountIndex=hasHeader ? findHeader(['금액','승인금액','출금','입금','amount']) : matrix[0].length - 1;
-  const typeIndex=hasHeader ? findHeader(['구분','type']) : -1;
-  const catIndex=hasHeader ? findHeader(['대분류','카테고리','category']) : -1;
-  let skipped=0;
-  const rows=[];
-  matrix.slice(hasHeader ? 1 : 0).forEach(cols=>{
-    const date=settlementImportDate(cols[dateIndex]);
-    const desc=String(cols[descIndex] || '').trim();
-    const amount=settlementImportNumber(cols[amountIndex]);
-    if(!date || !desc || !Math.abs(amount)) { skipped++; return; }
-    const typeRaw=String(typeIndex>=0 ? cols[typeIndex] || '' : '').trim();
-    const type=['수입','지출','저축','대출상환'].indexOf(typeRaw)>-1 ? typeRaw : '지출';
-    rows.push(settlementRowSeed({ date, source:String(sourceIndex>=0 ? cols[sourceIndex] || '' : '').trim(), desc, cat:String(catIndex>=0 ? cols[catIndex] || '' : '').trim() || '식비', amount:Math.abs(amount), type, imported:true }));
+  const header=matrix[0].map(value=>value.toLowerCase().replace(/\s/g,''));
+  const find=pattern=>header.findIndex(value=>pattern.test(value));
+  const dateCol=find(/날짜|일자|거래일|승인일|date/);
+  const hasHeader=dateCol>=0 && !settlementImportDate(header[0]);
+  const len=header.length;
+  const src=hasHeader?find(/출처|카드명|계좌|source|^카드$/):len===4?1:-1;
+  const desc=hasHeader?find(/내역|적요|가맹점|내용|merchant|description/):len-2;
+  const money=hasHeader?find(/금액|출금|입금|amount/):len-1;
+  const kind=hasHeader?find(/구분|type/):-1;
+  const cat=hasHeader?find(/분류|카테고리|category/):-1;
+  const byType=STATE.config?.byType || {};
+  matrix.forEach((cols,i)=>{
+    if(hasHeader && !i)return;
+    const issue=reason=>issues.push({line:i+1,reason,raw:lines[i]});
+    if(cols.length!==len || (!hasHeader && ![3,4].includes(len)) ||
+       (lines[i].match(/"/g)||[]).length%2 || (!hasHeader && len===4 && delimiter===',' && /^\d+$/.test(cols[2])) ||
+       (hasHeader && header.filter(x=>/금액|출금|입금|amount/.test(x)).length!==1))return issue('열 구분 확인 · 금액은 한 열로 입력하세요');
+    const date=settlementImportDate(cols[hasHeader?dateCol:0]);
+    const day=new Date(date+'T00:00:00Z');
+    if(!date || !date.startsWith(STATE.ym+'-') || !Number.isFinite(day.getTime()) || day.toISOString().slice(0,10)!==date)return issue('정산 월과 날짜 확인');
+    const amount=parseWonInput(cols[money]);
+    if(!amount || !cols[desc])return issue('내역·금액 확인 · 양수와 구분을 입력하세요');
+    const type=cols[kind] || (hasHeader && /입금/.test(header[money])?'수입':'지출');
+    const options=byType[type] || [];
+    const category=cols[cat] || (options.includes('기타')?'기타':options[0]);
+    if(!['수입','지출','저축','대출상환'].includes(type) || !category || !options.includes(category))return issue('구분·분류 확인');
+    rows.push(settlementRowSeed({date,source:cols[src]||'',desc:cols[desc],amount,type,cat:category,imported:true}));
   });
-  return { rows, skipped };
+  return {rows,issues,skipped:issues.length};
 }
 function previewSettlementPaste(){
   const box=document.getElementById('settlementPaste');
-  const text=box ? String(box.value || '').trim() : '';
+  const text=box ? String(box.value || '') : '';
   if(!text) return toast('붙여넣을 내역이 없어.', true);
   const parsed=parseSettlementPasteText(text);
   const draft=settlementDraftState();
@@ -9376,22 +9832,25 @@ function previewSettlementPaste(){
     if(existing.has(key)) duplicates.push(row);
     else { rows.push(row); existing.add(key); }
   });
-  draft.importPreview={ rows, duplicates, skipped:parsed.skipped };
+  draft.pasteText=text;
+  draft.importPreview={ rows, duplicates, skipped:parsed.skipped, issues:parsed.issues };
   saveSettlementDraft(draft);
   renderHome();
 }
 function applySettlementPastePreview(includeDuplicates){
   const draft=settlementDraftState();
   const preview=draft.importPreview;
-  if(!preview) return;
+  if(!preview || !Array.isArray(preview.issues) || preview.skipped)return toast('표시된 행을 고친 뒤 다시 미리보기 해주세요.',true);
+  if(document.getElementById('settlementPaste')?.value!==draft.pasteText)return toast('내용이 바뀌었어요. 다시 미리보기 해주세요.',true);
   const rows=(preview.rows || []).concat(includeDuplicates ? (preview.duplicates || []).map(row=>Object.assign({},row,{forceDuplicate:true})) : []);
+  if(rows.length+draft.rows.length>300)return toast('먼저 초안을 저장하고 300건 이내로 나눠 주세요.',true);
   draft.rows=(draft.rows || []).concat(rows);
-  draft.importPreview=null;
+  draft.importPreview=null; draft.pasteText='';
   saveSettlementDraft(draft);
   renderHome();
   toast(rows.length+'건을 초안에 추가했어.'+(includeDuplicates && preview.duplicates.length ? ' 중복 의심 거래도 포함했어.' : ''));
 }
-function clearSettlementPastePreview(){ const draft=settlementDraftState(); draft.importPreview=null; saveSettlementDraft(draft); renderHome(); }
+function clearSettlementPastePreview(){ const draft=settlementDraftState(); draft.importPreview=null; draft.pasteText=''; saveSettlementDraft(draft); renderHome(); }
 
 function applySettlementResponse(data){
   if (!data) return;
@@ -9400,43 +9859,73 @@ function applySettlementResponse(data){
   hydrateSettlementDraft(STATE.ym, data.sharedDraft);
 }
 
-function submitSettlementDraft(){
-  const draft = settlementDraftState();
-  const rows = (draft.rows || []).slice();
-  if (!rows.length) return;
-  const invalid = rows.find(row => !/^\d{4}-\d{2}-\d{2}$/.test(String(row.date || '')) || !String(row.desc || '').trim() || !(Number(row.amount || 0) > 0));
-  if (invalid) return toast('날짜 · 내역 · 금액이 비어 있는 초안이 있어.', true);
-  const batchId = 'settlement_' + STATE.ym + '_' + Date.now();
-  const pending = rows.slice();
-  const completed = new Set();
-  let duplicateCount = 0;
-  const submitBtnText = '정산 거래 저장 중…';
-  renderSyncStatus(submitBtnText, 'syncing');
-  const sendNext = () => {
-    if (!pending.length) return Promise.resolve();
-    const chunk = pending.splice(0, 50);
-    return api('addTransactionsFast', chunk.map(row => ({
-      clientId: row.clientId,
-      dedupe: row.imported === true && row.forceDuplicate !== true,
-      // Older shared drafts keep their recorded writer; drafts without one
-      // use the authenticated session as backend metadata.
-      data: Object.assign({}, row, { user:row.user || STATE.sessionUser || 'member_b', settlementBatch: batchId })
-    }))).then(res => {
-      (res.results || []).forEach(result => { if (result && result.ok) { completed.add(result.clientId); if(result.duplicate) duplicateCount++; } });
-      return sendNext();
+async function submitSettlementDraft(){
+  const ym=STATE.ym,auth=appAuthSnapshot();
+  if(STATE.settlementSending || !checkLedgerFields('.settlement-draft-list'))return;
+  const rows=settlementDraftState().rows.map(row=>({...row}));
+  STATE.settlementResult=null;
+  if(!rows.length)return;
+  if(new Set(rows.map(row=>row.clientId)).size!==rows.length || rows.some(row=>
+    !row.clientId || !String(row.date).startsWith(ym+'-') || !String(row.desc||'').trim() ||
+    row.invalidAmount || !Number.isSafeInteger(row.amount) || row.amount<=0)){
+    return toast('정산 월, 거래 내역, 원 단위 금액을 확인해 주세요.',true);
+  }
+  const batchId='settlement_'+ym+'_'+Date.now();
+  const done=new Set(), failures=[];
+  let duplicates=0;
+  STATE.settlementSending={ym,ids:new Set(rows.map(row=>row.clientId))};
+  renderSettlementView();
+  renderSyncStatus('정산 거래 저장 중…','syncing');
+  try{
+    for(let i=0;i<rows.length;i+=50){
+      if(!appAuthCurrent(auth))return;
+      const chunk=rows.slice(i,i+50);
+      const res=await api('addTransactionsFast',chunk.map(row=>({
+        clientId:row.clientId,dedupe:row.imported===true && row.forceDuplicate!==true,
+        data:{...row,user:row.user || STATE.sessionUser || 'member_b',settlementBatch:batchId}
+      })));
+      if(!appAuthCurrent(auth))return;
+      for(const row of chunk){
+        const matches=(res?.results || []).filter(r=>r?.clientId===row.clientId);
+        if(matches.length===1 && matches[0].ok===true){
+          done.add(row.clientId);
+          if(matches[0].duplicate)duplicates++;
+        }else failures.push(matches[0]?.error || '응답 미확인');
+      }
+    }
+  }catch(e){failures.push(e.message || '연결 확인 필요');}
+  try{
+    if(!appAuthCurrent(auth))return;
+    // Re-read after the last response. Never replace later edits with the original batch.
+    const current=settlementDraftForSync(ym);
+    const sent=new Map(rows.map(row=>[row.clientId,row]));
+    current.rows=current.rows.filter(row=>{
+      if(!done.has(row.clientId))return true;
+      const original=sent.get(row.clientId);
+      const changed=['date','type','cat','desc','source','amount','fixed','memo'].some(key=>String(row[key]??'')!==String(original[key]??''));
+      if(changed)failures.push('저장 중 바뀐 행을 확인해 주세요.');
+      return changed;
     });
-  };
-  sendNext().then(() => {
-    draft.rows = rows.filter(row => !completed.has(row.clientId));
-    saveSettlementDraft(draft);
-    return syncSettlementDraftNow(draft.ym).then(() => refreshVisibleMonth(true));
-  }).then(() => {
-    toast(completed.size+'건을 장부에 확정 저장했어.'+(duplicateCount ? ' 이미 있던 '+duplicateCount+'건은 건너뛰었어.' : ''));
-    renderSyncStatus('월정산 거래 저장 완료', 'saved');
-  }).catch(err => {
-    toast((err && err.message) || '일부 거래를 저장하지 못했어. 초안은 그대로 남아 있어.', true);
-    renderSyncStatus('정산 초안 저장 실패 · 다시 시도 가능', 'pending');
-  });
+    if(STATE.ym===ym)saveSettlementDraft(current);
+    else {
+      current.updatedAt=Date.now();current.unsynced=true;
+      storeSettlementDraftLocal(ym,current);
+      const meta=settlementDraftSyncMeta(ym);meta.generation++;meta.dirty=true;
+    }
+    const synced=await syncSettlementDraftNow(ym);
+    if(!synced?.draft)failures.push('공유 초안 저장 확인 필요');
+    if(!appAuthCurrent(auth) || STATE.ym!==ym)return;
+    await refreshVisibleMonth(true,{forceFull:true});
+    if(!appAuthCurrent(auth) || STATE.ym!==ym)return;
+    const message='저장 '+(done.size-duplicates)+'건 · 중복 '+duplicates+'건'+(failures.length?' · 확인 필요 '+failures.length+'건 · '+failures[0]:'');
+    toast(message,!!failures.length);
+    STATE.settlementResult={ym,message,warning:!!failures.length};
+    renderSyncStatus(message,failures.length?'pending':'saved');
+  }catch(e){toast('정산 저장 결과를 다시 확인해 주세요.',true);}
+  finally{
+    STATE.settlementSending=null;
+    if(appAuthCurrent(auth) && STATE.ym===ym)renderSettlementView();
+  }
 }
 
 function settlementReconRowsForEdit(){
@@ -9444,15 +9933,26 @@ function settlementReconRowsForEdit(){
   return mergedReconciliations(STATE.settlement || {}, draft).map(row => Object.assign({}, row));
 }
 
+function setSettlementNumber(row,field,input,mode){
+  const n=ledgerNumberField(input,mode);
+  if(n===null){
+    (row.invalidFields ||= {})[field]=input.value;
+    return;
+  }
+  if(row.invalidFields){
+    delete row.invalidFields[field];
+    if(!Object.keys(row.invalidFields).length)delete row.invalidFields;
+  }
+  row[field]=n;
+}
 function updateSettlementRecon(index, field, value){
   const draft = settlementDraftState();
   const rows = settlementReconRowsForEdit();
   const row = rows[Number(index)];
   if (!row) return;
   if (field === 'statementTotal') {
-    const raw = String(value || '').replace(/[^0-9-]/g,'');
-    row[field] = raw ? Number(raw) : 0;
-    row.statementProvided = raw !== '';
+    setSettlementNumber(row,field,value,'signed');
+    row.statementProvided=value.value.trim()!=='';
   } else row[field] = value;
   draft.reconciliations = rows;
   saveSettlementDraft(draft);
@@ -9464,6 +9964,7 @@ function changeSettlementReconKind(index, kind){
 }
 
 function saveSettlementReconciliations(){
+  if(STATE.settlementSending || !checkLedgerFields('#v-settlement'))return;
   const rows = settlementReconRowsForEdit().filter(row => row.source);
   if (!rows.length) return toast('대사할 출처가 없어.', true);
   renderSyncStatus('카드·계좌 대사 저장 중', 'syncing');
@@ -9502,16 +10003,32 @@ function updateSettlementHolding(index, field, value){
   saveSettlementDraft(draft);
 }
 function updateSettlementHoldingNumber(index, field, input){
-  const raw=String(input.value || '').replace(/[^0-9.-]/g,'');
-  input.value=raw ? Number(raw).toLocaleString('en-US') : '';
-  updateSettlementHolding(index,field,raw ? Number(raw) : 0);
+  const draft=settlementDraftState(),rows=settlementHoldingRowsForEdit();
+  if(!rows[index])return;
+  setSettlementNumber(rows[index],field,input,'decimal');
+  draft.holdings=rows;
+  saveSettlementDraft(draft);
+}
+function validateSettlementInvestments(rows,holdings){
+  const keys=new Set();
+  for(const row of rows){
+    const account=String(row.account||'').trim();
+    const name=String(row.name||'').trim(),ticker=String(row.ticker||'').trim().toUpperCase();
+    const key=holdings?JSON.stringify([account,ticker,name]):account;
+    if(!account || account.length>80 || (holdings && ((!ticker && !name) || ticker.length>24 || name.length>100)) ||
+        keys.has(key) || row.invalidFields)return false;
+    keys.add(key);
+  }
+  return rows.length<=(holdings?300:80);
 }
 function saveSettlementHoldings(){
-  const rows=settlementHoldingRowsForEdit().filter(row=>String(row.account || '').trim() && (String(row.ticker || '').trim() || String(row.name || '').trim()));
+  if(STATE.settlementSending || !checkLedgerFields('#v-settlement'))return;
+  const rows=settlementHoldingRowsForEdit();
+  if(!validateSettlementInvestments(rows,true))
+    return toast('종목의 계좌명과 티커 또는 종목명, 중복을 확인해 주세요.',true);
   if(!rows.length) return toast('계좌와 종목명 또는 티커를 한 건 이상 적어줘.',true);
   renderSyncStatus('투자 종목 기록 저장 중','syncing');
   api('saveInvestmentHoldings',STATE.ym,rows,STATE.sessionUser || 'member_b').then(data=>{
-    const draft=settlementDraftState(); draft.holdings=rows; saveSettlementDraft(draft);
     applySettlementResponse(data); renderHome(); renderSyncStatus('투자 종목 기록 저장 완료','saved'); toast('투자 종목 '+rows.length+'개를 저장했어.');
   }).catch(err=>toast((err && err.message) || '투자 종목 기록을 저장하지 못했어.',true));
 }
@@ -9565,18 +10082,20 @@ function updateSettlementInvestment(index, field, value){
 }
 
 function updateSettlementInvestmentAmount(index, field, input){
-  const raw = String(input.value || '').replace(/[^0-9-]/g,'');
-  input.value = raw ? Number(raw).toLocaleString('en-US') : '';
-  updateSettlementInvestment(index, field, raw ? Number(raw) : 0);
+  const draft=settlementDraftState(),rows=settlementInvestmentRowsForEdit();
+  if(!rows[index])return;
+  setSettlementNumber(rows[index],field,input,'signed');
+  draft.investments=rows;
+  saveSettlementDraft(draft);
 }
 
 function saveSettlementInvestments(){
-  const rows = settlementInvestmentRowsForEdit().filter(row => String(row.account || '').trim());
+  if(STATE.settlementSending || !checkLedgerFields('#v-settlement'))return;
+  const rows=settlementInvestmentRowsForEdit();
+  if(!validateSettlementInvestments(rows,false))return toast('빈 계좌명과 중복 계좌를 확인해 주세요.',true);
   if (!rows.length) return toast('투자계좌 이름을 한 건 이상 입력해줘.', true);
   renderSyncStatus('투자 월말값 저장 중', 'syncing');
   api('saveInvestmentMonthly', STATE.ym, rows, STATE.sessionUser || 'member_b').then(data => {
-    const draft = settlementDraftState(); draft.investments = rows;
-    saveSettlementDraft(draft);
     applySettlementResponse(data);
     renderHome();
     renderSyncStatus('투자 월말값 저장 완료', 'saved');
@@ -9585,6 +10104,7 @@ function saveSettlementInvestments(){
 }
 
 function syncSettlementInvestmentsToAssets(){
+  if(STATE.settlementSending || !checkLedgerFields('#v-settlement'))return;
   renderSyncStatus('투자값을 자산현황에 반영 중', 'syncing');
   api('syncInvestmentToAssets', STATE.ym, STATE.sessionUser || 'member_b').then(res => {
     if (res && res.assets) STATE.assets = res.assets;
@@ -9625,6 +10145,10 @@ function saveSettlementPartsBeforeClose(draft){
   if ((draft.reconciliations || []).length && recon.length) chain = chain.then(() => api('saveReconciliations', STATE.ym, recon, user));
   const investments = settlementInvestmentRowsForEdit().filter(row => String(row.account || '').trim());
   if ((draft.investments || []).length && investments.length) chain = chain.then(() => api('saveInvestmentMonthly', STATE.ym, investments, user));
+  if(draft.holdings?.length){
+    const holdings=settlementHoldingRowsForEdit();
+    chain=chain.then(()=>api('saveInvestmentHoldings',draft.ym,holdings,user));
+  }
   return chain.then(res => res || api('getSettlementData', STATE.ym)).then(data => {
     if (data) applySettlementResponse(data);
     return STATE.settlement || {};
@@ -9638,23 +10162,33 @@ function setSettlementClosing(busy){
 }
 
 function finalizeSettlement(){
+  if(STATE.settlementSending || !checkLedgerFields('#v-settlement'))return;
   if (STATE.settlementClosing) return;
   const ym = STATE.ym;
   const draft = settlementDraftState();
+  if(draft.pasteText || draft.importPreview || draft.rows.some(r=>r.invalidAmount)){
+    goSettlementStep(1);return toast('붙여넣은 내용과 금액을 먼저 확인해 주세요.',true);
+  }
+  if(!validateSettlementInvestments(settlementInvestmentRowsForEdit(),false) ||
+      !validateSettlementInvestments(settlementHoldingRowsForEdit(),true)){
+    goSettlementStep(3);
+    return toast('투자 계좌와 종목의 빈 항목이나 중복을 확인해 주세요.',true);
+  }
   // 날짜만 있고 내역·금액이 빈 행은 조용히 정리한다. 이런 행 하나 때문에 마감이 막혔다.
-  const isBlankRow = row => !String(row.desc || '').trim() && !(Number(row.amount || 0) > 0);
+  const isBlankRow = row => ![row.desc,row.source,row.memo].some(v=>String(v||'').trim()) && !Number(row.amount);
   if ((draft.rows || []).some(isBlankRow)) {
     draft.rows = draft.rows.filter(row => !isBlankRow(row));
     saveSettlementDraft(draft);
   }
   if ((draft.rows || []).length) {
+    goSettlementStep(1);
     renderSettlementView();
     return toast('확정 저장하지 않은 거래 초안 '+draft.rows.length+'건이 있어. 1단계의 "확정 저장"을 먼저 눌러줘.', true);
   }
   const ck = settlementChecklist();
   if (!ck.transactions) return toast('4단계에서 "거래 초안을 모두 확정했어요"를 체크해줘.', true);
   if (!ck.investments) return toast('4단계에서 "투자 월말값을 입력했거나 해당 없어요"를 체크해줘.', true);
-  if (!confirm(ym+' 정산을 마감할까?\n저장된 투자 월말값이 있으면 자산현황에도 함께 반영돼.')) return;
+  if (!confirm(ym+' 정산을 마감할까?\n대사와 작성한 투자 종목을 저장하고, 투자 월말값은 자산에도 반영해요.')) return;
 
   setSettlementClosing(true);
   renderSyncStatus(ym+' 정산 마감 준비 중', 'syncing');
@@ -9741,6 +10275,42 @@ function parseWonInput(raw, original){
   if(!/^(?:[1-9]\d*|[1-9]\d{0,2}(?:,\d{3})+)$/.test(value))return null;
   const amount=Number(value.replace(/,/g,''));
   return Number.isSafeInteger(amount) ? amount : null;
+}
+
+// Keep invalid text visible. Money, signed movements and share quantities use different rules.
+function readLedgerNumber(raw,mode='won'){
+  const value=String(raw??'').trim();
+  if(!value || value==='0')return 0;
+  if(mode==='signed' && value.startsWith('-')){
+    const n=parseWonInput(value.slice(1));
+    return n===null ? null : -n;
+  }
+  if(mode==='decimal' && /^(?:0|[1-9]\d*|[1-9]\d{0,2}(?:,\d{3})+)\.\d+$/.test(value)){
+    const plain=value.replace(/,/g,'');
+    const number=Number(plain);
+    const canonical=String(number).replace(/^(\d)(?:\.(\d+))?e-(\d+)$/,(_,first,rest,exponent)=>
+      '0.'+'0'.repeat(Number(exponent)-1)+first+(rest||''));
+    if(number<=Number.MAX_SAFE_INTEGER && canonical===plain.replace(/0+$/,'').replace(/\.$/,''))return number;
+    return null;
+  }
+  return parseWonInput(value);
+}
+function ledgerNumberField(el,mode='won'){
+  const amount=readLedgerNumber(el.value,mode);
+  const error=amount===null ? (mode==='decimal'?'수량 또는 단가를 숫자로 입력해 주세요.':'원 단위 숫자를 확인해 주세요. 예시 12,500') : '';
+  el.setCustomValidity(error);
+  el.setAttribute('aria-invalid',String(!!error));
+  el.title=error;
+  return amount;
+}
+function checkLedgerFields(root){
+  const invalid=document.querySelector(root+' [aria-invalid="true"]:not(:disabled)');
+  if(!invalid)return true;
+  const details=invalid.closest('details');
+  if(details)details.open=true;
+  if(invalid.validity.valid)invalid.setCustomValidity('입력한 금액을 다시 확인해 주세요.');
+  invalid.focus();invalid.reportValidity();
+  return false;
 }
 
 function wonInputText(amount){
@@ -10240,6 +10810,9 @@ function deleteTxPrompt(row){
 
 function changeMonth(delta){
   if(!STATE.ym) return;
+  if(STATE.settlementSending || STATE.settlementClosing)return toast('정산 저장이 끝난 뒤 이동해 주세요.',true);
+  STATE.bulkMode=false;STATE.bulkSelection?.clear();
+  STATE.list.calendarDate='';
   const newYm = shiftYmClient(STATE.ym, Number(delta));
 
   const requestId = ++STATE.requestSeq;
@@ -10513,9 +11086,9 @@ function applyQuickEntryText(){
   return true;
 }
 
-    // ===== 고정거래(Recurring) 제어 로직 =====
+    // ===== 정기거래(Recurring) 제어 로직 =====
     function toggleRecurringTrigger(turnOn) {
-      toast('🔄 로봇 설정 변경 중...');
+      toast('🔄 정기거래 자동 입력 설정 변경 중...');
       const fn = turnOn ? 'installRecurringTrigger' : 'removeRecurringTrigger';
       api(fn).then(status => {
         STATE.recurringStatus = status;
@@ -10554,7 +11127,9 @@ function applyQuickEntryText(){
     }
     function openRecurringModal() {
       openDialogSheet('recSheet','#rDay');
-      document.getElementById('recSheetTitle').textContent = STATE.editingRecurring ? '고정거래 수정' : '새 고정거래 추가';
+      const sheet=document.getElementById('recSheet');
+      if(sheet?.dataset)sheet.dataset.changed='';
+      document.getElementById('recSheetTitle').textContent = STATE.editingRecurring ? '정기거래 수정' : '새 정기거래 추가';
       
       if (!STATE.editingRecurring) {
         const retry=unconfirmedRecurringCreate();
@@ -10575,7 +11150,10 @@ function applyQuickEntryText(){
       renderRecurringFormChips();
     }
 
-    function closeRecurringModal() {
+    function closeRecurringModal(event) {
+      if(event && STATE.recurringSaveInFlight)return toast('저장 결과를 확인하고 있어요.');
+      if(event && document.getElementById('recSheet')?.dataset?.changed==='yes' &&
+          !confirm('정기거래 변경 내용을 버릴까요? 취소하면 이어서 작성할 수 있어요.'))return;
       closeDialogSheet('recSheet');
       STATE.editingRecurring = null;
       attemptSafeWorkerUpgrade();
@@ -10657,7 +11235,7 @@ function applyQuickEntryText(){
       const authCurrent=()=>!auth || appAuthCurrent(auth);
       STATE.recurringSaveInFlight=true;
       closeRecurringModal();
-      toast('🔄 고정거래 저장 중...');
+      toast('🔄 정기거래 저장 중...');
       api('saveRecurring', rec).then(res => {
         if(!authCurrent())return;
         STATE.recurringSaveInFlight=false;
@@ -10711,7 +11289,7 @@ function applyQuickEntryText(){
     }
 
     function deleteRecurring() {
-      if(!confirm('이 고정거래를 삭제하시겠습니까?')) return;
+      if(!confirm('이 정기거래를 삭제하시겠습니까?')) return;
       const id = document.getElementById('rId').value;
       closeRecurringModal();
       toast('🔄 삭제 중...');
@@ -10753,6 +11331,7 @@ function applyQuickEntryText(){
       // 수정 창은 항상 시트에 저장된 실제 값으로 연다. 예전에는 한 줄짜리면 옛 원본 금액으로
       // 바꿔치기해서, 보물창고 '비상금' 같은 항목이 0원으로 보였다가 그대로 저장될 수 있었다.
       const items = (STATE.assets && STATE.assets.items && STATE.assets.items[key] || {}).subItems || [];
+      STATE.assetEditOriginal=JSON.parse(JSON.stringify(items));
       STATE.assetEditTemp = JSON.parse(JSON.stringify(items));
       if (STATE.assetEditTemp.length === 0) STATE.assetEditTemp.push({name: '', amount: 0});
       const restoreBtn = document.getElementById('restoreAssetSubItemsBtn');
@@ -10800,9 +11379,9 @@ function applyQuickEntryText(){
         total += Number(item.amount) || 0;
         html += `
           <div style="display:flex; gap:8px; margin-bottom:8px; align-items:center;">
-            <input type="text" class="in-text" value="${esc(item.name)}" placeholder="항목명" oninput="STATE.assetEditTemp[${idx}].name=this.value" style="flex:1;">
-            <input type="text" class="in-text" value="${item.amount?item.amount.toLocaleString('en-US'):''}" placeholder="금액" oninput="updateAssetSubItemAmt(${idx}, this)" style="flex:1;">
-            <button class="btn" style="background:var(--expense); color:#fff; padding:0 12px; height:48px;" onclick="removeAssetSubItem(${idx})">✕</button>
+            <input type="text" class="in-text" value="${esc(item.name)}" aria-label="${idx+1}번 자산 항목명" placeholder="항목명" oninput="STATE.assetEditTemp[${idx}].name=this.value" style="flex:1;">
+            <input type="text" class="in-text" value="${item.amount?item.amount.toLocaleString('en-US'):''}" aria-label="${idx+1}번 자산 금액" inputmode="numeric" placeholder="금액" oninput="updateAssetSubItemAmt(${idx}, this)" style="flex:1;">
+            <button class="btn" style="background:var(--expense); color:#fff; padding:0 12px; height:48px;" aria-label="${idx+1}번 자산 삭제" onclick="removeAssetSubItem(${idx})">✕</button>
           </div>
         `;
       });
@@ -10813,55 +11392,48 @@ function applyQuickEntryText(){
     }
     
     window.updateAssetSubItemAmt = function(idx, el) {
-      const raw = el.value.replace(/[^0-9]/g, '');
-      if (!raw) {
-        STATE.assetEditTemp[idx].amount = 0;
-        el.value = '';
-      } else {
-        const num = Number(raw);
-        STATE.assetEditTemp[idx].amount = num;
-        el.value = num.toLocaleString('en-US');
-      }
-      
-      let total = 0;
-      STATE.assetEditTemp.forEach(item => { total += item.amount || 0; });
-      const totalEl = document.getElementById('assetEditTotalVal');
-      if (totalEl) totalEl.textContent = total.toLocaleString('en-US');
-    };
-    
-    window.addAssetSubItem = function() {
-      STATE.assetEditTemp.push({name: '', amount: 0});
-      renderAssetEditList();
-    };
-    
-    window.removeAssetSubItem = function(idx) {
-      STATE.assetEditTemp.splice(idx, 1);
-      renderAssetEditList();
+      const num=ledgerNumberField(el);
+      if(num!==null)STATE.assetEditTemp[idx].amount=num;
+      const total=STATE.assetEditTemp.reduce((n,item)=>n+Number(item.amount||0),0);
+      document.getElementById('assetEditTotalVal').textContent=document.querySelector('#assetEditSheet [aria-invalid="true"]')?'금액 확인 필요':comma(total);
     };
 
-    function closeAssetEditModal() {
+    window.addAssetSubItem = function(){
+      if(!checkLedgerFields('#assetEditSheet'))return;
+      STATE.assetEditTemp.push({name:'',amount:0});renderAssetEditList();
+      document.querySelector('#assetSubItemsContainer > div:last-child input')?.focus();
+    };
+    window.removeAssetSubItem = function(idx){
+      if(!checkLedgerFields('#assetEditSheet'))return;
+      STATE.assetEditTemp.splice(idx,1);renderAssetEditList();
+    };
+    function closeAssetEditModal(event){
+      if(STATE.assetSaving)return;
+      const items=STATE.assetEditTemp.filter(i=>String(i.name||'').trim() || i.amount);
+      if(event && (document.querySelector('#assetEditSheet [aria-invalid="true"]') ||
+          JSON.stringify(items)!==JSON.stringify(STATE.assetEditOriginal)) &&
+          !confirm('자산 변경 내용을 버릴까요? 취소하면 이어서 작성할 수 있어요.'))return;
       closeDialogSheet('assetEditSheet');
     }
-
-    function submitAssetEdit() {
-      const key = STATE.assetEditKey;
-      // Filter out empty items
-      const validItems = STATE.assetEditTemp.filter(i => String(i.name || '').trim() !== '' || i.amount > 0);
-      
-      closeAssetEditModal();
-      toast('🔄 자산 업데이트 중...');
-      
-      api('updateAssetCategory', key, validItems).then(res => {
-        if(res.ok) {
-          STATE.assets = res.assets;
-          renderAsset();
-          toast('✅ 자산 업데이트 완료!');
-        } else {
-          toast('⚠️ 업데이트 실패', true);
-        }
-      }).catch(e => {
-        toast('⚠️ 오류 발생: ' + e.message, true);
-      });
+    async function submitAssetEdit(){
+      if(STATE.assetSaving || !checkLedgerFields('#assetEditSheet'))return;
+      const key=STATE.assetEditKey,auth=appAuthSnapshot();
+      const items=STATE.assetEditTemp.filter(i=>String(i.name||'').trim() || i.amount);
+      const original=STATE.assetEditOriginal;
+      const sum=list=>list.reduce((n,i)=>n+Number(i.amount||0),0);
+      if(items.some(i=>!Number.isSafeInteger(i.amount)||i.amount<0) || !Number.isSafeInteger(sum(items)))return toast('자산 금액을 확인해 주세요.',true);
+      if(items.length<original.length && !confirm('항목이 줄어들어요. '+fmt(sum(original))+' → '+fmt(sum(items))+'으로 저장할까요?'))return;
+      const sheet=document.getElementById('assetEditSheet');
+      STATE.assetSaving=true;sheet.inert=true;
+      try{
+        const res=await api('updateAssetCategory',key,items,original);
+        if(!appAuthCurrent(auth))return;
+        if(!res?.ok || !res.assets)throw Error('자산 저장 결과를 확인해 주세요.');
+        STATE.assets=res.assets;
+        renderAsset();STATE.assetSaving=false;sheet.inert=false;closeAssetEditModal();
+        toast('자산을 저장했어요.');
+      }catch(e){if(appAuthCurrent(auth))toast(e.message,true);}
+      finally{sheet.inert=false;STATE.assetSaving=false;}
     }
 
     function openBulkCatModal() {
@@ -11030,140 +11602,116 @@ async function submitMonthlyReview(){
   }catch(e){r.error=e.message || '회고 저장 결과를 확인해 주세요.';}
   finally{r.busy=false;if(appAuthCurrent(auth) && reviewVisible(r))renderReview();}
 }
-    function openBudgetModal() {
-      openDialogSheet('budgetSheet','#budgetItemsContainer input');
+let budgetEditor=null;
+function openBudgetModal(){
+  if(!STATE.budget || STATE.budget.ym && STATE.budget.ym!==STATE.ym)return toast('먼저 이달 예산을 동기화해 주세요.',true);
+  openDialogSheet('budgetSheet','#budgetItemsContainer input');
+  STATE.budgetRemoved=new Set();
+  const rows=STATE.budget.items || STATE.budget.rows || [];
+  budgetEditor={ym:STATE.ym,auth:appAuthSnapshot(),busy:false,seq:0,
+    base:new Map(rows.map(r=>[r.category||r.cat,Number(r.budget||r.target||0)]))};
+  document.getElementById('budgetSheetTitle').textContent=STATE.ym+' 예산 관리';
+  renderBudgetItems(rows);
+  recalcBudgetTotal();
+  focusDialogControl(document.getElementById('budgetSheet'),'#budgetItemsContainer input');
+}
+function closeBudgetModal(event){
+  if(budgetEditor?.busy)return;
+  if(event && budgetEditor && budgetInputs().some(i=>(i.disabled?0:readLedgerNumber(i.value))!==(budgetEditor.base.get(i.dataset.cat)||0)) &&
+      !confirm('예산 변경 내용을 버릴까요? 취소하면 이어서 작성할 수 있어요.'))return;
+  budgetEditor=null;
+  closeDialogSheet('budgetSheet');
+}
+function handleBudgetInput(inp){
+  if(!budgetEditor)return;
+  budgetEditor.seq++;
+  ledgerNumberField(inp);
+  recalcBudgetTotal();
+}
+function budgetInputs(){return Array.from(document.querySelectorAll('.budget-edit-inp'));}
+function recalcBudgetTotal(){
+  if(!budgetEditor)return;
+  let total=0,invalid=false;
+  for(const i of budgetInputs()){
+    const n=i.disabled?0:readLedgerNumber(i.value);
+    if(n===null)invalid=true;
+    total+=n||0;
+  }
+  const diff=total-[...budgetEditor.base.values()].reduce((a,b)=>a+b,0);
+  document.getElementById('budgetTotalVal').textContent=invalid?'금액 확인 필요':fmt(total);
+  document.getElementById('budgetChange').textContent=invalid?'원 단위만 입력해 주세요.':
+    '변경 '+(diff>0?'+':'')+fmt(diff)+' · 삭제 예정 '+STATE.budgetRemoved.size+'개';
+}
+function toggleBudgetRemove(btn){
+  if(!budgetEditor || budgetEditor.busy)return;
+  const cat=btn.dataset.cat;
+  const removed=STATE.budgetRemoved;
+  const inp=btn.closest('.budget-edit-row').querySelector('input');
+  if(removed.has(cat))removed.delete(cat);else removed.add(cat);
+  inp.disabled=removed.has(cat);
+  btn.closest('.budget-edit-row').classList.toggle('is-removed',inp.disabled);
+  btn.textContent=inp.disabled?'복구':'삭제';
+  btn.setAttribute('aria-label',cat+' 예산 '+btn.textContent);
+  btn.title=btn.textContent;budgetEditor.seq++;
+  recalcBudgetTotal();
+}
+async function previewBudget(kind){
+  const edit=budgetEditor;
+  if(!edit || edit.busy || !checkLedgerFields('#budgetSheet'))return;
+  const seq=++edit.seq,prev=shiftYmClient(edit.ym,-1);
+  toast('예산을 불러오는 중이에요.');
+  try{
+    const res=await (kind==='copy'?api('getBudget',prev):api('recommendBudget',edit.ym));
+    if(edit!==budgetEditor || !appAuthCurrent(edit.auth) || seq!==edit.seq)return;
+    const items=(res?.items||[]).map(r=>({category:r.category,budget:kind==='copy'?r.budget:r.recommended||r.currentBudget})).filter(r=>r.category&&Number.isSafeInteger(r.budget)&&r.budget>0);
+    if(!items.length)return toast('불러올 예산이 없어요.');
+    const merged=new Map(budgetInputs().map(i=>[i.dataset.cat,readLedgerNumber(i.value)]));
+    const diff=items.filter(r=>STATE.budgetRemoved.has(r.category)||merged.get(r.category)!==r.budget);
+    if(!diff.length)return toast('이미 같은 금액이에요.');
+    if(!confirm((kind==='copy'?prev+' 예산':'추천 예산')+'을 입력칸에 반영할까요? 저장 전까지 장부는 그대로예요.\n'+
+      diff.map(r=>r.category+'  '+(STATE.budgetRemoved.has(r.category)?'삭제 예정':fmt(merged.get(r.category)||0))+' → '+fmt(r.budget)).join('\n')))return;
+    for(const r of items){merged.set(r.category,r.budget);STATE.budgetRemoved.delete(r.category);}
+    renderBudgetItems([...merged].map(([category,budget])=>({category,budget})));
+    edit.seq++;recalcBudgetTotal();
+  }catch(e){if(edit===budgetEditor)toast(e.message,true);}
+}
+function applyRecommendBudget(){return previewBudget('recommend');}
+function copyPreviousBudget(){return previewBudget('copy');}
 
-      // 이전에 표시해둔 삭제 예약은 창을 다시 열 때 초기화한다.
-      STATE.budgetRemoved = new Set();
-      const rows = (STATE.budget && (STATE.budget.rows || STATE.budget.items)) || [];
-      renderBudgetItems(rows);
-      focusDialogControl(document.getElementById('budgetSheet'),'#budgetItemsContainer input');
+async function submitBudget(){
+  const edit=budgetEditor;
+  if(!edit || edit.busy || !appAuthCurrent(edit.auth) || edit.ym!==STATE.ym)return;
+  const items=[],expected=[],removeCategories=[];
+  for(const inp of budgetInputs()){
+    const category=inp.dataset.cat,old=edit.base.get(category)||0;
+    const budget=inp.disabled?0:ledgerNumberField(inp);
+    if(budget===null || (!inp.disabled && !budget && old)){
+      inp.focus();return toast('원 단위 숫자를 입력하거나 삭제 버튼을 눌러 주세요.',true);
     }
-
-    function closeBudgetModal() {
-      closeDialogSheet('budgetSheet');
+    if(budget===old)continue;
+    expected.push({category,budget:old});
+    if(inp.disabled)removeCategories.push(category);
+    else items.push({category,budget});
+  }
+  if(!expected.length)return closeBudgetModal();
+  if(removeCategories.length && !confirm('예산 삭제 예정 · '+removeCategories.join(', ')+'\n변경 내용을 저장할까요?'))return;
+  edit.busy=true;edit.seq++;
+  const sheet=document.getElementById('budgetSheet');
+  sheet.inert=true;
+  try{
+    const res=await api('updateBudget',edit.ym,items,{user:STATE.sessionUser,mode: 'merge',removeCategories,expected});
+    if(!appAuthCurrent(edit.auth) || edit!==budgetEditor)return;
+    if(!res || res.ym!==edit.ym || !Array.isArray(res.items))throw Error('예산 저장 결과를 확인해 주세요.');
+    if(STATE.ym===edit.ym){
+      STATE.budget=res;
+      if(STATE.serverMonth?.ym===edit.ym){STATE.serverMonth.budget=res;mergePendingTransactions();}
+      renderHome();
     }
-
-    window.handleBudgetInput = function(inp) {
-      const raw = inp.value.replace(/[^0-9]/g, '');
-      inp.value = raw ? Number(raw).toLocaleString('en-US') : '';
-      recalcBudgetTotal();
-    };
-
-    function recalcBudgetTotal() {
-      let total = 0;
-      document.querySelectorAll('.budget-edit-inp').forEach(i => {
-        if (i.disabled) return;
-        total += Number(i.value.replace(/[^0-9]/g, '')) || 0;
-      });
-      const totalEl = document.getElementById('budgetTotalVal');
-      if(totalEl) totalEl.textContent = '₩' + total.toLocaleString('en-US');
-    }
-
-    // "0원 입력 = 삭제"라는 숨은 규칙 대신, 삭제를 명시적인 동작으로 만든다.
-    window.toggleBudgetRemove = function(btn) {
-      const cat = btn && btn.dataset ? btn.dataset.cat : '';
-      if (!cat) return;
-      if (!STATE.budgetRemoved) STATE.budgetRemoved = new Set();
-      if (STATE.budgetRemoved.has(cat)) STATE.budgetRemoved.delete(cat);
-      else STATE.budgetRemoved.add(cat);
-      renderBudgetItems(collectBudgetFormItems());
-    };
-
-    // 현재 화면에 입력된 값을 renderBudgetItems 가 다시 그릴 수 있는 형태로 모은다.
-    function collectBudgetFormItems() {
-      const items = [];
-      document.querySelectorAll('.budget-edit-inp').forEach(inp => {
-        const cat = inp.dataset.cat;
-        const val = Number(inp.value.replace(/[^0-9]/g, '')) || 0;
-        if (cat) items.push({ category: cat, budget: val });
-      });
-      // 삭제 표시된 행은 입력칸이 disabled 라 값이 비어 보이므로, 기존 예산값을 유지시킨다.
-      const known = new Set(items.map(i => i.category));
-      ((STATE.budget && STATE.budget.items) || []).forEach(it => {
-        const cat = it.category || it.cat;
-        if (cat && !known.has(cat)) items.push({ category: cat, budget: Number(it.budget || 0) });
-      });
-      return items;
-    }
-
-    function applyRecommendBudget() {
-      toast('💡 과거 소비 데이터 분석 중...');
-      api('recommendBudget', STATE.ym).then(res => {
-        const items = (res && res.items) || [];
-        if(items.length) {
-          renderBudgetItems(items.map(item => ({ category:item.category, budget:item.recommended || item.currentBudget || 0 })));
-          toast('✨ AI 추천 예산이 반영되었어!');
-        } else {
-          toast('추천할 이전 지출 데이터가 충분하지 않아.');
-        }
-      }).catch(err => {
-        toast('추천 실패: ' + err.message, true);
-      });
-    }
-
-    function copyPreviousBudget() {
-      toast('📋 전월 예산 불러오는 중...');
-      const parts = String(STATE.ym || '').split('-');
-      let year = Number(parts[0]), month = Number(parts[1]) - 1;
-      if (month < 1) { year--; month = 12; }
-      const previousYm = year + '-' + pad(month);
-      const copy = overwrite => api('copyBudget', previousYm, STATE.ym, { user:STATE.sessionUser || 'member_b', source:'예산 화면 전월 복사', overwrite:!!overwrite });
-      copy(false).then(res => {
-        if (res && res.needsOverwrite) {
-          if (!confirm(STATE.ym+'에 이미 저장된 예산이 있어. 전월 예산으로 덮어쓸까?')) return null;
-          return copy(true);
-        }
-        return res;
-      }).then(res => {
-        if (!res) return;
-        if (res.skipped) return toast(res.message || '복사할 전월 예산이 없어.', true);
-        if (res.budget) {
-          if(res.budget.ym && res.budget.ym!==STATE.ym)return;
-          STATE.budget = res.budget;
-          if(STATE.serverMonth?.ym===STATE.ym){STATE.serverMonth.budget=res.budget;mergePendingTransactions();}
-          renderBudgetItems(res.budget.items || res.budget.rows || []);
-          toast('✅ '+previousYm+' 예산을 가져왔어!');
-        }
-      }).catch(err => {
-        toast('복사 실패: ' + err.message, true);
-      });
-    }
-
-    function submitBudget() {
-      const removeCategories = Array.from(STATE.budgetRemoved || []);
-      const removedSet = new Set(removeCategories);
-      const items = [];
-      document.querySelectorAll('.budget-edit-inp').forEach(inp => {
-        const cat = inp.dataset.cat;
-        const val = Number(inp.value.replace(/[^0-9]/g, '')) || 0;
-        if(cat && val > 0 && !removedSet.has(cat)) {
-          items.push({ category: cat, budget: val });
-        }
-      });
-
-      closeBudgetModal();
-      toast('🎯 예산 저장 중...');
-      // mode:'merge' — 화면에 안 그려진 카테고리의 예산은 건드리지 않는다.
-      // 삭제는 removeCategories 로만 일어난다.
-      api('updateBudget', STATE.ym, items, {
-        user: STATE.form.user || 'member_b',
-        mode: 'merge',
-        removeCategories: removeCategories
-      }).then(res => {
-        if(res.ym && res.ym!==STATE.ym)return;
-        STATE.budget = res;
-        if(STATE.serverMonth?.ym===STATE.ym){STATE.serverMonth.budget=res;mergePendingTransactions();}
-        if (STATE.budgetRemoved) STATE.budgetRemoved.clear();
-        renderHome();
-        toast(removeCategories.length
-          ? '✅ 예산 저장 · ' + removeCategories.length + '개 삭제했어!'
-          : '✅ 예산이 성공적으로 저장되었어!');
-      }).catch(err => {
-        toast('예산 저장 실패: ' + err.message, true);
-      });
-    }
-
+    edit.busy=false;sheet.inert=false;closeBudgetModal();
+    toast('예산을 저장했어요.');
+  }catch(e){if(edit===budgetEditor)toast(e.message,true);}
+  finally{edit.busy=false;sheet.inert=false;}
+}
 /* ============ 🔍 거래 내역 실시간 검색 컨트롤러 ============ */
 let listSearchTimer = null;
 function listUsesWholeHistory(){ return STATE.list && STATE.list.scope === 'all'; }
@@ -11188,6 +11736,9 @@ function requestWholeHistoryTransactions(options){
   const auth=STATE.authToken;
   const append=opt.append===true;
   if(append && (STATE.list.remoteLoading || !STATE.list.remoteHasMore || STATE.list.remoteSearchKey !== key))return Promise.resolve(null);
+  const revision=Number(STATE.revision || 0);
+  if(!append && STATE.list.remoteRevision!==undefined && STATE.list.remoteRevision!==revision)STATE.list.remoteSearchKey='';
+  STATE.list.remoteRevision=revision;
   const request=listServerSearchOptions();
   if(append)request.cursor=STATE.list.remoteNextCursor;
   const seq=Number(STATE.list.remoteRequestSeq || 0)+1;
@@ -11206,6 +11757,10 @@ function requestWholeHistoryTransactions(options){
     if(!listUsesWholeHistory() || seq !== STATE.list.remoteRequestSeq || auth !== STATE.authToken || key !== listSearchKey()) return res;
     if(!res || !Array.isArray(res.rows) || !Number.isSafeInteger(res.count) || res.count<res.rows.length ||
         res.rows.some(row=>!row || !Number.isSafeInteger(row.row) || row.row<2))throw new Error('검색 결과를 확인하지 못했어. 다시 조회해줘.');
+    if(revision!==Number(STATE.revision||0)){
+      STATE.list.remoteLoading=false;
+      return requestWholeHistoryTransactions();
+    }
     const paging=res.pagination;
     const supported=!!(paging && paging.mode==='cursor-v1');
     if(append && (!supported || paging.revision !== request.cursor.revision || res.rows.some(row=>row.row>=request.cursor.beforeRow)))throw new Error('장부가 변경됐어. 새로고침 후 다시 조회해줘.');
@@ -11247,6 +11802,8 @@ function refreshTransactionList(options){
 function setListScope(scope){
   const next=scope === 'all' ? 'all' : 'month';
   if(STATE.list.scope === next) return;
+  clearTimeout(listSearchTimer);
+  STATE.list.returnSearch=null;
   STATE.list.scope=next;
   STATE.list.pageSize=40;
   STATE.list.remoteError='';
@@ -11263,17 +11820,26 @@ function handleListSearch(query) {
   STATE.list.query = query;
   STATE.list.pageSize = 40;
   clearTimeout(listSearchTimer);
-  listSearchTimer = setTimeout(() => {
-    refreshTransactionList();
-    const inp = document.getElementById('listSearchInput');
-    if (inp) {
-      inp.focus();
-      const len = inp.value.length;
-      if (inp.setSelectionRange) inp.setSelectionRange(len, len);
-    }
-  }, listUsesWholeHistory() ? 320 : 80);
+  listSearchTimer=setTimeout(()=>refreshTransactionList(),listUsesWholeHistory()?320:80);
 }
-
+function openResultMonth(ym){
+  if(!/^\d{4}-(0[1-9]|1[012])$/.test(ym) || !STATE.ym)return;
+  const previous={...STATE.list,scroll:window.scrollY};
+  setListScope('month');
+  STATE.list.returnSearch=previous;
+  STATE.list.calendarMode='list';
+  resetListFilters();
+  if(STATE.ym!==ym)changeMonth(monthsBetween(STATE.ym,ym));
+  window.scrollTo(0,0);
+}
+function returnToSearch(){
+  const previous=STATE.list.returnSearch;
+  if(!previous)return;
+  STATE.bulkMode=false;STATE.bulkSelection=new Set();
+  const seq=Number(STATE.list.remoteRequestSeq||0)+1;
+  STATE.list={...previous,remoteRequestSeq:seq,remoteLoading:false,returnSearch:null};
+  renderList();window.scrollTo(0,previous.scroll||0);
+}
 function clearListSearch() {
   STATE.list.query = '';
   STATE.list.pageSize = 40;
@@ -11317,31 +11883,48 @@ async function loadRemainingMonth(){
   }catch(e){base.loadError=e.message;}
   finally{
     base.loadingMore=false;
-    if(appAuthCurrent(auth) && STATE.serverMonth===base)renderList();
+    if(appAuthCurrent(auth) && STATE.serverMonth===base){
+      if(document.getElementById('v-home')?.classList?.contains?.('on'))renderHome();
+      else renderList();
+    }
   }
 }
 function resetListFilters(){
   Object.assign(STATE.list,{type:'',category:'',unclassified:false,query:'',meaning:'',minAmount:'',maxAmount:'',pageSize:40});
   refreshTransactionList();
 }
+
+function openMonthList(){
+  setListScope('month');
+  STATE.list.returnSearch=null;
+  STATE.list.scrollY=0;
+  STATE.list.calendarMode='list';
+  resetListFilters();
+  switchView('list');
+}
 /* ============ 💎 자산 스냅샷 및 맞춤 목표 컨트롤러 ============ */
 function takeAssetSnapshotNow() {
-  const ym = STATE.ym || todayStr().slice(0, 7);
+  const ym=todayStr().slice(0,7);
+  if(STATE.assetSnapshotBusy)return;
+  if(STATE.ym!==ym)return toast('현재 월로 이동한 뒤 기록해 주세요.',true);
+  const auth=appAuthSnapshot();
+  STATE.assetSnapshotBusy=true;
   toast('📸 ' + ym + ' 순자산 스냅샷 기록 중...');
   api('saveAssetSnapshot', ym, '웹앱 수동 기록').then(res => {
+    if(!appAuthCurrent(auth))return;
     if (res && res.snapshots) STATE.assetSnapshots = res.snapshots;
     renderAsset();
     toast('✅ 순자산 스냅샷이 안전하게 기록되었어!');
   }).catch(err => {
     toast('스냅샷 기록 실패: ' + (err && err.message), true);
-  });
+  }).finally(()=>{STATE.assetSnapshotBusy=false;});
 }
 
 function editAssetGoal() {
   const cur = (typeof getAssetGoal === 'function') ? getAssetGoal() : 100000000;
   const input = prompt('올해 달성할 순자산 목표 금액을 입력해줘 (원 단위):', String(cur));
   if (input === null) return;
-  const amt = Number(input.replace(/[^0-9]/g, ''));
+  const amt = parseWonInput(input);
   if (amt >= 1000000) {
     setAssetGoal(amt);
     renderAsset();
@@ -12979,6 +13562,7 @@ function bindDesktopHScroll(){
 }
 
 function bindApp(){
+  window.addEventListener('popstate',onLedgerBack);
   window.addEventListener('beforeunload',event=>{
     if(!Object.values(STATE.reviewMonths || {}).some(r=>reviewEdited(r).length))return;
     event.preventDefault();event.returnValue='';
@@ -12993,6 +13577,12 @@ function bindApp(){
   const homeView = document.getElementById('v-home');
   if(homeView) homeView.addEventListener('click', handleTransactionListClick);
 
+  const recForm=document.getElementById('recSheet');
+  const markRecurring=()=>{if(recForm?.dataset)recForm.dataset.changed='yes';};
+  recForm?.addEventListener('input',markRecurring);
+  recForm?.addEventListener('click',event=>{
+    if(event.target.closest?.('#rTypeChips button,#rCatChips button'))markRecurring();
+  },true);
   const recSheetX = document.getElementById('recSheetX');
   if(recSheetX) recSheetX.addEventListener('click', closeRecurringModal);
   const recCancelBtn = document.getElementById('recCancelBtn');
@@ -13084,7 +13674,19 @@ function bindApp(){
   const deskAddBtn = document.getElementById('desktopAddBtn');
   if(deskAddBtn) deskAddBtn.addEventListener('click', openQuickEntryModal);
   const sheetX = document.getElementById('sheetX');
-  if(sheetX) sheetX.addEventListener('click', closeQuickEntryModal);
+  const quickSheet=document.getElementById('sheet');
+  const markEdited=()=>{if(quickSheet?.dataset)quickSheet.dataset.changed='yes';};
+  quickSheet?.addEventListener('input',markEdited);
+  quickSheet?.addEventListener('click',e=>{
+    if(e.target.closest?.('#quickAmtChips button,#catChips button,#typeChips button,#templateChips button,#smartEntryApply'))markEdited();
+  },true);
+  document.addEventListener('click',event=>{
+    document.querySelectorAll('.tx-tools[open]').forEach(menu=>{if(!menu.contains(event.target))menu.open=false;});
+  });
+  if(sheetX) sheetX.addEventListener('click', ()=>{
+    if(quickSheet?.dataset?.changed==='yes' && !confirm('작성 중인 거래를 버릴까요? 취소하면 이어서 작성할 수 있어요.'))return;
+    closeQuickEntryModal();
+  });
   const cancelBtn = document.getElementById('cancelBtn');
   if(cancelBtn) cancelBtn.addEventListener('click', closeQuickEntryModal);
   const overlay = document.getElementById('overlay');
@@ -13155,7 +13757,7 @@ function bindApp(){
     themeBtn.addEventListener('click', ()=>{
       document.body.classList.toggle('dark-mode');
       const isDark = document.body.classList.contains('dark-mode');
-      themeBtn.textContent = isDark ? '☀️' : '🌙';
+      themeBtn.textContent = isDark ? '☼' : '◐';
       localStorage.setItem('sey_theme', isDark ? 'dark' : 'light');
       // 동적 theme-color 메타태그 변경
       const meta = document.querySelector('meta[name="theme-color"]');
@@ -13163,7 +13765,7 @@ function bindApp(){
     });
     if(localStorage.getItem('sey_theme') === 'dark') {
       document.body.classList.add('dark-mode');
-      themeBtn.textContent = '☀️';
+      themeBtn.textContent = '☼';
       const meta = document.querySelector('meta[name="theme-color"]');
       if(meta) meta.setAttribute('content', '#000000');
     }
