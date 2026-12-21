@@ -3,7 +3,7 @@
 <head>
 <base target="_top">
 <meta charset="utf-8">
-<meta name="app-version" content="3.0.1">
+<meta name="app-version" content="3.1.0">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <meta name="description" content="부부가 함께 쓰는 빠르고 편한 공동 가계부">
 <meta name="theme-color" content="#f5f5f7">
@@ -1197,6 +1197,35 @@ body.dark-mode .sheet .budget-del-btn:not(.is-removed *){color:var(--expense)}
 .release-actions #releaseConfirm{flex:1.35;background:var(--forest);color:var(--on-accent)}
 body:has(#releaseSheet.on){overflow:hidden}
 @media(max-width:355px){.release-features li{padding:11px;gap:9px}.release-hero{padding-right:68px}.release-features svg{width:32px;height:32px;padding:6px}}
+/* Keep the reason for a failed save accessible inside the active editor. */
+.sheet .save-error,.work-result:not([hidden]){
+  display:flex;align-items:center;gap:10px;padding:12px 14px;margin:8px 0;
+  background:color-mix(in srgb,var(--forest) 8%,var(--card,#fff));color:var(--ink);
+  font-size:14px;line-height:1.5;overflow-wrap:anywhere;border-radius:14px;flex-shrink:0
+}
+.sheet .save-error{background:#fff1e6;color:#812f19;border:1px solid #edb79e;margin:6px 14px;max-height:24dvh;overflow:auto}
+.sheet .save-error span{flex:1;min-width:0}
+.sheet .save-error button,.calendar-add,#recSheet .inp,details.finance-section>summary,.app-release-list>summary,#v-transfers button{min-height:44px}
+.sheet .save-error button{padding:0 10px;background:transparent;border:1px solid currentColor;border-radius:12px;color:inherit}
+#quickDateHint:not([hidden]){margin:0 18px;padding:8px 12px}
+#recSheet .inp{font-size:16px;border-radius:12px;padding:10px 12px;box-sizing:border-box;background:var(--card);color:var(--ink);border:1px solid var(--line)}
+details.finance-section>summary,.app-release-list>summary{box-sizing:border-box;padding-block:11px;cursor:pointer}
+.calendar-add{margin:8px 0;width:100%;color:var(--forest);border:1px solid var(--line)}
+#v-list .bulk-actions{flex-wrap:wrap}
+#v-list .spending-day-amount{white-space:nowrap;font-size:clamp(9px,2.5vw,12px)}
+#toast.err{white-space:normal;overflow-wrap:anywhere;line-height:1.5;max-height:28dvh;overflow:auto}
+.tab-recovery{grid-column:1/-1;display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.tab-recovery label,.tab-recovery button{display:inline-flex;gap:6px;align-items:center;min-height:44px;cursor:pointer}
+.tab-recovery button{border:1px solid var(--line);border-radius:12px;padding:6px 10px;background:var(--card);color:var(--ink)}
+.tab-recovery label input[type=checkbox]{width:18px;height:18px;min-height:18px;accent-color:var(--forest)}
+#recSheet .f-grp{margin-bottom:12px}
+#recSheet .label{font-size:14px;font-weight:700;margin-bottom:6px}
+#recSheet #rAmount,#recSheet #rDesc{width:100%}
+#recSheet .f-grp label{min-height:44px}
+.sheet .save-error{flex-wrap:wrap;gap:6px}
+.sheet .save-error span{flex-basis:100%}
+.sheet .save-error button{font-size:14px}
+#v-settlement .work-result:not([hidden]){background:var(--line-soft);color:var(--ink)}
 </style>
 
   <link rel="manifest" href="/manifest.json">
@@ -1325,12 +1354,13 @@ body:has(#releaseSheet.on){overflow:hidden}
     <div class="repeat-entry-notice" id="repeatEntryNotice" role="status" hidden></div>
     <div class="field"><label>분류</label><div class="chips compact-chips" id="typeChips"></div><div class="chips compact-chips" id="catChips"></div><button type="button" id="catExpand" class="text-action" hidden onclick="STATE.form.expanded=!STATE.form.expanded;renderFormChips()">전체 분류</button></div>
     <div class="row2 quick-meta">
-      <div class="field"><label for="fDate">날짜</label><input class="in-text" id="fDate" type="date"></div>
+      <div class="field"><label for="fDate">날짜</label><input class="in-text" id="fDate" type="date" required oninput="showQuickDateHint()"></div>
       <div class="field"><label for="fSource">결제수단 / 계좌 (선택)</label><input class="in-text" id="fSource" type="text" list="fSourceOptions" maxlength="80" placeholder="예: 생활비 통장" autocomplete="off"><datalist id="fSourceOptions"></datalist></div>
     </div>
     <!-- 과거 거래의 메모는 표시하지 않아도 수정·재입력 시 원래 값으로 유지한다. -->
     <input id="fMemo" type="hidden">
   </div>
+    <div class="work-result" role="status" id="quickDateHint" hidden></div>
     <div class="sheet-actions tx-sheet-actions" id="txSheetActions">
       <button class="continue-btn" id="continueBtn">저장 후 계속</button>
       <button class="submit" id="submitBtn">저장</button>
@@ -1479,9 +1509,9 @@ body:has(#releaseSheet.on){overflow:hidden}
 /* GENERATED from client/modules.json. Edit client/; run npm run compose:client in pwa-site. */
 /* ============ 앱 글로벌 상태 (Store) ============ */
 /* @release:start — pwa-site/scripts/build-static.mjs 가 release.json 을 보고 자동으로 채운다. 손으로 고치지 말 것. */
-const APP_VERSION = '3.0.1';
-const APP_BUILT_AT = '2026-12-21T01:09:50+09:00';
-const APP_RELEASE_NOTES = [{"version":"3.0.1","date":"2026-12-21T01:09:50+09:00","notes":["가계부 3.0의 주요 변화를 새 소식에서 확인하세요. 직접 확인할 때까지 안내를 다시 보여드려요.","더보기에서 새 소식과 이전 업데이트 내역을 언제든 다시 볼 수 있어요."]},{"version":"3.0.0","date":"2026-12-21T00:47:13+09:00","notes":["홈에서 생활비와 최근 거래를 함께 확인하고 PC에서는 두 열로 볼 수 있어요.","전체 기간 검색과 소비 달력, 순자산 비교, 예산 미리보기를 개선했어요.","월 정산을 네 단계로 나누고 금액과 작성 중인 초안을 보호해요.","재무계획과 주거 비교를 정리하고 입력창과 다크 모드의 가독성을 높였어요."]},{"version":"2.3.34","date":"2026-12-19T15:47:27+09:00","notes":["빠른 입력과 정기거래에서 소수점이나 음수 기호가 들어간 금액은 원문을 유지하고 확인을 요청해요.","같은 거래가 바뀌면 저장 전에 변경 내용을 비교해요. 수정할 때 기존 분류와 소수 금액을 유지해요.","저장 거절된 거래는 합계에서 빼고 홈에서 날짜를 확인해 다시 저장하거나 초안만 삭제할 수 있어요."]},{"version":"2.3.33","date":"2026-12-14T00:10:54+09:00","notes":["시트가 연월을 날짜로 바꿔 저장해도 월 회고·마감·예산·정산에서 같은 달의 기록을 찾도록 수정했어요."]},{"version":"2.3.32","date":"2026-12-13T23:58:52+09:00","notes":["같은 장부를 여러 탭에서 열어도 저장 후 금액과 예산 사용률이 함께 갱신돼요. 주거 초안 파일에 조회한 후보 범위도 남겨요."]},{"version":"2.3.31","date":"2026-12-13T17:08:33+09:00","notes":["월 회고는 바꾼 항목만 저장하고, 같은 칸을 함께 수정하면 두 내용을 비교해 선택할 수 있어요.","홈에서 생활비 여유와 저장 상태를 먼저 확인하고, 긴 거래 목록도 월 전체 내역까지 불러와요.","주거 후보 두 곳을 나란히 비교하고 공동 계획과 관측별 최신값을 한 파일로 백업할 수 있어요.","월별 저축·투자 계획과 연결 실적을 비교하고, 새로 마감하는 달은 당시 수치도 보관해요."]},{"version":"2.3.30","date":"2026-12-08T19:46:33+09:00","notes":["작은 개선과 오류 수정"]},{"version":"2.3.29","date":"2026-12-08T19:43:25+09:00","notes":["주거설계에 매물 브리핑과 이메일 보고서 검토·채택을 추가하고, 관측한 매매 호가로 자금 계획을 비교할 수 있게 했어요."]}];
+const APP_VERSION = '3.1.0';
+const APP_BUILT_AT = '2026-12-21T23:35:02+09:00';
+const APP_RELEASE_NOTES = [{"version":"3.1.0","date":"2026-12-21T23:35:02+09:00","notes":["월 정산에서 계좌명을 바꾸거나 항목을 삭제할 때 중복을 막고, 월말값 저장 후 자산에 반영해요.","달력에서 고른 날짜로 거래를 추가하고, 전체 기간 검색 결과의 금액 그대로 다시 입력해요.","예산과 자산 저장 오류를 화면에 남기고 최신값을 비교할 수 있어요. 정기거래 수정이 실패해도 입력을 유지해요.","빠른 입력·정기거래·이체 초안을 원할 때 이 탭에서 1시간 보관해요."]},{"version":"3.0.1","date":"2026-12-21T01:09:50+09:00","notes":["가계부 3.0의 주요 변화를 새 소식에서 확인하세요. 직접 확인할 때까지 안내를 다시 보여드려요.","더보기에서 새 소식과 이전 업데이트 내역을 언제든 다시 볼 수 있어요."]},{"version":"3.0.0","date":"2026-12-21T00:47:13+09:00","notes":["홈에서 생활비와 최근 거래를 함께 확인하고 PC에서는 두 열로 볼 수 있어요.","전체 기간 검색과 소비 달력, 순자산 비교, 예산 미리보기를 개선했어요.","월 정산을 네 단계로 나누고 금액과 작성 중인 초안을 보호해요.","재무계획과 주거 비교를 정리하고 입력창과 다크 모드의 가독성을 높였어요."]},{"version":"2.3.34","date":"2026-12-19T15:47:27+09:00","notes":["빠른 입력과 정기거래에서 소수점이나 음수 기호가 들어간 금액은 원문을 유지하고 확인을 요청해요.","같은 거래가 바뀌면 저장 전에 변경 내용을 비교해요. 수정할 때 기존 분류와 소수 금액을 유지해요.","저장 거절된 거래는 합계에서 빼고 홈에서 날짜를 확인해 다시 저장하거나 초안만 삭제할 수 있어요."]},{"version":"2.3.33","date":"2026-12-14T00:10:54+09:00","notes":["시트가 연월을 날짜로 바꿔 저장해도 월 회고·마감·예산·정산에서 같은 달의 기록을 찾도록 수정했어요."]},{"version":"2.3.32","date":"2026-12-13T23:58:52+09:00","notes":["같은 장부를 여러 탭에서 열어도 저장 후 금액과 예산 사용률이 함께 갱신돼요. 주거 초안 파일에 조회한 후보 범위도 남겨요."]},{"version":"2.3.31","date":"2026-12-13T17:08:33+09:00","notes":["월 회고는 바꾼 항목만 저장하고, 같은 칸을 함께 수정하면 두 내용을 비교해 선택할 수 있어요.","홈에서 생활비 여유와 저장 상태를 먼저 확인하고, 긴 거래 목록도 월 전체 내역까지 불러와요.","주거 후보 두 곳을 나란히 비교하고 공동 계획과 관측별 최신값을 한 파일로 백업할 수 있어요.","월별 저축·투자 계획과 연결 실적을 비교하고, 새로 마감하는 달은 당시 수치도 보관해요."]},{"version":"2.3.30","date":"2026-12-08T19:46:33+09:00","notes":["작은 개선과 오류 수정"]}];
 /* @release:end */
 const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbwjFv7OSDc6T4vD0nUQA5E-W1QazAEU5dowQroEXard5DCMtP0FiMRlwtIjuEfDzo8phA/exec';
 const APP_CACHE_VERSION = 5;
@@ -2647,7 +2677,8 @@ function settlementDraftKey(ym){ return SETTLEMENT_DRAFT_PREFIX + String(ym || '
 const SETTLEMENT_DRAFT_SYNC_META = Object.create(null);
 function emptySettlementDraft(ym){ return { ym:ym, rows:[], reconciliations:[], investments:[], holdings:[], pasteText:'', importPreview:null, revision:0, updatedAt:0, updatedBy:'', cleared:false }; }
 function cloneSettlementDraft(ym, draft){
-  return Object.assign(emptySettlementDraft(ym), JSON.parse(JSON.stringify(draft || {})));
+  if(draft?.ym && draft.ym!==ym)throw Error('다른 달의 초안은 합칠 수 없어요.');
+  return Object.assign(emptySettlementDraft(ym), JSON.parse(JSON.stringify(draft || {})),{ym});
 }
 function settlementDraftSyncMeta(ym){
   const key = String(ym || '');
@@ -2684,8 +2715,10 @@ function mergeSettlementDrafts(ym, sharedDraft, localDraft){
     ym:ym,
     rows:mergeByKey(shared.rows, local.rows, settlementDraftRowKey),
     reconciliations:mergeByKey(shared.reconciliations, local.reconciliations, row => row && row.source),
-    investments:mergeByKey(shared.investments, local.investments, row => row && row.account),
-    holdings:mergeByKey(shared.holdings, local.holdings, row => row && [row.account,row.ticker,row.name].join('|')),
+    investmentBase:(local.investmentBase) ? local.investmentBase : shared.investmentBase,
+    investments:(local.investmentBase || shared.investmentBase) ? ((local.investmentBase) ? local.investments : shared.investments) : mergeByKey(shared.investments, local.investments, row => row && row.account),
+    holdingBase:(local.holdingBase) ? local.holdingBase : shared.holdingBase,
+    holdings:(local.holdingBase || shared.holdingBase) ? ((local.holdingBase) ? local.holdings : shared.holdings) : mergeByKey(shared.holdings, local.holdings, row => row && [row.account,row.ticker,row.name].join('|')),
     updatedAt:Math.max(Number(shared.updatedAt || 0), Number(local.updatedAt || 0)),
     updatedBy:localWins ? (local.updatedBy || shared.updatedBy || '') : (shared.updatedBy || local.updatedBy || ''),
     cleared:false
@@ -2697,7 +2730,7 @@ function sameSettlementDraftValue(a, b){
 function sameSettlementDraftContent(a, b){
   const left=a || {}, right=b || {};
   // pasteText/importPreview 는 서버 normalizeSettlementDraft_가 저장하지 않는 기기 로컬 UI 상태다.
-  return ['rows','reconciliations','investments','holdings','cleared']
+  return ['rows','reconciliations','investments','holdings','investmentBase','holdingBase','cleared']
     .every(field => sameSettlementDraftValue(left[field],right[field]));
 }
 function mergeSettlementDraftCollection(baseRows, serverRows, localRows, getKey){
@@ -2746,8 +2779,10 @@ function mergeSettlementDraftConflict(ym, serverDraft, localDraft, baseDraft){
     ym:ym,
     rows:mergeSettlementDraftCollection(base.rows,server.rows,local.rows,settlementDraftRowKey),
     reconciliations:mergeSettlementDraftCollection(base.reconciliations,server.reconciliations,local.reconciliations,row=>row && row.source),
-    investments:mergeSettlementDraftCollection(base.investments,server.investments,local.investments,row=>row && row.account),
-    holdings:mergeSettlementDraftCollection(base.holdings,server.holdings,local.holdings,row=>row && [row.account,row.ticker,row.name].join('|')),
+    investmentBase:(!sameSettlementDraftValue(local.investments,base.investments) || local.investmentBase!==base.investmentBase) ? local.investmentBase : server.investmentBase,
+    investments:(local.investmentBase || server.investmentBase) ? ((!sameSettlementDraftValue(local.investments,base.investments) || local.investmentBase!==base.investmentBase) ? local.investments : server.investments) : mergeSettlementDraftCollection(base.investments,server.investments,local.investments,row=>row && row.account),
+    holdingBase:(!sameSettlementDraftValue(local.holdings,base.holdings) || local.holdingBase!==base.holdingBase) ? local.holdingBase : server.holdingBase,
+    holdings:(local.holdingBase || server.holdingBase) ? ((!sameSettlementDraftValue(local.holdings,base.holdings) || local.holdingBase!==base.holdingBase) ? local.holdings : server.holdings) : mergeSettlementDraftCollection(base.holdings,server.holdings,local.holdings,row=>row && [row.account,row.ticker,row.name].join('|')),
     pasteText:pick('pasteText'),
     importPreview:pick('importPreview'),
     cleared:false,
@@ -2766,8 +2801,10 @@ function storeSettlementDraftLocal(ym, draft){
   return normalized;
 }
 function hydrateSettlementDraft(ym, sharedDraft){
+  if(STATE.ym!==ym || (sharedDraft?.ym && sharedDraft.ym!==ym))return;
   const meta=settlementDraftSyncMeta(ym);
   const previousBase=meta.serverBase;
+  if(STATE.settlementDraftSync?.ym!==ym)STATE.settlementDraftSync={ym,state:sharedDraft?'saved':'idle'};
   const shared=cloneSettlementDraft(ym,sharedDraft);
   const local = (STATE.settlementDraft && STATE.settlementDraft.ym === ym)
     ? cloneSettlementDraft(ym,STATE.settlementDraft)
@@ -2800,10 +2837,17 @@ function hydrateSettlementDraft(ym, sharedDraft){
   STATE.settlementDraft = merged;
   safeSet(settlementDraftKey(ym), JSON.stringify(merged), { keepYm: ym });
   if (needsServerSync) {
-    STATE.settlementDraftSync={ state:'pending', updatedAt:Number(merged.updatedAt || 0), generation:meta.generation };
+    updateSharedDraftStatus(ym,{ state:'pending', updatedAt:Number(merged.updatedAt || 0), generation:meta.generation });
     if (STATE.authToken) scheduleSettlementDraftSync(merged);
   }
   return merged;
+}
+function updateSharedDraftStatus(ym,status){
+  if(STATE.ym!==ym)return;
+  STATE.settlementDraftSync={...status,ym};
+  if(typeof document==='undefined' || !document.querySelectorAll)return;
+  const text=status.error || ({syncing:'공유 초안 저장 중',saved:'공유 저장 완료',pending:'이 기기에 저장됨 · 공유 대기 중'})[status.state];
+  document.querySelectorAll('[data-share-status]').forEach(e=>e.textContent=text);
 }
 function scheduleSettlementDraftSync(draft){
   if (!draft || !draft.ym || !STATE.authToken) return;
@@ -2816,7 +2860,10 @@ function syncSettlementDraftNow(ym){
   const meta=settlementDraftSyncMeta(ym);
   clearTimeout(meta.timer); meta.timer=null;
   if (meta.inFlight) return meta.inFlight;
+  const session=STATE.authToken;
+  const currentSession=()=>session===STATE.authToken && SETTLEMENT_DRAFT_SYNC_META[ym]===meta;
   const drain = () => {
+    if(!currentSession())return Promise.resolve(null);
     const latest=settlementDraftForSync(ym);
     const groups=[latest.holdings||[],latest.investments||[],latest.reconciliations||[]];
     if((latest.rows||[]).length>300 || latest.rows?.some(r=>r.invalidAmount) ||
@@ -2824,7 +2871,7 @@ function syncSettlementDraftNow(ym){
         groups[0].some(r=>!r.account?.trim() || !(r.name?.trim() || r.ticker?.trim()) || r.account.length>80 || r.name?.length>100 || r.ticker?.length>24) ||
         groups[1].some(r=>!r.account?.trim() || r.account.length>80)){
       meta.dirty=true;
-      STATE.settlementDraftSync={state:'pending',error:'공유 대기 · 금액, 계좌명, 종목명과 건수를 확인해 주세요.'};
+      updateSharedDraftStatus(ym,{state:'pending',error:'공유 대기 · 금액, 계좌명, 종목명과 건수를 확인해 주세요.'});
       return Promise.resolve(null);
     }
     const sentGeneration=meta.generation;
@@ -2834,10 +2881,12 @@ function syncSettlementDraftNow(ym){
     if (meta.serverBase && Number(snapshot.updatedAt || 0) <= Number(meta.serverBase.updatedAt || 0)) {
       snapshot.updatedAt=Number(meta.serverBase.updatedAt || 0)+1;
     }
-    STATE.settlementDraftSync = { state:'syncing', updatedAt:Number(snapshot.updatedAt || 0), generation:sentGeneration };
+    updateSharedDraftStatus(ym,{ state:'syncing', updatedAt:Number(snapshot.updatedAt || 0), generation:sentGeneration });
     const request={...snapshot,pasteText:'',importPreview:null};
     return api('saveSettlementDraft',ym,request,STATE.sessionUser || 'member_b').then(res => {
+      if(!currentSession())return null;
       const serverDraft=res && res.draft;
+      if(!serverDraft || (serverDraft.ym && serverDraft.ym!==ym))throw Error('공유 저장을 확인하지 못했어요.');
       const current=settlementDraftForSync(ym);
       const changedWhileSaving=meta.generation !== sentGeneration || meta.dirty;
       if (serverDraft) {
@@ -2863,11 +2912,12 @@ function syncSettlementDraftNow(ym){
         }
       }
       if (changedWhileSaving || meta.dirty || (res && res.conflict)) return drain();
-      STATE.settlementDraftSync = { state:'saved', updatedAt:Date.now(), generation:meta.generation };
+      updateSharedDraftStatus(ym,{ state:'saved', updatedAt:Date.now(), generation:meta.generation });
       return res;
     }).catch(err => {
+      if(!currentSession())return null;
       meta.dirty=true;
-      STATE.settlementDraftSync = { state:'pending', updatedAt:Number(snapshot.updatedAt || 0), generation:meta.generation, error:(err && err.message) || '' };
+      updateSharedDraftStatus(ym,{ state:'pending', updatedAt:Number(snapshot.updatedAt || 0), generation:meta.generation, error:(err && err.message) || '' });
       return null;
     });
   };
@@ -2876,21 +2926,23 @@ function syncSettlementDraftNow(ym){
 }
 function refreshSharedSettlementDraft(){
   if (!STATE.authToken || !STATE.ym) return Promise.resolve();
-  return api('getSettlementDraft', STATE.ym).then(res => {
+  const ym=STATE.ym, session=STATE.authToken, request=settlementDraftSyncMeta(ym);
+  return api('getSettlementDraft', ym).then(res => {
+    if(session!==STATE.authToken || STATE.ym!==ym || request!==SETTLEMENT_DRAFT_SYNC_META[ym])return;
     hydrateSettlementDraft(STATE.ym, res && res.draft);
     const meta=settlementDraftSyncMeta(STATE.ym);
-    if (!meta.dirty) STATE.settlementDraftSync = { state:'saved', updatedAt:Date.now(), generation:meta.generation };
+    if (!meta.dirty) updateSharedDraftStatus(ym,{ state:'saved', updatedAt:Date.now(), generation:meta.generation });
     return STATE.settlementDraft;
   });
 }
 function saveSettlementDraft(draft, options){
-  if (!draft || !draft.ym) return false;
+  if (!draft || !draft.ym || (STATE.ym && draft.ym!==STATE.ym)) return false;
   const opt = options || {};
   if (!opt.keepTime) draft.updatedAt = Date.now();
   draft.cleared = false;
   draft.unsynced = true;
   STATE.settlementDraft = draft;
-  STATE.settlementDraftSync={state:'pending'};
+  updateSharedDraftStatus(draft.ym,{state:'pending'});
   const saved=safeSet(settlementDraftKey(draft.ym), JSON.stringify(draft), { keepYm: draft.ym, critical: true });
   const meta=settlementDraftSyncMeta(draft.ym);
   meta.generation++;
@@ -3063,6 +3115,25 @@ function emo(cat){
 
 let toastT;
 function toast(msg, err){
+  const sheet=err && document.querySelector?.('.sheet.on');
+  if(sheet && sheet.insertBefore && document.createElement){
+    sheet.querySelector('.save-error')?.remove();
+    const alert=document.createElement('div');
+    alert.className='save-error';alert.setAttribute('role','alert');
+    const message=document.createElement('span');message.textContent=msg;
+    const close=document.createElement('button');
+    close.type='button';close.textContent='닫기';close.onclick=()=>alert.remove();
+    alert.append(message);
+    if(['budgetSheet','assetEditSheet'].includes(sheet.id)){
+      const compare=document.createElement('button');
+      compare.type='button';compare.textContent='최신값 비교';
+      compare.onclick=()=>compareEditorValues(sheet,message,compare);
+      alert.append(compare);
+    }
+    alert.append(close);
+    sheet.insertBefore(alert,sheet.children[1] || null);
+    return;
+  }
   const t=document.getElementById('toast');
   if(!t) return;
   t.textContent=msg; t.className='on'+(err?' err':'');
@@ -5106,6 +5177,9 @@ function mergedReconciliations(settlement, draft){
 }
 
 // Keep the draft's order during typing. Sorting by a half-entered name would redirect the next keystroke.
+function signedSettlementText(value){
+  return (Number(value)<0?'-':'')+comma(value);
+}
 function settlementNumericAttrs(row,field,display){
   const raw=row.invalidFields?.[field];
   return `aria-invalid="${raw!==undefined}" value="${esc(raw??display)}"`;
@@ -5118,8 +5192,8 @@ function mergedInvestments(settlement, draft){
     saved.delete(key(row));
     return {...original,...row};
   });
-  return rows.concat([...saved.values()]).map(row=>{
-    const previousValue = Number(row.previousValue || 0);
+  return (draft.investmentBase ? rows : rows.concat([...saved.values()])).map(row=>{
+    const previousValue = row.previousValue==='' || row.previousValue==null ? '' : Number(row.previousValue);
     const netContribution = Number(row.netContribution || 0);
     const endValue = Number(row.endValue || 0);
     return Object.assign({}, row, { previousValue, netContribution, endValue, valuationChange:endValue - previousValue - netContribution });
@@ -5134,7 +5208,7 @@ function mergedInvestmentHoldings(settlement, draft){
     saved.delete(key(row));
     return {...original,...row};
   });
-  return rows.concat([...saved.values()]).map(row=>{
+  return (draft.holdingBase ? rows : rows.concat([...saved.values()])).map(row=>{
     const quantity = Number(row.quantity || 0), averagePrice = Number(row.averagePrice || 0), endPrice = Number(row.endPrice || 0);
     const endValueManual = row.endValueManual !== false && row.endValue != null && String(row.endValue) !== '';
     const endValue = endValueManual ? Number(row.endValue || 0) : quantity * endPrice;
@@ -5167,6 +5241,10 @@ function renderSettlementView(){
   const todayYm = (STATE.currentYm || todayStr().slice(0,7));
   const back = `<button type="button" class="settlement-back" onclick="switchView('home')">‹ 홈으로</button>`;
   if (!settlement.ym || settlement.ym !== STATE.ym) {
+    if(STATE.monthLoadState==='error'){
+      el.innerHTML=back+`<div class="settlement-empty" role="alert"><strong>${esc(STATE.ym)} 정산 정보를 불러오지 못했어요.</strong><p>${esc(STATE.monthLoadError||'연결 상태를 확인해 주세요.')}</p><button type="button" onclick="retryMonthLoad()">다시 불러오기</button></div>`;
+      return;
+    }
     el.innerHTML = back + `<div class="settlement-empty"><strong>${esc(STATE.ym)} 정산 정보를 불러오는 중이에요…</strong></div>`;
     return;
   }
@@ -5183,7 +5261,13 @@ function renderSettlementView(){
   }
   const wrap = { innerHTML: '' };
   renderSettlementHome(wrap);
+  const expanded=el.querySelector('.settlement-holdings')?.open && el.dataset.ym===STATE.ym;
+  if(el.dataset)el.dataset.ym=STATE.ym;
   el.innerHTML = back + wrap.innerHTML;
+  const panel=el.querySelector('.settlement-holdings');
+  if(panel && expanded)panel.open=true;
+  if(typeof refreshSettlementMetrics==='function')refreshSettlementMetrics();
+  if(STATE.settlementOperation?.ym===STATE.ym)el.querySelectorAll('input,select,textarea,button').forEach(e=>e.disabled=true);
 }
 
 function renderSettlementHome(el){
@@ -5207,15 +5291,15 @@ function renderSettlementHome(el){
   const reconHtml = reconRows.length ? reconRows.map((row,index) => `<div class="recon-row">
     <div><strong>${esc(row.source)}</strong><small>${esc(row.formula || reconciliationFormulaLabel(row.kind))} · 입력 ${fmt(row.enteredTotal || 0)}</small></div>
     <label>대사 기준<select onchange="changeSettlementReconKind(${index},this.value)">${['card','account','cash','investment'].map(kind=>`<option value="${kind}" ${kind===(row.kind || 'card')?'selected':''}>${reconciliationKindLabel(kind)}</option>`).join('')}</select></label>
-    <label>명세서 합계<input inputmode="text" ${settlementNumericAttrs(row,'statementTotal',row.statementProvided ? comma(row.statementTotal) : '')} placeholder="0" oninput="updateSettlementRecon(${index},'statementTotal',this)"></label>
+    <label>명세서 합계<input inputmode="text" ${settlementNumericAttrs(row,'statementTotal',row.statementProvided ? signedSettlementText(row.statementTotal) : '')} placeholder="0" oninput="updateSettlementRecon(${index},'statementTotal',this)"></label>
     <label class="recon-reason">차이 사유<input value="${esc(row.reason || '')}" placeholder="차이가 있으면 사유" oninput="updateSettlementRecon(${index},'reason',this.value)"></label>
     <div class="recon-diff ${row.status==='일치'?'ok':row.status==='차이'?'warn':''}">${row.status==='일치'?'일치':row.difference==null?'입력 필요':'차이 '+fmt(row.difference)}</div>
   </div>`).join('') : '<div class="settlement-empty-inline">먼저 거래 행에 출처/계좌를 적어줘.</div>';
   const investmentHtml = investmentRows.length ? investmentRows.map((row,index) => `<div class="investment-row">
     <input aria-label="투자계좌" value="${esc(row.account || '')}" placeholder="예: 해외주식" oninput="updateSettlementInvestment(${index},'account',this.value)">
-    <label>전월말<input inputmode="numeric" ${settlementNumericAttrs(row,'previousValue',row.previousValue ? comma(row.previousValue) : '')} placeholder="0" oninput="updateSettlementInvestmentAmount(${index},'previousValue',this)"></label>
-    <label>순입금<input inputmode="text" ${settlementNumericAttrs(row,'netContribution',row.netContribution ? comma(row.netContribution) : '')} placeholder="0" oninput="updateSettlementInvestmentAmount(${index},'netContribution',this)"></label>
-    <label>월말값<input inputmode="numeric" ${settlementNumericAttrs(row,'endValue',row.endValue ? comma(row.endValue) : '')} placeholder="0" oninput="updateSettlementInvestmentAmount(${index},'endValue',this)"></label>
+    <label>전월말<input inputmode="numeric" ${settlementNumericAttrs(row,'previousValue',row.previousValue!=='' ? signedSettlementText(row.previousValue) : '')} placeholder="자동" oninput="updateSettlementInvestmentAmount(${index},'previousValue',this)"></label>
+    <label>순입금<input inputmode="text" ${settlementNumericAttrs(row,'netContribution',row.netContribution ? signedSettlementText(row.netContribution) : '')} placeholder="0" oninput="updateSettlementInvestmentAmount(${index},'netContribution',this)"></label>
+    <label>월말값<input inputmode="numeric" ${settlementNumericAttrs(row,'endValue',row.endValue ? signedSettlementText(row.endValue) : '')} placeholder="0" oninput="updateSettlementInvestmentAmount(${index},'endValue',this)"></label>
     <strong class="valuation ${row.valuationChange<0?'minus':''}">${row.valuationChange>=0?'+':''}${fmt(row.valuationChange)}</strong>
     <button type="button" class="settlement-remove" onclick="removeSettlementInvestment(${index})" aria-label="투자 계좌 삭제">삭제</button>
   </div>`).join('') : '<div class="settlement-empty-inline">증권계좌별 월말 평가액을 입력하면 투자금과 수익 변동을 분리해줘요.</div>';
@@ -5244,17 +5328,18 @@ function renderSettlementHome(el){
       <div class="settlement-eyebrow">${settlement.currentYm || STATE.currentYm || todayStr().slice(0,7)} 기준 · 월 정산</div>
       <div class="settlement-title-line"><h1>${STATE.ym} 정산</h1><span class="settlement-status ${settlement.isClosed?'closed':''}">${statusLabel}</span></div>
       <p>거래를 모아 입력하고, 카드·계좌와 투자 월말값까지 맞춘 뒤 한 번에 마감해요.</p>
-      <div class="settlement-metrics"><div><span>확정 거래</span><strong>${settlement.transactionCount || 0}건</strong></div><div><span>작성 초안</span><strong>${draft.rows.length}건</strong></div><div><span>대사 일치</span><strong>${matchingRecon}/${reconRows.length}</strong></div></div>
+      <div class="settlement-metrics"><div><span>확정 거래</span><strong>${settlement.transactionCount || 0}건</strong></div><div><span>작성 초안</span><strong>${draft.rows.length}건</strong></div><div><span>대사 일치</span><strong data-recon-total>${matchingRecon}/${reconRows.length}</strong></div></div>
     </section>
 
     <nav class="step-nav" aria-label="월 정산 단계">${['거래','대사','자산','마감'].map((label,i)=>`<button type="button" aria-pressed="${step===i+1}" onclick="goSettlementStep(${i+1})">${i+1} ${label}</button>`).join('')}</nav>
-    <section data-step="1" ${step===1?'':'hidden'} class="settlement-card">
+    <div class="work-result" role="status" data-work-result ${STATE.workMessage?.ym===STATE.ym?'':'hidden'}>${esc(STATE.workMessage?.ym===STATE.ym?STATE.workMessage.text:'')}</div>
+    <section data-step="1"  ${step===1?'':'hidden'} class="settlement-card">
       <div class="settlement-section-head"><div><span class="settlement-step">1</span><h2>거래 한꺼번에 입력</h2></div><div class="settlement-actions"><button type="button" onclick="refreshSettlementWorkspace()">공유 초안 불러오기</button><button type="button" onclick="addSettlementDraftRow()">행 추가</button><button type="button" onclick="loadRecurringSettlementDrafts()" ${recurringCount?'':'disabled'}>정기거래 ${recurringCount ? recurringCount+'건' : '없음'}</button></div></div>
       <details class="settlement-paste" ${preview||draft.pasteText?'open':''}><summary>카드·계좌 내역 붙여넣기</summary><p>엑셀에서 탭으로 복사하세요. 날짜·출처·내역·금액·구분·분류를 첫 행에 적으면 정확해요. 구분을 비우면 입금 열은 수입으로, 나머지는 지출로 해석해요.</p><textarea id="settlementPaste" placeholder="날짜&#9;출처&#9;내역&#9;금액&#10;2026-08-02&#9;신한카드&#9;마트&#9;52,300" oninput="rememberSettlementPaste(this.value)">${esc(draft.pasteText||'')}</textarea><button type="button" onclick="previewSettlementPaste()">가져오기 미리보기</button>${previewHtml}</details>
       ${STATE.settlementResult?.ym===STATE.ym?`<p class="subnote ${STATE.settlementResult.warning?'warn':''}" role="status">${esc(STATE.settlementResult.message)}</p>`:''}
       <div class="settlement-draft-list">${draftHtml}</div>
       ${batchHtml}
-      <div class="settlement-savebar"><div>초안 ${draft.rows.length}건 · ${esc(sharedStatus)}</div><button type="button" class="primary" onclick="submitSettlementDraft()" ${draft.rows.length&&!STATE.settlementSending?'':'disabled'}>${STATE.settlementSending?'저장 확인 중…':'거래 '+draft.rows.length+'건 확정 저장'}</button></div>
+      <div class="settlement-savebar"><div>초안 ${draft.rows.length}건 · <span data-share-status>${esc(sharedStatus)}</span></div><button type="button" class="primary" onclick="submitSettlementDraft()" ${draft.rows.length&&!STATE.settlementSending?'':'disabled'}>${STATE.settlementSending?'저장 확인 중…':'거래 '+draft.rows.length+'건 확정 저장'}</button></div>
       <div class="settlement-actions bottom"><button type="button" onclick="goSettlementStep(2)">다음 · 카드·계좌 대사 ›</button></div>
     </section>
 
@@ -5267,10 +5352,10 @@ function renderSettlementHome(el){
 
     <section data-step="3" ${step===3?'':'hidden'} class="settlement-card">
       <div class="settlement-section-head"><div><span class="settlement-step">3</span><h2>투자·자산 월말값</h2></div><button type="button" onclick="addSettlementInvestment()">계좌 추가</button></div>
-      <p class="settlement-help">순입금과 월말 평가액을 분리해 생활비와 투자 수익을 섞지 않아요.</p>
+      <p class="settlement-help">전월말은 비우면 지난달 값을 가져오고 0원은 그대로 저장해요. 출금은 마이너스(-)로 적어 주세요.</p>
       <div class="investment-list">${investmentHtml}</div>
       <div class="investment-total"><span>투자 월말 합계 ${fmt(investmentTotal)}</span><strong class="${valuationChange<0?'minus':''}">평가증감 ${valuationChange>=0?'+':''}${fmt(valuationChange)}</strong></div>
-      <div class="settlement-actions bottom"><button type="button" onclick="saveSettlementInvestments()">투자 월말값 저장</button><button type="button" onclick="syncSettlementInvestmentsToAssets()">자산현황에 반영</button></div>
+      <div class="settlement-actions bottom"><button type="button" onclick="saveSettlementInvestments()">투자 월말값 저장</button><button type="button" onclick="syncSettlementInvestmentsToAssets()">저장 후 자산현황에 반영</button><button type="button" onclick="compareInvestmentRecords()">저장본과 비교</button></div>
       <details class="settlement-holdings"><summary>종목별 월말 기록 ${holdingRows.length ? holdingRows.length+'개' : ''}</summary><p>계좌 총액과 별도로 종목 수량·평단·월말가를 기록해두면 다음 결산 때 비교가 쉬워요.</p><div class="holding-list">${holdingHtml}</div><div class="settlement-actions bottom"><button type="button" onclick="addSettlementHolding()">종목 추가</button><button type="button" onclick="saveSettlementHoldings()">종목 기록 저장</button></div></details>
       <div class="settlement-actions bottom"><button type="button" onclick="goSettlementStep(4)">다음 · 마감 확인 ›</button></div>
     </section>
@@ -5640,19 +5725,29 @@ function releaseHistoryHtml(){
 }
 
 function releaseOverviewHtml(){
-  const v3=APP_VERSION.startsWith('3.0.');
+  const v31=APP_VERSION.startsWith('3.1.');
+  const v3=v31 || APP_VERSION.startsWith('3.0.');
   const cards=[
     ['M3 10 12 3l9 7v11h-6v-7H9v7H3Z','홈에서 한눈에','남은 생활비와 최근 거래를 함께 보고 바로 입력해요.'],
     ['M16 10a6 6 0 1 1-12 0 6 6 0 1 1 12 0Zm-1 5 6 6','여러 달의 거래 찾기','내역에서 ‘전체 기간’을 선택하면 지난달 거래도 함께 검색해요.'],
     ['M3 19h18M5 15v-4m7 4V5m7 10V8','예산과 자산 비교','예산을 저장하기 전에 차액을 보고, 순자산은 전월과 비교해요.'],
     ['M4 6h16M4 12h7M4 18h5m4-2 3 3 5-7','월 정산은 네 단계로','거래 입력부터 대사, 자산 확인, 마감까지 순서대로 진행해요.']
   ];
+  if(v31){
+    const features=[
+      ['기록할 날짜를 먼저 확인해요','달력에서 날짜를 골라 바로 입력하고, 다른 달에 기록될 때는 저장 전에 확인해요.'],
+      ['검색하던 곳으로 돌아가요','여러 달을 검색하고 월별 내역을 살펴본 뒤 뒤로 가면 검색 결과가 다시 보여요.'],
+      ['입력한 내용을 이어 써요','빠른 입력·정기거래·이체에서 원할 때 이 탭에 초안을 1시간 보관할 수 있어요.'],
+      ['월말값 확인부터 자산 반영까지','계좌 합계를 확인한 뒤 저장과 자산 반영을 한 번에 처리해요.']
+    ];
+    features.forEach(([title,copy],i)=>{cards[i][1]=title;cards[i][2]=copy;});
+  }
   const featureList=cards.map(([icon,title,copy])=>`<li>
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="${icon}"/></svg>
     <div><strong>${title}</strong><p>${copy}</p></div></li>`).join('');
   return `<div class="release-hero">
       <span>새 소식 · v${esc(APP_VERSION)}</span>
-      <h2 id="releaseTitle" tabindex="-1">${v3?'새로워진 가계부 3.0':'가계부 업데이트'}</h2>
+      <h2 id="releaseTitle" tabindex="-1">${v31?'더 편해진 가계부 3.1':v3?'새로워진 가계부 3.0':'가계부 업데이트'}</h2>
       <svg viewBox="0 0 90 90" aria-hidden="true">
         <circle cx="45" cy="45" r="43" fill="#fff" opacity=".08"/>
         <path d="M45 68V43C22 44 16 32 16 18c18 0 28 9 29 23 4-19 17-24 32-24-1 19-12 29-29 29v22" fill="#caf1be"/>
@@ -5771,6 +5866,8 @@ function renderTransfers(){
       <p class="transfer-note">일반 수입은 유입, 일반 지출·저축·대출상환은 유출로 구분해요. 내부이체 입·출 방향은 따로 표시하고 출처 없는 거래는 미분류로 남겨요.</p>
       <div class="transfer-account-list" role="list">${accountsHtml}</div>
     </section>`;
+  if(!actionBlocked && !store.pendingSave && !receipt && typeof offerTabDraft==='function')
+    offerTabDraft('transfer',el.querySelector?.('.transfer-form'));
 }
 
 function backupStatusHtml(result){
@@ -5830,6 +5927,7 @@ function renderMore(){
     </div>
   ` : '';
 
+  const expanded=Array.from(el.querySelectorAll?.('details')||[],node=>node.open);
   el.innerHTML = `
     <div class="more-heading"><h2 class="page-title">더보기</h2>
       <button type="button" onclick="openReleaseNotes()" aria-haspopup="dialog">새 소식 보기 <span aria-hidden="true">›</span></button>
@@ -5908,6 +6006,7 @@ function renderMore(){
     </details>
     ${renderAppInfoCard()}
   `;
+  el.querySelectorAll?.('details').forEach((node,i)=>{if(expanded[i])node.open=true;});
 }
 
 function renderRecurring() {
@@ -6074,15 +6173,17 @@ function txRow(t,context){
   const isTemp = ['pending','sending','confirmed','error','attention'].includes(t.syncState) || String(t.row).startsWith('temp_');
   const tempEntry = isTemp ? (STATE.pending || []).find(row => row.clientId === (t.clientId || t.txId)) : null;
   const canCancelPending = isTemp && tempEntry && (tempEntry.status === 'queued' || tempEntry.status === 'rejected' || (!tempEntry.status && Number(tempEntry.attempts || 0) === 0));
-  const repeatBtn = isTemp ? '' : `<button type="button" class="repeat-tx-btn" data-repeat-row="${esc(safeRow)}" title="이 거래를 오늘 날짜로 다시 입력" aria-label="${esc(t.desc || t.cat || '거래')} 다시 입력">↻ <span>다시 입력</span></button>`;
-  const editBtn = readOnlyHistory || isTemp ? '' : `<button type="button" class="edit-tx-btn" data-edit-row="${esc(safeRow)}" title="수정" aria-label="${esc(t.desc || t.cat || '거래')} 수정" onclick="event.stopPropagation(); editTx(this.dataset.editRow)">수정</button>`;
-  const delBtn  = readOnlyHistory || (isTemp && !canCancelPending) ? '' : `<button type="button" class="del-tx-btn" data-delete-row="${esc(safeRow)}" title="${isTemp?'저장 대기 취소':'삭제'}" aria-label="${isTemp?'저장 대기 취소':'거래 삭제'}">${isTemp?'취소':'삭제'}</button>`;
+  const repeatBtn = isTemp ? '' : `<button type="button" class="repeat-tx-btn" data-repeat-row="${esc(safeRow)}" data-origin="${context==='home'?'home':STATE.list?.scope==='all'?'all':'month'}" data-id="${esc(t.txId||'')}" data-amount="${esc(t.amount)}" data-date="${esc(t.date||'')}" title="이 거래를 오늘 날짜로 다시 입력" aria-label="${esc(t.desc || t.cat || '거래')} 다시 입력">↻ <span>다시 입력</span></button>`;
+  const legacy=!isTemp && !String(t.txId||'').trim();
+  const editBtn = readOnlyHistory || legacy || isTemp ? '' : `<button type="button" class="edit-tx-btn" data-edit-row="${esc(safeRow)}" title="수정" aria-label="${esc(t.desc || t.cat || '거래')} 수정" onclick="event.stopPropagation(); editTx(this.dataset.editRow)">수정</button>`;
+  const delBtn  = readOnlyHistory || legacy || (isTemp && !canCancelPending) ? '' : `<button type="button" class="del-tx-btn" data-delete-row="${esc(safeRow)}" title="${isTemp?'저장 대기 취소':'삭제'}" aria-label="${isTemp?'저장 대기 취소':'거래 삭제'}">${isTemp?'취소':'삭제'}</button>`;
   const pendingLabel = t.syncState === 'confirmed' ? '서버 저장 확인 중' : t.syncState === 'sending' ? '전송됨 · 취소 불가' : t.syncState === 'attention' ? '확인 필요' : (t.syncState === 'error' ? '재시도 대기' : '저장 대기');
   const pendingBadge = isTemp ? `<span class="sync-badge ${t.syncState==='pending'?'':'error'}">${pendingLabel}</span>` : '';
   const bulkActive = context!=='home' && STATE.bulkMode && !readOnlyHistory;
   let actionHtml = '';
   if (bulkActive) {
-    if (isTemp) actionHtml = pendingBadge;
+    if(legacy)actionHtml='<span class="sync-badge">조회 전용</span>';
+    else if (isTemp) actionHtml = pendingBadge;
     else {
       const isChecked = STATE.bulkSelection && STATE.bulkSelection.has(txRef);
       actionHtml = `<div style="padding:10px 10px 10px 0; display:flex; align-items:center;">
@@ -6100,7 +6201,7 @@ function txRow(t,context){
     <div class="ico ${icoColor}">${emo(t.cat)}</div>
     <div class="mid"><div class="d">${esc(t.desc||t.cat||'(내역없음)')}</div>
       <div class="s">
-        <span class="tag">${esc(t.cat || '미분류')}</span>${t.source ? `<span class="tag source-tag">${esc(t.source)}</span>` : ''}
+        <span class="tag">${esc(t.cat || '미분류')}</span>${legacy?'<span class="tag">거래 ID 없음 · 조회 전용</span>':''}${t.source ? `<span class="tag source-tag">${esc(t.source)}</span>` : ''}
       </div>
     </div>
     ${bulkActive ? `<div class="amt ${cls}">${sign}${comma(t.amount)}</div>` : actionHtml}
@@ -6233,7 +6334,7 @@ function renderSpendingCalendar(){
     const heat=maxExpense>0 && amount>0 ? Math.min(4,Math.max(1,Math.ceil(4*amount/maxExpense))) : 0;
     const on=date===selected;
     return `<button type="button" class="spending-day heat-${heat}${on?' selected':''}" data-date="${date}" onclick="selectSpendingCalendarDate(this.dataset.date)" aria-pressed="${on}" aria-label="${date} · 지출 ${fmt(amount)} · 거래 ${count}건" title="${date} · 지출 ${comma(amount)}원 · 거래 ${count}건">
-      <span class="spending-day-number">${offset+1}</span><span class="spending-day-amount">${amount ? fmt(amount) : '—'}</span>
+      <span class="spending-day-number">${offset+1}</span><span class="spending-day-amount">${amount>=1e8?Number((amount/1e8).toFixed(1))+'억':amount>=1e4?Number((amount/1e4).toFixed(1))+'만':amount ? comma(amount) : '—'}</span>
       ${count ? `<span class="spending-day-count">${count}건</span>` : '<span class="spending-day-count empty-count" aria-hidden="true">기록 없음</span>'}
     </button>`;
   }).join('');
@@ -6280,6 +6381,7 @@ function renderSpendingCalendar(){
     <div class="spending-heat-legend" aria-label="지출 금액 상대 강도, 0에서 4단계"><span>지출 적음</span>${[0,1,2,3,4].map(i=>`<i class="heat-${i}" aria-hidden="true"></i>`).join('')}<span>많음</span></div>
     <section class="spending-day-detail" aria-live="polite" aria-label="선택한 날짜의 거래">
       <div class="spending-detail-heading"><h3>${esc(selected)} 거래</h3><span>${selectedRows.length}건</span></div>
+      ${STATE.settlement?.isClosed?'':`<button class="btn calendar-add" type="button" data-day="${esc(selected)}" onclick="addCalendarTransaction(this.dataset.day)">＋ ${esc(selected.slice(5))} 거래 입력</button>`}
       <div class="spending-detail-totals">${dailyTotals}</div>
       ${dailyRows}
     </section>
@@ -6442,13 +6544,17 @@ function renderList(){
       <label>최소 금액<input type="text" inputmode="numeric" id="listMin" placeholder="0" value="${esc(STATE.list.minAmount || '')}" oninput="updateWholeHistoryFilter('minAmount',this.value)"></label>
       <label>최대 금액<input type="text" inputmode="numeric" id="listMax" placeholder="제한 없음" value="${esc(STATE.list.maxAmount || '')}" oninput="updateWholeHistoryFilter('maxAmount',this.value)"></label>
     </div>` : ''}
-    ${wholeHistory && STATE.list.remoteError ? `<div class="list-remote-error" role="alert">${esc(STATE.list.remoteError)} <button type="button" onclick="requestWholeHistoryTransactions()">다시 시도</button></div>` : ''}
+    ${wholeHistory && STATE.list.remoteError ? `<div class="list-remote-error" role="alert">${esc(STATE.list.remoteError)} ${STATE.list.remoteError.includes('최소 금액')?'<button type="button" onclick="swapSearchAmounts()">최소·최대 바꾸기</button>':'<button type="button" onclick="requestWholeHistoryTransactions()">다시 시도</button>'}</div>` : ''}
   `;
 
+  const visibleIds=new Set(visibleRows.map(r=>String(r.txId||r.row)));
   const picked=(STATE.transactions||[]).filter(row=>STATE.bulkSelection?.has(String(row.txId||row.row)));
+  const hiddenCount=picked.filter(r=>!visibleIds.has(String(r.txId||r.row))).length;
+  STATE.bulkHidden=picked.filter(r=>!visibleIds.has(String(r.txId||r.row))).map(r=>String(r.txId||r.row));
   const bulkBarHtml=!wholeHistory && STATE.bulkMode && !STATE.settlement?.isClosed?`
     <div class="bulk-actions"><strong>${picked.length}건 선택 · ${fmt(picked.reduce((sum,t)=>sum+t.amount,0))}</strong>
-      <button onclick="toggleBulkMode()">취소</button><button onclick="openBulkCatModal()" ${picked.length?'':'disabled'}>분류 변경</button></div>`:'';
+      ${hiddenCount?`<button onclick="clearHiddenSelection()">숨은 ${hiddenCount}건 해제</button>`:''}
+      <button onclick="toggleBulkMode()">취소</button><button onclick="openBulkCatModal()" ${picked.length && !hiddenCount?'':'disabled'}>분류 변경</button></div>`:'';
   const filtered=query || selectedType || STATE.list.category || STATE.list.unclassified || (wholeHistory && (STATE.list.meaning || STATE.list.minAmount || STATE.list.maxAmount));
   const pills=[selectedType,selectedCategoryLabel].filter(Boolean).map(esc).join(' · ');
   const controls=`<div class="search-controls" data-mode="${wholeHistory?'all':'month'}">${searchBarHtml}</div>`;
@@ -6483,7 +6589,7 @@ function renderList(){
     if(clear)clear.hidden=!STATE.list.query;
     const error=previous.querySelector('.list-remote-error');
     if(error)error.remove();
-    if(wholeHistory && STATE.list.remoteError)previous.insertAdjacentHTML('beforeend',`<div class="list-remote-error" role="alert">${esc(STATE.list.remoteError)} <button onclick="requestWholeHistoryTransactions()">다시 시도</button></div>`);
+    if(wholeHistory && STATE.list.remoteError)previous.insertAdjacentHTML('beforeend',`<div class="list-remote-error" role="alert">${esc(STATE.list.remoteError)} ${STATE.list.remoteError.includes('최소 금액')?'<button type="button" onclick="swapSearchAmounts()">최소·최대 바꾸기</button>':'<button type="button" onclick="requestWholeHistoryTransactions()">다시 시도</button>'}</div>`);
   }else el.innerHTML=controls+'<div class="list-output">'+result+'</div>';
 }
 function renderAsset(){
@@ -6612,7 +6718,7 @@ function renderAi(){
 
   const history = STATE.aiHistory || [];
   const currentYm = STATE.ym || todayStr().slice(0,7);
-  const currentAi = history.find(h => h.ym === currentYm) || (history.length > 0 ? history[0] : null);
+  const currentAi = history.find(h => h.ym === currentYm);
 
   let coachBodyHtml = '';
   if (currentAi && currentAi.coaching) {
@@ -6675,6 +6781,13 @@ function renderReview(){
 
   const s = STATE.summary || { income:0, expense:0, save:0, repay:0, left:0, savingRate:0, fixedExpense:0, variableExpense:0 };
   const r=reviewMonth(STATE.ym);
+  if(el.review===r && !r.busy && el.contains?.(document.activeElement) && document.activeElement?.tagName==='TEXTAREA'){
+    document.activeElement.addEventListener('blur',()=>setTimeout(()=>{
+      if(STATE.ym===r.ym && !el.contains(document.activeElement))renderReview();
+    },0),{once:true});
+    return;
+  }
+  el.review=r;
   const history=r.history;
   const currentYm = STATE.ym || todayStr().slice(0,7);
   if(!r.ready){
@@ -7295,10 +7408,14 @@ function housingRenderSummary(){
   if(el)el.innerHTML=housingSummaryHtml();
   const st=document.getElementById('housing-status');
   if(st)st.textContent=housingState().notice;
+  const saved=document.getElementById('housing-plan-saved');
+  if(saved)saved.textContent=housingState().lastPlanSaveStatus || '대기';
 }
 function housingRenderLiveOutputs(){
   const st=document.getElementById('housing-status');
   if(st)st.textContent=housingState().notice;
+  const saved=document.getElementById('housing-plan-saved');
+  if(saved)saved.textContent=housingState().lastPlanSaveStatus || '대기';
   let bundle;
   try{
     bundle=housingComputeBundle_();
@@ -7466,7 +7583,7 @@ function renderHousingPlan(){
       <button class="btn" onclick="housingLoad()" ${h.loading || h.busy?'disabled':''}>${h.loading?'조회 중…':'새로고침'}</button>
     </div>
     <p id="housing-status" class="finance-caption" role="status">${esc(h.notice || '공동 저장 버전 '+h.baseRevision)}</p>
-    ${(h.lastPlanSaveStatus || h.lastObsSaveStatus)?`<p class="finance-caption">저장 상태 — 계획: <strong>${esc(h.lastPlanSaveStatus || '대기')}</strong> · 관측: <strong>${esc(h.lastObsSaveStatus || '대기')}</strong></p>`:''}
+    ${(h.lastPlanSaveStatus || h.lastObsSaveStatus)?`<p class="finance-caption">저장 상태 — 계획: <strong id="housing-plan-saved">${esc(h.lastPlanSaveStatus || '대기')}</strong> · 관측: <strong>${esc(h.lastObsSaveStatus || '대기')}</strong></p>`:''}
     ${h.error?`<p class="finance-alert" role="alert">${esc(h.error)}</p>`:''}
     ${calcError?`<p class="finance-alert" role="alert">${esc(calcError)}</p>`:''}
     ${missingImportObs.length?`<aside class="finance-alert" role="alert">
@@ -8027,6 +8144,18 @@ function housingBriefHtml_(h,bundle){
 <!-- ⚡ 4. 바인딩 & 앱 제어 (App) 모듈 -->
 <script>
 /* GENERATED from client/modules.json. Edit client/; run npm run compose:client in pwa-site. */
+function resetSettlementSession(){
+  STATE.workMessage=null;
+  STATE.settlementOperation=null;
+  if(typeof SETTLEMENT_DRAFT_SYNC_META!=='undefined'){
+    for(const ym of Object.keys(SETTLEMENT_DRAFT_SYNC_META)){
+      clearTimeout(SETTLEMENT_DRAFT_SYNC_META[ym].timer);
+      delete SETTLEMENT_DRAFT_SYNC_META[ym];
+    }
+  }
+  const recurringSheet=typeof document!=='undefined' && document.getElementById?.('recSheet');
+  if(recurringSheet)recurringSheet.inert=false;
+}
 /* ============ 비즈니스 로직 & 이벤트 바인딩 (App) ============ */
 
 let LAST_DIALOG_TRIGGER = null;
@@ -8040,6 +8169,7 @@ function appAuthCurrent(snapshot){
 }
 function invalidateAppAuth(){
   APP_AUTH_EPOCH++;
+  resetSettlementSession();
   if(STATE.editing || STATE.txConflict){
     STATE.editing=null;
     clearTxConflict();
@@ -8108,7 +8238,8 @@ function openDialogSheet(sheetId, preferredSelector){
 }
 function closeDialogSheet(sheetId){
   const sheet=document.getElementById(sheetId);
-  if(sheet) sheet.classList.remove('on');
+  if(sheet)sheet.querySelector?.('.tab-recovery')?.remove();
+  if(sheet){sheet.classList.remove('on');sheet.querySelector?.('.save-error')?.remove();}
   const anyOpen=document.querySelector('.sheet.on');
   if(!anyOpen){
     const overlay=document.getElementById('overlay');
@@ -8187,6 +8318,7 @@ function openGate(){
       const session = result.session;
       STATE.authToken = session.token;
       APP_AUTH_EPOCH++;
+      resetSettlementSession();
       STATE.sessionUser = session.user || user;
       STATE.form.user = STATE.sessionUser;
       saveSession(session, remember);
@@ -8220,6 +8352,7 @@ function openGate(){
   if (savedSession) {
     STATE.authToken = savedSession.token;
     APP_AUTH_EPOCH++;
+    resetSettlementSession();
     STATE.sessionUser = savedSession.user || 'member_b';
     STATE.form.user = STATE.sessionUser;
     if (cachedData) {
@@ -8323,6 +8456,7 @@ function showLoginGate(message){
   if(document.getElementById('releaseSheet')?.classList?.contains?.('on'))closeReleaseNotes();
   dismissReleaseBanner();
   releaseOffered=false;
+  if(typeof clearTabDrafts==='function')clearTabDrafts(true);
   invalidateAppAuth();
   clearSession();
   const app = document.getElementById('app');
@@ -8348,7 +8482,7 @@ function handleSessionError(err, msgEl, btn){
 }
 
 function logout(){
-  if(STATE.settlementSending || STATE.settlementClosing)return toast('정산 저장이 끝난 뒤 다시 시도해 주세요.',true);
+  if(STATE.settlementOperation || STATE.settlementSending || STATE.settlementClosing)return toast('정산 저장이 끝난 뒤 다시 시도해 주세요.',true);
   if ((STATE.pending || []).some(entry => entry && entry.status !== 'confirmed')) {
     if(STATE.pending.some(entry=>entry.status==='rejected')){
       showRejectedTransactions();
@@ -8376,6 +8510,7 @@ function logout(){
   const revokePromise = STATE.authToken
     ? api('revokeCurrentSession').catch(() => null)
     : Promise.resolve(null);
+  if(typeof clearTabDrafts==='function')clearTabDrafts(true);
   invalidateAppAuth();
   clearSession();
   clearCachedViews();
@@ -8384,7 +8519,7 @@ function logout(){
 }
 
 function logoutAllDevices(){
-  if(STATE.settlementSending || STATE.settlementClosing)return toast('정산 저장이 끝난 뒤 다시 시도해 주세요.',true);
+  if(STATE.settlementOperation || STATE.settlementSending || STATE.settlementClosing)return toast('정산 저장이 끝난 뒤 다시 시도해 주세요.',true);
   if ((STATE.pending || []).some(entry => entry && entry.status !== 'confirmed')) {
     if(STATE.pending.some(entry=>entry.status==='rejected')){
       showRejectedTransactions();
@@ -8414,7 +8549,8 @@ function logoutAllDevices(){
         }
       }
     }catch(e){}
-    invalidateAppAuth();
+    if(typeof clearTabDrafts==='function')clearTabDrafts(true);
+  invalidateAppAuth();
     clearSession();
     clearCachedViews();
     const count=Number((res && res.revokedCount) || 0);
@@ -9077,6 +9213,7 @@ function internalTransferReceiptConfirmed(id){
   const receipt=saved.receipt;
   if(!clearInternalTransferReceipt(id))return false;
   const store=STATE.internalTransfers;
+  if(typeof dropTabDraft==='function')dropTabDraft('transfer',draftContext('transfer',receipt.ym));
   const blank={date:todayStr().slice(0,7)===receipt.ym?todayStr():lastDateOfYm(receipt.ym),
     fromAccount:'',toAccount:'',amount:'',memo:''};
   if(store.draftYm===receipt.ym && internalTransferDraftMatchesReceipt(store.draft,receipt)){
@@ -9421,7 +9558,7 @@ function attemptSafeWorkerUpgrade(){
   if(housing && (housing.dirty || housing.busy || housing.pending || housing.obsPending))return false;
   let receipt;
   try{receipt=readInternalTransferReceipt();}catch(e){return false;}
-  if(STATE.settlementSending || STATE.settlementClosing || document.querySelector('.sheet.on') || transfer.busy || anyDraft || changed ||
+  if(STATE.settlementOperation || STATE.settlementSending || STATE.settlementClosing || document.querySelector('.sheet.on') || transfer.busy || anyDraft || changed ||
       transfer.pendingSave || !receipt.ok || receipt.receipt || STATE.undurableQuickTx || STATE.recurringSaveInFlight) return false;
   try{sessionStorage.setItem(key,'1');}catch(e){return false;}
   PENDING_SHELL_REFRESH_CACHE='';
@@ -9481,6 +9618,9 @@ function onLedgerBack(event){
       if(sheet.classList.contains('on'))history.pushState({ledgerView:view,ledgerSheet:sheet.id},'');
       return;
     }
+    if(view==='list' && STATE.list?.returnSearch && !event.state?.resultMonth){
+      returnToSearch();return;
+    }
     const next=event.state?.ledgerView;
     if(next && next!==view && ['home','list','asset','more','recurring','ai','review','settlement','transfers','finance','housing'].includes(next))switchView(next);
   }finally{restoringRoute=false;}
@@ -9500,6 +9640,34 @@ function renderQuickEntrySourceOptions(){
     .map(name=>`<option value="${esc(name)}"></option>`).join('');
 }
 
+function quickFormSnapshot(){
+  return JSON.stringify(['fDate','fAmount','fSource','fDesc','fMemo','smartEntryText'].map(id=>{
+    const raw=document.getElementById(id)?.value||'';
+    return id==='fAmount' ? String(parseWonInput(raw)??raw) : raw;
+  })
+    .concat(['type','cat','fixed','mood'].map(k=>STATE.form[k]||'')));
+}
+function markQuickBaseline(){
+  const sheet=document.getElementById('sheet');
+  if(sheet?.dataset){sheet.dataset.changed='';sheet.quickBaseline=quickFormSnapshot();}
+  showQuickDateHint();
+}
+function quickDraftChanged(){
+  const sheet=document.getElementById('sheet');
+  return !!sheet?.classList.contains('on') && (sheet.quickBaseline!=null?sheet.quickBaseline!==quickFormSnapshot():sheet.dataset.changed==='yes');
+}
+function showQuickDateHint(){
+  const day=document.getElementById('fDate')?.value;
+  const hint=document.getElementById('quickDateHint');
+  if(!hint)return;
+  hint.hidden=!!day && day.slice(0,7)===STATE.ym;
+  hint.textContent=day?day+' · '+day.slice(0,7)+' 장부에 기록해요.':'날짜를 선택해 주세요.';
+}
+function addCalendarTransaction(day){
+  if(STATE.settlement?.isClosed || !spendingCalendarValidDate(day,STATE.ym))return;
+  document.getElementById('fDate').value=day;
+  openQuickEntryModal();
+}
 function openQuickEntryModal(){
   if(!STATE.authToken){ toast('로그인이 필요해'); return; }
   if(!STATE.editing && STATE.settlement?.isClosed && !STATE.undurableQuickTx){
@@ -9557,6 +9725,8 @@ function openQuickEntryModal(){
   }
 
   renderFormChips();
+  markQuickBaseline();
+  if(typeof offerTabDraft==='function')offerTabDraft('quick',document.getElementById('fDate')?.closest?.('.sbody'));
   setTimeout(()=>{
     const amtInp = document.getElementById('fAmount');
     if(amtInp && document.activeElement===amtInp){
@@ -9685,7 +9855,7 @@ function applyTemplate(name){
   const tmpl = (STATE.templates || []).find(t => t.name === name);
   if(!tmpl) return;
   STATE.form.type = tmpl.type || '지출';
-  STATE.form.cat = tmpl.cat || '식비';
+  STATE.form.cat = tmpl.cat || null;
   STATE.form.fixed = tmpl.fixed || '변동';
   STATE.form.typeManual = true;
   STATE.form.catManual = true;
@@ -9757,7 +9927,7 @@ function settlementRowSeed(data){
     date: source.date || lastDateOfYm(STATE.ym),
     source: source.source || '',
     type: source.type || '지출',
-    cat: source.cat || '식비',
+    cat: source.cat || settlementCategories(source.type || '지출','')[0] || '',
     desc: source.desc || '',
     amount: Number(source.amount || 0),
     fixed: source.fixed || '변동',
@@ -9795,6 +9965,7 @@ function updateSettlementDraftRow(index, field, value){
   if (!row) return;
   row[field] = value;
   saveSettlementDraft(draft);
+  refreshSettlementMetrics();
 }
 
 function updateSettlementAmount(index, input){
@@ -9809,6 +9980,7 @@ function updateSettlementAmount(index, input){
     row.amount=amount;
   }
   saveSettlementDraft(settlementDraftState());
+  refreshSettlementMetrics();
 }
 
 function changeSettlementDraftType(index, type){
@@ -9926,7 +10098,7 @@ function applySettlementPastePreview(includeDuplicates){
 function clearSettlementPastePreview(){ const draft=settlementDraftState(); draft.importPreview=null; draft.pasteText=''; saveSettlementDraft(draft); renderHome(); }
 
 function applySettlementResponse(data){
-  if (!data) return;
+  if (!data || data.ym!==STATE.ym) return;
   STATE.settlement = data;
   STATE.settlement.showWorkspace = !data.isClosed && STATE.ym !== (STATE.currentYm || todayStr().slice(0,7));
   hydrateSettlementDraft(STATE.ym, data.sharedDraft);
@@ -9934,7 +10106,7 @@ function applySettlementResponse(data){
 
 async function submitSettlementDraft(){
   const ym=STATE.ym,auth=appAuthSnapshot();
-  if(STATE.settlementSending || !checkLedgerFields('.settlement-draft-list'))return;
+  if(STATE.settlementOperation || STATE.settlementSending || !checkLedgerFields('.settlement-draft-list'))return;
   const rows=settlementDraftState().rows.map(row=>({...row}));
   STATE.settlementResult=null;
   if(!rows.length)return;
@@ -10016,7 +10188,7 @@ function setSettlementNumber(row,field,input,mode){
     delete row.invalidFields[field];
     if(!Object.keys(row.invalidFields).length)delete row.invalidFields;
   }
-  row[field]=n;
+  row[field]=field==='previousValue' && !input.value.trim() ? '' : n;
 }
 function updateSettlementRecon(index, field, value){
   const draft = settlementDraftState();
@@ -10029,6 +10201,7 @@ function updateSettlementRecon(index, field, value){
   } else row[field] = value;
   draft.reconciliations = rows;
   saveSettlementDraft(draft);
+  refreshSettlementMetrics();
 }
 
 function changeSettlementReconKind(index, kind){
@@ -10036,19 +10209,128 @@ function changeSettlementReconKind(index, kind){
   persistSettlementDraftAndRender();
 }
 
-function saveSettlementReconciliations(){
-  if(STATE.settlementSending || !checkLedgerFields('#v-settlement'))return;
-  const rows = settlementReconRowsForEdit().filter(row => row.source);
-  if (!rows.length) return toast('대사할 출처가 없어.', true);
-  renderSyncStatus('카드·계좌 대사 저장 중', 'syncing');
-  api('saveReconciliations', STATE.ym, rows, STATE.sessionUser || 'member_b').then(data => {
-    applySettlementResponse(data);
-    renderHome();
-    renderSyncStatus('대사 저장 완료', 'saved');
-    toast('대사 '+rows.length+'개를 저장했어.');
-  }).catch(err => toast((err && err.message) || '대사를 저장하지 못했어.', true));
+// An operation belongs to one month and one login. A later response may not
+// switch the visible month or put another month's shared draft in local storage.
+async function runSettlementOperation(task, description, group){
+  if(STATE.settlementOperation || STATE.settlementSending || STATE.settlementClosing)return;
+  const op={ym:STATE.ym,auth:appAuthSnapshot(),seq:STATE.requestSeq};
+  const current=()=>STATE.settlementOperation===op && op.ym===STATE.ym && op.seq===STATE.requestSeq && appAuthCurrent(op.auth);
+  STATE.settlementOperation=op;
+  STATE.workMessage={ym:op.ym,text:description+' 중…'};
+  renderSyncStatus(description+' 중','syncing');
+  renderSettlementView();
+  try{
+    const result=await task();
+    if(!current())return;
+    const data=result?.settlement || result;
+    if(data?.ym!==op.ym)throw Error('정산 월을 확인할 수 없어요. 최신 내역을 확인해 주세요.');
+    if(group)acceptInvestmentSave(group,data);
+    else applySettlementResponse(data);
+    if(result.assets)STATE.assets=result.assets;
+    const text=op.ym+' '+description+' 완료'+(result.assets?' · '+fmt(result.assets.items.stock.value):'');
+    STATE.workMessage={ym:op.ym,text};
+    renderSyncStatus();
+  }catch(err){
+    if(!current())return;
+    STATE.workMessage={ym:op.ym,text:err.message || description+' 실패'};
+    renderSyncStatus(description+' 확인 필요','pending');
+    toast(STATE.workMessage.text,true);
+  }finally{
+    if(STATE.settlementOperation===op){
+      if(!current() && STATE.workMessage?.ym===op.ym)STATE.workMessage=null;
+      STATE.settlementOperation=null;
+      if(appAuthCurrent(op.auth) && STATE.ym===op.ym)renderHome();
+    }
+  }
 }
 
+function acceptInvestmentSave(group,data){
+  const field=group==='investments'?'investmentBase':'holdingBase';
+  if(data?.ym!==STATE.ym || !data[field])throw Error('저장 버전을 확인하지 못했어요. 최신 내역을 확인해 주세요.');
+  applySettlementResponse(data);
+  // The freshly saved month is now the base. Retire the submitted overlay,
+  // including an explicitly empty one, so it cannot mask later remote edits.
+  const draft=settlementDraftState();
+  draft[field]='';
+  draft[group]=[];
+  saveSettlementDraft(draft);
+  if(STATE.serverMonth?.ym===data.ym)STATE.serverMonth.settlement=data;
+}
+
+async function compareInvestmentRecords(){
+  const ym=STATE.ym,auth=appAuthSnapshot();
+  try{
+    const data=await api('getSettlementData',ym);
+    if(!appAuthCurrent(auth) || ym!==STATE.ym || data?.ym!==ym || STATE.settlementOperation)return;
+    const describe=rows=>rows.map(r=>[r.account,r.ticker,r.name,fmt(r.endValue)].filter(Boolean).join(' ')).join('\n') || '없음';
+    const local=describe([...settlementInvestmentRowsForEdit(),...settlementHoldingRowsForEdit()]);
+    const saved=describe([...(data.investments||[]),...(data.investmentHoldings||[])]);
+    if(!confirm(ym+' 투자 내역 비교\n현재 초안\n'+local+'\n\n저장된 내역\n'+saved+'\n\n현재 계좌와 종목 초안을 버리고 저장된 내역으로 교체할까요? 취소하면 입력을 유지해요.'))return;
+    applySettlementResponse(data);
+    const draft=settlementDraftState();
+    Object.assign(draft,{investments:[],investmentBase:'',holdings:[],holdingBase:''});
+    STATE.workMessage=null;
+    saveSettlementDraft(draft);
+    renderSettlementView();
+  }catch(e){if(appAuthCurrent(auth) && STATE.ym===ym)toast(e.message,true);}
+}
+
+function refreshSettlementMetrics(){
+  const draft=settlementDraftState();
+  const rows=mergedReconciliations(STATE.settlement||{},draft);
+  const summary=document.querySelector('[data-recon-total]');
+  if(summary)summary.textContent=rows.filter(r=>r.status==='일치' && !r.invalidFields).length+'/'+rows.length;
+  document.querySelectorAll('.recon-diff').forEach((el,i)=>{
+    const row=rows[i];
+    if(!row)return;
+    el.textContent=row.invalidFields?'금액 확인':row.status==='일치'?'일치':row.difference==null?'입력 필요':'차이 '+fmt(row.difference);
+    el.className='recon-diff '+(el.textContent==='일치'?'ok':'warn');
+  });
+  const investments=settlementInvestmentRowsForEdit();
+  const total=investments.reduce((sum,r)=>sum+r.endValue,0);
+  const gain=investments.reduce((sum,r)=>sum+r.valuationChange,0);
+  const label=document.querySelector('.investment-total span');
+  if(label){
+    label.textContent='투자 월말 합계 '+fmt(total);
+    const profit=label.nextElementSibling;
+    profit.textContent='평가증감 '+(investments.some(r=>r.previousValue==='')?'저장 후 확인':fmt(gain));
+    profit.classList.toggle('minus',gain<0);
+    document.querySelectorAll('.investment-row .valuation').forEach((el,i)=>{
+      const r=investments[i];
+      if(!r)return;
+      el.textContent=r.previousValue===''?'저장 후 확인':fmt(r.valuationChange);
+      el.classList.toggle('minus',r.valuationChange<0);
+    });
+  }
+}
+function saveSettlementReconciliations(){
+  if(STATE.settlementOperation || STATE.settlementSending || !checkLedgerFields('#v-settlement'))return;
+  const rows = settlementReconRowsForEdit().filter(row => row.source);
+  if (!rows.length) return toast('대사할 출처가 없어.', true);
+  return runSettlementOperation(()=>api('saveReconciliations',STATE.ym,rows,STATE.sessionUser || 'member_b'),'대사 저장');
+}
+
+function setInvestmentDraft(draft,group,rows){
+  const field=group==='investments'?'investmentBase':'holdingBase';
+  STATE.workMessage=null;
+  const notice=document.querySelector('[data-work-result]');
+  if(notice)notice.hidden=true;
+  draft[field] ||= STATE.settlement?.[field] || 'refresh';
+  draft[group]=rows.map(r=>({...r,draftId:r.draftId || createClientId()}));
+}
+function investmentOptions(group,rows,apply=false){
+  const field=group==='investments'?'investmentBase':'holdingBase';
+  const draft=settlementDraftState();
+  const base=draft[field] || STATE.settlement?.[field];
+  if(!base || base==='refresh' || base!==STATE.settlement?.[field]){
+    throw Error('저장본과 초안의 기준이 달라요. 최신 내역을 확인해 주세요.');
+  }
+  const existing=STATE.settlement[group==='investments'?'investments':'investmentHoldings'] || [];
+  if(!rows.length && !existing.length)throw Error('저장할 항목을 추가해 주세요.');
+  if(!rows.length && (apply || !confirm(STATE.ym+'의 '+(group==='investments'?'투자계좌':'종목')+' 기록 '+existing.length+'개를 모두 삭제할까요?')))
+    throw Error('저장하지 않았어요.');
+  return {ym:STATE.ym,base,clear:!rows.length,apply};
+}
 function settlementHoldingRowsForEdit(){
   const draft=settlementDraftState();
   return mergedInvestmentHoldings(STATE.settlement || {}, draft).map(row=>Object.assign({},row));
@@ -10057,29 +10339,35 @@ function addSettlementHolding(){
   const draft=settlementDraftState();
   const rows=settlementHoldingRowsForEdit();
   rows.push({ account:'', ticker:'', name:'', quantity:0, averagePrice:0, endPrice:0, endValue:'', currency:'KRW', memo:'' });
-  draft.holdings=rows;
+  setInvestmentDraft(draft,'holdings',rows);
   persistSettlementDraftAndRender();
+  const panel=document.querySelector('.settlement-holdings');
+  if(panel){panel.open=true;panel.querySelector('.holding-list > :last-child input')?.focus();}
 }
 function removeSettlementHolding(index){
   const draft=settlementDraftState();
   const rows=settlementHoldingRowsForEdit();
   rows.splice(Number(index),1);
-  draft.holdings=rows;
+  setInvestmentDraft(draft,'holdings',rows);
   persistSettlementDraftAndRender();
+  const list=document.querySelectorAll('.holding-row');
+  const next=list[Math.min(index,list.length-1)]?.querySelector('input') || document.querySelector('[onclick="addSettlementHolding()"]');
+  next?.focus();
 }
 function updateSettlementHolding(index, field, value){
   const draft=settlementDraftState();
   const rows=settlementHoldingRowsForEdit();
   if(!rows[Number(index)]) return;
   rows[Number(index)][field]=value;
-  draft.holdings=rows;
+  setInvestmentDraft(draft,'holdings',rows);
   saveSettlementDraft(draft);
 }
 function updateSettlementHoldingNumber(index, field, input){
   const draft=settlementDraftState(),rows=settlementHoldingRowsForEdit();
   if(!rows[index])return;
   setSettlementNumber(rows[index],field,input,'decimal');
-  draft.holdings=rows;
+  if(field==='quantity' || field==='endPrice')rows[index].endValueManual=false;
+  setInvestmentDraft(draft,'holdings',rows);
   saveSettlementDraft(draft);
 }
 function validateSettlementInvestments(rows,holdings){
@@ -10092,25 +10380,19 @@ function validateSettlementInvestments(rows,holdings){
         keys.has(key) || row.invalidFields)return false;
     keys.add(key);
   }
-  return rows.length<=(holdings?300:80);
+  return rows.length<=(holdings?300:80) && (holdings || Number.isSafeInteger(rows.reduce((sum,r)=>sum+r.endValue,0)));
 }
 function saveSettlementHoldings(){
-  if(STATE.settlementSending || !checkLedgerFields('#v-settlement'))return;
+  if(STATE.settlementOperation || STATE.settlementSending || !checkLedgerFields('#v-settlement'))return;
   const rows=settlementHoldingRowsForEdit();
   if(!validateSettlementInvestments(rows,true))
     return toast('종목의 계좌명과 티커 또는 종목명, 중복을 확인해 주세요.',true);
-  if(!rows.length) return toast('계좌와 종목명 또는 티커를 한 건 이상 적어줘.',true);
-  renderSyncStatus('투자 종목 기록 저장 중','syncing');
-  api('saveInvestmentHoldings',STATE.ym,rows,STATE.sessionUser || 'member_b').then(data=>{
-    applySettlementResponse(data); renderHome(); renderSyncStatus('투자 종목 기록 저장 완료','saved'); toast('투자 종목 '+rows.length+'개를 저장했어.');
-  }).catch(err=>toast((err && err.message) || '투자 종목 기록을 저장하지 못했어.',true));
+  return runSettlementOperation(()=>api('saveInvestmentHoldings',STATE.ym,rows,STATE.sessionUser || 'member_b',
+    investmentOptions('holdings',rows)),'투자 종목 저장','holdings');
 }
 
 function refreshSettlementWorkspace(){
-  renderSyncStatus('다른 기기 초안 불러오는 중','syncing');
-  api('getSettlementData',STATE.ym).then(data=>{
-    applySettlementResponse(data); renderHome(); renderSyncStatus('공유 초안 불러오기 완료','saved'); toast('공유 초안을 최신 상태로 불러왔어.');
-  }).catch(err=>toast((err && err.message) || '공유 초안을 불러오지 못했어.',true));
+  return runSettlementOperation(()=>api('getSettlementData',STATE.ym),'공유 초안 조회');
 }
 
 function revertSettlementBatch(batchId){
@@ -10132,8 +10414,8 @@ function settlementInvestmentRowsForEdit(){
 function addSettlementInvestment(){
   const draft = settlementDraftState();
   const rows = settlementInvestmentRowsForEdit();
-  rows.push({ account:'', previousValue:0, netContribution:0, endValue:0, memo:'' });
-  draft.investments = rows;
+  rows.push({ account:'', previousValue:'', netContribution:0, endValue:0, memo:'' });
+  setInvestmentDraft(draft,'investments',rows);
   persistSettlementDraftAndRender();
 }
 
@@ -10141,7 +10423,7 @@ function removeSettlementInvestment(index){
   const draft = settlementDraftState();
   const rows = settlementInvestmentRowsForEdit();
   rows.splice(Number(index), 1);
-  draft.investments = rows;
+  setInvestmentDraft(draft,'investments',rows);
   persistSettlementDraftAndRender();
 }
 
@@ -10150,7 +10432,7 @@ function updateSettlementInvestment(index, field, value){
   const rows = settlementInvestmentRowsForEdit();
   if (!rows[Number(index)]) return;
   rows[Number(index)][field] = value;
-  draft.investments = rows;
+  setInvestmentDraft(draft,'investments',rows);
   saveSettlementDraft(draft);
 }
 
@@ -10158,33 +10440,34 @@ function updateSettlementInvestmentAmount(index, field, input){
   const draft=settlementDraftState(),rows=settlementInvestmentRowsForEdit();
   if(!rows[index])return;
   setSettlementNumber(rows[index],field,input,'signed');
-  draft.investments=rows;
+  setInvestmentDraft(draft,'investments',rows);
   saveSettlementDraft(draft);
+  refreshSettlementMetrics();
 }
 
-function saveSettlementInvestments(){
-  if(STATE.settlementSending || !checkLedgerFields('#v-settlement'))return;
+function saveSettlementInvestments(apply=false){
+  if(STATE.settlementOperation || STATE.settlementSending || !checkLedgerFields('#v-settlement'))return;
   const rows=settlementInvestmentRowsForEdit();
   if(!validateSettlementInvestments(rows,false))return toast('빈 계좌명과 중복 계좌를 확인해 주세요.',true);
-  if (!rows.length) return toast('투자계좌 이름을 한 건 이상 입력해줘.', true);
-  renderSyncStatus('투자 월말값 저장 중', 'syncing');
-  api('saveInvestmentMonthly', STATE.ym, rows, STATE.sessionUser || 'member_b').then(data => {
-    applySettlementResponse(data);
-    renderHome();
-    renderSyncStatus('투자 월말값 저장 완료', 'saved');
-    toast('투자계좌 '+rows.length+'개의 월말값을 저장했어.');
-  }).catch(err => toast((err && err.message) || '투자 월말값을 저장하지 못했어.', true));
+  const stock=STATE.assets?.items?.stock;
+  if(apply){
+    if(!stock || !rows.length)return toast('투자계좌와 최신 자산현황을 먼저 확인해 주세요.',true);
+    const total=rows.reduce((n,r)=>n+r.endValue,0);
+    if(!confirm(STATE.ym+' 월말값을 저장하고 주식/투자 세부 내역을 바꿀까요?\n현재 '+fmt(stock.value)+' → '+fmt(total)))return;
+  }
+  return runSettlementOperation(()=>{
+    const options=investmentOptions('investments',rows,apply);
+    if(apply)options.stock=JSON.stringify([stock.value,(stock.subItems||[]).map(s=>[s.name,s.amount])]);
+    return api('saveInvestmentMonthly',STATE.ym,rows,STATE.sessionUser || 'member_b',options).then(result=>{
+      if(apply && result?.assets?.items?.stock?.value!==rows.reduce((n,r)=>n+r.endValue,0))
+        throw Error('자산 반영 금액을 확인하지 못했어요. 최신 저장본을 확인해 주세요.');
+      return result;
+    });
+  },apply?'월말값 저장 및 자산 반영':'투자 월말값 저장','investments');
 }
 
 function syncSettlementInvestmentsToAssets(){
-  if(STATE.settlementSending || !checkLedgerFields('#v-settlement'))return;
-  renderSyncStatus('투자값을 자산현황에 반영 중', 'syncing');
-  api('syncInvestmentToAssets', STATE.ym, STATE.sessionUser || 'member_b').then(res => {
-    if (res && res.assets) STATE.assets = res.assets;
-    renderHome();
-    renderSyncStatus('자산현황 반영 완료', 'saved');
-    toast('투자 월말값을 자산현황의 주식/투자에 반영했어.');
-  }).catch(err => toast((err && err.message) || '자산현황 반영에 실패했어.', true));
+  return saveSettlementInvestments(true);
 }
 
 /* 마감 체크리스트는 STATE 에 둔다. 예전에는 화면의 체크박스 값만 읽어서,
@@ -10211,21 +10494,34 @@ function confirmSettlementClosedLater(ym, tries){
 // 화면에만 있고 서버에 저장 안 된 대사·투자 월말값을 마감 전에 저장한다.
 // 예전에는 이 값들이 화면 계산(일치)과 서버 계산(명세서 미입력)이 달라,
 // 사유 입력칸이 없는데 서버가 "마감 사유를 적어줘"로 거절하는 막다른 길이 생겼다.
-function saveSettlementPartsBeforeClose(draft){
-  const user = STATE.sessionUser || 'member_b';
-  let chain = Promise.resolve(null);
-  const recon = settlementReconRowsForEdit().filter(row => row.source);
-  if ((draft.reconciliations || []).length && recon.length) chain = chain.then(() => api('saveReconciliations', STATE.ym, recon, user));
-  const investments = settlementInvestmentRowsForEdit().filter(row => String(row.account || '').trim());
-  if ((draft.investments || []).length && investments.length) chain = chain.then(() => api('saveInvestmentMonthly', STATE.ym, investments, user));
-  if(draft.holdings?.length){
-    const holdings=settlementHoldingRowsForEdit();
-    chain=chain.then(()=>api('saveInvestmentHoldings',draft.ym,holdings,user));
+async function saveSettlementPartsBeforeClose(draft){
+  const user=STATE.sessionUser || 'member_b',ym=draft.ym,auth=appAuthSnapshot();
+  const check=()=>{if(ym!==STATE.ym || !appAuthCurrent(auth))throw Error('정산 대상이 변경됐어요.');};
+  const recon=settlementReconRowsForEdit().filter(row=>row.source);
+  const accountRows=settlementInvestmentRowsForEdit(),holdingRows=settlementHoldingRowsForEdit();
+  const saves=[];
+  if(draft.investments?.length || draft.investmentBase && STATE.settlement.investments?.length)
+    saves.push(['investments','saveInvestmentMonthly',accountRows,investmentOptions('investments',accountRows)]);
+  if(draft.holdings?.length || draft.holdingBase && STATE.settlement.investmentHoldings?.length)
+    saves.push(['holdings','saveInvestmentHoldings',holdingRows,investmentOptions('holdings',holdingRows)]);
+  let version=STATE.settlement.investmentBase;
+  let holdingVersion=STATE.settlement.holdingBase;
+  if(draft.reconciliations?.length && recon.length)await api('saveReconciliations',ym,recon,user);
+  for(const [group,fn,rows,options] of saves){
+    check();
+    const data=await api(fn,ym,rows,user,options);
+    check();
+    if(group==='investments')version=data.investmentBase;
+    else holdingVersion=data.holdingBase;
+    acceptInvestmentSave(group,data);
   }
-  return chain.then(res => res || api('getSettlementData', STATE.ym)).then(data => {
-    if (data) applySettlementResponse(data);
-    return STATE.settlement || {};
-  });
+  check();
+  const data=await api('getSettlementData',ym);
+  check();
+  if(data?.ym!==ym || !version || !holdingVersion || data.investmentBase!==version || data.holdingBase!==holdingVersion)
+    throw Error('투자 기록이 변경됐어요. 3단계에서 최신 내역을 확인해 주세요.');
+  applySettlementResponse(data);
+  return data;
 }
 
 function setSettlementClosing(busy){
@@ -10235,7 +10531,7 @@ function setSettlementClosing(busy){
 }
 
 function finalizeSettlement(){
-  if(STATE.settlementSending || !checkLedgerFields('#v-settlement'))return;
+  if(STATE.settlementOperation || STATE.settlementSending || !checkLedgerFields('#v-settlement'))return;
   if (STATE.settlementClosing) return;
   const ym = STATE.ym;
   const draft = settlementDraftState();
@@ -10264,8 +10560,11 @@ function finalizeSettlement(){
   if (!confirm(ym+' 정산을 마감할까?\n대사와 작성한 투자 종목을 저장하고, 투자 월말값은 자산에도 반영해요.')) return;
 
   setSettlementClosing(true);
+  const closeAuth=appAuthSnapshot();
   renderSyncStatus(ym+' 정산 마감 준비 중', 'syncing');
+  let confirmedVersions={};
   const requestClose = (overwriteNextBudget, reason) => api('finalizeSettlementMonth', {
+    ...confirmedVersions,
     ym:ym, user:STATE.sessionUser || 'member_b', saveAssetSnapshot:true,
     copyBudgetToNextMonth:ck.budget !== false, overwriteNextBudget:!!overwriteNextBudget,
     checklist:{ transactions:true, reconciliations:true, investments:true, reconciliationReason:reason }
@@ -10274,6 +10573,7 @@ function finalizeSettlement(){
 
   saveSettlementPartsBeforeClose(draft).then(settlement => {
     if (settlement.isClosed) return { ok:true, alreadyClosed:true };
+    confirmedVersions={investmentBase:settlement.investmentBase,holdingBase:settlement.holdingBase};
     // 서버 기준 대사 차이로 판단한다. 사유가 없으면 여기서 바로 물어본다.
     const issues = Number(settlement.reconciliationIssues || 0);
     if (issues > 0 && reason.length < 2) {
@@ -10289,7 +10589,7 @@ function finalizeSettlement(){
     if (result && result.needsOverwriteNextBudget) {
       if (!confirm('다음 달 예산이 이미 있어. '+ym+' 예산으로 덮어쓸까?\n(취소하면 다음 달 예산은 그대로 두고 마감해)')) {
         ck.budget = false;
-        return api('finalizeSettlementMonth', { ym:ym, user:STATE.sessionUser || 'member_b', saveAssetSnapshot:true,
+        return api('finalizeSettlementMonth', { ...confirmedVersions,ym:ym, user:STATE.sessionUser || 'member_b', saveAssetSnapshot:true,
           copyBudgetToNextMonth:false, checklist:{ transactions:true, reconciliations:true, investments:true, reconciliationReason:reason } });
       }
       return requestClose(true, reason);
@@ -10305,11 +10605,13 @@ function finalizeSettlement(){
   }).then(result => {
     if (!result) return null;
     if (result.ok === false) throw new Error(result.message || '정산을 마감하지 못했어.');
+    if(!appAuthCurrent(closeAuth) || STATE.ym!==ym)return null;
     clearSettlementDraft(ym);
     STATE.monthMode = 'auto';
     return api('getBoot');
   }).then(data => {
     setSettlementClosing(false);
+    if (!appAuthCurrent(closeAuth) || STATE.ym!==ym)return;
     if (!data) { renderSyncStatus(); return; }
     applyBootData(data);
     saveBootCache(data);
@@ -10473,6 +10775,7 @@ function quickTxHiddenDifference(a,b){
 }
 
 function finishQuickTxInputs(closeAfter, amtInp, descInp){
+  if(typeof dropTabDraft==='function')dropTabDraft('quick');
   if (closeAfter) closeQuickEntryModal();
   else {
     if (amtInp) { amtInp.value = ''; amtInp.focus(); }
@@ -10482,6 +10785,7 @@ function finishQuickTxInputs(closeAfter, amtInp, descInp){
     if(memoInp)memoInp.value='';
     STATE.form.fixed='변동';
     STATE.form.mood='';
+    if(typeof markQuickBaseline==='function')markQuickBaseline();
   }
 }
 
@@ -10621,7 +10925,7 @@ function submitQuickTx(closeAfter){
     if (amtInp) amtInp.focus();
     return;
   }
-  if(dateInp && !dateInp.value && (STATE.editing || STATE.settlement?.isClosed)){
+  if(dateInp && !dateInp.value){
     dateInp.focus();
     return toast('거래 날짜를 직접 선택해 주세요.',true);
   }
@@ -10632,10 +10936,11 @@ function submitQuickTx(closeAfter){
     return toast('마감된 달에는 추가할 수 없어요. 날짜를 바꾸거나 정산을 다시 열어 주세요.',true);
   }
   if(STATE.editing && !String(STATE.form.cat || '').trim())return toast('미분류 거래예요. 분류를 직접 선택한 뒤 저장해 주세요.',true);
-  const cat = STATE.form.cat || '식비';
+  const cat = STATE.form.cat || (STATE.config?.byType?.[type] || (type==='지출'?['식비']:[]))[0];
   if(!STATE.editing && !STATE.form.catManual && quickEntryCategoryAdvice((descInp && descInp.value.trim()) || cat,type).conflict){
     toast('여러 분류로 기록된 내역이야. 분류를 직접 골라줘.',true);return;
   }
+  if(!cat)return toast('분류를 먼저 선택해 주세요.',true);
   const data = {
     date: date,
     type: type,
@@ -10677,9 +10982,11 @@ function submitQuickTx(closeAfter){
       // the user back to an old month after navigation or replace a new edit.
       if(STATE.ym===startedYm && STATE.requestSeq===startedSeq && STATE.editing===editing){
         applyMonthData(result);
+        if(typeof dropTabDraft==='function')dropTabDraft('quick');
         closeQuickEntryModal();
         renderAll();
       }else if(STATE.editing===editing){
+        if(typeof dropTabDraft==='function')dropTabDraft('quick');
         closeQuickEntryModal();
         toast('거래 수정은 저장됐어. 현재 월은 그대로 유지했어.');
       }
@@ -10769,12 +11076,20 @@ function editTx(row){
   if(continueBtn) continueBtn.style.display = 'none';
 
   renderFormChips();
+  if(typeof markQuickBaseline==='function')markQuickBaseline();
+  if(typeof offerTabDraft==='function')offerTabDraft('quick',dateInp?.closest?.('.sbody'));
   setTimeout(()=>{ if(amtInp && document.activeElement===amtInp)amtInp.select(); }, 100);
 }
 
-function repeatTransaction(row){
-  const tx=(STATE.transactions || []).concat((STATE.list || {}).remoteRows || [],STATE.recent || [])
-    .find(item=>String(item.row)===String(row));
+function repeatTransaction(row,button){
+  const remote=(STATE.list || {}).remoteRows || [];
+  const monthly=STATE.transactions || [];
+  const recent=STATE.recent || [];
+  const origin=button?.dataset?.origin;
+  const candidates=origin==='all'?remote:origin==='home'?monthly.concat(recent):origin==='month'?monthly:
+    (STATE.list?.scope==='all'?remote.concat(monthly,recent):monthly.concat(remote,recent));
+  const tx=candidates.find(item=>String(item.row)===String(row) &&
+    (!button || (String(item.txId||'')===button.dataset.id && String(item.amount)===button.dataset.amount && String(item.date||'')===button.dataset.date)));
   if(!tx || tx.syncState || String(tx.row).startsWith('temp_')){
     toast('서버 저장을 확인한 거래만 다시 입력할 수 있어.',true);
     return false;
@@ -10806,6 +11121,7 @@ function repeatTransaction(row){
   const note=document.getElementById('repeatEntryNotice');
   if(note){note.hidden=false;note.textContent='새 거래를 준비했어. 날짜는 오늘이야. 내용을 확인한 뒤 저장해줘.';}
   renderFormChips();
+  if(typeof showQuickDateHint==='function')showQuickDateHint();
   if(amount) amount.focus();
   return true;
 }
@@ -10818,7 +11134,7 @@ function transactionForDelete(row){
 function handleTransactionListClick(event){
   const target=event && event.target;
   const repeat=target && typeof target.closest === 'function' ? target.closest('.repeat-tx-btn[data-repeat-row]') : null;
-  if(repeat){event.stopPropagation();repeatTransaction(repeat.dataset.repeatRow);return;}
+  if(repeat){event.stopPropagation();repeatTransaction(repeat.dataset.repeatRow,repeat);return;}
   const button=target && typeof target.closest === 'function' ? target.closest('.del-tx-btn[data-delete-row]') : null;
   if (!button) return;
   event.stopPropagation();
@@ -11215,12 +11531,13 @@ function applyQuickEntryText(){
         document.getElementById('rEndYmContainer').style.display = retry && retry.endYm ? 'flex' : 'none';
         document.getElementById('rEndYm').value = retry ? retry.endYm || '' : '';
         STATE.form.rType = retry ? retry.type : '지출';
-        STATE.form.rCat = retry ? retry.cat : '식비';
+        STATE.form.rCat = retry ? retry.cat : null;
         if(retry)toast('앞선 정기거래의 저장 결과가 불확실해. 원래 내용 그대로 동일 ID로 확인·재시도해줘.');
       }
       
       document.getElementById('recDeleteBtn').style.display = STATE.editingRecurring ? 'block' : 'none';
       renderRecurringFormChips();
+      if(typeof offerTabDraft==='function')offerTabDraft('rec',sheet?.querySelector?.('.sbody'));
     }
 
     function closeRecurringModal(event) {
@@ -11242,11 +11559,12 @@ function applyQuickEntryText(){
       const cfg = STATE.config || { byType:{} };
       const catMap = cfg.byType || {};
       const cats = catMap[currentType] || (currentType==='지출'?['식비','교통/차량']:['월급','부수입']);
-      const currentCat = STATE.form.rCat || cats[0] || '식비';
+      const currentCat = STATE.form.rCat || cats[0] || '';
+      const legacy=currentCat && !cats.includes(currentCat);
       if(!STATE.form.rCat) STATE.form.rCat = currentCat;
       
-      document.getElementById('rCatChips').innerHTML = cats.map(c=>
-        `<button type="button" class="chip ${currentCat===c?'on':''}" data-v="${esc(c)}" onclick="STATE.form.rCat=this.dataset.v; renderRecurringFormChips();">${emo(c)} ${esc(c)}</button>`
+      document.getElementById('rCatChips').innerHTML = (legacy?[currentCat,...cats]:cats).map(c=>
+        `<button type="button" class="chip ${currentCat===c?'on':''}" data-v="${esc(c)}" onclick="STATE.form.rCat=this.dataset.v; renderRecurringFormChips();">${emo(c)} ${esc(c)}${legacy && currentCat===c?" (기존)":""}</button>`
       ).join('');
 
     }
@@ -11306,8 +11624,11 @@ function applyQuickEntryText(){
       
       const auth=typeof appAuthSnapshot==='function' ? appAuthSnapshot() : null;
       const authCurrent=()=>!auth || appAuthCurrent(auth);
+      const recoveryKey=typeof draftContext==='function'?draftContext('rec'):null;
       STATE.recurringSaveInFlight=true;
-      closeRecurringModal();
+      const form=document.getElementById('recSheet');
+      if(creating)closeRecurringModal();
+      else if(form)form.inert=true;
       toast('🔄 정기거래 저장 중...');
       api('saveRecurring', rec).then(res => {
         if(!authCurrent())return;
@@ -11324,6 +11645,8 @@ function applyQuickEntryText(){
             STATE.unconfirmedRecurringCreate=null;
           }
         }
+        if(typeof dropTabDraft==='function')dropTabDraft('rec',recoveryKey);
+        if(!creating){if(form)form.inert=false;closeRecurringModal();}
         STATE.recurrings = (res && (res.rows || res.recurrings)) || [];
         if (res && res.status) STATE.recurringStatus = res.status;
         renderRecurring();
@@ -11332,6 +11655,10 @@ function applyQuickEntryText(){
       }).catch(e => {
         if(!authCurrent())return;
         STATE.recurringSaveInFlight=false;
+        if(!creating){
+          if(form)form.inert=false;
+          return toast('수정 결과를 확인하지 못했어요. 입력값은 그대로예요. '+(e.message||'연결을 확인하고 다시 시도해 주세요.'),true);
+        }
         toast('⚠️ 저장 결과를 확인하지 못했어. 새로 추가하지 말고 같은 정기거래를 다시 열어 재시도해줘.', true);
       }).finally(()=>{if(authCurrent()){STATE.recurringSaveInFlight=false;attemptSafeWorkerUpgrade();}});
     }
@@ -11364,9 +11691,11 @@ function applyQuickEntryText(){
     function deleteRecurring() {
       if(!confirm('이 정기거래를 삭제하시겠습니까?')) return;
       const id = document.getElementById('rId').value;
+      const recoveryKey=typeof draftContext==='function'?draftContext('rec'):null;
       closeRecurringModal();
       toast('🔄 삭제 중...');
       api('deleteRecurring', id).then(res => {
+        if(recoveryKey)dropTabDraft('rec',recoveryKey);
         STATE.recurrings = (res && (res.rows || res.recurrings)) || [];
         if (res && res.status) STATE.recurringStatus = res.status;
         renderRecurring();
@@ -11509,7 +11838,12 @@ function applyQuickEntryText(){
       finally{sheet.inert=false;STATE.assetSaving=false;}
     }
 
+    function clearHiddenSelection(){
+      for(const id of STATE.bulkHidden||[])STATE.bulkSelection.delete(id);
+      renderList();
+    }
     function openBulkCatModal() {
+      if(STATE.bulkHidden?.length)return toast('숨은 거래를 해제하고 변경해 주세요.',true);
       if(STATE.settlement && STATE.settlement.isClosed)return toast('마감된 달은 조회만 가능해.',true);
       if (!STATE.bulkSelection || STATE.bulkSelection.size === 0) return toast('선택된 항목이 없습니다.');
       openDialogSheet('bulkCatSheet','#bulkCatChips button');
@@ -11517,17 +11851,18 @@ function applyQuickEntryText(){
       // ⚙️설정 시트를 단일 출처로 쓴다. 하드코딩 목록을 쓰던 예전에는
       // 설정에 없는 '부수입'·'기타' 같은 유령 카테고리가 만들어졌다.
       const byType = (STATE.config && STATE.config.byType) || {};
+      const selected=(STATE.transactions||[]).filter(t=>STATE.bulkSelection.has(String(t.txId||t.row)));
       const cats = [];
       const seen = {};
       (STATE.config && STATE.config.types || ['지출','수입','저축','대출상환']).forEach(t => {
         (byType[t] || []).forEach(c => {
           const key = String(c || '').trim();
-          if (key && !seen[key]) { seen[key] = true; cats.push(key); }
+          if (key && !seen[key] && selected.every(row=>(byType[row.type]||[]).includes(key))) { seen[key] = true; cats.push(key); }
         });
       });
       if (!cats.length) {
         document.getElementById('bulkCatChips').innerHTML =
-          '<div class="empty"><span class="e">⚙️</span>⚙️설정 시트에 카테고리가 없어</div>';
+          '<div class="empty"><span class="e">⚙️</span>공통 분류가 없어요. 같은 거래 유형끼리 선택해 주세요.</div>';
         STATE.bulkTargetCat = '';
         return;
       }
@@ -11573,7 +11908,10 @@ function applyQuickEntryText(){
       }
       closeBulkCatModal();
       toast('🔄 변경 및 학습 중...');
+      const ym=STATE.ym,auth=typeof appAuthSnapshot==='function'?appAuthSnapshot():null;
+      const current=()=>STATE.ym===ym && (!auth || appAuthCurrent(auth));
       api('bulkUpdateCategory', { ids: ids, expected:expected, newCat: newCat, ym: STATE.ym, user: STATE.sessionUser || '' }).then(res => {
+        if(!current() || (res?.ym && res.ym!==ym))return;
         STATE.bulkMode = false;
         if (STATE.bulkSelection) STATE.bulkSelection.clear();
         if (res) {
@@ -11584,29 +11922,33 @@ function applyQuickEntryText(){
         renderAll();
         toast('✅ 변경 및 자동분류 학습 완료!');
       }).catch(e => {
+        if(!current())return;
         toast('⚠️ 일괄 변경 실패: ' + e.message, true);
       });
     }
 
     // ===== 🤖 AI 분석 트리거 로직 =====
     function triggerAiAnalysis() {
+      const ym=STATE.ym,auth=appAuthSnapshot();
       const btn = document.getElementById('runAiBtn');
       if(btn) { btn.disabled = true; btn.innerHTML = '<span class="spinner"></span> AI 분석 진행 중...'; }
       toast('🤖 Groq AI로 소비 패턴을 분석하고 있어...');
       
-      api('runAiAnalysis', STATE.ym).then(res => {
+      api('runAiAnalysis', ym).then(res => {
+        if(!appAuthCurrent(auth))return;
         if(res) {
           if(!STATE.aiHistory) STATE.aiHistory = [];
           const newAi = {
-            when: todayStr(),
-            ym: STATE.ym,
+            when: res.when || todayStr(),
+            ym: res.ym || ym,
             coaching: (res && (res.coaching || res.analysis)) || String(res)
           };
           STATE.aiHistory.unshift(newAi);
           renderAi();
-          toast('✨ AI 소비 분석이 완료되었어!');
+          toast(newAi.ym+' 소비 분석이 완료됐어요.');
         }
       }).catch(err => {
+        if(!appAuthCurrent(auth))return;
         toast((err && err.message) || 'AI 분석 실패', true);
         if(btn) { btn.disabled = false; btn.innerHTML = '<span>🤖 이번 달 소비 AI 분석 받기</span>'; }
       });
@@ -11785,6 +12127,46 @@ async function submitBudget(){
   }catch(e){if(edit===budgetEditor)toast(e.message,true);}
   finally{edit.busy=false;sheet.inert=false;}
 }
+
+// Rebase only after the editor has seen what changed. Keep every typed value.
+async function compareEditorValues(sheet,message,button){
+  const budget=sheet.id==='budgetSheet',auth=appAuthSnapshot(),ym=STATE.ym;
+  const key=STATE.assetEditKey,edit=budgetEditor,seq=edit?.seq;
+  button.disabled=true;
+  try{
+    const result=await (budget?api('getBudget',ym):api('getBoot'));
+    if(!button.isConnected || !appAuthCurrent(auth) || ym!==STATE.ym)return;
+    let lines,apply;
+    if(budget){
+      if(!edit || edit!==budgetEditor || seq!==edit.seq || !Array.isArray(result?.items) || result.ym!==ym)
+        throw Error('최신 예산을 다시 확인해 주세요.');
+      const remote=new Map(result.items.map(i=>[i.category,Number(i.budget)]));
+      lines=budgetInputs().filter(i=>(edit.base.get(i.dataset.cat)||0)!==(remote.get(i.dataset.cat)||0))
+        .map(i=>i.dataset.cat+'  '+fmt(remote.get(i.dataset.cat)||0)+' → '+(i.disabled?'삭제':i.value+'원'));
+      apply=()=>{
+        for(const input of budgetInputs()){
+          const name=input.dataset.cat;
+          if(!input.disabled && readLedgerNumber(input.value)===(edit.base.get(name)||0))
+            input.value=remote.has(name)?comma(remote.get(name)):'';
+        }
+        edit.base=remote;
+        recalcBudgetTotal();
+      };
+    }else{
+      const items=result?.assets?.items?.[key]?.subItems;
+      if(!Array.isArray(items) || key!==STATE.assetEditKey)throw Error('최신 자산을 다시 확인해 주세요.');
+      const list=rows=>rows.map(i=>(i.name||'항목')+' '+fmt(i.amount)).join('\n')||'없음';
+      lines=['장부\n'+list(items)+'\n내 입력\n'+list(STATE.assetEditTemp)];
+      apply=()=>{STATE.assetEditOriginal=JSON.parse(JSON.stringify(items));};
+    }
+    if(!lines.length){message.textContent='기준 금액이 그대로예요. 입력을 확인하고 다시 저장해 주세요.';return;}
+    if(confirm('최신 장부 금액과 내 입력을 비교해 주세요.\n'+lines.join('\n')+'\n\n내 입력을 유지하고 최신 금액을 기준으로 다시 저장할까요? 확인 후 저장 버튼을 눌러야 반영돼요.')){
+      apply();
+      message.textContent='내 입력을 유지했어요. 금액을 확인한 뒤 저장해 주세요.';
+    }
+  }catch(e){if(button.isConnected)message.textContent=e.message || '조회하지 못했어요. 입력은 유지했어요.';}
+  finally{button.disabled=false;}
+}
 /* ============ 🔍 거래 내역 실시간 검색 컨트롤러 ============ */
 let listSearchTimer = null;
 function listUsesWholeHistory(){ return STATE.list && STATE.list.scope === 'all'; }
@@ -11802,9 +12184,29 @@ function validSearchTotals(value){
       value.categories.reduce((sum,item)=>sum+item.count,0)!==value.count)return null;
   return value;
 }
+function searchAmountIssue(){
+  const [low,high]=['minAmount','maxAmount'].map(k=>String(STATE.list[k]??'').trim());
+  const parse=s=>!s || s==='0'?0:/^(?:[1-9]\d*|[1-9]\d{0,2}(?:,\d{3})+)$/.test(s)?Number(s.replace(/,/g,'')):NaN;
+  if(![parse(low),parse(high)].every(Number.isSafeInteger))return '원 단위 정수를 입력해 주세요. 예시 12,500';
+  if(low && high && parse(low)>parse(high))return '최소 금액이 최대 금액보다 커요.';
+  return '';
+}
+function swapSearchAmounts(){
+  const list=STATE.list;
+  [list.minAmount,list.maxAmount]=[list.maxAmount,list.minAmount];
+  requestWholeHistoryTransactions();
+}
 function requestWholeHistoryTransactions(options){
   if(!listUsesWholeHistory() || !STATE.authToken) return Promise.resolve(null);
   const opt=options || {};
+  const issue=searchAmountIssue();
+  for(const id of ['listMin','listMax'])document.getElementById(id)?.setAttribute?.('aria-invalid',String(!!issue));
+  if(issue){
+    Object.assign(STATE.list,{remoteRequestSeq:Number(STATE.list.remoteRequestSeq||0)+1,remoteRows:[],remoteCount:0,
+      remoteLoading:false,remoteHasMore:false,remoteError:issue,remoteSearchKey:'',remoteSummary:null,remoteFacets:null,remoteRevision:Number(STATE.revision||0)});
+    if(!opt.skipRender)renderList();
+    return Promise.resolve(null);
+  }
   const key=listSearchKey();
   const auth=STATE.authToken;
   const append=opt.append===true;
@@ -11890,6 +12292,7 @@ function setListScope(scope){
   else renderList();
 }
 function handleListSearch(query) {
+  if(query!==STATE.list.query && document.getElementById('v-list')?.classList?.contains('on'))window.scrollTo(0,0);
   STATE.list.query = query;
   STATE.list.pageSize = 40;
   clearTimeout(listSearchTimer);
@@ -11900,6 +12303,9 @@ function openResultMonth(ym){
   const previous={...STATE.list,scroll:window.scrollY};
   setListScope('month');
   STATE.list.returnSearch=previous;
+  if(typeof canTrackRoute==='function' && canTrackRoute()){
+    history.pushState({ledgerView:'list',resultMonth:ym},'');
+  }
   STATE.list.calendarMode='list';
   resetListFilters();
   if(STATE.ym!==ym)changeMonth(monthsBetween(STATE.ym,ym));
@@ -11908,6 +12314,7 @@ function openResultMonth(ym){
 function returnToSearch(){
   const previous=STATE.list.returnSearch;
   if(!previous)return;
+  if(typeof history!=='undefined' && history.state?.resultMonth && !restoringRoute)history.back();
   STATE.bulkMode=false;STATE.bulkSelection=new Set();
   const seq=Number(STATE.list.remoteRequestSeq||0)+1;
   STATE.list={...previous,remoteRequestSeq:seq,remoteLoading:false,returnSearch:null};
@@ -13634,10 +14041,106 @@ function bindDesktopHScroll(){
   }, true);
 }
 
+// Optional recovery is scoped to this tab, member, form, month and source row.
+// Never persist raw SMS text, PINs, requests or idempotency receipts here.
+const TAB_DRAFT_PREFIX='sey_tab_draft_v1:';
+function draftContext(kind,ym=STATE.ym){
+  const row=kind==='quick'?STATE.editing?.txId:kind==='rec'?STATE.editingRecurring?.id:'';
+  return TAB_DRAFT_PREFIX+JSON.stringify([STATE.sessionUser,ym,kind,row||'']);
+}
+function clearTabDrafts(all=false){
+  try{
+    for(const key of Object.keys(sessionStorage).filter(k=>k.startsWith(TAB_DRAFT_PREFIX))){
+      try{if(all || !(JSON.parse(sessionStorage.getItem(key))?.until>Date.now()))sessionStorage.removeItem(key);}
+      catch(e){sessionStorage.removeItem(key);}
+    }
+  }catch(e){}
+}
+function dropTabDraft(kind,key){
+  try{sessionStorage.removeItem(key || draftContext(kind));}catch(e){}
+}
+function tabDraftFields(kind){
+  return kind==='quick'?['fAmount','fDesc','fSource','fDate']:
+    kind==='rec'?['rDay','rAmount','rDesc','rEnabled','rEndYmToggle','rEndYm']:
+    ['internalTransferDate','internalTransferFrom','internalTransferTo','internalTransferAmount','internalTransferMemo'];
+}
+function captureTabDraft(kind){
+  const box=document.getElementById('keep-'+kind);
+  if(!box?.checked || !STATE.authToken || !STATE.sessionUser)return;
+  const values=tabDraftFields(kind).map(id=>{
+    const el=document.getElementById(id);
+    return el.type==='checkbox'?el.checked:el.value;
+  });
+  const {type,cat,rType,rCat}=STATE.form;
+  const chips=kind==='quick'?{type,cat}:kind==='rec'?{rType,rCat}:{};
+  try{
+    sessionStorage.setItem(draftContext(kind),JSON.stringify({values,chips,until:Date.now()+3600000}));
+  }catch(e){box.checked=false;toast('이 탭에서 임시 보관을 사용할 수 없어요.',true);}
+}
+function offerTabDraft(kind,container){
+  if(!container?.querySelector || !container.append || !STATE.sessionUser || !STATE.authToken)return;
+  const prior=container.querySelector('.tab-recovery');
+  const enabled=prior?.querySelector('input')?.checked;
+  prior?.remove();
+  if(kind==='rec' && !STATE.editingRecurring && unconfirmedRecurringCreate())return;
+  if(kind==='quick' && STATE.undurableQuickTx)return;
+  clearTabDrafts();
+  const key=draftContext(kind);
+  let saved;
+  try{saved=JSON.parse(sessionStorage.getItem(key));}catch(e){return;}
+  const bar=document.createElement('div');
+  bar.className='tab-recovery';
+  bar.innerHTML=`<label><input type="checkbox" id="keep-${kind}"> 이 탭에서 1시간 초안 보관</label>`;
+  const toggle=bar.querySelector('input');
+  toggle.checked=!!enabled;
+  toggle.onchange=()=>{
+    if(toggle.checked)captureTabDraft(kind);
+    else dropTabDraft(kind,key);
+  };
+  if(saved && !enabled && Array.isArray(saved.values) && saved.values.length===tabDraftFields(kind).length){
+    const restore=document.createElement('button');
+    restore.type='button';restore.textContent=STATE.ym+' 초안 복원';
+    const remove=document.createElement('button');
+    remove.type='button';remove.textContent='초안 삭제';
+    const hide=()=>{remove.remove();restore.remove();};
+    remove.onclick=()=>{dropTabDraft(kind,key);hide();};
+    restore.onclick=()=>{
+      if(key!==draftContext(kind) || saved.until<=Date.now()){hide();dropTabDraft(kind,key);return;}
+      if(!confirm('현재 입력을 이 탭의 초안으로 바꿀까요? 저장 전에 내용을 확인해 주세요.'))return;
+      for(const k of kind==='quick'?['type','cat']:kind==='rec'?['rType','rCat']:[]){
+        if(typeof saved.chips?.[k]==='string')STATE.form[k]=saved.chips[k];
+      }
+      if(kind==='quick')renderFormChips();
+      if(kind==='rec')renderRecurringFormChips();
+      tabDraftFields(kind).forEach((id,i)=>{
+        const field=document.getElementById(id);
+        if(field.type==='checkbox')field.checked=saved.values[i]===true;
+        else field.value=String(saved.values[i]??'');
+        field.dispatchEvent(new Event('input',{bubbles:true}));
+      });
+      if(kind==='rec')document.getElementById('rEndYmContainer').style.display=document.getElementById('rEndYmToggle').checked?'flex':'none';
+      toggle.checked=true;hide();captureTabDraft(kind);
+    };
+    bar.append(restore,remove);
+    toggle.addEventListener('change',hide,{once:true});
+  }
+  const actions=container.querySelector('#recCancelBtn')?.parentElement || container.querySelector('.transfer-submit-row');
+  if(actions)actions.before(bar);
+  else container.append(bar);
+}
 function bindApp(){
+  clearTabDrafts();
+  for(const type of ['input','change','click'])document.addEventListener(type,event=>{
+    const el=event.target;
+    if(el.closest?.('.tab-recovery') || el.closest?.('[type="submit"]'))return;
+    const kind=el.closest?.('#sheet.on')?'quick':el.closest?.('#recSheet.on')?'rec':el.closest?.('.transfer-form')?'transfer':'';
+    if(kind && (type!=='click' || el.closest?.('.chip,.quick-amt,#smartEntryApply')))captureTabDraft(kind);
+  });
   window.addEventListener('popstate',onLedgerBack);
   window.addEventListener('beforeunload',event=>{
-    if(!Object.values(STATE.reviewMonths || {}).some(r=>reviewEdited(r).length))return;
+    if(!quickDraftChanged() && !document.querySelector('#recSheet.on[data-changed="yes"]') &&
+       !STATE.settlementOperation && !Object.keys(STATE.internalTransfers?.transferDraftChangedMonths||{}).length &&
+       !Object.values(STATE.reviewMonths || {}).some(r=>reviewEdited(r).length))return;
     event.preventDefault();event.returnValue='';
   });
   document.querySelectorAll('.tab[data-view]').forEach(t=>
@@ -13651,7 +14154,7 @@ function bindApp(){
   if(homeView) homeView.addEventListener('click', handleTransactionListClick);
 
   const recForm=document.getElementById('recSheet');
-  const markRecurring=()=>{if(recForm?.dataset)recForm.dataset.changed='yes';};
+  const markRecurring=event=>{if(event?.target?.closest?.('.tab-recovery'))return;if(recForm?.dataset)recForm.dataset.changed='yes';};
   recForm?.addEventListener('input',markRecurring);
   recForm?.addEventListener('click',event=>{
     if(event.target.closest?.('#rTypeChips button,#rCatChips button'))markRecurring();
@@ -13759,7 +14262,7 @@ function bindApp(){
     document.querySelectorAll('.tx-tools[open]').forEach(menu=>{if(!menu.contains(event.target))menu.open=false;});
   });
   if(sheetX) sheetX.addEventListener('click', ()=>{
-    if(quickSheet?.dataset?.changed==='yes' && !confirm('작성 중인 거래를 버릴까요? 취소하면 이어서 작성할 수 있어요.'))return;
+    if(quickDraftChanged() && !confirm('작성 중인 거래를 버릴까요? 취소하면 이어서 작성할 수 있어요.'))return;
     closeQuickEntryModal();
   });
   const cancelBtn = document.getElementById('cancelBtn');
