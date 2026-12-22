@@ -3,7 +3,7 @@
 <head>
 <base target="_top">
 <meta charset="utf-8">
-<meta name="app-version" content="3.1.1">
+<meta name="app-version" content="3.1.2">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <meta name="description" content="부부가 함께 쓰는 빠르고 편한 공동 가계부">
 <meta name="theme-color" content="#f5f5f7">
@@ -1509,9 +1509,9 @@ details.finance-section>summary,.app-release-list>summary{box-sizing:border-box;
 /* GENERATED from client/modules.json. Edit client/; run npm run compose:client in pwa-site. */
 /* ============ 앱 글로벌 상태 (Store) ============ */
 /* @release:start — pwa-site/scripts/build-static.mjs 가 release.json 을 보고 자동으로 채운다. 손으로 고치지 말 것. */
-const APP_VERSION = '3.1.1';
-const APP_BUILT_AT = '2026-12-22T00:07:26+09:00';
-const APP_RELEASE_NOTES = [{"version":"3.1.1","date":"2026-12-22T00:07:26+09:00","notes":["다른 기기에서 추가하거나 수정한 정산 항목을 함께 보존하고, 충돌하는 투자 초안은 저장 전에 비교할 수 있어요.","빠른 입력·정기거래·내부이체의 초안 복원을 개선하고, 원본이 바뀐 거래는 이전 초안으로 덮어쓰지 않아요.","예산과 정산의 저장 상태를 정확히 표시하고, 없어진 거래 분류는 직접 다시 선택할 수 있어요."]},{"version":"3.1.0","date":"2026-12-21T23:35:02+09:00","notes":["월 정산에서 계좌명을 바꾸거나 항목을 삭제할 때 중복을 막고, 월말값 저장 후 자산에 반영해요.","달력에서 고른 날짜로 거래를 추가하고, 전체 기간 검색 결과의 금액 그대로 다시 입력해요.","예산과 자산 저장 오류를 화면에 남기고 최신값을 비교할 수 있어요. 정기거래 수정이 실패해도 입력을 유지해요.","빠른 입력·정기거래·이체 초안을 원할 때 이 탭에서 1시간 보관해요."]},{"version":"3.0.1","date":"2026-12-21T01:09:50+09:00","notes":["가계부 3.0의 주요 변화를 새 소식에서 확인하세요. 직접 확인할 때까지 안내를 다시 보여드려요.","더보기에서 새 소식과 이전 업데이트 내역을 언제든 다시 볼 수 있어요."]},{"version":"3.0.0","date":"2026-12-21T00:47:13+09:00","notes":["홈에서 생활비와 최근 거래를 함께 확인하고 PC에서는 두 열로 볼 수 있어요.","전체 기간 검색과 소비 달력, 순자산 비교, 예산 미리보기를 개선했어요.","월 정산을 네 단계로 나누고 금액과 작성 중인 초안을 보호해요.","재무계획과 주거 비교를 정리하고 입력창과 다크 모드의 가독성을 높였어요."]},{"version":"2.3.34","date":"2026-12-19T15:47:27+09:00","notes":["빠른 입력과 정기거래에서 소수점이나 음수 기호가 들어간 금액은 원문을 유지하고 확인을 요청해요.","같은 거래가 바뀌면 저장 전에 변경 내용을 비교해요. 수정할 때 기존 분류와 소수 금액을 유지해요.","저장 거절된 거래는 합계에서 빼고 홈에서 날짜를 확인해 다시 저장하거나 초안만 삭제할 수 있어요."]},{"version":"2.3.33","date":"2026-12-14T00:10:54+09:00","notes":["시트가 연월을 날짜로 바꿔 저장해도 월 회고·마감·예산·정산에서 같은 달의 기록을 찾도록 수정했어요."]},{"version":"2.3.32","date":"2026-12-13T23:58:52+09:00","notes":["같은 장부를 여러 탭에서 열어도 저장 후 금액과 예산 사용률이 함께 갱신돼요. 주거 초안 파일에 조회한 후보 범위도 남겨요."]},{"version":"2.3.31","date":"2026-12-13T17:08:33+09:00","notes":["월 회고는 바꾼 항목만 저장하고, 같은 칸을 함께 수정하면 두 내용을 비교해 선택할 수 있어요.","홈에서 생활비 여유와 저장 상태를 먼저 확인하고, 긴 거래 목록도 월 전체 내역까지 불러와요.","주거 후보 두 곳을 나란히 비교하고 공동 계획과 관측별 최신값을 한 파일로 백업할 수 있어요.","월별 저축·투자 계획과 연결 실적을 비교하고, 새로 마감하는 달은 당시 수치도 보관해요."]}];
+const APP_VERSION = '3.1.2';
+const APP_BUILT_AT = '2026-12-22T09:31:01+09:00';
+const APP_RELEASE_NOTES = [{"version":"3.1.2","date":"2026-12-22T09:31:01+09:00","notes":["여러 기기에서 정산할 때 삭제한 계좌와 종목을 구분하고, 편집 중인 금액을 해당 항목에 유지해요.","공유 초안을 다시 확인해야 할 때도 저장된 자산 금액을 바로 보여드려요.","빠른 입력 초안의 고정비 설정을 보존하고, 다음 거래의 수입·지출 추천과 분류 확인을 개선했어요."]},{"version":"3.1.1","date":"2026-12-22T00:07:26+09:00","notes":["다른 기기에서 추가하거나 수정한 정산 항목을 함께 보존하고, 충돌하는 투자 초안은 저장 전에 비교할 수 있어요.","빠른 입력·정기거래·내부이체의 초안 복원을 개선하고, 원본이 바뀐 거래는 이전 초안으로 덮어쓰지 않아요.","예산과 정산의 저장 상태를 정확히 표시하고, 없어진 거래 분류는 직접 다시 선택할 수 있어요."]},{"version":"3.1.0","date":"2026-12-21T23:35:02+09:00","notes":["월 정산에서 계좌명을 바꾸거나 항목을 삭제할 때 중복을 막고, 월말값 저장 후 자산에 반영해요.","달력에서 고른 날짜로 거래를 추가하고, 전체 기간 검색 결과의 금액 그대로 다시 입력해요.","예산과 자산 저장 오류를 화면에 남기고 최신값을 비교할 수 있어요. 정기거래 수정이 실패해도 입력을 유지해요.","빠른 입력·정기거래·이체 초안을 원할 때 이 탭에서 1시간 보관해요."]},{"version":"3.0.1","date":"2026-12-21T01:09:50+09:00","notes":["가계부 3.0의 주요 변화를 새 소식에서 확인하세요. 직접 확인할 때까지 안내를 다시 보여드려요.","더보기에서 새 소식과 이전 업데이트 내역을 언제든 다시 볼 수 있어요."]},{"version":"3.0.0","date":"2026-12-21T00:47:13+09:00","notes":["홈에서 생활비와 최근 거래를 함께 확인하고 PC에서는 두 열로 볼 수 있어요.","전체 기간 검색과 소비 달력, 순자산 비교, 예산 미리보기를 개선했어요.","월 정산을 네 단계로 나누고 금액과 작성 중인 초안을 보호해요.","재무계획과 주거 비교를 정리하고 입력창과 다크 모드의 가독성을 높였어요."]},{"version":"2.3.34","date":"2026-12-19T15:47:27+09:00","notes":["빠른 입력과 정기거래에서 소수점이나 음수 기호가 들어간 금액은 원문을 유지하고 확인을 요청해요.","같은 거래가 바뀌면 저장 전에 변경 내용을 비교해요. 수정할 때 기존 분류와 소수 금액을 유지해요.","저장 거절된 거래는 합계에서 빼고 홈에서 날짜를 확인해 다시 저장하거나 초안만 삭제할 수 있어요."]},{"version":"2.3.33","date":"2026-12-14T00:10:54+09:00","notes":["시트가 연월을 날짜로 바꿔 저장해도 월 회고·마감·예산·정산에서 같은 달의 기록을 찾도록 수정했어요."]},{"version":"2.3.32","date":"2026-12-13T23:58:52+09:00","notes":["같은 장부를 여러 탭에서 열어도 저장 후 금액과 예산 사용률이 함께 갱신돼요. 주거 초안 파일에 조회한 후보 범위도 남겨요."]}];
 /* @release:end */
 const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbwjFv7OSDc6T4vD0nUQA5E-W1QazAEU5dowQroEXard5DCMtP0FiMRlwtIjuEfDzo8phA/exec';
 const APP_CACHE_VERSION = 5;
@@ -2857,6 +2857,21 @@ function storeSettlementDraftLocal(ym, draft){
   safeSet(settlementDraftKey(ym),JSON.stringify(normalized),{ keepYm:ym, critical:true });
   return normalized;
 }
+// A month read can observe our write before the corresponding save promise resolves.
+// Treat only the immediately following revision and matching group as acknowledged.
+function investmentMergeBase(meta,shared){
+  const sent=meta.submitted;
+  if(!sent || Number(shared.revision)!==Number(sent.revision||0)+1)return meta.serverBase;
+  const base={...meta.serverBase};
+  for(const [group,field] of [['investments','investmentBase'],['holdings','holdingBase']]){
+    const values=d=>(d[group]||[]).map(r=>[r.draftId||'',investmentDraftValues(r,group==='holdings')]);
+    if((shared[field]||'')===(sent[field]||'') && sameSettlementDraftValue(values(shared),values(sent))){
+      base[group]=shared[group];
+      base[field]=shared[field];
+    }
+  }
+  return base;
+}
 function hydrateSettlementDraft(ym, sharedDraft){
   if(STATE.ym!==ym || (sharedDraft?.ym && sharedDraft.ym!==ym))return;
   const meta=settlementDraftSyncMeta(ym);
@@ -2880,7 +2895,7 @@ function hydrateSettlementDraft(ym, sharedDraft){
   const localUnsynced = local.unsynced === true
     || (local.unsynced == null && Number(local.updatedAt || 0) > Number(shared.updatedAt || 0));
   const merged = hasLocalWork
-    ? mergeSettlementDraftConflict(ym, shared, local, previousBase)
+    ? mergeSettlementDraftConflict(ym, shared, local, investmentMergeBase(meta,shared))
     : (localUnsynced
       ? mergeSettlementDrafts(ym, shared, local)
       : Object.assign(cloneSettlementDraft(ym, shared), { pasteText:local.pasteText || '', importPreview:local.importPreview || null }));
@@ -2949,10 +2964,15 @@ function syncSettlementDraftNow(ym){
     const request={...snapshot,pasteText:'',importPreview:null};
     delete request.investmentAncestor;
     const submittedBase=meta.serverBase || snapshot.investmentAncestor;
+    meta.submitted=request;
     return api('saveSettlementDraft',ym,request,STATE.sessionUser || 'member_b').then(res => {
       if(!currentSession())return null;
       const serverDraft=res && res.draft;
       if(!serverDraft || (serverDraft.ym && serverDraft.ym!==ym))throw Error('공유 저장을 확인하지 못했어요.');
+      meta.submitted=null;
+      if(Number(serverDraft.revision||0)<Number(meta.serverBase?.revision||0)){
+        return meta.dirty ? drain() : null;
+      }
       const current=settlementDraftForSync(ym);
       const changedWhileSaving=meta.generation !== sentGeneration || meta.dirty;
       if (serverDraft) {
@@ -2964,7 +2984,9 @@ function syncSettlementDraftNow(ym){
           merged.updatedBy=STATE.sessionUser || merged.updatedBy || '';
           merged.unsynced=true;
           storeSettlementDraftLocal(ym,merged);
-          if(STATE.ym===ym && typeof renderSettlementView==='function' && !changedWhileSaving)
+          const investmentsChanged=['investments','holdings','investmentBase','holdingBase']
+            .some(k=>!sameSettlementDraftValue(current[k],merged[k]));
+          if(STATE.ym===ym && typeof renderSettlementView==='function' && (!changedWhileSaving || (investmentsChanged && STATE.settlementSteps?.[ym]===3)))
             renderSettlementView();
           meta.generation++;
           meta.dirty=true;
@@ -2990,7 +3012,7 @@ function syncSettlementDraftNow(ym){
       return null;
     });
   };
-  meta.inFlight=drain().finally(() => { meta.inFlight=null; });
+  meta.inFlight=drain().finally(() => { meta.submitted=null; meta.inFlight=null; });
   return meta.inFlight;
 }
 function refreshSharedSettlementDraft(){
@@ -3020,7 +3042,7 @@ function saveSettlementDraft(draft, options){
   if (opt.remote !== false) scheduleSettlementDraftSync(draft);
   return saved;
 }
-function clearSettlementDraft(ym){
+function clearSettlementDraft(ym,expectedRevision){
   const meta=settlementDraftSyncMeta(ym);
   clearTimeout(meta.timer); meta.timer=null;
   localStorage.removeItem(settlementDraftKey(ym));
@@ -3029,7 +3051,7 @@ function clearSettlementDraft(ym){
   meta.generation++;
   meta.dirty=true;
   if (STATE.authToken) {
-    api('clearSettlementDraft', ym, STATE.sessionUser || 'member_b').then(res => {
+    api('clearSettlementDraft', ym, STATE.sessionUser || 'member_b',expectedRevision??null).then(res => {
       if (res && res.draft) meta.serverBase=cloneSettlementDraft(ym,res.draft);
       if (!meta.inFlight) meta.dirty=false;
     }).catch(() => {});
@@ -5334,10 +5356,24 @@ function renderSettlementView(){
   const wrap = { innerHTML: '' };
   renderSettlementHome(wrap);
   const expanded=el.querySelector('.settlement-holdings')?.open && el.dataset.ym===STATE.ym;
+  const active=document.activeElement;
+  const oldRow=active?.closest?.('[data-invest-id]');
+  const restore=oldRow && el.dataset.ym===STATE.ym && el.contains(oldRow) && !STATE.settlementOperation;
+  const column=restore ? Array.from(oldRow.querySelectorAll('input')).indexOf(active) : -1;
   if(el.dataset)el.dataset.ym=STATE.ym;
   el.innerHTML = back + wrap.innerHTML;
   const panel=el.querySelector('.settlement-holdings');
   if(panel && expanded)panel.open=true;
+  if(column>=0){
+    const selector=oldRow.classList.contains('holding-row')?'.holding-row':'.investment-row';
+    const match=Array.from(el.querySelectorAll(selector)).find(row=>row.dataset.investId===oldRow.dataset.investId);
+    const field=match?.querySelectorAll('input')[column];
+    if(field){
+      field.focus({preventScroll:true});
+      if(field.value.replace(/,/g,'')===active.value.replace(/,/g,''))field.value=active.value;
+      if(active.selectionStart!=null)field.setSelectionRange(active.selectionStart,active.selectionEnd);
+    }
+  }
   if(typeof refreshSettlementMetrics==='function')refreshSettlementMetrics();
   if(STATE.settlementOperation?.ym===STATE.ym)el.querySelectorAll('input,select,textarea,button').forEach(e=>e.disabled=true);
 }
@@ -5367,23 +5403,23 @@ function renderSettlementHome(el){
     <label class="recon-reason">차이 사유<input value="${esc(row.reason || '')}" placeholder="차이가 있으면 사유" oninput="updateSettlementRecon(${index},'reason',this.value)"></label>
     <div class="recon-diff ${row.status==='일치'?'ok':row.status==='차이'?'warn':''}">${row.status==='일치'?'일치':row.difference==null?'입력 필요':'차이 '+fmt(row.difference)}</div>
   </div>`).join('') : '<div class="settlement-empty-inline">먼저 거래 행에 출처/계좌를 적어줘.</div>';
-  const investmentHtml = investmentRows.length ? investmentRows.map((row,index) => `<div class="investment-row">
-    <input aria-label="투자계좌" value="${esc(row.account || '')}" placeholder="예: 해외주식" oninput="updateSettlementInvestment(${index},'account',this.value)">
-    <label>전월말<input inputmode="numeric" ${settlementNumericAttrs(row,'previousValue',row.previousValue!=='' ? signedSettlementText(row.previousValue) : '')} placeholder="자동" oninput="updateSettlementInvestmentAmount(${index},'previousValue',this)"></label>
-    <label>순입금<input inputmode="text" ${settlementNumericAttrs(row,'netContribution',row.netContribution ? signedSettlementText(row.netContribution) : '')} placeholder="0" oninput="updateSettlementInvestmentAmount(${index},'netContribution',this)"></label>
-    <label>월말값<input inputmode="numeric" ${settlementNumericAttrs(row,'endValue',row.endValue ? signedSettlementText(row.endValue) : '')} placeholder="0" oninput="updateSettlementInvestmentAmount(${index},'endValue',this)"></label>
+  const investmentHtml = investmentRows.length ? investmentRows.map((row,index) => `<div class="investment-row" data-invest-id="${esc(row.draftId || 'saved-'+index)}">
+    <input aria-label="투자계좌" value="${esc(row.account || '')}" placeholder="예: 해외주식" oninput="updateSettlementInvestment(this,'account',this.value)">
+    <label>전월말<input inputmode="numeric" ${settlementNumericAttrs(row,'previousValue',row.previousValue!=='' ? signedSettlementText(row.previousValue) : '')} placeholder="자동" oninput="updateSettlementInvestmentAmount(this,'previousValue',this)"></label>
+    <label>순입금<input inputmode="text" ${settlementNumericAttrs(row,'netContribution',row.netContribution ? signedSettlementText(row.netContribution) : '')} placeholder="0" oninput="updateSettlementInvestmentAmount(this,'netContribution',this)"></label>
+    <label>월말값<input inputmode="numeric" ${settlementNumericAttrs(row,'endValue',row.endValue ? signedSettlementText(row.endValue) : '')} placeholder="0" oninput="updateSettlementInvestmentAmount(this,'endValue',this)"></label>
     <strong class="valuation ${row.valuationChange<0?'minus':''}">${row.valuationChange>=0?'+':''}${fmt(row.valuationChange)}</strong>
-    <button type="button" class="settlement-remove" onclick="removeSettlementInvestment(${index})" aria-label="투자 계좌 삭제">삭제</button>
+    <button type="button" class="settlement-remove" onclick="removeSettlementInvestment(this)" aria-label="투자 계좌 삭제">삭제</button>
   </div>`).join('') : '<div class="settlement-empty-inline">증권계좌별 월말 평가액을 입력하면 투자금과 수익 변동을 분리해줘요.</div>';
-  const holdingHtml = holdingRows.length ? holdingRows.map((row,index) => `<div class="holding-row">
-    <input aria-label="투자계좌" value="${esc(row.account || '')}" placeholder="계좌" oninput="updateSettlementHolding(${index},'account',this.value)">
-    <input aria-label="종목코드" value="${esc(row.ticker || '')}" placeholder="티커" oninput="updateSettlementHolding(${index},'ticker',this.value)">
-    <input aria-label="종목명" value="${esc(row.name || '')}" placeholder="종목명" oninput="updateSettlementHolding(${index},'name',this.value)">
-    <label>수량<input inputmode="decimal" ${settlementNumericAttrs(row,'quantity',row.quantity ? String(row.quantity) : '')} placeholder="0" oninput="updateSettlementHoldingNumber(${index},'quantity',this)"></label>
-    <label>평단<input inputmode="decimal" ${settlementNumericAttrs(row,'averagePrice',row.averagePrice ? String(row.averagePrice) : '')} placeholder="0" oninput="updateSettlementHoldingNumber(${index},'averagePrice',this)"></label>
-    <label>월말가<input inputmode="decimal" ${settlementNumericAttrs(row,'endPrice',row.endPrice ? String(row.endPrice) : '')} placeholder="0" oninput="updateSettlementHoldingNumber(${index},'endPrice',this)"></label>
+  const holdingHtml = holdingRows.length ? holdingRows.map((row,index) => `<div class="holding-row" data-invest-id="${esc(row.draftId || 'saved-'+index)}">
+    <input aria-label="투자계좌" value="${esc(row.account || '')}" placeholder="계좌" oninput="updateSettlementHolding(this,'account',this.value)">
+    <input aria-label="종목코드" value="${esc(row.ticker || '')}" placeholder="티커" oninput="updateSettlementHolding(this,'ticker',this.value)">
+    <input aria-label="종목명" value="${esc(row.name || '')}" placeholder="종목명" oninput="updateSettlementHolding(this,'name',this.value)">
+    <label>수량<input inputmode="decimal" ${settlementNumericAttrs(row,'quantity',row.quantity ? String(row.quantity) : '')} placeholder="0" oninput="updateSettlementHoldingNumber(this,'quantity',this)"></label>
+    <label>평단<input inputmode="decimal" ${settlementNumericAttrs(row,'averagePrice',row.averagePrice ? String(row.averagePrice) : '')} placeholder="0" oninput="updateSettlementHoldingNumber(this,'averagePrice',this)"></label>
+    <label>월말가<input inputmode="decimal" ${settlementNumericAttrs(row,'endPrice',row.endPrice ? String(row.endPrice) : '')} placeholder="0" oninput="updateSettlementHoldingNumber(this,'endPrice',this)"></label>
     <strong class="valuation ${row.profit<0?'minus':''}">${row.profit>=0?'+':''}${fmt(row.profit)}</strong>
-    <button type="button" class="settlement-remove" onclick="removeSettlementHolding(${index})">삭제</button>
+    <button type="button" class="settlement-remove" onclick="removeSettlementHolding(this)">삭제</button>
   </div>`).join('') : '<div class="settlement-empty-inline">계좌 총액만 입력해도 되고, 필요할 때만 종목별로 남겨둘 수 있어요.</div>';
   const preview = draft.importPreview;
   const previewHtml = preview ? `<div class="settlement-import-preview">
@@ -10296,7 +10332,7 @@ async function runSettlementOperation(task, description, group){
   if(STATE.settlementOperation || STATE.settlementSending || STATE.settlementClosing)return;
   const op={ym:STATE.ym,auth:appAuthSnapshot(),monthEpoch:STATE.settlementMonthEpoch};
   const current=()=>STATE.settlementOperation===op && op.ym===STATE.ym && op.monthEpoch===STATE.settlementMonthEpoch && appAuthCurrent(op.auth);
-  const submitted=group && settlementDraftState()[group]?.slice();
+  const submitted=group && submittedInvestmentDraft(settlementDraftState(),group);
   STATE.settlementOperation=op;
   STATE.workMessage={ym:op.ym,text:description+' 중…'};
   renderSyncStatus(description+' 중','syncing');
@@ -10307,9 +10343,10 @@ async function runSettlementOperation(task, description, group){
     const data=result?.settlement || result;
     if(data?.ym!==op.ym)throw Error('정산 월을 확인할 수 없어요. 최신 내역을 확인해 주세요.');
     STATE.settlementWriteEpoch=(STATE.settlementWriteEpoch||0)+1;
+    // The asset write is committed even if a newer shared draft needs review.
+    if(result.assets)STATE.assets=result.assets;
     if(group)acceptInvestmentSave(group,data,submitted);
     else applySettlementResponse(data);
-    if(result.assets)STATE.assets=result.assets;
     const text=op.ym+' '+description+' 완료'+(result.assets?' · '+fmt(result.assets.items.stock.value):'');
     STATE.workMessage={ym:op.ym,text};
     renderSyncStatus();
@@ -10327,15 +10364,22 @@ async function runSettlementOperation(task, description, group){
   }
 }
 
+function submittedInvestmentDraft(draft,group){
+  const field=group==='investments'?'investmentBase':'holdingBase';
+  return {base:draft[field]||'',values:(draft[group]||[]).map(r=>investmentDraftValues(r,group==='holdings'))};
+}
 function acceptInvestmentSave(group,data,submitted){
   const field=group==='investments'?'investmentBase':'holdingBase';
   if(data?.ym!==STATE.ym || !data[field])throw Error('저장 버전을 확인하지 못했어요. 최신 내역을 확인해 주세요.');
   applySettlementResponse(data);
-  // The freshly saved month is now the base. Retire the submitted overlay,
-  // including an explicitly empty one, so it cannot mask later remote edits.
+  if(STATE.serverMonth?.ym===data.ym)STATE.serverMonth.settlement=data;
   const draft=settlementDraftState();
-  const signature=rows=>(rows||[]).map(r=>investmentDraftValues(r,group==='holdings'));
-  if(draft.investmentConflict || (draft[group]?.length && !sameSettlementDraftValue(signature(draft[group]),signature(submitted)))){
+  const latest=submittedInvestmentDraft(draft,group);
+  // A versioned empty list is an explicit deletion, not an absent overlay.
+  const changed=(latest.base || latest.values.length) &&
+    (!sameSettlementDraftValue(latest.values,submitted.values) ||
+     (latest.base!==submitted.base && submitted.base!=='refresh'));
+  if(draft.investmentConflict || changed){
     draft.investmentConflict=true;
     saveSettlementDraft(draft,{remote:false});
     throw Error('월말값은 저장됐지만 공유 초안이 바뀌었어요. 최신 초안을 유지했으니 저장본과 비교해 주세요.');
@@ -10344,7 +10388,6 @@ function acceptInvestmentSave(group,data,submitted){
   draft[group]=[];
   delete draft[field+'Snapshot'];
   saveSettlementDraft(draft);
-  if(STATE.serverMonth?.ym===data.ym)STATE.serverMonth.settlement=data;
 }
 
 async function compareInvestmentRecords(){
@@ -10365,14 +10408,24 @@ async function compareInvestmentRecords(){
     const remote=describe(mergedInvestments(data,shared),mergedInvestmentHoldings(data,shared));
     const hasShared=shared.investmentBase || shared.holdingBase || shared.investments?.length || shared.holdings?.length;
     const recover=hasShared && (remote!==local || settlementDraftState().investmentConflict || shared.revision!==meta.serverBase?.revision);
+    const pendingDeletes=[];
+    if(shared.investmentBase && !shared.investments?.length)pendingDeletes.push('계좌');
+    if(shared.holdingBase && !shared.holdings?.length)pendingDeletes.push('종목');
+    const deletionNotice=pendingDeletes.length?'전체 삭제 대기 · '+pendingDeletes.join(' 및 ')+' (확정 시 다시 확인)\n':'';
     const action=recover?'내 투자 입력을 버리고 최신 공유 초안을 불러올까요? 다른 기기의 입력은 유지돼요.':
       hasShared?'위 계좌와 종목 초안을 모든 기기에서 삭제하고 확정본으로 바꿀까요?':'내 계좌와 종목 초안을 버리고 확정본으로 바꿀까요?';
-    if(!confirm(ym+' 투자 내역 비교\n현재 초안\n'+local+'\n\n최신 공유 초안\n'+(hasShared?remote:'없음')+'\n\n저장된 내역\n'+saved+'\n\n'+action+'\n취소하면 입력을 유지해요.'))return;
+    if(!confirm(ym+' 투자 내역 비교\n현재 초안\n'+local+'\n\n최신 공유 초안\n'+(hasShared?deletionNotice+remote:'없음')+'\n\n저장된 내역\n'+saved+'\n\n'+action+'\n취소하면 입력을 유지해요.'))return;
     applySettlementResponse(data);
     const draft=settlementDraftState();
     const source=recover?shared:emptySettlementDraft(ym);
     for(const key of ['investments','holdings'])draft[key]=(source[key]||[]).map(row=>({...row}));
     for(const key of ['investmentBase','holdingBase'])draft[key]=source[key]||'';
+    if(recover){
+      // Keep the explicit deletion on the reviewed baseline. A separate save and
+      // confirmation are still required to remove committed rows.
+      if(shared.investmentBase && !shared.investments?.length && data.investmentBase)draft.investmentBase=data.investmentBase;
+      if(shared.holdingBase && !shared.holdings?.length && data.holdingBase)draft.holdingBase=data.holdingBase;
+    }
     delete draft.investmentConflict;
     delete draft.investmentBaseSnapshot;
     delete draft.holdingBaseSnapshot;
@@ -10450,6 +10503,14 @@ function investmentOptions(group,rows,apply=false){
     throw Error('저장하지 않았어요.');
   return {ym:STATE.ym,base,clear:!rows.length,apply};
 }
+// Inline controls can outlive the row that created them during a shared-draft merge.
+function investmentEditIndex(control,rows){
+  if(Number.isInteger(control))return control>=0 && control<rows.length ? control : -1;
+  const id=control?.closest?.('[data-invest-id]')?.dataset.investId;
+  if(!id || !control.isConnected)return -1;
+  const index=rows.findIndex(row=>row.draftId===id);
+  return index>=0 && !rows.some((row,i)=>i!==index && row.draftId===id) ? index : -1;
+}
 function settlementHoldingRowsForEdit(){
   const draft=settlementDraftState();
   return investmentDraftRows(mergedInvestmentHoldings(STATE.settlement || {},draft));
@@ -10463,27 +10524,31 @@ function addSettlementHolding(){
   const panel=document.querySelector('.settlement-holdings');
   if(panel){panel.open=true;panel.querySelector('.holding-list > :last-child input')?.focus();}
 }
-function removeSettlementHolding(index){
+function removeSettlementHolding(control){
   const draft=settlementDraftState();
   const rows=settlementHoldingRowsForEdit();
-  rows.splice(Number(index),1);
+  const index=investmentEditIndex(control,rows);
+  if(index<0)return;
+  rows.splice(index,1);
   setInvestmentDraft(draft,'holdings',rows);
   persistSettlementDraftAndRender();
   const list=document.querySelectorAll('.holding-row');
   const next=list[Math.min(index,list.length-1)]?.querySelector('input') || document.querySelector('[onclick="addSettlementHolding()"]');
   next?.focus();
 }
-function updateSettlementHolding(index, field, value){
+function updateSettlementHolding(control, field, value){
   const draft=settlementDraftState();
   const rows=settlementHoldingRowsForEdit();
-  if(!rows[Number(index)]) return;
-  rows[Number(index)][field]=value;
+  const index=investmentEditIndex(control,rows);
+  if(index<0)return;
+  rows[index][field]=value;
   setInvestmentDraft(draft,'holdings',rows);
   saveSettlementDraft(draft);
 }
-function updateSettlementHoldingNumber(index, field, input){
+function updateSettlementHoldingNumber(control, field, input){
   const draft=settlementDraftState(),rows=settlementHoldingRowsForEdit();
-  if(!rows[index])return;
+  const index=investmentEditIndex(control,rows);
+  if(index<0)return;
   setSettlementNumber(rows[index],field,input,'decimal');
   if(field==='quantity' || field==='endPrice')rows[index].endValueManual=false;
   setInvestmentDraft(draft,'holdings',rows);
@@ -10538,26 +10603,30 @@ function addSettlementInvestment(){
   persistSettlementDraftAndRender();
 }
 
-function removeSettlementInvestment(index){
+function removeSettlementInvestment(control){
   const draft = settlementDraftState();
   const rows = settlementInvestmentRowsForEdit();
-  rows.splice(Number(index), 1);
+  const index=investmentEditIndex(control,rows);
+  if(index<0)return;
+  rows.splice(index, 1);
   setInvestmentDraft(draft,'investments',rows);
   persistSettlementDraftAndRender();
 }
 
-function updateSettlementInvestment(index, field, value){
+function updateSettlementInvestment(control, field, value){
   const draft = settlementDraftState();
   const rows = settlementInvestmentRowsForEdit();
-  if (!rows[Number(index)]) return;
-  rows[Number(index)][field] = value;
+  const index=investmentEditIndex(control,rows);
+  if(index<0)return;
+  rows[index][field] = value;
   setInvestmentDraft(draft,'investments',rows);
   saveSettlementDraft(draft);
 }
 
-function updateSettlementInvestmentAmount(index, field, input){
+function updateSettlementInvestmentAmount(control, field, input){
   const draft=settlementDraftState(),rows=settlementInvestmentRowsForEdit();
-  if(!rows[index])return;
+  const index=investmentEditIndex(control,rows);
+  if(index<0)return;
   setSettlementNumber(rows[index],field,input,'signed');
   setInvestmentDraft(draft,'investments',rows);
   saveSettlementDraft(draft);
@@ -10619,17 +10688,20 @@ async function saveSettlementPartsBeforeClose(draft){
   if(draft.investmentConflict)throw Error('투자 초안을 먼저 비교해 주세요.');
   const recon=settlementReconRowsForEdit().filter(row=>row.source);
   const accountRows=settlementInvestmentRowsForEdit(),holdingRows=settlementHoldingRowsForEdit();
-  const submitted={investments:draft.investments?.slice(),holdings:draft.holdings?.slice()};
   const saves=[];
   if(draft.investments?.length || draft.investmentBase && STATE.settlement.investments?.length)
     saves.push(['investments','saveInvestmentMonthly',accountRows,investmentOptions('investments',accountRows)]);
   if(draft.holdings?.length || draft.holdingBase && STATE.settlement.investmentHoldings?.length)
     saves.push(['holdings','saveInvestmentHoldings',holdingRows,investmentOptions('holdings',holdingRows)]);
+  const submitted={investments:submittedInvestmentDraft(draft,'investments'),holdings:submittedInvestmentDraft(draft,'holdings')};
   let version=STATE.settlement.investmentBase;
   let holdingVersion=STATE.settlement.holdingBase;
   if(draft.reconciliations?.length && recon.length)await api('saveReconciliations',ym,recon,user);
   for(const [group,fn,rows,options] of saves){
     check();
+    const latest=settlementDraftState();
+    if(latest.investmentConflict || !sameSettlementDraftValue(submittedInvestmentDraft(latest,group),submitted[group]))
+      throw Error('공유 초안이 바뀌었어요. 3단계에서 최신 내역을 확인한 뒤 마감해 주세요.');
     const data=await api(fn,ym,rows,user,options);
     check();
     if(group==='investments')version=data.investmentBase;
@@ -10642,6 +10714,10 @@ async function saveSettlementPartsBeforeClose(draft){
   if(data?.ym!==ym || !version || !holdingVersion || data.investmentBase!==version || data.holdingBase!==holdingVersion)
     throw Error('투자 기록이 변경됐어요. 3단계에서 최신 내역을 확인해 주세요.');
   applySettlementResponse(data);
+  const latest=settlementDraftState();
+  if(!data.isClosed && (latest.investmentConflict || latest.investments?.length || latest.holdings?.length ||
+     (latest.investmentBase && data.investments?.length) || (latest.holdingBase && data.investmentHoldings?.length)))
+    throw Error('마감 중 공유 투자 초안이 바뀌었어요. 3단계에서 확인해 주세요.');
   return data;
 }
 
@@ -10694,7 +10770,8 @@ function finalizeSettlement(){
 
   saveSettlementPartsBeforeClose(draft).then(settlement => {
     if (settlement.isClosed) return { ok:true, alreadyClosed:true };
-    confirmedVersions={investmentBase:settlement.investmentBase,holdingBase:settlement.holdingBase};
+    confirmedVersions={investmentBase:settlement.investmentBase,holdingBase:settlement.holdingBase,
+      draftRevision:Number(settlement.sharedDraft?.revision||0)};
     // 서버 기준 대사 차이로 판단한다. 사유가 없으면 여기서 바로 물어본다.
     const issues = Number(settlement.reconciliationIssues || 0);
     if (issues > 0 && reason.length < 2) {
@@ -10727,7 +10804,7 @@ function finalizeSettlement(){
     if (!result) return null;
     if (result.ok === false) throw new Error(result.message || '정산을 마감하지 못했어.');
     if(!appAuthCurrent(closeAuth) || STATE.ym!==ym)return null;
-    clearSettlementDraft(ym);
+    clearSettlementDraft(ym,result.draftRevision??confirmedVersions.draftRevision??result.settlement?.sharedDraft?.revision);
     STATE.monthMode = 'auto';
     return api('getBoot');
   }).then(data => {
@@ -10907,6 +10984,10 @@ function finishQuickTxInputs(closeAfter, amtInp, descInp){
     if(memoInp)memoInp.value='';
     STATE.form.fixed='변동';
     STATE.form.mood='';
+    STATE.form.catManual=false;
+    STATE.form.typeManual=false;
+    const hint=document.getElementById('recommendBox');
+    if(hint)hint.textContent='';
     if(typeof markQuickBaseline==='function')markQuickBaseline();
   }
 }
@@ -14209,7 +14290,8 @@ function captureTabDraft(kind){
     return el.type==='checkbox'?el.checked:el.value;
   });
   const {type,cat,rType,rCat}=STATE.form;
-  const chips=kind==='quick'?{type,cat}:kind==='rec'?{rType,rCat}:{};
+  const {typeManual,catManual,fixed}=STATE.form;
+  const chips=kind==='quick'?{type,cat,typeManual:!!typeManual,catManual:!!catManual,fixed}:kind==='rec'?{rType,rCat}:{};
   try{
     sessionStorage.setItem(draftContext(kind),JSON.stringify({values,chips,original:tabDraftOriginal(kind),needsCategory:kind==='quick' && !!STATE.form.needsCategory,until:Date.now()+3600000}));
   }catch(e){box.checked=false;toast('이 탭에서 임시 보관을 사용할 수 없어요.',true);}
@@ -14274,8 +14356,9 @@ function offerTabDraft(kind,container,keepKey){
         if(typeof chips[k]==='string')STATE.form[k]=chips[k];
       }
       if(kind==='quick'){
-        STATE.form.typeManual=true;
-        STATE.form.catManual=true;
+        STATE.form.typeManual=chips.typeManual===true;
+        STATE.form.catManual=chips.catManual===true;
+        if(!STATE.editing)STATE.form.fixed=chips.fixed==='고정'?'고정':'변동';
         STATE.form.needsCategory=!!saved.needsCategory || (!STATE.editing && !!STATE.form.cat && !availableQuickEntryCategories(STATE.form.type).includes(STATE.form.cat));
         renderFormChips();
       }
@@ -14284,7 +14367,8 @@ function offerTabDraft(kind,container,keepKey){
         const field=document.getElementById(id);
         if(field.type==='checkbox')field.checked=values[i]===true;
         else field.value=String(values[i]??'');
-        field.dispatchEvent(new Event('input',{bubbles:true}));
+        // Restoring a description is not a new edit. Keep its recorded category.
+        if(id!=='fDesc')field.dispatchEvent(new Event('input',{bubbles:true}));
       });
       if(kind==='rec')document.getElementById('rEndYmContainer').style.display=document.getElementById('rEndYmToggle').checked?'flex':'none';
       toggle.checked=true;hide();captureTabDraft(kind);
