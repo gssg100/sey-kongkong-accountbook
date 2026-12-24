@@ -3,7 +3,7 @@
 <head>
 <base target="_top">
 <meta charset="utf-8">
-<meta name="app-version" content="3.3.3">
+<meta name="app-version" content="3.3.4">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <meta name="description" content="부부가 함께 쓰는 빠르고 편한 공동 가계부">
 <meta name="theme-color" content="#f4f6f5">
@@ -92,6 +92,7 @@ body.dark-mode header.top{background:rgba(28,28,30,0.85);border-bottom-color:rgb
 .brand .name .dot{width:8px;height:8px;border-radius:50%;background:var(--forest)}
 .who{display:none;font-size:12px;color:var(--muted);font-weight:700}
 .monthnav{display:flex;align-items:center;gap:8px}
+.monthnav.is-hidden{visibility:hidden}
 .monthnav button{width:44px;height:44px;border-radius:50%;background:var(--line-soft);
   font-size:15px;color:var(--ink);display:flex;align-items:center;justify-content:center;transition:background .15s}
 .monthnav button:active{background:var(--line)}
@@ -944,6 +945,18 @@ body.dark-mode :is(.home-smart-trigger,.desktop-add,.tabbar .add){color:var(--on
 .fold>summary::after{content:'＋';color:var(--forest);font-size:16px}
 .fold[open]>summary::after{content:'−'}
 .fold[open]{padding-bottom:12px}
+.deleted-heading,.deleted-item{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:14px}
+.deleted-item{border-top:1px solid var(--line);padding:12px 0;overflow-wrap:anywhere}
+.deleted-item p,.deleted-heading,#deletedTxBody>p{font-size:13px;color:var(--muted)}
+.deleted-item .deleted-reason{color:var(--gold);margin-top:4px}
+.deleted-item .btn,.deleted-heading button{flex-shrink:0;color:var(--forest)}
+.deleted-item .btn:disabled{color:var(--muted)}
+#exportPanel p{font-size:13px;color:var(--muted);margin-top:6px}
+.export-period{display:flex;align-items:end;gap:10px;flex-wrap:wrap;margin:12px 0 6px}
+.export-period label{display:grid;gap:4px;flex:1 1 150px;font-size:13px;min-width:0}
+.export-period input{width:100%;min-width:0;height:44px;border:1px solid var(--line);border-radius:var(--r-sm);font:inherit;font-size:16px;background:var(--bg);color:var(--ink);padding:6px}
+.export-period .btn{flex:1 1 150px;background:var(--forest);color:var(--on-accent)}
+.export-period .btn:disabled{background:var(--line-soft);color:var(--muted)}
 .fold .card,.fold .finance-section{margin:6px 0;padding:10px 0!important;border:0;box-shadow:none}
 #v-home .home-sync-note{margin:0 2px 9px;font-size:12px;text-align:right}
 #v-home .living-allowance{border-radius:20px;padding:18px 20px 3px;margin:0 0 10px;background:linear-gradient(118deg,#113c34,#1b624a)}
@@ -1102,6 +1115,7 @@ body.dark-mode :is(.home-smart-trigger,.desktop-add,.tabbar .add){color:var(--on
 .asset-goal-head{gap:10px;align-items:center}.asset-goal-head b{display:block;font-size:18px}.asset-goal-head .pct{white-space:nowrap}
 #v-asset .asset-actions-bar button{font-size:13px;padding:8px;min-height:48px}
 #v-recurring .primary{background:var(--forest);color:var(--on-accent)}
+.rec-auto-off{display:grid;gap:10px;margin-bottom:16px;padding:14px;background:var(--line-soft);border-radius:var(--r-md);font-size:14px}
 #v-recurring .home-section-head h2{margin:0}
 #v-recurring .theme-btn{min-height:44px}
 #v-recurring .tx{flex-wrap:wrap}
@@ -1325,7 +1339,8 @@ progress::-moz-progress-bar{background:var(--forest)}
 .date-group-header .date-total{font-size:13px;font-weight:500}
 .list-search-inp{border-color:transparent;box-shadow:var(--shadow)}
 .list-search-wrap .search-ic{color:var(--muted)}
-.sort-btn{margin-left:auto}
+.sort-btn{margin-left:auto;color:var(--forest)}
+.sort-btn::before{content:'↕';margin-right:4px}
 .caret{width:7px;height:7px;margin:-3px 0 0 2px;border:solid currentColor;border-width:0 1.7px 1.7px 0;transform:rotate(45deg)}
 .filter-fold[open] .caret{transform:rotate(225deg);margin-top:4px}
 .list-toolbar .list-count{background:none!important;padding:0!important;font-weight:500!important}
@@ -1341,6 +1356,10 @@ progress::-moz-progress-bar{background:var(--forest)}
 #v-asset .total-asset{background:var(--hero);border-radius:var(--r)}
 #v-asset .wallet-card{padding:18px;border-radius:var(--r);box-shadow:var(--shadow)}
 .wallet-card .wallet-head{justify-content:flex-start;gap:10px;margin-bottom:10px}
+.wallet-empty{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:8px;margin-top:14px}
+.wallet-empty button{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;min-height:46px;background:var(--card);color:var(--muted);border-radius:var(--r-sm);font-size:14px}
+.wallet-empty b{color:var(--forest)}
+.transfer-account-grid>div:only-child{grid-column:1/-1;flex-direction:row;justify-content:space-between}
 .wallet-card .wallet-val{font-size:22px;font-weight:700}
 .asset-ring{gap:2px}
 .btn-snapshot{box-shadow:none}
@@ -1607,7 +1626,7 @@ details:is(.settlement-paste,.settlement-holdings,.settlement-batches,.finance-s
       </div>
 
       <div class="header-right">
-        <div class="monthnav">
+        <div class="monthnav" id="monthNav">
           <button id="prevM" aria-label="이전 달"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
           <div class="mlabel" id="mLabel">2026-08</div>
           <button id="nextM" aria-label="다음 달"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
@@ -1840,9 +1859,9 @@ details:is(.settlement-paste,.settlement-holdings,.settlement-batches,.finance-s
 /* GENERATED from client/modules.json. Edit client/; run npm run compose:client in pwa-site. */
 /* ============ 앱 글로벌 상태 (Store) ============ */
 /* @release:start — pwa-site/scripts/build-static.mjs 가 release.json 을 보고 자동으로 채운다. 손으로 고치지 말 것. */
-const APP_VERSION = '3.3.3';
-const APP_BUILT_AT = '2026-12-24T10:21:35+09:00';
-const APP_RELEASE_NOTES = [{"version":"3.3.3","date":"2026-12-24T10:21:35+09:00","notes":["최근 6개월 지출과 분류별 변화를 보는 지출 추이 화면을 추가했어요.","재무계획과 주거설계에서 지금 입력할 것 하나를 먼저 알려줘요.","전체 기간 검색에서 결과가 더 위에 보이고, 금액 조건은 버튼으로 열어요.","휴대폰 홈에서 최근 거래를 지출 그래프보다 먼저 보여줘요."]},{"version":"3.3.2","date":"2026-12-24T09:35:25+09:00","notes":["월 정산에서 명세서와 맞는 카드·계좌는 접고 확인할 곳만 펼쳐 보여줘요.","정산 화면 위쪽을 줄이고 저장과 다음 단계 버튼을 크게 했어요.","마감 전에 남은 초안과 안 맞는 카드·계좌를 알려주고 바로 이동할 수 있어요."]},{"version":"3.3.1","date":"2026-12-23T18:09:45+09:00","notes":["정기거래 목록에 화살표를 넣어 누르면 수정할 수 있다는 것을 알기 쉽게 했어요.","월 정산의 입력칸을 크게 하고 모양을 다른 화면과 맞췄어요.","안내 문구의 말투와 월 표시를 통일했어요.","AI 분석 안내를 고치고 펼치기 표시와 이체 화면을 정리했어요."]},{"version":"3.3.0","date":"2026-12-22T23:34:04+09:00","notes":["화면 전체의 색, 글자, 아이콘을 새로 정리하고 금액을 44,680원처럼 표시해요.","PC에서는 옆 메뉴와 넓은 화면으로 볼 수 있어요.","홈에서 이번 달 지출 흐름을 지난달과 비교해요.","내역은 날짜순으로 보이고, 거래를 누르면 바로 수정할 수 있어요.","삭제한 거래는 10초 안에 되돌리고, 전체 기간 검색 결과에서도 바로 수정할 수 있어요.","빠른 입력에 오늘·어제와 최근 결제수단 버튼을 추가했어요."]},{"version":"3.2.0","date":"2026-12-22T23:12:01+09:00","notes":["두 기기가 같은 정산 거래나 대사 초안을 다르게 고치면 두 값을 비교하고 남길 쪽을 선택할 수 있어요.","정기거래 초안의 금액을 바꿔 확정해도 그 달에는 다시 자동 입력하지 않아요.","직접 입력한 내역이 정기거래와 비슷하면 자동 입력을 보류하고 확인 목록에 표시해요."]},{"version":"3.1.5","date":"2026-12-22T17:24:40+09:00","notes":["지난 정산을 다시 마감해도 현재 투자 자산을 유지하고, 기존 순자산 기록을 갱신할지 선택할 수 있어요.","기기에 남은 정산 초안을 다시 열 때 편집 내용을 보존하고, 마감 직전 거래가 바뀌면 다시 확인해요.","마감에서 빠진 순자산 기록과 예산 복사를 다시 시도할 수 있어요.","정기거래 종료월과 종목 평가액 0원을 정확히 읽고, 저장 재시도 후 다른 기기에도 변경을 알려요.","어두운 화면에서 글자를 읽기 쉽게 하고 저장 완료 표시는 2초 뒤에 숨겨요."]},{"version":"3.1.4","date":"2026-12-22T13:05:43+09:00","notes":["다른 기기에서 변경한 대사 금액은 덮어쓰지 않고, 저장본과 입력값을 다시 확인할 수 있어요.","마감 중 새 거래가 생기면 거래 단계로 돌아가고, 빈 행 정리가 끝나면 마감을 이어가요.","기존 종목의 코드가 소문자이거나 이름에 공백이 있어도 수정과 삭제가 가능해요."]},{"version":"3.1.3","date":"2026-12-22T11:32:07+09:00","notes":["투자 계좌와 종목을 삭제할 때 대상 목록을 다시 확인하고, 이전 초안으로 최신 월말값을 덮어쓰지 않도록 했어요.","마감 중 거래나 대사 초안이 바뀌면 마감을 멈추고 새 입력을 보존해요.","종목 코드를 소문자로 입력해도 수량이 저장되고, 빠른 입력 초안을 복원할 때 메모와 거래 성격도 함께 돌아와요."]}];
+const APP_VERSION = '3.3.4';
+const APP_BUILT_AT = '2026-12-24T11:54:23+09:00';
+const APP_RELEASE_NOTES = [{"version":"3.3.4","date":"2026-12-24T11:54:23+09:00","notes":["월 정산에서 출처별로 가장 최근에 저장한 대사 기준을 이어받아요. 명세서 금액과 사유는 매달 새로 입력해요.","지출 추이, 재무계획, 주거설계, 자산에서는 월 이동 버튼을 숨기고 선택한 달을 유지해요.","정기거래 자동 입력 시작 버튼을 초록색으로 바꾸고 안내 문구를 다듬었어요.","전체 기간 검색에서 최근 입력순과 날짜순을 바꿔 볼 수 있어요.","더보기에서 최근 삭제한 거래를 확인하고 복구할 수 있어요.","자산과 이체 화면에서 0원 항목을 간단하게 표시해요.","더보기에서 기간을 골라 거래 내역을 엑셀용 CSV로 내려받을 수 있어요."]},{"version":"3.3.3","date":"2026-12-24T10:21:35+09:00","notes":["최근 6개월 지출과 분류별 변화를 보는 지출 추이 화면을 추가했어요.","재무계획과 주거설계에서 지금 입력할 것 하나를 먼저 알려줘요.","전체 기간 검색에서 결과가 더 위에 보이고, 금액 조건은 버튼으로 열어요.","휴대폰 홈에서 최근 거래를 지출 그래프보다 먼저 보여줘요."]},{"version":"3.3.2","date":"2026-12-24T09:35:25+09:00","notes":["월 정산에서 명세서와 맞는 카드·계좌는 접고 확인할 곳만 펼쳐 보여줘요.","정산 화면 위쪽을 줄이고 저장과 다음 단계 버튼을 크게 했어요.","마감 전에 남은 초안과 안 맞는 카드·계좌를 알려주고 바로 이동할 수 있어요."]},{"version":"3.3.1","date":"2026-12-23T18:09:45+09:00","notes":["정기거래 목록에 화살표를 넣어 누르면 수정할 수 있다는 것을 알기 쉽게 했어요.","월 정산의 입력칸을 크게 하고 모양을 다른 화면과 맞췄어요.","안내 문구의 말투와 월 표시를 통일했어요.","AI 분석 안내를 고치고 펼치기 표시와 이체 화면을 정리했어요."]},{"version":"3.3.0","date":"2026-12-22T23:34:04+09:00","notes":["화면 전체의 색, 글자, 아이콘을 새로 정리하고 금액을 44,680원처럼 표시해요.","PC에서는 옆 메뉴와 넓은 화면으로 볼 수 있어요.","홈에서 이번 달 지출 흐름을 지난달과 비교해요.","내역은 날짜순으로 보이고, 거래를 누르면 바로 수정할 수 있어요.","삭제한 거래는 10초 안에 되돌리고, 전체 기간 검색 결과에서도 바로 수정할 수 있어요.","빠른 입력에 오늘·어제와 최근 결제수단 버튼을 추가했어요."]},{"version":"3.2.0","date":"2026-12-22T23:12:01+09:00","notes":["두 기기가 같은 정산 거래나 대사 초안을 다르게 고치면 두 값을 비교하고 남길 쪽을 선택할 수 있어요.","정기거래 초안의 금액을 바꿔 확정해도 그 달에는 다시 자동 입력하지 않아요.","직접 입력한 내역이 정기거래와 비슷하면 자동 입력을 보류하고 확인 목록에 표시해요."]},{"version":"3.1.5","date":"2026-12-22T17:24:40+09:00","notes":["지난 정산을 다시 마감해도 현재 투자 자산을 유지하고, 기존 순자산 기록을 갱신할지 선택할 수 있어요.","기기에 남은 정산 초안을 다시 열 때 편집 내용을 보존하고, 마감 직전 거래가 바뀌면 다시 확인해요.","마감에서 빠진 순자산 기록과 예산 복사를 다시 시도할 수 있어요.","정기거래 종료월과 종목 평가액 0원을 정확히 읽고, 저장 재시도 후 다른 기기에도 변경을 알려요.","어두운 화면에서 글자를 읽기 쉽게 하고 저장 완료 표시는 2초 뒤에 숨겨요."]},{"version":"3.1.4","date":"2026-12-22T13:05:43+09:00","notes":["다른 기기에서 변경한 대사 금액은 덮어쓰지 않고, 저장본과 입력값을 다시 확인할 수 있어요.","마감 중 새 거래가 생기면 거래 단계로 돌아가고, 빈 행 정리가 끝나면 마감을 이어가요.","기존 종목의 코드가 소문자이거나 이름에 공백이 있어도 수정과 삭제가 가능해요."]}];
 /* @release:end */
 const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbwjFv7OSDc6T4vD0nUQA5E-W1QazAEU5dowQroEXard5DCMtP0FiMRlwtIjuEfDzo8phA/exec';
 const APP_CACHE_VERSION = 5;
@@ -1879,7 +1898,7 @@ const STATE = {
     mode: 'month', scope: 'month', query: '', type: '', category: '', unclassified: false, meaning: '', minAmount: '', maxAmount: '',
     rows: [], count: 0, pageSize: 40, remoteRows: [], remoteCount: 0, remoteSummary: null, remoteFacets: null,
     remoteSearchKey: '', remoteNextCursor: null, remoteHasMore: false, remotePagingSupported: false,
-    remoteLoading: false, remoteError: '', remoteRequestSeq: 0
+    remoteLoading: false, remoteError: '', remoteRequestSeq: 0, historySort:'entered'
   },
   settlement: null, settlementDraft: null, settlementDraftSync: { state:'idle', updatedAt:0 },
   internalTransfers: {
@@ -1916,6 +1935,7 @@ function listServerSearchOptions(){
     writer:'',
     type:list.type || '', category:list.category || '', unclassified:list.unclassified===true, meaning:list.meaning || ''
   };
+  if(list.historySort==='date')opt.sort='date';
   if(String(list.minAmount || '').trim() !== '') {
     const min=Number(String(list.minAmount).replace(/,/g,''));
     if(isFinite(min)) opt.minAmount=min;
@@ -2128,6 +2148,7 @@ function bridgeCall(fn, args, timeoutMs){
 // 예전에는 정산 마감(설정·거래·자산·예산을 차례로 읽고 쓰는 작업)이 20초를 넘기면
 // 서버는 계속 마감하는데 화면은 "실패"로 끝나, 마감이 안 되는 것처럼 보였다.
 const API_TIMEOUTS = {
+  getTransactions:45000,getRecentlyDeletedTransactions:45000,restoreTransaction:45000,getTransactionExportPage:45000,
   getFinancePlan:45000,saveFinancePlan:60000,getFinanceActuals:60000,
   getHousingPlan:45000,getHousingObservations:45000,saveHousingPlan:60000,appendHousingObservations:60000,setHousingPlanEnabled:30000,
   finalizeSettlementMonth: 180000, closeMonth: 180000, createBackup: 120000, runAiAnalysis: 90000,
@@ -5631,7 +5652,9 @@ function settlementSourceTotals(settlement, draft){
   const map = Object.create(null);
   const kinds = settlementSourceKinds(settlement, draft);
   (settlement.sourceTotals || []).forEach(item => {
-    map[item.source] = { source:item.source, kind:item.kind || kinds[item.source] || 'card', total:Number(item.total || 0), count:Number(item.count || 0), formula:item.formula || reconciliationFormulaLabel(item.kind) };
+    const kind = kinds[item.source] || item.kind || 'card';
+    const total = item.totalsByKind?.[kind] ?? item.total ?? 0;
+    map[item.source] = { source:item.source, kind, total:Number(total), count:Number(item.count || 0), formula:reconciliationFormulaLabel(kind) };
   });
   (draft.rows || []).forEach(row => {
     const source = String(row.source || '').trim();
@@ -5751,7 +5774,7 @@ function renderSettlementView(){
   }
   if (settlement.isClosed) {
     const repair=settlement.missing?.length ? `<div class="settlement-empty" role="alert"><strong>마감 보완 필요 · ${esc(missingCloseText(settlement.missing))}</strong><button type="button" onclick="repairSettlementClose()">빠진 작업 다시 시도</button></div>` : '';
-    el.innerHTML = back + repair + `<div class="settlement-closed-note"><div><strong>${esc(ymLabel(STATE.ym))} 정산은 마감됐어요.</strong><span>수정이 필요하면 정산을 다시 열 수 있어요. 변경 기록은 남습니다.</span></div><button type="button" onclick="reopenSettlement()">정산 다시 열기</button></div>`;
+    el.innerHTML = back + repair + `<div class="settlement-closed-note"><div><strong>${esc(ymLabel(STATE.ym))} 정산은 마감됐어요.</strong><span>수정이 필요하면 정산을 다시 열 수 있어요. 변경 기록은 남아요.</span></div><button type="button" onclick="reopenSettlement()">정산 다시 열기</button></div>`;
     return;
   }
   const draft=settlementDraftForCurrent();
@@ -6168,7 +6191,7 @@ function renderHome(){
   const ymParts = selectedYm.split('-');
   const monthLabel = `${Number(ymParts[0])}년 ${Number(ymParts[1])}월`;
   const closedMonthHtml = (STATE.settlement && STATE.settlement.isClosed && isPastMonth) ? `
-    <div class="settlement-closed-note"><div><strong>${esc(ymLabel(STATE.ym))} 정산을 마감했어요.</strong><span>수정이 필요하면 정산을 다시 열 수 있어요. 변경 기록은 남습니다.</span></div><button type="button" onclick="reopenSettlement()">정산 다시 열기</button></div>
+    <div class="settlement-closed-note"><div><strong>${esc(ymLabel(STATE.ym))} 정산을 마감했어요.</strong><span>수정이 필요하면 정산을 다시 열 수 있어요. 변경 기록은 남아요.</span></div><button type="button" onclick="reopenSettlement()">정산 다시 열기</button></div>
   ` : '';
   // 마감 안 된 달이 있으면 홈 맨 위에 입구만 둔다. (예전에는 홈 전체가 정산 양식으로 바뀌었다)
   // 서버가 알려준 "마감 안 된 지난달" 하나만 안내한다. (정산 기능 이전의 옛 달까지 매번 띄우지 않는다)
@@ -6563,18 +6586,22 @@ function renderTransfers(){
   const receipt=receiptState.ok?receiptState.receipt:null;
   const actionBlocked=offline || closed || store.busy || !STATE.authToken || !receiptState.ok;
   const warnings=[...new Set(flow.warnings)];
-  const accountsHtml=flow.accounts.length ? flow.accounts.map(account=>`
+  const accountsHtml=flow.accounts.length ? flow.accounts.map(account=>{
+    const parts=[
+      ['일반 수입',account.income],['일반 출금',account.expense+account.saving+account.repayment],
+      ['이체 들어옴',account.transferIn],['이체 나감',account.transferOut]
+    ].filter(([,value])=>numbersUncertain || value!==0);
+    const totals=[account.inflow?'유입 '+fmt(account.inflow):'',account.outflow?'유출 '+fmt(account.outflow):''].filter(Boolean);
+    return `
     <div class="transfer-account" role="listitem">
       <div class="transfer-account-title"><strong>${esc(account.account)}</strong>${account.unclassified?'<span class="transfer-chip">출처 미분류</span>':''}</div>
       <div class="transfer-account-grid">
-        <div><span>일반 수입</span><strong>${numbersUncertain?'일부만 확인':fmt(account.income)}</strong></div>
-        <div><span>일반 출금</span><strong>${numbersUncertain?'일부만 확인':fmt(account.expense+account.saving+account.repayment)}</strong></div>
-        <div><span>이체 들어옴</span><strong>${numbersUncertain?'일부만 확인':fmt(account.transferIn)}</strong></div>
-        <div><span>이체 나감</span><strong>${numbersUncertain?'일부만 확인':fmt(account.transferOut)}</strong></div>
+        ${parts.map(([label,value])=>`<div><span>${label}</span><strong>${numbersUncertain?'일부만 확인':fmt(value)}</strong></div>`).join('')}
       </div>
-      <div class="transfer-account-total"><span>${numbersUncertain?'이번 달 유입·유출 전체 확인 불가':`이번 달 기록 기준 유입 ${fmt(account.inflow)} · 유출 ${fmt(account.outflow)}`}</span>
+      <div class="transfer-account-total"><span>${numbersUncertain?'이번 달 유입·유출 전체 확인 불가':parts.length>1?totals.join(' · '):''}</span>
         <strong>${numbersUncertain?'순변동 확인 불가':`기록상 순변동 ${fmt(account.net)}`}</strong></div>
-    </div>`).join('') : '<p class="transfer-empty">계좌명이 있는 확정 기록이 아직 없어요.</p>';
+    </div>`;
+  }).join('') : '<p class="transfer-empty">계좌명이 있는 확정 기록이 아직 없어요.</p>';
   const listHtml=rows.length ? rows.filter(item=>item && typeof item==='object').map(item=>{
     const id=String(item.id == null ? '' : item.id);
     return `<article class="transfer-entry" role="listitem">
@@ -6649,6 +6676,44 @@ function backupStatusHtml(result){
   </div>`;
 }
 
+function deletedTxHtml(){
+  const state=STATE.deletedTxs;
+  if(!state)return '';
+  if(state.busy && !state.restoring)return '<p role="status">삭제한 거래를 찾고 있어요…</p>';
+  const info=state.error || (state.count ? ('총 '+state.count+'건 중 최근 '+state.rows.length+'건') : '삭제한 거래가 없어요.');
+  return `<div class="deleted-heading">
+    <span role="status">${esc(info)}</span>
+    <button type="button" class="text-action" onclick="loadDeletedTransactions()" ${state.busy?'disabled':''}>새로고침</button>
+  </div>`+state.rows.map(({tx,blocked},i)=>`
+    <div class="deleted-item">
+      <div><strong>${esc(tx.desc||tx.cat||'내역 없음')} · ${fmt(tx.amount)}</strong>
+        <p>${esc([tx.date,tx.type,tx.source].filter(Boolean).join(' · '))}</p>
+        <p>${tx.updatedAt?'삭제 '+esc(tx.updatedAt):'삭제 시각 미상'}</p>
+        ${blocked?'<p class="deleted-reason">'+esc(blocked)+'</p>':''}
+      </div>
+      <button type="button" class="btn" onclick="restoreListedTransaction(${i})" ${blocked || state.busy?'disabled':''}>복구</button>
+    </div>`).join('');
+}
+
+function transactionExportHtml(){
+  const ym=STATE.ym || todayStr().slice(0,7);
+  const job=STATE.transactionExport;
+  const panel=document.getElementById('exportPanel');
+  const start=job?.start ?? (panel?.open ? document.getElementById('exportStart').value : ym+'-01');
+  const end=job?.end ?? (panel?.open ? document.getElementById('exportEnd').value : lastDateOfYm(ym));
+  const disabled=job?.busy?'disabled':'';
+  return `<details class="fold" id="exportPanel">
+    <summary>거래 내역 내려받기</summary>
+    <p>시작일과 종료일을 포함해 장부에 저장된 거래를 엑셀용 CSV로 받아요. 삭제한 거래와 계좌 간 이체는 제외해요.</p>
+    <div class="export-period">
+      <label>시작일<input type="date" id="exportStart" value="${esc(start)}" ${disabled}></label>
+      <label>종료일<input type="date" id="exportEnd" value="${esc(end)}" ${disabled}></label>
+      <button type="button" class="btn" onclick="downloadTransactionsCsv()" ${disabled}>CSV 내려받기</button>
+    </div>
+    <p id="exportStatus" role="status">${esc(job?.message||'')}</p>
+  </details>`;
+}
+
 function renderMore(){
   const el=document.getElementById('v-more');
   if(!el) return;
@@ -6711,6 +6776,12 @@ function renderMore(){
       <button class="more-item" onclick="switchView('finance')"><span class="more-icon">${icon('chart')}</span>재무계획</button>
       <button class="more-item" onclick="switchView('housing')"><span class="more-icon">${icon('building')}</span>주거설계</button>
     </div></section></div>
+    <h3 class="sec-title">거래 관리</h3>
+    <details class="fold" id="deletedTxPanel" ontoggle="toggleDeletedTransactions(this)">
+      <summary>최근 삭제한 거래</summary>
+      <div id="deletedTxBody">${deletedTxHtml()}</div>
+    </details>
+    ${transactionExportHtml()}
     <h3 class="sec-title">설정</h3>
     <details class="fold"><summary>알림 · ${badgeText}</summary>
     <div class="notif-card">
@@ -6803,9 +6874,9 @@ function renderRecurring() {
       매일 새벽 6시, 오늘자 고정비 자동 입력 중
     </div>`;
   } else {
-    bannerHtml = `<div style="background:rgba(255,59,48,0.08); color:var(--expense); padding:12px; border-radius:12px; font-size:13px; font-weight:700; display:flex; flex-direction:column; gap:8px; margin-bottom:16px;">
-      <div style="display:flex; align-items:center; gap:8px;">정기거래 자동 입력이 꺼져 있어요.</div>
-      <button onclick="toggleRecurringTrigger(true)" class="theme-btn" style="background:var(--expense); color:#fff; width:100%; border-radius:8px; padding:10px;">자동 입력 시작</button>
+    bannerHtml = `<div class="rec-auto-off">
+      <p>정기거래 자동 입력이 꺼져 있어요.</p>
+      <button type="button" onclick="toggleRecurringTrigger(true)" class="btn primary">자동 입력 시작</button>
     </div>`;
   }
   
@@ -6904,12 +6975,12 @@ function renderRecurring() {
     
     <div class="sec-title">고정 지출 (${expenses.length}건)</div>
     <div class="tx-list rec-list">
-      ${expenses.length ? expenses.map(renderItem).join('') : '<div style="padding:20px;text-align:center;color:var(--muted);font-size:13px">등록된 고정 지출이 없습니다.</div>'}
+      ${expenses.length ? expenses.map(renderItem).join('') : '<div style="padding:20px;text-align:center;color:var(--muted);font-size:13px">등록된 고정 지출이 없어요.</div>'}
     </div>
     
     <div class="sec-title" style="margin-top:20px;">고정 수입 (${incomes.length}건)</div>
     <div class="tx-list rec-list">
-      ${incomes.length ? incomes.map(renderItem).join('') : '<div style="padding:20px;text-align:center;color:var(--muted);font-size:13px">등록된 고정 수입이 없습니다.</div>'}
+      ${incomes.length ? incomes.map(renderItem).join('') : '<div style="padding:20px;text-align:center;color:var(--muted);font-size:13px">등록된 고정 수입이 없어요.</div>'}
     </div>
     
 
@@ -7045,6 +7116,10 @@ function filterUnclassified(){
 }
 
 function toggleListSort(){
+  if(STATE.list.scope==='all'){
+    STATE.list.historySort=STATE.list.historySort==='date'?'entered':'date';
+    return requestWholeHistoryTransactions();
+  }
   STATE.list.sort=STATE.list.sort==='entered'?'date':'entered';
   STATE.list.pageSize=40;
   renderList();
@@ -7326,6 +7401,8 @@ function renderList(){
   `;
 
   const rangeOpen=!!STATE.list.showRange;
+  const enteredFirst=wholeHistory ? STATE.list.historySort!=='date' : STATE.list.sort==='entered';
+  const sortLabel=enteredFirst?'최근 입력순':'날짜순';
   const searchBarHtml = `<div class="scope-line">
     <div class="list-scope-toggle" role="group" aria-label="검색 기간">
       <button type="button" class="${wholeHistory?'':'on'}" onclick="setListScope('month')">${STATE.ym===todayStr().slice(0,7)?'이번 달':esc(ymLabel(STATE.ym))}</button>
@@ -7364,7 +7441,7 @@ function renderList(){
   const result=`
     ${recovery}${coverage}
     ${STATE.list.returnSearch?'<button class="btn" onclick="returnToSearch()">‹ 전체 검색으로 복귀</button>':''}
-    ${wholeHistory ? '<div class="search-order">최근 입력순 · 수정을 누르면 해당 월을 열고 고칠 수 있어요</div>' : ''}
+    ${wholeHistory ? '<div class="search-order">수정을 누르면 해당 월을 열고 고칠 수 있어요.</div>' : ''}
     ${!wholeHistory && STATE.settlement?.isClosed ? '<p class="list-readonly-note">마감된 달이에요. 수정은 월 정산에서 다시 연 뒤 가능해요.</p>' : ''}
     <div class="list-toolbar">
       <details class="filter-fold" ${STATE.list.showFilters?'open':''} ontoggle="if(this.isConnected)STATE.list.showFilters=this.open">
@@ -7375,7 +7452,7 @@ function renderList(){
         ${cats.length>4?`<button type="button" class="text-action" aria-expanded="${!!STATE.list.expandCats}" onclick="STATE.list.expandCats=!STATE.list.expandCats;renderList()">${STATE.list.expandCats?'분류 접기':'전체 분류 보기'}</button>`:''}
       </details>
       ${filtered?'<button class="btn reset-filters" onclick="resetListFilters()">필터 초기화</button>':''}
-      ${wholeHistory?'':`<button type="button" class="text-action sort-btn" onclick="toggleListSort()" aria-label="정렬 바꾸기. 지금은 ${STATE.list.sort==='entered'?'최근 입력순':'날짜순'}">${STATE.list.sort==='entered'?'최근 입력순':'날짜순'}</button>`}
+      <button type="button" class="text-action sort-btn" onclick="toggleListSort()" aria-label="정렬 바꾸기. 지금은 ${sortLabel}">${sortLabel}</button>
       ${listHeadHtml}
     </div>
     ${wholeHistory && !STATE.list.remoteLoading && !STATE.list.remotePagingSupported && visibleRows.length<totalCount ? '<p class="list-remote-error" role="status">이어서 조회하려면 앱과 서버 업데이트가 필요해요. 새로고침해 주세요.</p>' : ''}
@@ -7424,6 +7501,7 @@ function renderAsset(){
   const max=Math.max(1,...trend.map(r=>Math.abs(r.total)));
   const gross=assetDefs.filter(d=>!d.debt).reduce((n,d)=>n+Number(items[d.key]?.value||0),0);
 
+  const emptyAssets = [];
   const walletCardsHtml = assetDefs.map(d=>{
     const item = items[d.key] || { value:0, subItems:[] };
     const curVal = item.value || 0;
@@ -7432,6 +7510,11 @@ function renderAsset(){
     const subs = (item.subItems || []).filter(s => s && (s.name || s.amount));
     const onlyLabelRow = subs.length === 1 && ['', '기본 항목', '항목', d.label].indexOf(String(subs[0].name || '').trim()) > -1;
     const canRestore = !!(a.restorable && a.restorable[d.key] && a.restorable[d.key].length);
+    // 상세 항목, 원본 복구 안내 또는 전월 대비 변동이 있으면 0원도 전체 카드로 남긴다.
+    if(!curVal && !canRestore && !lastSnap?.[d.key] && (!subs.length || (onlyLabelRow && !subs[0].amount))){
+      emptyAssets.push(d);
+      return '';
+    }
 
     let subsHtml = '';
     if (subs.length > 0 && !onlyLabelRow) {
@@ -7512,7 +7595,11 @@ function renderAsset(){
       ${trend.map(r=>`<div class="asset-trend"><span>${esc(r.ym)}</span><div><i style="width:${100*Math.abs(r.total)/max}%;background:var(--${r.total<0?'expense':'forest'})"></i></div><b>${fmt(r.total)}</b></div>`).join('')}</details>`:''}
     <div class="home-section-head"><div class="sec-title">자산 구성</div><button class="text-action" onclick="switchView('finance')">재무계획 ›</button></div>
     <div class="asset-ring" role="img" aria-label="총자산 중 대출을 제외한 자산 항목별 비중">${assetDefs.filter(d=>!d.debt && items[d.key]?.value>0).map(d=>`<span title="${d.label}" style="width:${items[d.key].value/gross*100}%"></span>`).join('')}</div>
-    <div class="wallet-card-stack">${walletCardsHtml}</div>
+    ${walletCardsHtml?`<div class="wallet-card-stack">${walletCardsHtml}</div>`:''}
+    ${emptyAssets.length?`<div class="wallet-empty">
+      ${emptyAssets.map(d=>`<button type="button" onclick="openAssetEditModal('${d.key}', '${d.label}')" aria-label="${d.label} 금액 입력">
+        <span>${d.label} · 0원</span><b>＋ 입력</b></button>`).join('')}
+    </div>`:''}
   `;
 }
 
@@ -7550,7 +7637,7 @@ function renderAi(){
       `;
     }).join('');
   } else {
-    historyListHtml = '<div style="color:var(--muted); font-size:13px; text-align:center; padding:16px;">과거 분석 기록이 없습니다.</div>';
+    historyListHtml = '<div style="color:var(--muted); font-size:13px; text-align:center; padding:16px;">아직 분석 기록이 없어요.</div>';
   }
 
   el.innerHTML = `
@@ -7615,7 +7702,7 @@ function renderReview(){
       </div>
     `).join('');
   } else {
-    historyHtml = '<div style="color:var(--muted); font-size:13px; text-align:center; padding:16px;">과거 회고 기록이 없습니다.</div>';
+    historyHtml = '<div style="color:var(--muted); font-size:13px; text-align:center; padding:16px;">아직 회고 기록이 없어요.</div>';
   }
 
   el.innerHTML = `
@@ -9034,6 +9121,9 @@ function invalidateAppAuth(){
   STATE.reviewMonths={};
   STATE.finance=null;
   STATE.trend=null;
+  STATE.deletedTxs=null;
+  STATE.transactionExport=null;
+  if(typeof document!=='undefined')document.getElementById('deletedTxBody')?.replaceChildren?.();
   STATE.housing=null;
   STATE.backup={busy:false,result:null};
   STATE.sync.bootPromise=null;
@@ -9370,7 +9460,7 @@ function logout(){
   invalidateAppAuth();
   clearSession();
   clearCachedViews();
-  toast('로그아웃되었습니다.');
+  toast('로그아웃했어요.');
   revokePromise.finally(() => setTimeout(() => location.reload(), 300));
 }
 
@@ -10230,7 +10320,7 @@ function submitInternalTransfer(event){
   if(sameReceipt){
     clientId=saved.receipt.id;
   }else{
-    if(saved.receipt && !confirm('이전 이체가 이미 서버에 저장됐을 수 있어요. 월·내용이 다른 새 이체를 시작하면 이전 요청 ID를 포기합니다. 서버 원장 확인 없이 정말 새 요청 ID로 진행할까요?')){
+    if(saved.receipt && !confirm('이전 이체가 이미 서버에 저장됐을 수 있어요. 월·내용이 다른 새 이체를 시작하면 이전 요청 ID를 포기하게 돼요. 서버 원장 확인 없이 정말 새 요청 ID로 진행할까요?')){
       store.error='미확인 이체 요청을 유지했어요. 먼저 이전 요청을 서버 원장에서 확인할 수 있어요.';
       renderTransfers();return Promise.resolve(false);
     }
@@ -10348,6 +10438,7 @@ function switchView(v){
   if(STATE.settlementClosing && v!=='settlement')return toast('정산 마감 중이에요. 완료 후 이동해 주세요.',true);
   const moreChildren = ['ai','review','recurring','settlement','transfers','finance','housing','trend'];
   const tabView = moreChildren.indexOf(v) > -1 ? 'more' : v;
+  document.getElementById('monthNav')?.classList.toggle('is-hidden', ['trend','finance','housing','asset'].includes(v));
   document.querySelectorAll('.tab[data-view]').forEach(t=>{
     t.classList.toggle('active',t.dataset.view===tabView);
     if(t.dataset.view===tabView)t.setAttribute?.('aria-current','page');else t.removeAttribute?.('aria-current');
@@ -12217,7 +12308,7 @@ function submitQuickTx(closeAfter){
   }
   renderAll();
   renderSyncStatus('기기에 저장됨 · 장부 동기화 중', 'syncing');
-  toast(navigator.onLine === false ? '오프라인 저장 완료' : '기기에 보관했어요. 장부 저장 중입니다.');
+  toast(navigator.onLine === false ? '오프라인 저장 완료' : '기기에 보관했어요. 장부에 저장하고 있어요.');
 
   finishQuickTxInputs(closeAfter,amtInp,descInp);
   flushPendingQueue();
@@ -12372,6 +12463,7 @@ function deleteTxPrompt(row){
   const auth=appAuthSnapshot();
   api('deleteTransaction', {...tx}, startedYm).then(data => {
     if(!appAuthCurrent(auth))return;
+    STATE.deletedTxs=null;
     if(data && data.ym)saveMonthCache(data.ym,data);
     if(STATE.ym===startedYm && STATE.requestSeq===startedSeq){
       applyMonthData(data);
@@ -12387,12 +12479,17 @@ function deleteTxPrompt(row){
 }
 
 // 서버의 삭제 표시만 되돌린다. 마감된 달이면 서버가 거절하고 그 안내를 보여준다.
-function restoreDeletedTx(tx,ym,auth){
+function restoreDeletedTx(tx,ym,auth,fromList=false){
   if(!appAuthCurrent(auth))return;
   const seq=STATE.requestSeq;
   renderSyncStatus('삭제한 거래 되돌리는 중', 'syncing');
-  return api('restoreTransaction', tx.txId, ym).then(data=>{
+  return api('restoreTransaction', fromList ? tx : tx.txId, ym).then(data=>{
     if(!appAuthCurrent(auth))return;
+    if(!data || data.ym!==ym)throw Error('복구 결과를 확인할 수 없어요. 목록을 새로고침해 주세요.');
+    STATE.deletedTxs=null;
+    STATE.trend=null;
+    STATE.list.remoteRevision=-1;
+    if(STATE.list.returnSearch)STATE.list.returnSearch.remoteRevision=-1;
     if(data && data.ym)saveMonthCache(data.ym,data);
     if(STATE.ym===ym && STATE.requestSeq===seq){applyMonthData(data);renderAll();}
     renderSyncStatus('되돌리기 완료', 'saved');
@@ -12689,7 +12786,7 @@ function applyQuickEntryText(){
       api(fn).then(status => {
         STATE.recurringStatus = status;
         renderRecurring();
-        toast(turnOn ? '자동 입력이 켜졌습니다.' : '끄기 완료');
+        toast(turnOn ? '자동 입력을 켰어요.' : '자동 입력을 껐어요.');
       }).catch(e => {
         toast('설정 실패: ' + e.message, true);
       });
@@ -13075,7 +13172,7 @@ async function confirmSeparateRecurring(index){
     function openBulkCatModal() {
       if(STATE.bulkHidden?.length)return toast('숨은 거래를 해제하고 변경해 주세요.',true);
       if(STATE.settlement && STATE.settlement.isClosed)return toast('마감된 달은 조회만 가능해요.',true);
-      if (!STATE.bulkSelection || STATE.bulkSelection.size === 0) return toast('선택된 항목이 없습니다.');
+      if (!STATE.bulkSelection || STATE.bulkSelection.size === 0) return toast('선택한 항목이 없어요.');
       openDialogSheet('bulkCatSheet','#bulkCatChips button');
       
       // ⚙️설정 시트를 단일 출처로 쓴다. 하드코딩 목록을 쓰던 예전에는
@@ -13470,18 +13567,28 @@ function requestWholeHistoryTransactions(options){
       return requestWholeHistoryTransactions();
     }
     const paging=res.pagination;
-    const supported=!!(paging && paging.mode==='cursor-v1');
-    if(append && (!supported || paging.revision !== request.cursor.revision || res.rows.some(row=>row.row>=request.cursor.beforeRow)))throw new Error('장부가 변경됐어요. 새로고침 후 다시 조회해 주세요.');
-    if(supported && paging.hasMore && (!res.rows.length || !paging.nextCursor ||
-        !Number.isSafeInteger(paging.nextCursor.beforeRow) ||
-        paging.nextCursor.beforeRow !== res.rows[res.rows.length-1].row ||
-        (append && paging.nextCursor.beforeRow>=request.cursor.beforeRow)))throw new Error('다음 검색 결과를 확인하지 못했어요. 새로고침해 주세요.');
+    const byDate=request.sort==='date';
+    const supported=paging?.mode===(byDate?'date-v1':'cursor-v1');
+    if(byDate && !supported)throw Error('날짜순 검색을 사용하려면 서버 업데이트가 필요해요.');
+    if(append && (!supported || paging.revision!==request.cursor.revision || res.count!==STATE.list.remoteCount))
+      throw Error('장부가 변경됐어요. 새로고침 후 다시 조회해 주세요.');
+    if(supported){
+      let previous=append ? STATE.list.remoteRows.at(-1) : null;
+      for(const row of res.rows){
+        if(previous && (byDate && row.date!==previous.date ? row.date>previous.date : row.row>=previous.row))
+          throw Error('거래 순서가 바뀌었어요. 처음부터 다시 조회해 주세요.');
+        previous=row;
+      }
+      const next=paging.nextCursor;
+      const received=(append?STATE.list.remoteRows.length:0)+res.rows.length;
+      if(received>res.count || paging.hasMore!==(received<res.count) ||
+         (paging.hasMore && (!res.rows.length || !next || next.revision!==paging.revision ||
+           next.beforeRow!==previous.row || (byDate && next.beforeDate!==previous.date))))
+        throw Error('다음 검색 결과를 확인하지 못했어요. 새로고침해 주세요.');
+    }
     const combined=append ? STATE.list.remoteRows.concat(res.rows) : res.rows;
-    const seen=new Set();
-    STATE.list.remoteRows=combined.filter(row=>{
-      const id=String(row.row);
-      if(seen.has(id))return false;seen.add(id);return true;
-    });
+    if(new Set(combined.map(row=>row.row)).size!==combined.length)throw Error('검색 결과가 중복됐어요. 처음부터 다시 조회해 주세요.');
+    STATE.list.remoteRows=combined;
     STATE.list.remoteCount=Math.max(STATE.list.remoteRows.length,Math.max(0,Number((res && res.count) || 0)));
     const summary=validSearchTotals(res.summary);
     const facets=validSearchTotals(res.facets);
@@ -13641,6 +13748,131 @@ function openMonthList(){
   STATE.list.calendarMode='list';
   resetListFilters();
   switchView('list');
+}
+// 목록은 로그인한 동안 메모리에서만 사용한다.
+function updateDeletedTxBody(){
+  const body=document.getElementById('deletedTxBody');
+  if(body)body.innerHTML=deletedTxHtml();
+}
+function toggleDeletedTransactions(panel){
+  if(!panel.isConnected)return;
+  if(panel.open){
+    if(!STATE.deletedTxs)loadDeletedTransactions();
+  }else if(!STATE.deletedTxs?.restoring){
+    STATE.deletedTxs=null;
+    updateDeletedTxBody();
+  }
+}
+async function loadDeletedTransactions(){
+  if(!STATE.authToken || STATE.deletedTxs?.busy)return;
+  const auth=appAuthSnapshot();
+  const state=STATE.deletedTxs={busy:true,rows:[]};
+  updateDeletedTxBody();
+  try{
+    const data=await api('getRecentlyDeletedTransactions');
+    if(!appAuthCurrent(auth) || STATE.deletedTxs!==state)return;
+    if(!Array.isArray(data?.rows) || data.rows.some(r=>!r?.tx || !Number.isSafeInteger(r.tx.row)))
+      throw Error('목록을 확인하지 못했어요.');
+    state.rows=data.rows;
+    state.count=data.count;
+  }catch(e){
+    state.error=e.message || '목록을 불러오지 못했어요.';
+  }finally{
+    state.busy=false;
+    if(appAuthCurrent(auth) && STATE.deletedTxs===state)updateDeletedTxBody();
+  }
+}
+async function restoreListedTransaction(index){
+  const state=STATE.deletedTxs;
+  const item=state?.rows[index];
+  if(!item || item.blocked || state.busy)return;
+  const tx=item.tx,auth=appAuthSnapshot();
+  if(!confirm([tx.date,tx.desc||tx.cat,fmt(tx.amount)].join(' · ')+'\n이 거래를 원래 날짜로 복구할까요?'))return;
+  state.busy=true;
+  state.restoring=true;
+  updateDeletedTxBody();
+  await restoreDeletedTx(tx,tx.date.slice(0,7),auth,true);
+  if(!appAuthCurrent(auth))return;
+  state.busy=state.restoring=false;
+  if(STATE.deletedTxs===state)STATE.deletedTxs=null;
+  if(document.getElementById('deletedTxPanel')?.open)await loadDeletedTransactions();
+  else updateDeletedTxBody();
+}
+
+function transactionCsvText(value){
+  const text=String(value??'');
+  // 큰따옴표만으로는 엑셀의 수식 해석을 막을 수 없다. 앞쪽 공백·제어문자도 확인한다.
+  const prefix=/^[\s\u0000-\u001f]*[=+\-@＝＋－＠]|^[\t\r\n]/.test(text)?"'":'';
+  return '"'+prefix+text.replace(/"/g,'""')+'"';
+}
+function transactionsCsv(rows){
+  const lines=['날짜,구분,분류,내역,금액,고정/변동,출처/계좌,메모,소비성격,입력자,거래ID'];
+  for(const t of rows){
+    if(!Number.isFinite(t.amount))throw Error('거래 금액을 확인하지 못했어요.');
+    const left=[t.date,t.type,t.cat,t.desc].map(transactionCsvText);
+    const right=[t.fixed,t.source,t.memo,t.spendingMood,t.user,t.txId].map(transactionCsvText);
+    lines.push([...left,String(t.amount),...right].join(','));
+  }
+  return '\uFEFF'+lines.join('\r\n')+'\r\n';
+}
+function showExportProgress(job){
+  const status=document.getElementById('exportStatus');
+  if(status)status.textContent=job.message;
+  document.querySelectorAll('#exportPanel input,#exportPanel button').forEach(el=>{el.disabled=job.busy;});
+}
+async function downloadTransactionsCsv(){
+  if(STATE.transactionExport?.busy || !STATE.authToken)return;
+  const start=document.getElementById('exportStart').value;
+  const end=document.getElementById('exportEnd').value;
+  const auth=appAuthSnapshot();
+  const job=STATE.transactionExport={start,end,busy:true,message:'거래를 확인하고 있어요…'};
+  showExportProgress(job);
+  try{
+    const valid=date=>spendingCalendarValidDate(date,date.slice(0,7));
+    if(!valid(start) || !valid(end) || start>end)throw Error('시작일과 종료일을 확인해 주세요.');
+    const rows=[];
+    let cursor=null;
+    const incomplete='거래를 끝까지 확인하지 못해 파일을 만들지 않았어요. 다시 시도해 주세요.';
+    do{
+      const page=await api('getTransactionExportPage',{start,end,cursor});
+      if(!appAuthCurrent(auth) || STATE.transactionExport!==job)return;
+      if(!page || page.start!==start || page.end!==end || !Array.isArray(page.rows) ||
+         ![page.revision,page.lastRow,page.throughRow,page.skipped].every(Number.isSafeInteger) ||
+         page.lastRow<1 || page.firstRow!==(cursor?.nextRow??2) ||
+         page.throughRow>page.lastRow || (page.lastRow>1 && page.throughRow<page.firstRow) ||
+         page.skipped<0 || page.rows.length+page.skipped!==page.throughRow-page.firstRow+1 ||
+         (cursor && (page.revision!==cursor.revision || page.lastRow!==cursor.lastRow)))throw Error(incomplete);
+      let previous=page.firstRow-1;
+      for(const tx of page.rows){
+        if(!tx || !Number.isSafeInteger(tx.row) || tx.row<=previous || tx.row>page.throughRow ||
+           typeof tx.date!=='string' || !valid(tx.date) || tx.date<start || tx.date>end)throw Error(incomplete);
+        rows.push(tx);
+        previous=tx.row;
+      }
+      cursor=page.throughRow<page.lastRow ?
+        {start,end,nextRow:page.throughRow+1,revision:page.revision,lastRow:page.lastRow}:null;
+      job.message='장부 '+(page.lastRow-1)+'행 중 '+(page.throughRow-1)+'행을 확인했어요.';
+      showExportProgress(job);
+    }while(cursor);
+    if(!rows.length){job.message='선택한 기간에 저장된 거래가 없어요.';return;}
+    rows.sort((a,b)=>a.date.localeCompare(b.date)||a.row-b.row);
+    const blob=new Blob([transactionsCsv(rows)],{type:'text/csv;charset=utf-8'});
+    const url=URL.createObjectURL(blob);
+    const link=document.createElement('a');
+    link.href=url;
+    link.download='거래내역_'+start+'_'+end+'.csv';
+    link.click();
+    setTimeout(()=>URL.revokeObjectURL(url),30000);
+    job.message='거래 '+rows.length+'건을 확인하고 내려받기를 시작했어요.';
+  }catch(e){
+    job.message=e.message || '내려받지 못했어요. 다시 시도해 주세요.';
+  }finally{
+    job.busy=false;
+    if(appAuthCurrent(auth) && STATE.transactionExport===job){
+      showExportProgress(job);
+      STATE.transactionExport=null;
+    }
+  }
 }
 /* ============ 💎 자산 스냅샷 및 맞춤 목표 컨트롤러 ============ */
 function takeAssetSnapshotNow() {
@@ -15150,7 +15382,7 @@ async function housingUnpackArchive(raw){
       ids.add(row.id);rows.push(housingNormalizeObservation_(row,rows.length));
     }
   }
-  if(rows.length!==m.count || m.count>m.physicalRows)throw Error('관측 건수가 다릅니다.');
+  if(rows.length!==m.count || m.count>m.physicalRows)throw Error('관측 건수가 달라요.');
   return {format:'sey-housing-plan-v1',scope:'complete',plan:m.plan,observations:rows};
 }
 async function housingExportComplete(){
