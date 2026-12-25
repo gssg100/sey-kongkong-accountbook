@@ -3,7 +3,7 @@
 <head>
 <base target="_top">
 <meta charset="utf-8">
-<meta name="app-version" content="3.3.6">
+<meta name="app-version" content="3.5.0">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <meta name="description" content="부부가 함께 쓰는 빠르고 편한 공동 가계부">
 <meta name="theme-color" content="#f4f6f5">
@@ -578,6 +578,15 @@ body.dark-mode #toast{background:rgba(58,58,60,0.92)}
 .list-scope-toggle button.on{background:var(--card);color:var(--forest);box-shadow:0 2px 8px rgba(0,0,0,.06)}
 .backup-status{margin-top:12px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);font-size:13px;line-height:1.6;overflow-wrap:anywhere}
 .backup-status strong{color:var(--forest)}.backup-status.unconfirmed strong{color:var(--expense)}
+.backup-content{color:var(--ink);word-break:keep-all;overflow-wrap:anywhere}
+.backup-content h4{font-size:15px;margin:14px 0 7px}
+.backup-content p{font-size:14px;margin:5px 0;line-height:1.65;color:var(--muted)}
+.backup-checks{padding:13px 14px;margin:9px 0 12px;background:var(--bg);border-radius:var(--r-sm);font-size:14px}
+.backup-checks strong{color:var(--forest)}
+.backup-checks.attention strong{color:var(--expense)}
+#backupBtn{width:100%;color:var(--on-accent);background:var(--forest);font-size:15px}
+#backupBtn:disabled{color:var(--muted);background:var(--line-soft);opacity:1}
+.backup-content :is(a,.text-action){display:inline-flex;align-items:center;color:var(--forest);font-size:14px;min-height:44px;line-height:1.5;text-align:left}
 .backup-status p{margin:5px 0;color:var(--muted)}.backup-status a{display:inline-flex;align-items:center;min-height:40px;color:var(--forest);font-weight:700;text-decoration:underline}
 .list-global-filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:8px 0 10px}
 .list-global-filters label{display:flex;min-width:0;flex-direction:column;gap:5px;font-size:12px;font-weight:700;color:var(--muted)}
@@ -1670,6 +1679,44 @@ details:is(.settlement-paste,.settlement-holdings,.settlement-batches,.finance-s
  .trend-series:not(.year){min-width:0}
  .trend-heading .period-switch button{padding:0 9px}
 }
+/* 홈 확인 항목과 월간 리포트 */
+.today-tasks,.month-report,.goal-guide,.close-review{color:var(--ink);font-variant-numeric:tabular-nums;word-break:keep-all;overflow-wrap:anywhere}
+.today-tasks{margin:0 0 8px;border-radius:var(--r-sm);padding:0 14px;background:color-mix(in srgb,var(--forest) 9%,var(--card))}
+.month-report.card,.goal-guide{padding:0 16px;margin:10px 0 14px}
+.today-tasks summary,.month-report summary{display:flex;align-items:center;gap:7px;list-style:none;min-height:44px;font-weight:700;font-size:14px;cursor:pointer}
+.today-tasks summary::-webkit-details-marker,.month-report summary::-webkit-details-marker{display:none}
+.today-tasks summary b{display:grid;place-items:center;color:var(--on-accent);background:var(--forest);font-size:12px;min-width:21px;height:21px;border-radius:20px}
+.today-tasks summary span{font-size:13px;font-weight:500;margin-left:auto}
+.today-tasks summary:after,.month-report summary:after{content:'＋';font-size:16px}
+.month-report summary:after{margin-left:auto}
+.today-tasks[open] summary:after,.month-report[open] summary:after{content:'−'}
+.today-tasks button,.report-change>div{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;color:var(--ink);font-size:14px;text-align:left}
+.today-tasks button,.report-change{border-top:1px solid var(--line);min-height:46px;padding:8px 0}
+.report-change button{flex:1;min-width:0;min-height:44px;color:var(--forest);font-size:13px;text-align:left;overflow-wrap:anywhere}
+.report-change button:last-child{text-align:right}
+.today-tasks button span{flex:none}
+.today-tasks button strong,.report-change strong{text-align:right;color:var(--forest);overflow-wrap:anywhere}
+.today-tasks p,.month-report p,.goal-guide p,.close-review p,.goal-guide small{color:var(--muted);font-size:13px;line-height:1.65;margin:4px 0}
+.today-tasks p{padding-bottom:12px}
+.month-report[open]{padding-bottom:12px}
+.month-report h4,.goal-guide h4{font-size:14px;margin:16px 0 6px;color:var(--ink)}
+.month-report .text-action{min-height:44px}
+.goal-guide,.close-review{padding:14px 16px;background:var(--card);border:1px solid var(--line-soft);border-radius:var(--r-sm);font-size:14px;line-height:1.6}
+.goal-guide h3{font-size:15px;margin:0 0 5px}
+.goal-guide>strong{font-size:18px;color:var(--forest)}
+.goal-guide small{display:block}
+.settlement-review{margin:12px 0 0;font-size:13px;line-height:1.5;color:var(--ink)}
+.settlement-review>div{display:flex;justify-content:space-between;align-items:center;gap:4px 12px;flex-wrap:wrap}
+.settlement-review progress{display:block;margin-top:6px;width:100%;height:6px;accent-color:var(--forest)}
+.close-review{margin-bottom:12px;background:var(--line-soft)}
+#frequentChips{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px;margin-bottom:7px}
+#frequentChips:empty,#templateChips:empty{display:none}
+.quick-frequent{min-width:0;display:grid;align-content:center;gap:1px;text-align:left;padding:5px 10px;background:color-mix(in srgb,var(--forest) 9%,var(--card));color:var(--forest);border-radius:var(--r-sm)}
+.quick-frequent span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:14px;font-weight:700}
+.quick-frequent small{font-size:12px}
+#templateChips .chip{max-width:94%;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:370px){.quick-frequent{padding-inline:7px}#templateField .chip{padding-inline:12px}}
+@media(min-width:1000px){.today-tasks{max-width:100%}.today-tasks[open]{max-width:730px}}
 </style>
 
   <link rel="manifest" href="/manifest.json">
@@ -1787,7 +1834,10 @@ details:is(.settlement-paste,.settlement-holdings,.settlement-batches,.finance-s
   </div>
   <div class="sbody">
     <section id="txConflict" class="tx-conflict" role="alert" tabindex="-1" hidden></section>
-    <div class="field" id="templateField"><label>자주 쓰는 거래</label><div class="template-strip" id="templateChips"></div></div>
+    <div class="field" id="templateField"><label>자주 쓰는 거래</label>
+      <div id="frequentChips" role="group" aria-label="장부에서 자주 쓴 내역"></div>
+      <div class="template-strip" id="templateChips" role="group" aria-label="저장한 거래 양식"></div>
+    </div>
     <details class="field smart-entry-field" id="smartEntryField"><summary>한 줄 입력 · 카드 문자 붙여넣기</summary>
       <label for="smartEntryText">스마트 입력 <span class="smart-entry-optional">선택</span></label>
       <textarea class="in-text smart-entry-input" id="smartEntryText" rows="2" maxlength="3000" placeholder="점심 11000 · 11000 점심 · 카드 승인 문자 붙여넣기" aria-describedby="smartEntryHelp smartEntryPreview"></textarea>
@@ -1972,9 +2022,9 @@ details:is(.settlement-paste,.settlement-holdings,.settlement-batches,.finance-s
 /* GENERATED from client/modules.json. Edit client/; run npm run compose:client in pwa-site. */
 /* ============ 앱 글로벌 상태 (Store) ============ */
 /* @release:start — pwa-site/scripts/build-static.mjs 가 release.json 을 보고 자동으로 채운다. 손으로 고치지 말 것. */
-const APP_VERSION = '3.3.6';
-const APP_BUILT_AT = '2026-12-24T18:18:14+09:00';
-const APP_RELEASE_NOTES = [{"version":"3.3.6","date":"2026-12-24T18:18:14+09:00","notes":["우리 계획에서 재무목표와 주거 예산을 한눈에 보고, 두 계획의 현금 기준을 비교할 수 있어요.","지출 추이를 6개월 또는 12개월로 보고, 선택한 달의 고정비·변동비와 전달 대비 변화가 큰 분류를 확인해요.","홈에서 수입·지출·저축·대출상환 금액을 누르면 해당 내역이 바로 열려요.","함께 확인에서 비슷한 거래와 미분류 거래를 모아 보고 두 사람의 장부를 새로고침할 수 있어요."]},{"version":"3.3.5","date":"2026-12-24T15:52:41+09:00","notes":["저장 후 계속 입력할 때 거래 구분·날짜·결제수단을 보여 줘요. ‘오늘 지출로’를 누르면 금액과 내역은 그대로 두고 설정을 바꿔요.","화면 아래쪽에서는 거래 메뉴가 위로 열려요. 저장 버튼을 연달아 눌러도 하단 탭으로 넘어가지 않게 했어요.","CSV를 받기 전에 저장을 확인하지 못한 거래 건수를 알려 드려요. 동기화 후 받거나 장부에 저장된 거래만 받을 수 있어요.","연결이 끊겨 거래 수정이 안 될 때 다시 저장하는 방법을 안내해요.","빠른 입력 중 화면 높이가 줄어들면 작성 중인 칸이 보이도록 위치를 조정해요."]},{"version":"3.3.4","date":"2026-12-24T11:54:23+09:00","notes":["월 정산에서 출처별로 가장 최근에 저장한 대사 기준을 이어받아요. 명세서 금액과 사유는 매달 새로 입력해요.","지출 추이, 재무계획, 주거설계, 자산에서는 월 이동 버튼을 숨기고 선택한 달을 유지해요.","정기거래 자동 입력 시작 버튼을 초록색으로 바꾸고 안내 문구를 다듬었어요.","전체 기간 검색에서 최근 입력순과 날짜순을 바꿔 볼 수 있어요.","더보기에서 최근 삭제한 거래를 확인하고 복구할 수 있어요.","자산과 이체 화면에서 0원 항목을 간단하게 표시해요.","더보기에서 기간을 골라 거래 내역을 엑셀용 CSV로 내려받을 수 있어요."]},{"version":"3.3.3","date":"2026-12-24T10:21:35+09:00","notes":["최근 6개월 지출과 분류별 변화를 보는 지출 추이 화면을 추가했어요.","재무계획과 주거설계에서 지금 입력할 것 하나를 먼저 알려줘요.","전체 기간 검색에서 결과가 더 위에 보이고, 금액 조건은 버튼으로 열어요.","휴대폰 홈에서 최근 거래를 지출 그래프보다 먼저 보여줘요."]},{"version":"3.3.2","date":"2026-12-24T09:35:25+09:00","notes":["월 정산에서 명세서와 맞는 카드·계좌는 접고 확인할 곳만 펼쳐 보여줘요.","정산 화면 위쪽을 줄이고 저장과 다음 단계 버튼을 크게 했어요.","마감 전에 남은 초안과 안 맞는 카드·계좌를 알려주고 바로 이동할 수 있어요."]},{"version":"3.3.1","date":"2026-12-23T18:09:45+09:00","notes":["정기거래 목록에 화살표를 넣어 누르면 수정할 수 있다는 것을 알기 쉽게 했어요.","월 정산의 입력칸을 크게 하고 모양을 다른 화면과 맞췄어요.","안내 문구의 말투와 월 표시를 통일했어요.","AI 분석 안내를 고치고 펼치기 표시와 이체 화면을 정리했어요."]},{"version":"3.3.0","date":"2026-12-22T23:34:04+09:00","notes":["화면 전체의 색, 글자, 아이콘을 새로 정리하고 금액을 44,680원처럼 표시해요.","PC에서는 옆 메뉴와 넓은 화면으로 볼 수 있어요.","홈에서 이번 달 지출 흐름을 지난달과 비교해요.","내역은 날짜순으로 보이고, 거래를 누르면 바로 수정할 수 있어요.","삭제한 거래는 10초 안에 되돌리고, 전체 기간 검색 결과에서도 바로 수정할 수 있어요.","빠른 입력에 오늘·어제와 최근 결제수단 버튼을 추가했어요."]},{"version":"3.2.0","date":"2026-12-22T23:12:01+09:00","notes":["두 기기가 같은 정산 거래나 대사 초안을 다르게 고치면 두 값을 비교하고 남길 쪽을 선택할 수 있어요.","정기거래 초안의 금액을 바꿔 확정해도 그 달에는 다시 자동 입력하지 않아요.","직접 입력한 내역이 정기거래와 비슷하면 자동 입력을 보류하고 확인 목록에 표시해요."]}];
+const APP_VERSION = '3.5.0';
+const APP_BUILT_AT = '2026-12-24T19:00:24+09:00';
+const APP_RELEASE_NOTES = [{"version":"3.5.0","date":"2026-12-24T19:00:24+09:00","notes":["휴대폰에서 자주 쓴 거래를 저장한 양식 위에 최대 세 개까지 바로 보여 드려요.","거래가 많아도 입력할 때마다 같은 내역을 다시 분류하지 않고, 홈에서 소비 리포트가 중복 조회되는 일을 줄였어요.","백업 전에 저장 미확인 거래와 초안을 안내하고, 최근 삭제한 거래와 이번 접속에서 확인한 사본을 쉽게 찾을 수 있어요.","로그아웃을 확인하면 서버 응답을 기다리는 동안에도 이 기기의 장부 화면을 바로 가려요."]},{"version":"3.4.0","date":"2026-12-24T18:44:29+09:00","notes":["홈의 오늘 확인할 일에서 가까운 정기거래, 예산, 비슷한 거래와 저장 상태를 확인해요.","이번 달 소비 리포트에서 같은 기간의 지출과 고정비를 비교하고 월말 예산 예상액을 확인해요.","월 정산에서 차이가 큰 대사를 먼저 보여 주고 마감 전 확인 진행률과 살펴볼 내역을 알려 드려요.","재무계획에서 목표 달성률, 남은 금액과 월평균 필요액을 연결한 실적 기준으로 볼 수 있어요.","빠른 입력에서 자주 쓴 내역과 결제수단을 추천하고 같은 거래가 있을 때 저장 전에 확인해요."]},{"version":"3.3.6","date":"2026-12-24T18:18:14+09:00","notes":["우리 계획에서 재무목표와 주거 예산을 한눈에 보고, 두 계획의 현금 기준을 비교할 수 있어요.","지출 추이를 6개월 또는 12개월로 보고, 선택한 달의 고정비·변동비와 전달 대비 변화가 큰 분류를 확인해요.","홈에서 수입·지출·저축·대출상환 금액을 누르면 해당 내역이 바로 열려요.","함께 확인에서 비슷한 거래와 미분류 거래를 모아 보고 두 사람의 장부를 새로고침할 수 있어요."]},{"version":"3.3.5","date":"2026-12-24T15:52:41+09:00","notes":["저장 후 계속 입력할 때 거래 구분·날짜·결제수단을 보여 줘요. ‘오늘 지출로’를 누르면 금액과 내역은 그대로 두고 설정을 바꿔요.","화면 아래쪽에서는 거래 메뉴가 위로 열려요. 저장 버튼을 연달아 눌러도 하단 탭으로 넘어가지 않게 했어요.","CSV를 받기 전에 저장을 확인하지 못한 거래 건수를 알려 드려요. 동기화 후 받거나 장부에 저장된 거래만 받을 수 있어요.","연결이 끊겨 거래 수정이 안 될 때 다시 저장하는 방법을 안내해요.","빠른 입력 중 화면 높이가 줄어들면 작성 중인 칸이 보이도록 위치를 조정해요."]},{"version":"3.3.4","date":"2026-12-24T11:54:23+09:00","notes":["월 정산에서 출처별로 가장 최근에 저장한 대사 기준을 이어받아요. 명세서 금액과 사유는 매달 새로 입력해요.","지출 추이, 재무계획, 주거설계, 자산에서는 월 이동 버튼을 숨기고 선택한 달을 유지해요.","정기거래 자동 입력 시작 버튼을 초록색으로 바꾸고 안내 문구를 다듬었어요.","전체 기간 검색에서 최근 입력순과 날짜순을 바꿔 볼 수 있어요.","더보기에서 최근 삭제한 거래를 확인하고 복구할 수 있어요.","자산과 이체 화면에서 0원 항목을 간단하게 표시해요.","더보기에서 기간을 골라 거래 내역을 엑셀용 CSV로 내려받을 수 있어요."]},{"version":"3.3.3","date":"2026-12-24T10:21:35+09:00","notes":["최근 6개월 지출과 분류별 변화를 보는 지출 추이 화면을 추가했어요.","재무계획과 주거설계에서 지금 입력할 것 하나를 먼저 알려줘요.","전체 기간 검색에서 결과가 더 위에 보이고, 금액 조건은 버튼으로 열어요.","휴대폰 홈에서 최근 거래를 지출 그래프보다 먼저 보여줘요."]},{"version":"3.3.2","date":"2026-12-24T09:35:25+09:00","notes":["월 정산에서 명세서와 맞는 카드·계좌는 접고 확인할 곳만 펼쳐 보여줘요.","정산 화면 위쪽을 줄이고 저장과 다음 단계 버튼을 크게 했어요.","마감 전에 남은 초안과 안 맞는 카드·계좌를 알려주고 바로 이동할 수 있어요."]},{"version":"3.3.1","date":"2026-12-23T18:09:45+09:00","notes":["정기거래 목록에 화살표를 넣어 누르면 수정할 수 있다는 것을 알기 쉽게 했어요.","월 정산의 입력칸을 크게 하고 모양을 다른 화면과 맞췄어요.","안내 문구의 말투와 월 표시를 통일했어요.","AI 분석 안내를 고치고 펼치기 표시와 이체 화면을 정리했어요."]}];
 /* @release:end */
 const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbwjFv7OSDc6T4vD0nUQA5E-W1QazAEU5dowQroEXard5DCMtP0FiMRlwtIjuEfDzo8phA/exec';
 const APP_CACHE_VERSION = 5;
@@ -2331,6 +2381,8 @@ function clearSession(){
   STATE.authToken = '';
   STATE.finance=null;
   STATE.trend=null;
+  STATE.monthReport=null;
+  STATE.monthReportFlight=null;
   STATE.internalTransfers = {
     ym:'',rows:[],count:0,partial:true,loading:false,error:'',requestSeq:0,
     busy:false,draftYm:'',draft:{date:'',fromAccount:'',toAccount:'',amount:'',memo:''},
@@ -2629,6 +2681,7 @@ function createClientId(){
 }
 
 function renderSyncStatus(message, kind){
+  if(typeof refreshBackupChecks==='function' && document.getElementById('backupPanel')?.open)refreshBackupChecks();
   const el = document.getElementById('syncStatus');
   if (!el) return;
   const count = (STATE.pending || []).length;
@@ -5950,6 +6003,48 @@ function sourceNames(rows){
   return rows.slice(0,3).map(row=>row.source).join(', ')+(rows.length>3?` 외 ${rows.length-3}곳`:'');
 }
 
+function settlementReviewHtml(draft,rows,ck){
+  const diff=rows.filter(r=>reconRowState(r).key!=='ok');
+  const confirmed=String(ck.reason || '').trim().length>=2 && diff.every(r=>reconRowState(r).key==='diff');
+  const ready=[
+    ck.transactions && !draft.rows.length && !draft.pasteText && !draft.importPreview && !draft.restoreReview?.length,
+    (!diff.length || confirmed) && !(typeof requiresReconciliationReview==='function' && requiresReconciliationReview()),
+    ck.investments && !draft.investmentConflict &&
+      validateSettlementInvestments(settlementInvestmentRowsForEdit(),false) &&
+      validateSettlementInvestments(settlementHoldingRowsForEdit(),true)
+  ];
+  const count=ready.filter(Boolean).length;
+  const names=['거래','대사','투자·자산'].filter((_,i)=>!ready[i]);
+  return `<div><strong>마감 전 확인 ${count}/3</strong><span>${names.length?'남은 항목 · '+names.join(', '):'최종 확인 후 마감해 주세요.'}</span></div>
+    <progress value="${count}" max="3" aria-label="마감 전 확인한 항목"></progress>`;
+}
+
+function updateSettlementReview(rows){
+  const el=document.getElementById('settlementReview');
+  if(!el)return;
+  const draft=settlementDraftForCurrent();
+  el.innerHTML=settlementReviewHtml(draft,rows || mergedReconciliations(STATE.settlement || {},draft),settlementChecklist());
+}
+
+function settlementReminders(ym){
+  const notes=[];
+  const pending=(STATE.pending || []).filter(r=>r.status!=='confirmed' && r.data?.date?.slice(0,7)===ym);
+  const direct=STATE.undurableQuickTx;
+  if(direct?.data?.date?.slice(0,7)===ym && !pending.some(r=>r.clientId===direct.clientId))pending.push(direct);
+  if(pending.length)notes.push('저장 미확인 '+pending.length+'건 · 홈에서 저장 상태를 확인해 주세요.');
+  if(STATE.serverMonth?.ym===ym && STATE.serverMonth.count>STATE.serverMonth.transactions.length){
+    notes.push('월 내역을 모두 불러온 뒤 비슷한 거래와 미분류 내역을 확인해 주세요.');
+  }else if(STATE.summary && typeof similarMonthRows==='function'){
+    const rows=STATE.transactions || [],groups=similarMonthRows(rows).groups;
+    const missing=rows.filter(r=>!String(r.cat || '').trim()).length;
+    if(groups)notes.push('비슷한 거래 '+groups+'묶음 · 같은 결제인지 확인해 주세요.');
+    if(missing)notes.push('미분류 '+missing+'건 · 빠진 분류가 있는지 확인해 주세요.');
+  }
+  const rules=STATE.settlement?.recurringCandidates?.length;
+  if(rules)notes.push('정기거래 후보 '+rules+'건 · 1단계에서 실제 결제와 대조해 주세요.');
+  return notes;
+}
+
 function renderSettlementHome(el, activeSource){
   const settlement = STATE.settlement || {};
   const draft = settlementDraftForCurrent();
@@ -5982,7 +6077,11 @@ function renderSettlementHome(el, activeSource){
   </div>`;
   };
   const reconEntries = reconRows.map((row,index) => ({row,index}));
-  const reconOpen = reconEntries.filter(item => !reconMatched(item.row));
+  // 원래 인덱스는 유지하고, 다시 그릴 때만 차이가 큰 순서로 보여 준다.
+  const priority=row=>({invalid:0,diff:1,todo:2,ok:3})[reconRowState(row).key];
+  const reconOpen = reconEntries.filter(item => !reconMatched(item.row)).sort((a,b)=>
+    priority(a.row)-priority(b.row) || Math.abs(b.row.difference || 0)-Math.abs(a.row.difference || 0));
+  const reminders=settlementReminders(STATE.ym);
   const reconDone = reconEntries.filter(item => reconMatched(item.row));
   const reconHtml = !reconRows.length ? '<div class="settlement-empty-inline">거래에 출처/계좌를 적으면 카드·계좌별 합계를 여기서 맞춰볼 수 있어요.</div>' :
     (reconOpen.length ? `<div class="recon-list">${reconOpen.map(item => reconRowHtml(item.row,item.index)).join('')}</div>` : '<div class="recon-alldone" role="status">모든 카드·계좌가 명세서와 일치해요.</div>') +
@@ -6019,6 +6118,7 @@ function renderSettlementHome(el, activeSource){
     <section class="settlement-hero">
       <div class="settlement-title-line"><h1>${esc(ymLabel(STATE.ym))} 정산</h1><span class="settlement-status ${settlement.isClosed?'closed':''}">${statusLabel}</span></div>
       <div class="settlement-metrics"><div><span>확정 거래</span><strong>${settlement.transactionCount || 0}건</strong></div><div><span>작성 초안</span><strong>${draft.rows.length}건</strong></div><div><span>대사 일치</span><strong data-recon-total>${matchingRecon}/${reconRows.length}</strong></div></div>
+      <div id="settlementReview" class="settlement-review" role="status">${settlementReviewHtml(draft,reconRows,ck)}</div>
     </section>
 
     <nav class="step-nav" aria-label="월 정산 단계">${['거래','대사','자산','마감'].map((label,i)=>`<button type="button" aria-pressed="${step===i+1}" onclick="goSettlementStep(${i+1})">${i+1} ${label}</button>`).join('')}</nav>
@@ -6055,6 +6155,7 @@ function renderSettlementHome(el, activeSource){
 
     <section data-step="4" ${step===4?'':'hidden'} class="settlement-card settlement-close-card">
       <div class="settlement-section-head"><div><span class="settlement-step">4</span><h2>${esc(ymLabel(STATE.ym))} 마감</h2></div></div>
+      ${reminders.length?`<aside class="close-review"><strong>마감 전 살펴볼 내역</strong>${reminders.map(text=>`<p>${esc(text)}</p>`).join('')}</aside>`:''}
       <div class="close-state">
         <div class="${draft.rows.length?'todo':'ok'}"><span><strong>${draft.rows.length?`확정하지 않은 초안 ${draft.rows.length}건`:'거래 초안을 모두 확정했어요'}</strong>${draft.rows.length?'<small>먼저 확정 저장해야 마감할 수 있어요.</small>':''}</span>${draft.rows.length?'<button type="button" onclick="goSettlementStep(1)">거래 보기</button>':''}</div>
         <div class="${closeIssues.length?'todo':'ok'}"><span><strong>${closeIssues.length?`대사 확인할 곳 ${closeIssues.length}곳`:reconRows.length?`카드·계좌 ${reconRows.length}곳이 모두 일치해요`:'대사할 카드·계좌가 없어요'}</strong>${closeIssues.length?`<small>${esc(sourceNames(closeIssues))}</small>`:''}</span>${closeIssues.length?'<button type="button" onclick="goSettlementStep(2)">대사 보기</button>':''}</div>
@@ -6306,8 +6407,138 @@ function renderTrend(){
   if(scroll && span===12 && months.indexOf(pick)>=6)scroll.scrollLeft=scroll.scrollWidth;
   if(focus)Array.from(el.querySelectorAll('[data-k]')).find(n=>n.dataset.k===focus)?.focus({preventScroll:true});
 }
-function sharedReviewHtml(monthRows,partial){
-  const similar=!partial && similarMonthRows(monthRows);
+// 홈에서 이미 확인한 값만 사용한다. 기록 여부가 불분명한 정기거래는 결제를 유도하지 않는다.
+function todayActionsHtml({today,partial,similar,budgetCats,reserveItems,settleYm}){
+  const tasks=[];
+  const add=(label,text,action)=>tasks.push(`<button type="button" data-task="${action}" onclick="openTodayTask(this.dataset.task)"><span>${esc(label)}</span><strong>${esc(text)} ›</strong></button>`);
+  const pending=(STATE.pending || []).filter(row=>row.data && (row.status==='rejected' ||
+    (row.status!=='confirmed' && row.data.date?.slice(0,7)===STATE.ym)));
+  if(pending.length)add('저장 확인',pending.length+'건 · 상태 보기','sync');
+  if(partial)add('월 내역','남은 거래 불러오기','load');
+  const dues=reserveItems.filter(r=>r.dueDate?.slice(0,7)===today.slice(0,7) && Number(r.dueDate.slice(8))<=Number(today.slice(8))+3)
+    .sort((a,b)=>a.dueDate.localeCompare(b.dueDate));
+  if(dues.length){
+    const first=dues[0],days=Number(first.dueDate.slice(8))-Number(today.slice(8));
+    add(days<0?'예정일 지남':days===0?'오늘 예정':days+'일 뒤 예정',
+      (first.name || first.cat || '정기거래')+' '+fmt(first.amount)+(dues.length>1?' 외 '+(dues.length-1)+'건':''),'recurring');
+  }
+  const risk=budgetCats.filter(b=>b.budget>0 && b.spent>=b.budget*.9)
+    .sort((a,b)=>b.spent/b.budget-a.spent/a.budget);
+  if(risk.length){
+    const first=risk[0];
+    add('예산 확인',first.category+' '+Math.floor(first.spent/first.budget*100)+'%'+(risk.length>1?' 외 '+(risk.length-1)+'개':''),'budget');
+  }
+  if(similar?.groups)add('비슷한 거래',similar.groups+'묶음 확인','similar');
+  if(settleYm)add('월 정산',ymLabel(settleYm)+' 마감 전','settle');
+  if(!tasks.length)return '';
+  const keep=document.getElementById('todayTasks')?.open;
+  return `<details class="today-tasks" id="todayTasks" ${keep?'open':''}>
+    <summary>오늘 확인할 일 <b>${tasks.length}</b><span>${pending.length?'저장 확인':partial?'월 내역':dues.length?'정기거래':risk.length?'예산 확인':similar?.groups?'비슷한 거래':'월 정산'}</span></summary>
+    ${tasks.join('')}
+    ${dues.length?'<p>정기거래는 장부에 기록되지 않은 예정분이에요. 결제 여부를 먼저 확인해 주세요.</p>':''}
+  </details>`;
+}
+
+function openTodayTask(task){
+  if(task==='load')return loadRemainingMonth();
+  if(task==='recurring')return switchView('recurring');
+  if(task==='budget')return openBudgetModal();
+  if(task==='similar')return openMonthList('similar');
+  if(task==='settle')return openSettlement();
+  if(task!=='sync')return;
+  const note=document.querySelector('#v-home .rejected-tx, #v-home .sync-panel');
+  if(note)note.scrollIntoView({block:'center'});
+}
+
+function monthReportPanel(ym){
+  const previous=document.getElementById('monthReport');
+  const keep=previous?.open && previous.dataset.ym===ym;
+  return `<details class="month-report card" id="monthReport" data-ym="${esc(ym)}" ${keep?'open':''}
+    ontoggle="if(this.open && this.isConnected)loadMonthReport(this)">
+    <summary>이번 달 소비 리포트</summary><div role="status"></div>
+  </details>`;
+}
+
+// 홈을 다시 그려도 같은 날짜와 버전의 조회가 끝나기 전에는 요청을 하나만 보낸다.
+function requestMonthReport(auth,ym,revision){
+  const key=[auth.epoch,ym,revision,todayStr()].join('|');
+  const previous=STATE.monthReportFlight;
+  if(previous?.key===key)return previous.request;
+  const flight={key};
+  flight.request=api('getTrendData',4,true).finally(()=>{
+    if(STATE.monthReportFlight===flight)STATE.monthReportFlight=null;
+  });
+  STATE.monthReportFlight=flight;
+  return flight.request;
+}
+
+async function loadMonthReport(panel){
+  if(!STATE.authToken || !panel || panel.dataset.loading)return;
+  const auth=appAuthSnapshot(),ym=panel.dataset.ym,revision=Number(STATE.revision || 0);
+  const body=panel.querySelector('[role=status]');
+  const current=()=>appAuthCurrent(auth) && panel.isConnected && STATE.ym===ym;
+  const cached=STATE.monthReport;
+  const cachedOk=cached && cached.revision===revision && cached.data.report.asOf===todayStr();
+  panel.dataset.loading='yes';
+  body.textContent='저장된 거래를 확인하고 있어요…';
+  try{
+    const data=cachedOk?cached.data:await requestMonthReport(auth,ym,revision);
+    if(!current())return;
+    const r=data?.report;
+    if(r?.asOf!==todayStr() || data.months?.length!==4 || r.periods?.length!==4 ||
+        r.periods[3].ym!==ym || !Array.isArray(r.variable) || Number(STATE.revision || 0)!==revision)
+      throw Error('조회 기준이 바뀌었어요. 장부를 새로고침한 뒤 다시 확인해 주세요.');
+    STATE.monthReport={revision,data};
+    body.innerHTML=monthReportHtml(data,STATE.budget?.items || []);
+  }catch(err){
+    if(current())body.innerHTML=`<p>${esc(err.message || '리포트를 불러오지 못했어요.')}</p><button class="btn" onclick="loadMonthReport(this.closest('details'))">다시 조회</button>`;
+  }finally{delete panel.dataset.loading;}
+}
+
+function monthReportHtml(data,budget){
+  const r=data.report,[,,last,now]=r.periods;
+  const amount=(rows,cat)=>Number(rows.find(row=>row.cat===cat)?.amt || 0);
+  const delta=value=>!value?'같아요':fmt(Math.abs(value))+(value>0?' 증가':' 감소');
+  const cats=[...new Set([...last.cats,...now.cats].map(c=>c.cat))];
+  const changes=cats.map(cat=>({cat,value:amount(now.cats,cat)-amount(last.cats,cat)}))
+    .filter(c=>c.value).sort((a,b)=>Math.abs(b.value)-Math.abs(a.value));
+  const links=changes.slice(0,3).map(c=>`<div class="report-change"><div><span>${esc(c.cat)}</span><strong>${delta(c.value)}</strong></div>
+    <div>${[last,now].map(m=>`<button type="button" data-cat="${esc(c.cat)}" data-ym="${esc(m.ym)}"
+      onclick="openReportCategory(this.dataset.cat,this.dataset.ym)">${m===now?'이번 달':'지난달'} ${fmt(amount(m.cats,c.cat))} ›</button>`).join('')}</div></div>`).join('');
+  const mean=Math.round(r.periods.slice(0,3).reduce((n,m)=>n+m.fixed,0)/3);
+  const fixed=r.periods.every(m=>m.commonCount>0)?
+    `이번 달 ${fmt(now.fixed)} · 직전 3개월 평균 ${fmt(mean)} 대비 ${delta(now.fixed-mean)}`:
+    '같은 기간에 기록이 없는 달이 있어 비교를 보류했어요.';
+  const projection=budgetPace(data,budget);
+  const waiting=unconfirmedForExport(now.ym+'-01',lastDateOfYm(now.ym)).length;
+  return `<p>${esc(r.asOf)} · 장부에 저장된 거래 기준${waiting?' · 저장 미확인 '+waiting+'건은 반영되지 않았을 수 있어요.':''}</p>
+    <h4>지난달과 지출 비교 · 각 1~${r.pairDay}일</h4>
+    ${now.count && last.count ? links?'<p>변동이 큰 순서예요. 금액을 누르면 해당 월 전체 분류 내역을 열어요.</p>'+links:'<p>분류별 지출 변동이 없어요.</p>' : '<p>같은 기간 거래 기록이 부족해요.</p>'}
+    <h4>고정비 · 각 1~${r.commonDay}일</h4><p>${fixed}</p>
+    <h4>월말 예산 예상</h4><p>${projection}</p>
+    <button type="button" class="text-action" onclick="switchView('trend')">월별 추이 보기 ›</button>`;
+}
+
+function budgetPace(data,budget){
+  const r=data.report,month=data.months[3],day=Number(r.asOf.slice(8)),end=Number(lastDateOfYm(month.ym).slice(8));
+  const targets=new Map(budget.filter(b=>Number(b.budget)>0).map(b=>[b.category,Number(b.budget)]));
+  if(!targets.size)return '분류별 예산을 설정하면 예상 금액이 표시돼요.';
+  if(r.hasFuture || day<3 || !month.cats?.length)return '미래 날짜 지출이 있거나 기록이 부족해 추정을 보류했어요.';
+  const sum=rows=>rows.reduce((n,c)=>n+(targets.has(c.cat)?Number(c.amt):0),0);
+  const spent=sum(month.cats),daily=sum(r.variable)/day;
+  const limit=[...targets.values()].reduce((a,b)=>a+b,0);
+  const forecast=spent+Math.round(daily*(end-day)),gap=forecast-limit;
+  return `예산 ${fmt(limit)} 중 ${fmt(forecast)} 예상 · ${gap>0?fmt(gap)+' 초과':gap<0?fmt(-gap)+' 여유':'예산과 같아요'}<br>
+    예산이 있는 분류만 계산해요. 기록한 ${fmt(spent)}에 하루 평균 변동비 약 ${fmt(daily)} × 남은 ${end-day}일을 더했어요. 아직 기록하지 않은 고정비는 제외해요.`;
+}
+
+function openReportCategory(cat,ym){
+  openMonthList('지출');
+  if(ym && ym!==STATE.ym)changeMonth(monthsBetween(STATE.ym,ym));
+  if(cat==='미분류')filterUnclassified();
+  else filterByCat(cat);
+}
+function sharedReviewHtml(monthRows,partial,similar){
   const uncategorized=monthRows.filter(t=>!String(t.cat || '').trim()).length;
   return `<section class="card shared-review" aria-labelledby="sharedTitle">
     <div class="home-section-head"><h3 id="sharedTitle">함께 확인</h3>
@@ -6389,6 +6620,7 @@ function renderHome(){
   const currentDay = Number(today.slice(8,10));
   const lastDay = new Date(Number(today.slice(0,4)), Number(today.slice(5,7)), 0).getDate();
   const partial=STATE.serverMonth?.ym===selectedYm && STATE.serverMonth.count>STATE.serverMonth.transactions.length;
+  const similar=!partial && similarMonthRows(monthRows);
   const allowance = isCurrentMonth && !partial && typeof calculateLivingAllowance === 'function'
     ? calculateLivingAllowance({
       ym: selectedYm, today, summary: s, recurrings: STATE.recurrings || [],
@@ -6529,6 +6761,7 @@ function renderHome(){
 
   // 카테고리 예산 경고 게이지 바 계산
   const budgetCats = (STATE.budget && (STATE.budget.items || STATE.budget.rows)) || [];
+  const actions=isCurrentMonth ? todayActionsHtml({today,partial,similar,budgetCats,reserveItems,settleYm}) : '';
   const budgetGaugesHtml = budgetCats.length ? budgetCats.slice(0,4).map(b => {
     const target = Number(b.budget || b.target || 1);
     const spent = Number(b.spent || 0);
@@ -6573,6 +6806,7 @@ function renderHome(){
   el.innerHTML = `
     ${rejectedHtml}
     ${waiting.length || !rejected.length ? syncPanel : ''}
+    ${actions}
     <div class="dashboard">
     <section class="home-money">
       ${closedMonthHtml}
@@ -6599,10 +6833,12 @@ function renderHome(){
       </div>
       <div class="card tx-card">${recent5}</div>
     </section>
-    <section class="home-flow">${partial?'':spendingFlowHtml(selectedYm,monthRows,previousMonthRows(selectedYm))}</section>
+    <section class="home-flow">${partial?'':spendingFlowHtml(selectedYm,monthRows,previousMonthRows(selectedYm))}
+      ${isCurrentMonth?monthReportPanel(selectedYm):''}
+    </section>
     <section class="home-manage">
       ${settlementEntryHtml}
-      ${sharedReviewHtml(monthRows,partial)}
+      ${sharedReviewHtml(monthRows,partial,similar)}
       <div class="home-section-head"><div class="sec-title">${isCurrentMonth?'이번 달':monthLabel} 예산</div><button class="text-action" onclick="openBudgetModal()">예산 관리 ›</button></div>
       <div class="card budget-card">${budgetGaugesHtml || '<p class="subnote">분류별 예산을 설정하면 사용률을 볼 수 있어요.</p>'}</div>
     </section>
@@ -6832,11 +7068,44 @@ function renderTransfers(){
     offerTabDraft('transfer',el.querySelector?.('.transfer-form'),keepKey);
 }
 
+function backupReadiness(){
+  const rows=(STATE.pending || []).filter(row=>row && row.status!=='confirmed');
+  const direct=STATE.undurableQuickTx;
+  if(direct && !rows.some(row=>row.clientId===direct.clientId))rows.push(direct);
+  const notes=[];
+  if(rows.length)notes.push('저장 미확인 거래 '+rows.length+'건'+(rows.some(r=>r.status==='rejected')?' · 거절 포함':''));
+  if(STATE.internalTransfers?.pendingSave || STATE.internalTransfers?.busy)notes.push('처리 중인 계좌 이체');
+  if(STATE.recurringSaveInFlight || STATE.unconfirmedRecurringCreate)notes.push('저장 확인 중인 정기거래');
+  if(STATE.settlementDraft?.rows?.length || STATE.settlementSending || STATE.settlementClosing)notes.push('정산 초안 또는 처리 중인 정산');
+  if(STATE.finance?.dirty || STATE.finance?.pending)notes.push('공동 저장 전 재무계획');
+  if(STATE.housing?.dirty || STATE.housing?.pending || STATE.housing?.obsPending)notes.push('공동 저장 전 주거설계');
+  if(typeof reviewEdited==='function' && Object.values(STATE.reviewMonths || {}).some(r=>reviewEdited(r).length))notes.push('저장 전 월 회고');
+  return {offline:typeof navigator!=='undefined' && navigator.onLine===false,count:rows.length,notes};
+}
+
+function backupChecksHtml(check){
+  const title=check.offline?'오프라인 · 인터넷 연결 후 백업하세요':check.notes.length?'저장 여부를 먼저 확인하세요':'현재 저장 대기 거래 없음';
+  return `<div class="backup-checks ${check.offline || check.notes.length?'attention':''}">
+    <strong>${title}</strong>
+    ${check.notes.length?`<p>${esc(check.notes.join(' · '))}</p>`:''}
+    <p>Drive에 장부 전체 시트를 별도 파일로 복사해요. 이 기기에만 남아 있는 입력과 초안은 사본에 포함되지 않아요.</p>
+    ${check.count?`<button class="text-action" type="button" onclick="switchView('home')">홈에서 저장 상태 확인 ›</button>`:''}
+  </div>`;
+}
+
+function backupHistoryHtml(state){
+  const previous=state?.lastVerified;
+  const link=previous && backupResultUrl(previous);
+  const prior=link && !state.result?.ok?`<a class="backup-previous" href="${esc(link)}" target="_blank" rel="noopener noreferrer">직전 확인 사본 열기 · ${esc(previous.checkedAt)}</a>`:'';
+  return backupStatusHtml(state?.result)+prior;
+}
+
 function backupStatusHtml(result){
   if(!result)return '';
   const url=backupResultUrl(result);
   return `<div class="backup-status ${result.ok?'complete':'unconfirmed'}" role="status">
     <strong>${result.ok?'별도 백업 파일 생성 완료':'백업 확인 필요'}</strong>
+    ${result.ok && result.checkedAt?`<p>이 접속에서 확인한 시각 · ${esc(result.checkedAt)}</p>`:''}
     ${result.name?`<p>${esc(result.name)}</p>`:''}
     <p>${esc(result.message || '')}</p>
     ${(result.warnings || []).map(message=>`<p>${esc(message)}</p>`).join('')}
@@ -6901,7 +7170,7 @@ function renderMore(){
 
   const notifs = STATE.notifications || [];
   const notifHistoryHtml = notifs.length ? `
-    <details class="notif-history">
+    <details class="notif-history" id="notificationHistory">
       <summary>최근 받은 알림 내역 (${notifs.length}건)</summary>
       <div style="margin-top:8px;">
         ${notifs.map(n => `
@@ -6929,7 +7198,8 @@ function renderMore(){
     </div>
   ` : '';
 
-  const expanded=Array.from(el.querySelectorAll?.('details')||[],node=>node.open);
+  const expanded=new Set(Array.from(el.querySelectorAll?.('details[open]')||[],node=>node.id).filter(Boolean));
+  const check=backupReadiness();
   el.innerHTML = `
     <div class="more-heading"><h2 class="page-title">더보기</h2>
       <button type="button" onclick="openReleaseNotes()" aria-haspopup="dialog">새 소식 보기 <span aria-hidden="true">›</span></button>
@@ -6952,7 +7222,7 @@ function renderMore(){
     </details>
     ${transactionExportHtml()}
     <h3 class="sec-title">설정</h3>
-    <details class="fold"><summary>알림 · ${badgeText}</summary>
+    <details class="fold" id="notificationPanel"><summary>알림 · ${badgeText}</summary>
     <div class="notif-card">
       <div class="notif-head">
         <div class="notif-title">
@@ -6992,17 +7262,20 @@ function renderMore(){
     </details>
     ${pwaTipHtml}
     
-    <details class="fold" ${STATE.backup?.result?'open':''}><summary>데이터 백업 및 안전</summary>
-    <div class="card" style="padding:16px;">
-      <div style="font-size:14px; font-weight:700; margin-bottom:6px; color:var(--ink)">구글 드라이브 장부 사본 백업</div>
-      <p style="font-size:13px; color:var(--muted); margin:0 0 12px 0; line-height:1.5;">가계부 전체 시트를 Drive의 별도 파일로 복사하고 시트 구성을 확인해요. 생성 여부가 불확실하면 파일을 먼저 확인해 주세요.</p>
-      <button type="button" class="btn" id="backupBtn" onclick="triggerManualBackup()" ${(STATE.backup || {}).busy?'disabled':''} style="width:100%; background:var(--forest); color:#fff; font-weight:700; padding:12px; border-radius:12px;">
+    <details class="fold" id="backupPanel" ontoggle="if(this.open && this.isConnected)updateBackupUi()"><summary>데이터 백업 및 안전</summary>
+    <div class="backup-content">
+      <h4>구글 드라이브 장부 사본 백업</h4>
+      <div id="backupChecks" role="status">${backupChecksHtml(check)}</div>
+      <button type="button" class="btn" id="backupBtn" onclick="triggerManualBackup()" ${STATE.backup?.busy || check.offline?'disabled':''}>
         ${(STATE.backup || {}).busy?'백업 사본 생성 중...':'지금 백업 사본 생성하기'}
       </button>
-      <div id="backupResult" aria-live="polite">${backupStatusHtml((STATE.backup || {}).result)}</div>
+      <div id="backupResult" aria-live="polite">${backupHistoryHtml(STATE.backup)}</div>
+      <h4>잘못 지운 거래를 되돌리려면</h4>
+      <p>최근 삭제 목록에서 날짜와 금액을 확인한 후 거래별로 복구하세요. 백업 파일은 원본과 비교할 때 열어 보세요.</p>
+      <button class="text-action" type="button" onclick="openDeletedFromBackup()">최근 삭제한 거래 보기 ›</button>
     </div>
 
-    </details><details class="fold"><summary>계정 및 보안</summary>
+    </details><details class="fold" id="accountPanel"><summary>계정 및 보안</summary>
     <div class="card" style="padding:12px;">
       <button onclick="logout()" style="width:100%; padding:12px; font-size:14px; font-weight:700; color:var(--expense); display:flex; align-items:center; justify-content:center; gap:8px;">
         로그아웃 (자동 로그인 해제)
@@ -7014,7 +7287,7 @@ function renderMore(){
     </details>
     ${renderAppInfoCard()}
   `;
-  el.querySelectorAll?.('details').forEach((node,i)=>{if(expanded[i])node.open=true;});
+  el.querySelectorAll?.('details').forEach(node=>{if(expanded.has(node.id))node.open=true;});
 }
 
 function recurringReviewHtml(){
@@ -8110,6 +8383,30 @@ function financeGo(group,path){
   (field?.closest('label') || box).scrollIntoView({block:'center'});
   if(field && !field.closest('fieldset')?.disabled)field.focus({preventScroll:true});
 }
+function financeGoalGuide(f,c){
+  if(!(c.goal>0) && !c.deposit)return '';
+  const year=Number(f.plan.goal.year);
+  const asOf=f.actuals?.asOf;
+  const valid=!!asOf && f.actuals.from<=year+'-01-01' && f.actuals.to>=year+'-12-31' &&
+    !f.dirty && !f.pending && !f.actualsLoading && !(Number(STATE.revision)>Number(f.actuals.ledgerRevision));
+  let saving='연간 목표액을 설정하면 연결한 실적을 기준으로 남은 금액을 계산해요.';
+  if(c.goal>0 && !valid)saving='공동 계획을 저장하고 실제 거래를 조회하면 달성률을 확인할 수 있어요.';
+  if(c.goal>0 && valid){
+    const months=year>Number(asOf.slice(0,4))?12:year<Number(asOf.slice(0,4))?0:13-Number(asOf.slice(5,7));
+    const rate=Math.floor(c.recognized*1000/c.goal)/10;
+    const gap=c.projected-c.goal;
+    const pace=months && c.remainingGoal?`<p>${year===Number(asOf.slice(0,4))?'이번 달 포함 ':''}${months}개월로 나누면 월평균 <b>${fmt(Math.ceil(c.remainingGoal/months))}</b>이 필요해요.</p>`:'';
+    saving=`<strong>${rate}% 달성 · ${c.remainingGoal?(months?'남은 금액 ':'목표 미달 ')+fmt(c.remainingGoal):'목표 도달'}</strong>
+      ${pace}${months?`<p>연결 실적과 남은 계획 합계 ${fmt(c.projected)} · 목표${gap===0?'와 같아요':(gap>0?' 초과 ':' 부족 ')+fmt(Math.abs(gap))}</p>`:''}
+      <small>${esc(asOf)}까지 연결된 신규 납입 기준${f.actuals.complete?'':' · 미연결 또는 확인이 필요한 기록은 제외했어요.'}</small>`;
+  }
+  const d=c.deposit;
+  const housing=d && d.gap!=null?
+    `남은 납부액 ${fmt(d.required)} · 최소 현금 ${fmt(f.plan.baseline.reserve)} 유지 시 ${d.gap?'추가로 '+fmt(d.gap)+' 필요':'계획상 부족액 없음'}`:
+    '현금 기준일과 잔액, 최소 현금, 보증금 납부일과 금액을 확인해 주세요.';
+  return `<section class="goal-guide"><h3>${year}년 저축·투자 목표</h3>${saving}<h4>보증금 준비 예상</h4><p>${housing}</p></section>`;
+}
+
 function financeSummaryHtml(){
   const f=financeState();let c;
   try{
@@ -8126,7 +8423,7 @@ function financeSummaryHtml(){
     return `<tr><th scope="row">${i+1}월</th><td>${financeMoney(now.planned)}</td><td>${current?financeMoney(now.recognized):'확인 전'}</td>
       <td>${frozen?'v'+Number(frozen.revision)+' · '+financeMoney(frozen.planned)+' / '+financeMoney(frozen.recognized):'—'}</td></tr>`;
   }).join('');
-  return `${planNextHtml(financeNextStep(f))}<div class="finance-cards">
+  return `${planNextHtml(financeNextStep(f))}${financeGoalGuide(f,c)}<div class="finance-cards">
     <article class="finance-card"><span>${f.plan.goal.year}년 신규 저축·투자 목표</span><strong>${financeMoney(c.goal)}</strong><progress max="100" value="${pct}" aria-label="연결된 납입 실적 비율"></progress><small>연결된 납입 실적 ${f.actuals?financeMoney(c.recognized):'확인 전'} · ${c.annualComplete?'연결 기록 기준':'일부 확인'}<br>남은 납입계획 ${financeMoney(c.planned)} · 실제 확보액과 구분</small></article>
     <article class="finance-card"><span>계획 종료 시 현금</span><strong>${c.baselineKnown?financeMoney(c.ending):'입력 전'}</strong><small>${c.baselineKnown?'최소 잔액 '+financeMoney(c.minCash):'현재 현금과 기준일을 입력하면 계산해요.'}${c.minDate?' · '+esc(c.minDate):''}<br>보유 현금은 적금·투자 평가액과 구분해요.</small></article>
     <article class="finance-card"><span>보증금 추가 필요액</span><strong>${c.deposit?financeMoney(c.deposit.gap):'확인 필요'}</strong><small>${c.deposit?esc(c.deposit.date)+' 전일까지의 현금 기준<br>납부 후 '+financeMoney(c.deposit.after)+' · 최소 유지 현금 별도 반영':'현재 현금·기준일·추가 납부액·납부일을 입력해 주세요.'}</small></article>
@@ -9368,6 +9665,13 @@ function invalidateAppAuth(){
   STATE.reviewMonths={};
   STATE.finance=null;
   STATE.trend=null;
+  STATE.monthReport=null;
+  STATE.monthReportFlight=null;
+  if(STATE.form){delete STATE.form.quickHistory;delete STATE.form.sourceRecent;}
+  if(typeof document!=='undefined'){
+    for(const id of ['todayTasks','monthReport'])document.getElementById(id)?.remove?.();
+    for(const id of ['frequentChips','templateChips','sourceChips','fSourceOptions','recommendBox','backupResult'])document.getElementById(id)?.replaceChildren?.();
+  }
   STATE.deletedTxs=null;
   STATE.transactionExport=null;
   if(typeof document!=='undefined')document.getElementById('deletedTxBody')?.replaceChildren?.();
@@ -9646,6 +9950,31 @@ function confirmReleaseNotes(){
   closeReleaseNotes();
 }
 
+// 세션이 끝난 뒤 입력창이나 그 뒤의 장부가 PIN 화면에 겹치지 않게 한다.
+function hideLedger(){
+  const app=document.getElementById('app');
+  if(app)app.classList.remove('on');
+  document.querySelectorAll?.('.sheet.on').forEach(sheet=>closeDialogSheet(sheet.id));
+  for(const id of ['toast','syncStatus','overlay']){
+    const el=document.getElementById(id);
+    if(el)el.classList.remove('on');
+  }
+  const gate=document.getElementById('gate');
+  if(gate)gate.style.display='flex';
+}
+
+function lockForSignOut(){
+  hideLedger();
+  const pin=document.getElementById('pin'),btn=document.getElementById('gateBtn');
+  if(!pin || !btn)return;
+  setLoginGateStep(null);
+  pin.disabled=true;
+  btn.disabled=true;
+  btn.textContent='로그아웃 중…';
+  document.getElementById('gatePrompt').textContent='장부를 잠갔어요. 로그아웃을 마무리하고 있어요.';
+  document.getElementById('gateMsg').textContent='';
+}
+
 function showLoginGate(message){
   if(document.getElementById('releaseSheet')?.classList?.contains?.('on'))closeReleaseNotes();
   dismissReleaseBanner();
@@ -9653,12 +9982,9 @@ function showLoginGate(message){
   if(typeof clearTabDrafts==='function')clearTabDrafts(true);
   invalidateAppAuth();
   clearSession();
-  const app = document.getElementById('app');
-  const gate = document.getElementById('gate');
   const pin = document.getElementById('pin');
   const msg = document.getElementById('gateMsg');
-  if (app) app.classList.remove('on');
-  if (gate) gate.style.display = 'flex';
+  hideLedger();
   setLoginGateStep(null);
   if (pin) setTimeout(() => pin.focus(), 0);
   if (msg) msg.textContent = message || '로그인이 만료됐어요. PIN을 다시 입력해 주세요.';
@@ -9704,11 +10030,11 @@ function logout(){
   const revokePromise = STATE.authToken
     ? api('revokeCurrentSession').catch(() => null)
     : Promise.resolve(null);
+  if(typeof lockForSignOut==='function')lockForSignOut();
   if(typeof clearTabDrafts==='function')clearTabDrafts(true);
   invalidateAppAuth();
   clearSession();
   clearCachedViews();
-  toast('로그아웃했어요.');
   revokePromise.finally(() => setTimeout(() => location.reload(), 300));
 }
 
@@ -9735,6 +10061,7 @@ function logoutAllDevices(){
   const auth=appAuthSnapshot();
   api('revokeAllSessions').then(res => {
     if(!appAuthCurrent(auth))return;
+    if(typeof lockForSignOut==='function')lockForSignOut();
     try{
       if(typeof localStorage!=='undefined'){
         if(typeof housingDraftKey==='function'){
@@ -9744,7 +10071,7 @@ function logoutAllDevices(){
       }
     }catch(e){}
     if(typeof clearTabDrafts==='function')clearTabDrafts(true);
-  invalidateAppAuth();
+    invalidateAppAuth();
     clearSession();
     clearCachedViews();
     const count=Number((res && res.revokedCount) || 0);
@@ -10829,6 +11156,55 @@ function onLedgerBack(event){
     if(next && next!==view && ['home','list','asset','more','recurring','ai','review','settlement','transfers','plans','finance','housing','trend'].includes(next))switchView(next);
   }finally{restoringRoute=false;}
 }
+function quickHistoryName(value){
+  return String(value || '').normalize('NFKC').trim().toLowerCase().replace(/\s+/g,' ');
+}
+
+// 이 창에서만 쓰는 추천. 기존 템플릿, 수동으로 고른 값과 송신 대기 거래는 변경하지 않는다.
+function buildQuickHistory(){
+  const groups=new Map(),seen=new Set();
+  for(const tx of (STATE.transactions || []).concat(STATE.recent || [])){
+    const id=tx.txId || tx.row,desc=String(tx.desc || '').trim();
+    if(!id || seen.has(id) || tx.syncState || String(tx.row).startsWith('temp_') || !desc || desc.length>80)continue;
+    seen.add(id);
+    const key=JSON.stringify([tx.type,quickHistoryName(desc)]);
+    if(!groups.has(key))groups.set(key,{type:tx.type,desc,count:0,cats:new Set(),sources:new Map()});
+    const g=groups.get(key),source=String(tx.source || '').trim();
+    g.count++;g.cats.add(tx.cat);
+    if(source && source.length<=80 && !/[\r\n\t]/.test(source))g.sources.set(source,(g.sources.get(source)||0)+1);
+  }
+  return groups;
+}
+
+function quickCategoryChoices(cats,currentCat,type){
+  const top=new Set();
+  if(currentCat)top.add(currentCat);
+  for(const tx of STATE.transactions || []){
+    if(tx.type===type && tx.cat && cats.includes(tx.cat))top.add(tx.cat);
+    if(top.size===6)break;
+  }
+  return [...new Set([...top,...cats])].slice(0,6);
+}
+
+function applyFrequentQuick(button){
+  if(STATE.editing || STATE.undurableQuickTx)return;
+  const desc=document.getElementById('fDesc');
+  if(desc.value && desc.value!==button.dataset.desc && !confirm('지금 입력한 내역을 추천 내역으로 바꿀까요?'))return;
+  STATE.form.typeManual=true;
+  pickQuickValue('fDesc',button.dataset.desc);
+  document.getElementById('fAmount').focus();
+}
+
+function rankQuickSources(){
+  const chips=document.getElementById('sourceChips');
+  if(!chips || !STATE.form.quickHistory || STATE.editing)return;
+  const key=JSON.stringify([STATE.form.type,quickHistoryName(document.getElementById('fDesc').value)]);
+  const match=STATE.form.quickHistory.get(key);
+  const ranked=match?[...match.sources].sort((a,b)=>b[1]-a[1]).map(r=>r[0]):[];
+  const names=[...new Set([...ranked,...STATE.form.sourceRecent])].slice(0,3);
+  chips.innerHTML=names.map(name=>`<button type="button" data-v="${esc(name)}" onclick="pickQuickValue('fSource',this.dataset.v)">${ranked.includes(name)?'추천 · ':''}${esc(name)}</button>`).join('');
+}
+
 function renderQuickEntrySourceOptions(){
   const options=document.getElementById('fSourceOptions');
   if(!options)return;
@@ -10844,6 +11220,8 @@ function renderQuickEntrySourceOptions(){
     .map(name=>`<option value="${esc(name)}"></option>`).join('');
   const recent=[...new Set((STATE.transactions || []).map(tx=>String(tx && tx.source || '').trim()).filter(name=>names.has(name)))].slice(0,3);
   const chips=document.getElementById('sourceChips');
+  STATE.form.quickHistory=buildQuickHistory();
+  STATE.form.sourceRecent=recent;
   if(chips)chips.innerHTML=recent.map(name=>`<button type="button" data-v="${esc(name)}" onclick="pickQuickValue('fSource',this.dataset.v)">${esc(name)}</button>`).join('');
 }
 
@@ -11016,8 +11394,7 @@ function renderFormChips(){
       expand.setAttribute?.('aria-expanded',String(!!STATE.form.expanded));
       expand.textContent=STATE.form.expanded?'분류 접기':'전체 분류 '+cats.length+'개 보기';
     }
-    const choices=!expand || cats.length<=6 || STATE.form.expanded ? cats :
-      [...new Set([currentCat,...(STATE.transactions||[]).filter(t=>t.type===currentType).map(t=>t.cat),...cats].filter(cat=>cat && cats.includes(cat)))].slice(0,6);
+    const choices=!expand || cats.length<=6 || STATE.form.expanded ? cats : quickCategoryChoices(cats,currentCat,currentType);
     catEl.innerHTML = ((STATE.editing || STATE.form.needsCategory) && !currentCat ? '<small>미분류 · 직접 선택해 주세요</small>' : '') + choices.map(c=>
       `<button type="button" class="chip ${currentCat===c?'on':''}" data-v="${esc(c)}" onclick="selectFormChip('cat',this.dataset.v)">${emo(c)} ${esc(c)}${legacy && c===existing?' (기존)':''}</button>`
     ).join('');
@@ -11067,9 +11444,16 @@ function renderFormChips(){
 
   // 자주 쓰는 거래 템플릿 칩
   const templateEl = document.getElementById('templateChips');
+  rankQuickSources();
   if(templateEl){
     const tmpls = (STATE.templates || []).filter(t => !t.type || t.type === currentType);
-    if(tmpls.length){
+    const names=new Set(tmpls.map(t=>quickHistoryName(t.desc || t.name)));
+    const frequent=STATE.editing || !STATE.form.quickHistory ? [] : [...STATE.form.quickHistory.values()]
+      .filter(g=>g.type===currentType && g.count>=2 && !names.has(quickHistoryName(g.desc)))
+      .sort((a,b)=>b.count-a.count).slice(0,3);
+    const suggestions=document.getElementById('frequentChips');
+    if(suggestions)suggestions.innerHTML=frequent.map(g=>`<button type="button" class="quick-frequent" data-desc="${esc(g.desc)}" title="${esc(g.desc)}" onclick="applyFrequentQuick(this)"><span>${esc(g.desc)}</span><small>${g.count}회</small></button>`).join('');
+    if(tmpls.length || frequent.length){
       // 이름을 onclick 문자열에 끼워 넣으면 ' 가 든 템플릿이 먹통이 된다. data-* 로 넘긴다.
       templateEl.innerHTML = tmpls.map(t=>
         `<button type="button" class="chip" data-name="${esc(t.name)}" onclick="applyTemplate(this.dataset.name)">${esc(t.name)}</button>`
@@ -11112,6 +11496,7 @@ function applyTemplate(name){
   if(amtInp && tmpl.amount) amtInp.value = wonInputText(tmpl.amount);
   const descInp = document.getElementById('fDesc');
   if(descInp && tmpl.desc) descInp.value = tmpl.desc;
+  rankQuickSources();
   toast(`'${name}' 템플릿 적용!`);
 }
 
@@ -11621,6 +12006,7 @@ function refreshSettlementMetrics(){
   const rows=mergedReconciliations(STATE.settlement||{},draft);
   const summary=document.querySelector('[data-recon-total]');
   if(summary)summary.textContent=rows.filter(r=>reconRowState(r).key==='ok').length+'/'+rows.length;
+  if(typeof updateSettlementReview==='function')updateSettlementReview(rows);
   document.querySelectorAll('.recon-row').forEach(el=>{
     const row=rows[Number(el.dataset.reconIndex)];
     if(!row || row.source!==el.dataset.recon)return;
@@ -11788,6 +12174,7 @@ function updateSettlementHolding(control, field, value){
   rows[index][field]=value;
   setInvestmentDraft(draft,'holdings',rows);
   saveSettlementDraft(draft);
+  updateSettlementReview();
 }
 function updateSettlementHoldingNumber(control, field, input){
   const draft=settlementDraftState(),rows=settlementHoldingRowsForEdit();
@@ -11865,6 +12252,7 @@ function updateSettlementInvestment(control, field, value){
   rows[index][field] = value;
   setInvestmentDraft(draft,'investments',rows);
   saveSettlementDraft(draft);
+  updateSettlementReview();
 }
 
 function updateSettlementInvestmentAmount(control, field, input){
@@ -11916,6 +12304,7 @@ function setSettlementCheck(field, value){
   const ck=settlementChecklist();
   ck[field]=value;
   if(field==='transactions')ck.txBase=value?STATE.settlement?.txBase:null;
+  if(typeof updateSettlementReview==='function')updateSettlementReview();
 }
 
 function waitMs(ms){ return new Promise(resolve => setTimeout(resolve, ms)); }
@@ -12051,7 +12440,9 @@ function finalizeSettlement(){
   const change=accounts.length && !preserveStock && stock
     ? '\n현재 투자 계좌를 월말 내역으로 교체해요. '+fmt(stock.value)+' → '+fmt(accounts.reduce((n,r)=>n+Number(r.endValue||0),0))
     : '\n현재 투자 자산을 유지해요.';
-  if (!confirm(ym+' 정산을 마감할까요?\n대사와 작성한 투자 종목을 저장해요.'+change)) return;
+  const reminders=typeof settlementReminders==='function'?settlementReminders(ym):[];
+  const review=reminders.length?'\n\n'+reminders.join('\n')+'\n취소하면 확인 후 다시 마감할 수 있어요.':'';
+  if (!confirm(ym+' 정산을 마감할까요?\n대사와 작성한 투자 종목을 저장해요.'+change+review)) return;
   const snapshotBase=reviewed.monthSnapshot;
   const snapshotTotal=STATE.assets?.total;
   const replaceSnapshot=!!snapshotBase && Number.isFinite(snapshotTotal) && confirm(ym+' 순자산 기록을 지금의 자산으로 갱신할까요?\n'+fmt(snapshotBase.total)+' → '+fmt(snapshotTotal)+'\n취소하면 기존 기록을 유지해요.');
@@ -12342,6 +12733,7 @@ function finishQuickTxInputs(closeAfter, amtInp, descInp){
     STATE.form.catManual=false;
     STATE.form.typeManual=false;
     STATE.form.continuing=true;
+    if(typeof rankQuickSources==='function')rankQuickSources();
     const hint=document.getElementById('recommendBox');
     if(hint)hint.textContent='';
     if(typeof markQuickBaseline==='function')markQuickBaseline();
@@ -12574,6 +12966,12 @@ function submitQuickTx(closeAfter){
   if(retry && quickTxHiddenDifference(retry.data,data) &&
       !confirm('앞선 저장 요청의 숨겨진 메모·고정비·작성자 값이 현재 입력과 달라요. 중복 방지를 위해 이전 요청의 원래 값으로 다시 시도할까요?')) return;
   const retryId=retry ? retry.clientId : '';
+  if(!retry && typeof quickHistoryName==='function' && descInp?.value.trim()){
+    const similar=(STATE.transactions || []).concat(STATE.recent || []).find(t=>
+      t.date===data.date && t.type===data.type && Number(t.amount)===data.amount &&
+      quickHistoryName(t.desc)===quickHistoryName(data.desc));
+    if(similar && !confirm(`같은 날짜·구분·금액·내역의 거래가 있어요.\n${data.date} · ${data.desc} · ${wonInputText(data.amount)}원\n기존 결제수단 · ${similar.source || '미입력'}\n별도 거래라면 확인을 눌러 추가하세요. 취소하면 입력은 그대로 남아요.`))return;
+  }
   const entry = queueTransaction(retryId ? retry.data : data,retryId);
   if (!entry.durable) {
     saveUndurableQuickTx(entry,closeAfter,amtInp,descInp);
@@ -12956,17 +13354,51 @@ function availableQuickEntryCategories(type){
   return Array.isArray(configured) && configured.length ? configured : (defaults[type] || []);
 }
 
+function categoryLookupText(text){
+  return String(text || '').normalize('NFKC').toLowerCase().replace(/[\s.,·\-_/()[\]]+/g,'').trim();
+}
+
+// 입력창이 열린 동안만 사용한다. 동기화나 연속 저장으로 내역이 바뀌면 다시 만든다.
+const QUICK_CATEGORY_INDEX=new WeakMap();
+function quickCategoryIndex(kind,allowed){
+  const key=STATE.form?.quickHistory;
+  const txs=STATE.transactions,recent=STATE.recent;
+  const signature=JSON.stringify([kind,allowed,STATE.revision,txs?.length,recent?.length]);
+  const cached=key && QUICK_CATEGORY_INDEX.get(key);
+  if(cached && cached.txs===txs && cached.recent===recent && cached.signature===signature)return cached;
+  const seen=new Set(),exact=new Map(),entries=[];
+  for(const rows of [txs,recent])for(const tx of rows || []){
+    if(!tx || tx.syncState || tx.type!==kind || !allowed.includes(tx.cat))continue;
+    const id=String(tx.txId || tx.row || tx.clientId || '');
+    if(!id || seen.has(id))continue;
+    seen.add(id);
+    const value=categoryLookupText(tx.desc);
+    let byCat=exact.get(value);
+    if(!byCat){byCat=new Map();exact.set(value,byCat);}
+    let entry=byCat.get(tx.cat);
+    if(!entry){
+      entry={value,cat:tx.cat,count:0};
+      byCat.set(tx.cat,entry);
+      entries.push(entry);
+    }
+    entry.count++;
+  }
+  const index={txs,recent,signature,exact,entries};
+  if(key)QUICK_CATEGORY_INDEX.set(key,index);
+  return index;
+}
+
 function quickEntryCategoryAdvice(desc,type){
   const kind=type || '지출';
   const allowed=availableQuickEntryCategories(kind);
-  const normalized=String(desc || '').normalize('NFKC').toLowerCase().replace(/[\s.,·\-_/()[\]]+/g,'').trim();
+  const normalized=categoryLookupText(desc);
   const none={category:null,candidates:[],conflict:false};
   if(normalized.length < 2) return none;
   const matches=[];
   const dict=STATE.descDict || {};
   Object.keys(dict).forEach(key=>{
     const data=dict[key] || {};
-    const value=String(key).normalize('NFKC').toLowerCase().replace(/[\s.,·\-_/()[\]]+/g,'');
+    const value=categoryLookupText(key);
     const score=value===normalized ? 100 : value.length >= 4 && normalized.length >= 4 && (normalized.includes(value) || value.includes(normalized)) ? 50 : 0;
     if(!score)return;
     const entries=Array.isArray(data.candidates) ? data.candidates : [data];
@@ -12974,16 +13406,15 @@ function quickEntryCategoryAdvice(desc,type){
       if(item && (!item.type || item.type===kind) && allowed.includes(item.cat))matches.push({cat:item.cat,score,count:Number(item.count)||1});
     });
   });
-  const seenHistory=new Set();
-  (STATE.transactions || []).concat(STATE.recent || []).forEach(tx=>{
-    if(!tx || tx.syncState || tx.type !== kind || allowed.indexOf(tx.cat) < 0) return;
-    const id=String(tx.txId || tx.row || tx.clientId || '');
-    if(!id || seenHistory.has(id)) return;
-    seenHistory.add(id);
-    const value=String(tx.desc || '').normalize('NFKC').toLowerCase().replace(/[\s.,·\-_/()[\]]+/g,'');
-    if(value===normalized) matches.push({cat:tx.cat,score:90});
-    else if(value.length >= 4 && normalized.length >= 4 && (normalized.includes(value) || value.includes(normalized))) matches.push({cat:tx.cat,score:30});
-  });
+  const index=quickCategoryIndex(kind,allowed);
+  const same=index.exact.get(normalized);
+  if(same){
+    for(const {cat,count} of same.values())matches.push({cat,count,score:90});
+  }else if(normalized.length>=4 && !matches.some(m=>m.score===100)){
+    for(const {value,cat,count} of index.entries){
+      if(value.length>=4 && (normalized.includes(value) || value.includes(normalized)))matches.push({cat,count,score:30});
+    }
+  }
   if(matches.length){
     const exact=matches.filter(m=>m.score>=90);
     const winners=exact.length ? exact : matches;
@@ -14231,17 +14662,44 @@ function editAssetGoal() {
 }
 
 /* ============ 💾 구글 드라이브 장부 사본 백업 ============ */
+function openDeletedFromBackup(){
+  const panel=document.getElementById('deletedTxPanel');
+  if(!panel || !STATE.authToken)return;
+  panel.open=true;
+  panel.querySelector('summary').focus({preventScroll:true});
+  panel.scrollIntoView({block:'center'});
+}
+
+function refreshBackupChecks(){
+  const box=document.getElementById('backupChecks');
+  if(!box || !STATE.authToken)return;
+  const check=backupReadiness();
+  box.innerHTML=backupChecksHtml(check);
+  const btn=document.getElementById('backupBtn');
+  if(btn)btn.disabled=!!STATE.backup?.busy || check.offline;
+}
+
 function updateBackupUi(){
   const btn = document.getElementById('backupBtn');
   const state=STATE.backup || {busy:false,result:null};
   if(btn){btn.disabled=state.busy;btn.textContent=state.busy?'백업 사본 생성 중...':'지금 백업 사본 생성하기';}
   const result=document.getElementById('backupResult');
-  if(result)result.innerHTML=backupStatusHtml(state.result);
+  if(result)result.innerHTML=typeof backupHistoryHtml==='function'?backupHistoryHtml(state):backupStatusHtml(state.result);
+  if(typeof refreshBackupChecks==='function')refreshBackupChecks();
 }
 function triggerManualBackup() {
   if(!STATE.authToken){toast('로그인 후 백업을 만들어 주세요.',true);return Promise.resolve(null);}
   const state=STATE.backup || (STATE.backup={busy:false,result:null});
   if(state.busy)return Promise.resolve(null);
+  if(typeof backupReadiness==='function'){
+    const check=backupReadiness();
+    if(check.offline){
+      updateBackupUi();
+      toast('인터넷에 연결한 뒤 백업을 만들어 주세요.',true);
+      return Promise.resolve(null);
+    }
+    if(check.notes.length && !confirm(check.notes.join('\n')+'\n\n기기에만 있는 입력은 백업에 포함되지 않아요. 장부에 저장된 내용만 복사할까요?'))return Promise.resolve(null);
+  }
   const auth=appAuthSnapshot();
   state.busy=true;state.result=null;updateBackupUi();
   toast('별도 장부 사본을 생성하고 있어요…');
@@ -14255,6 +14713,10 @@ function triggerManualBackup() {
       fileId:res && res.fileId,url:res && res.url,
       message:complete?'별도 백업 파일을 만들고 시트 구성을 확인했어요.':String(res && res.message || '백업 완료 여부를 확인하지 못했어요. Drive에서 파일을 확인한 뒤 다시 시도해 주세요.'),
       warnings:complete && Array.isArray(res.warnings) ? res.warnings.map(String) : []};
+    if(complete){
+      state.result.checkedAt=new Date().toLocaleString('ko-KR',{timeZone:'Asia/Seoul',month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'});
+      state.lastVerified=state.result;
+    }
     toast(complete?'별도 백업 파일 생성 완료':'백업 확인 필요 · Drive에서 파일을 확인해 주세요.',!complete);
     return res;
   }).catch(() => {
@@ -16250,6 +16712,7 @@ function bindApp(){
   if(fDesc) {
     fDesc.addEventListener('input', e => {
       const val = e.target.value.trim();
+      rankQuickSources();
       const hint = document.getElementById('recommendBox');
       if(hint) hint.textContent='';
       if(!val || STATE.editing || STATE.form.catManual) return;
@@ -16259,11 +16722,13 @@ function bindApp(){
       }
       const advice=quickEntryCategoryAdvice(val,STATE.form.type || '지출');
       const cat=advice.category;
-      if(advice.conflict && hint)hint.textContent='분류를 직접 골라줘: '+advice.candidates.join(' / ');
+      if(advice.conflict && hint)hint.textContent='분류를 직접 골라 주세요. '+advice.candidates.join(' / ');
       if(cat){
         STATE.form.cat=cat;
         renderFormChips();
-        if(hint) hint.textContent=`${cat} 추천 · 저장 전 변경할 수 있어요.`;
+        const matched=STATE.form.quickHistory?.get(JSON.stringify([STATE.form.type,quickHistoryName(val)]));
+        if(hint)hint.textContent=matched?.count>=2 && matched.cats.size===1 && matched.cats.has(cat)?
+          `이전 ${matched.count}건 기준 · ${cat} 추천`:`${cat} 추천 · 저장 전 변경할 수 있어요.`;
       }
     });
 
