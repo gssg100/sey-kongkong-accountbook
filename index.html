@@ -3,7 +3,7 @@
 <head>
 <base target="_top">
 <meta charset="utf-8">
-<meta name="app-version" content="4.0.0">
+<meta name="app-version" content="4.0.1">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <meta name="description" content="부부가 함께 쓰는 빠르고 편한 공동 가계부">
 <meta name="theme-color" content="#f4f6f5">
@@ -2217,9 +2217,9 @@ details:is(.settlement-paste,.settlement-holdings,.settlement-batches,.finance-s
 /* GENERATED from client/modules.json. Edit client/; run npm run compose:client in pwa-site. */
 /* ============ 앱 글로벌 상태 (Store) ============ */
 /* @release:start — pwa-site/scripts/build-static.mjs 가 release.json 을 보고 자동으로 채운다. 손으로 고치지 말 것. */
-const APP_VERSION = '4.0.0';
-const APP_BUILT_AT = '2026-12-26T11:45:40+09:00';
-const APP_RELEASE_NOTES = [{"version":"4.0.0","date":"2026-12-26T11:45:40+09:00","notes":["더보기에서 영수증과 명세서를 가져와 검토하세요. 표 파일은 기기에서 읽고 사진·캡처·PDF는 전송을 승인한 뒤 OpenAI로 인식해요.","재무 비서에 질문하면 저장한 거래를 계산해 답해요. 더 자세한 설명이 필요하면 전송할 질문과 집계값을 확인하고 AI 분석을 요청할 수 있어요.","기간 보고서에서 월·분기·연간 수입과 지출, 저축, 자산 변화를 비교하고 결과를 보관하세요. AI 요약은 선택할 수 있어요."]},{"version":"3.7.1","date":"2026-12-26T10:23:59+09:00","notes":["더보기에서 정산 점검 · AI를 열어 이번 달의 출처 누락, 중복 의심, 고정비와 명세서 차이를 미리 확인하세요.","정산에서 입금과 출금 열을 나눈 내역을 붙여넣고, 비슷한 거래를 한 건씩 확인할 수 있어요.","서버에 AI를 연결하면 제공자와 집계 숫자를 확인한 뒤 정산 순서나 소비 분석을 요청할 수 있어요. AI 없이도 점검과 마감은 그대로 가능해요.","홈을 편집하는 동안 다른 탭에서 거래를 입력해도 선택한 내용이 유지돼요. 주거설계 핵심 비교에서는 고른 두 집의 비용을 바로 확인하세요."]},{"version":"3.6.0","date":"2026-12-26T09:43:09+09:00","notes":["저장하지 못한 거래는 같은 탭에서 재로그인에 다시 실패해도 원래 요청 번호로 이어서 저장할 수 있어요.","로그아웃 전에 이 탭에만 남은 재무계획을 파일로 보관할 수 있어요. 로그인 만료 후에는 열어 둔 계획을 다시 불러와요.","최근 입력순에서 거래일이 섞여 있어도 순서를 유지해요. 추이와 리포트에서 연 내역은 저장된 거래를 먼저 보여 줘요.","홈 바로가기 세 개와 큰 글자를 고를 수 있어요. 빠른 입력에서는 내 최근 거래와 즐겨찾는 양식을 확인하세요.","함께 확인에서 내가 입력한 미분류 거래를 구분하고, 소비 리포트에서 지출 증가와 예산 초과 예상 항목을 확인해요.","연결한 납입 실적으로 저축 목표 시점을 추정하고, 선택한 집 후보의 월 부담과 장기 순자산을 비교해요."]},{"version":"3.5.3","date":"2026-12-25T18:31:43+09:00","notes":["여러 탭에서 같은 거래를 전송하고 취소할 때 저장 상태를 다시 확인해요. 재무·주거 계획도 다른 탭의 최신 초안을 보호해요.","기기에 저장하지 못한 거래를 다시 열면 원래 입력이 복원돼요. 아직 보내지 않은 입력은 직접 버릴 수 있어요.","월 회고 작성 중 로그인이 만료되면 다시 로그인해 공동본과 초안을 비교할 수 있어요.","월 목록에서 더보기를 눌러도 날짜별 합계가 같아요. 소비 달력은 실제로 불러온 거래 수에 맞춰 누락 여부를 알려 드려요."]},{"version":"3.5.1","date":"2026-12-25T16:28:46+09:00","notes":["새로고침 뒤에도 주거설계 초안을 확인하고, 로그아웃 전에 공동 저장하거나 파일로 보관할 수 있어요.","백업 전에 저장이 확인되지 않은 거래를 월별로 열어 전송 상태와 거절 사유를 볼 수 있어요.","거래가 많은 달에도 입력한 날짜의 중복 거래를 확인하고, 확인이 어려우면 그 이유를 알려 드려요.","소비 리포트의 금액을 누르면 같은 기간의 거래가 열려요. 월 전체와 비교 기간을 바로 오갈 수 있어요."]},{"version":"3.5.0","date":"2026-12-24T19:00:24+09:00","notes":["휴대폰에서 자주 쓴 거래를 저장한 양식 위에 최대 세 개까지 바로 보여 드려요.","거래가 많아도 입력할 때마다 같은 내역을 다시 분류하지 않고, 홈에서 소비 리포트가 중복 조회되는 일을 줄였어요.","백업 전에 저장 미확인 거래와 초안을 안내하고, 최근 삭제한 거래와 이번 접속에서 확인한 사본을 쉽게 찾을 수 있어요.","로그아웃을 확인하면 서버 응답을 기다리는 동안에도 이 기기의 장부 화면을 바로 가려요."]},{"version":"3.4.0","date":"2026-12-24T18:44:29+09:00","notes":["홈의 오늘 확인할 일에서 가까운 정기거래, 예산, 비슷한 거래와 저장 상태를 확인해요.","이번 달 소비 리포트에서 같은 기간의 지출과 고정비를 비교하고 월말 예산 예상액을 확인해요.","월 정산에서 차이가 큰 대사를 먼저 보여 주고 마감 전 확인 진행률과 살펴볼 내역을 알려 드려요.","재무계획에서 목표 달성률, 남은 금액과 월평균 필요액을 연결한 실적 기준으로 볼 수 있어요.","빠른 입력에서 자주 쓴 내역과 결제수단을 추천하고 같은 거래가 있을 때 저장 전에 확인해요."]},{"version":"3.3.6","date":"2026-12-24T18:18:14+09:00","notes":["우리 계획에서 재무목표와 주거 예산을 한눈에 보고, 두 계획의 현금 기준을 비교할 수 있어요.","지출 추이를 6개월 또는 12개월로 보고, 선택한 달의 고정비·변동비와 전달 대비 변화가 큰 분류를 확인해요.","홈에서 수입·지출·저축·대출상환 금액을 누르면 해당 내역이 바로 열려요.","함께 확인에서 비슷한 거래와 미분류 거래를 모아 보고 두 사람의 장부를 새로고침할 수 있어요."]}];
+const APP_VERSION = '4.0.1';
+const APP_BUILT_AT = '2026-12-26T19:08:29+09:00';
+const APP_RELEASE_NOTES = [{"version":"4.0.1","date":"2026-12-26T19:08:29+09:00","notes":["영수증에서 상호와 지점명을 한 번 더 읽어 대조해요. 두 결과가 다르면 상호를 비워 두고 확인을 요청해요.","정산 점검에서 명세서 금액을 아직 입력하지 않은 곳과 금액이 다른 곳을 나눠 보여 드려요. 중복과 정기거래 누락은 확인 후보로 표시해요.","월 소비 분석에 대출 상환액과 수지 잔액을 넣었어요. 월 분석과 정산의 AI 추천은 장부 숫자와 대조하고, 검증하지 못하면 기본 요약을 보여 드려요."]},{"version":"4.0.0","date":"2026-12-26T11:45:40+09:00","notes":["더보기에서 영수증과 명세서를 가져와 검토하세요. 표 파일은 기기에서 읽고 사진·캡처·PDF는 전송을 승인한 뒤 OpenAI로 인식해요.","재무 비서에 질문하면 저장한 거래를 계산해 답해요. 더 자세한 설명이 필요하면 전송할 질문과 집계값을 확인하고 AI 분석을 요청할 수 있어요.","기간 보고서에서 월·분기·연간 수입과 지출, 저축, 자산 변화를 비교하고 결과를 보관하세요. AI 요약은 선택할 수 있어요."]},{"version":"3.7.1","date":"2026-12-26T10:23:59+09:00","notes":["더보기에서 정산 점검 · AI를 열어 이번 달의 출처 누락, 중복 의심, 고정비와 명세서 차이를 미리 확인하세요.","정산에서 입금과 출금 열을 나눈 내역을 붙여넣고, 비슷한 거래를 한 건씩 확인할 수 있어요.","서버에 AI를 연결하면 제공자와 집계 숫자를 확인한 뒤 정산 순서나 소비 분석을 요청할 수 있어요. AI 없이도 점검과 마감은 그대로 가능해요.","홈을 편집하는 동안 다른 탭에서 거래를 입력해도 선택한 내용이 유지돼요. 주거설계 핵심 비교에서는 고른 두 집의 비용을 바로 확인하세요."]},{"version":"3.6.0","date":"2026-12-26T09:43:09+09:00","notes":["저장하지 못한 거래는 같은 탭에서 재로그인에 다시 실패해도 원래 요청 번호로 이어서 저장할 수 있어요.","로그아웃 전에 이 탭에만 남은 재무계획을 파일로 보관할 수 있어요. 로그인 만료 후에는 열어 둔 계획을 다시 불러와요.","최근 입력순에서 거래일이 섞여 있어도 순서를 유지해요. 추이와 리포트에서 연 내역은 저장된 거래를 먼저 보여 줘요.","홈 바로가기 세 개와 큰 글자를 고를 수 있어요. 빠른 입력에서는 내 최근 거래와 즐겨찾는 양식을 확인하세요.","함께 확인에서 내가 입력한 미분류 거래를 구분하고, 소비 리포트에서 지출 증가와 예산 초과 예상 항목을 확인해요.","연결한 납입 실적으로 저축 목표 시점을 추정하고, 선택한 집 후보의 월 부담과 장기 순자산을 비교해요."]},{"version":"3.5.3","date":"2026-12-25T18:31:43+09:00","notes":["여러 탭에서 같은 거래를 전송하고 취소할 때 저장 상태를 다시 확인해요. 재무·주거 계획도 다른 탭의 최신 초안을 보호해요.","기기에 저장하지 못한 거래를 다시 열면 원래 입력이 복원돼요. 아직 보내지 않은 입력은 직접 버릴 수 있어요.","월 회고 작성 중 로그인이 만료되면 다시 로그인해 공동본과 초안을 비교할 수 있어요.","월 목록에서 더보기를 눌러도 날짜별 합계가 같아요. 소비 달력은 실제로 불러온 거래 수에 맞춰 누락 여부를 알려 드려요."]},{"version":"3.5.1","date":"2026-12-25T16:28:46+09:00","notes":["새로고침 뒤에도 주거설계 초안을 확인하고, 로그아웃 전에 공동 저장하거나 파일로 보관할 수 있어요.","백업 전에 저장이 확인되지 않은 거래를 월별로 열어 전송 상태와 거절 사유를 볼 수 있어요.","거래가 많은 달에도 입력한 날짜의 중복 거래를 확인하고, 확인이 어려우면 그 이유를 알려 드려요.","소비 리포트의 금액을 누르면 같은 기간의 거래가 열려요. 월 전체와 비교 기간을 바로 오갈 수 있어요."]},{"version":"3.5.0","date":"2026-12-24T19:00:24+09:00","notes":["휴대폰에서 자주 쓴 거래를 저장한 양식 위에 최대 세 개까지 바로 보여 드려요.","거래가 많아도 입력할 때마다 같은 내역을 다시 분류하지 않고, 홈에서 소비 리포트가 중복 조회되는 일을 줄였어요.","백업 전에 저장 미확인 거래와 초안을 안내하고, 최근 삭제한 거래와 이번 접속에서 확인한 사본을 쉽게 찾을 수 있어요.","로그아웃을 확인하면 서버 응답을 기다리는 동안에도 이 기기의 장부 화면을 바로 가려요."]},{"version":"3.4.0","date":"2026-12-24T18:44:29+09:00","notes":["홈의 오늘 확인할 일에서 가까운 정기거래, 예산, 비슷한 거래와 저장 상태를 확인해요.","이번 달 소비 리포트에서 같은 기간의 지출과 고정비를 비교하고 월말 예산 예상액을 확인해요.","월 정산에서 차이가 큰 대사를 먼저 보여 주고 마감 전 확인 진행률과 살펴볼 내역을 알려 드려요.","재무계획에서 목표 달성률, 남은 금액과 월평균 필요액을 연결한 실적 기준으로 볼 수 있어요.","빠른 입력에서 자주 쓴 내역과 결제수단을 추천하고 같은 거래가 있을 때 저장 전에 확인해요."]}];
 /* @release:end */
 const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbwjFv7OSDc6T4vD0nUQA5E-W1QazAEU5dowQroEXard5DCMtP0FiMRlwtIjuEfDzo8phA/exec';
 const APP_CACHE_VERSION = 5;
@@ -8652,6 +8652,7 @@ function renderAi(){
     ${body}
     ${preview && ym<todayStr().slice(0,7)?'<button class="smart-entry" onclick="openSettlement(STATE.ym)">월 정산 열기 ›</button>':''}
     ${history.length?`<section class="smart-history"><h2>최근 분석 기록</h2>
+      <small>저장 당시의 분석이에요. 현재 장부와 다를 수 있어요.</small>
       ${history.map((h,i)=>`<details data-group="history${i}"><summary>${esc(ymLabel(h.ym))} · ${h.mode==='settlement'?'정산':h.mode==='report'?((h.period==='year'?'연간':h.period==='quarter'?'분기':'월간')+' 보고서'):'소비'} <small>${esc(h.when||'')}</small></summary>
         <div class="smart-text">${esc(h.coaching||'')}</div></details>`).join('')}</section>`:''}
   </div>`;
@@ -8712,11 +8713,13 @@ function smartAiHtml(p){
     ${!s.cached && p.mode==='monthly' && !(STATE.aiHistory||[]).some(h=>h.ym===p.ym && (!h.mode || h.mode==='monthly'))?'<p>아직 분석한 기록이 없어요.</p>':''}
     ${entries.length?`<details data-group="preview"><summary>전송 집계 ${entries.length}개 보기</summary>
       <dl>${entries.map(([k,v])=>`<div><dt>${esc(labels[k]||k)}</dt><dd>${esc(format(k,v))}</dd></div>`).join('')}</dl></details>`:''}
-    ${s.cached?`<div class="smart-text">${esc(s.cached.coaching)}</div><small>${esc(s.cached.when)} · 같은 집계의 저장된 결과예요. 수치는 원장과 대조하세요.</small>`:
+    ${s.cached?`<div class="smart-text">${esc(s.cached.coaching)}</div><small>${esc(s.cached.when)} · 같은 집계로 저장한 결과예요.</small>`:
       !s.ready?`<p>${esc(s.reason||'지금은 분석할 수 없어요.')}</p>${!s.snapshotId?'<small>관리자가 비공개 서버에서 AI 제공자와 키를 설정하면 사용할 수 있어요. 키를 가계부에 입력하지 마세요.</small>':''}`:
       `<p>선택 월과 집계 숫자만 ${provider}에 보내요. 이름·내역·계좌·메모는 제외해요. 분석은 공동 장부에 남으며, 거래와 마감은 그대로 유지돼요.</p>
       <button class="smart-action" id="runAiBtn" onclick="triggerAiAnalysis()" ${p.busy?'disabled':''}>${p.busy?'분석 중…':provider+'에 보내기 확인'}</button>`}`;
-  return `<section class="smart-provider" id="aiPrivacy"><h2>${p.mode==='settlement'?'AI로 점검 순서 정리':'AI로 전월과 소비 비교'}</h2>
+  return `<section class="smart-provider" id="aiPrivacy"><h2>${p.mode==='settlement'?'AI로 점검 순서 정리':'전월과 소비 비교'}</h2>
+    ${s?.cached?'':`<p>금액은 장부에서 계산해요. AI는 먼저 확인할 항목만 제안해요.</p>
+      <small>AI가 제시한 값이 장부와 다르거나 응답을 검증하기 어려우면 장부 기준 요약을 보여 드려요.</small>`}
     ${p.aiError?`<p role="alert">${esc(p.aiError)}</p>`:''}${body}</section>`;
 }
 
@@ -8906,8 +8909,9 @@ function documentCategoryOptions(row){
   return '<option value="">분류 선택</option>'+cats.map(cat=>`<option ${cat===row.cat?'selected':''}>${esc(cat)}</option>`).join('');
 }
 function documentRowHtml(d,r,i,current){
+  const receipt=!d.local && d.kind==='receipt';
   return `<article class="smart-provider" data-document-row="${i}">
-    <h2>${i+1}번째 거래${r.uncertain?' · 원본과 대조 필요':''}</h2>
+    <h2>${i+1}번째 거래${r.uncertain?' · 원본과 대조 필요':receipt?' · 상호 확인':''}</h2>
     <div class="finance-grid">
       <label>거래 날짜<input type="date" value="${esc(r.date)}" oninput="editDocumentField(${i},'date',this.value)"></label>
       <label>금액(원)<input inputmode="numeric" value="${esc(r.amount)}" oninput="editDocumentField(${i},'amount',this.value)"></label>
@@ -8917,7 +8921,7 @@ function documentRowHtml(d,r,i,current){
       </select></label>
       <label>분류<select id="docCat${i}" onchange="editDocumentField(${i},'cat',this.value)">${documentCategoryOptions(r)}</select></label>
     </div>
-    <label>내역<input data-doc-desc value="${esc(r.desc)}" maxlength="100" oninput="editDocumentField(${i},'desc',this.value)"></label>
+    <label>내역${receipt?' · 상호와 지점명':''}<input data-doc-desc ${receipt?'aria-describedby="receiptNameHint"':''} value="${esc(r.desc)}" maxlength="100" oninput="editDocumentField(${i},'desc',this.value)"></label>
     <label>결제수단 별칭(선택)<input value="${esc(r.source)}" maxlength="80" placeholder="예시 생활비 카드" oninput="editDocumentField(${i},'source',this.value)"></label>
     <p id="docFlag${i}" class="doc-flag" role="status"></p>
     ${current?`<button class="smart-action" type="button" id="docAction${i}" onclick="openDocumentQuickEntry(${i})">이 거래를 빠른 입력으로</button>`:
@@ -8931,6 +8935,7 @@ function documentRowsHtml(d){
   return `<section id="documentReview">
     <h2>${d.rows.length}건 검토</h2>
     ${d.truncated?'<p class="finance-alert" role="alert">일부 거래만 읽었어요. 빠진 거래는 원본에서 확인해 주세요.</p>':''}
+    ${!d.local && d.kind==='receipt'?'<p id="receiptNameHint" class="finance-alert"><strong>상호와 지점명을 영수증 원본과 대조하세요.</strong> 글자를 잘못 읽었거나 지점명이 빠졌다면 아래 내역에서 고쳐 주세요.</p>':''}
     <p>${d.local?'표를 이 기기에서 읽었어요.':'인식한 값은 실제 파일과 다를 수 있어요.'} 날짜·입출금 방향·금액·분류를 확인해 주세요. 선택한 달 밖의 거래와 중복 후보는 제외해요.</p>
     <p>${current?'이번 달 거래는 한 건씩 빠른 입력에서 수정하고 직접 저장하세요.':'선택한 거래만 공동 정산 초안에 추가해요. 거래 저장은 정산에서 따로 진행하세요.'}</p>
     ${check.incomplete?'<button class="smart-action" id="documentCheckMonth" type="button" onclick="checkDocumentMonth()">이 달의 남은 거래를 불러와 중복 확인</button>':''}
