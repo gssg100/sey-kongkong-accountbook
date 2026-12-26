@@ -3,7 +3,7 @@
 <head>
 <base target="_top">
 <meta charset="utf-8">
-<meta name="app-version" content="4.0.1">
+<meta name="app-version" content="4.1.0">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <meta name="description" content="부부가 함께 쓰는 빠르고 편한 공동 가계부">
 <meta name="theme-color" content="#f4f6f5">
@@ -1899,6 +1899,19 @@ details:is(.settlement-paste,.settlement-holdings,.settlement-batches,.finance-s
 .chat-explanation p{white-space:pre-wrap}
 .chat-samples{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
 .chat-samples .text-action{background:var(--card);border:1px solid var(--line);border-radius:18px;white-space:normal;font-size:13px}
+/* 문서 가져오기 · 사진은 편집 중이거나 대조할 때만 화면에 표시 */
+#documentImport .doc-camera{display:none}
+@media(pointer:coarse){#documentImport .doc-camera{display:block}}
+#documentImport .doc-pan{overflow:auto;max-height:40vh;overscroll-behavior:contain}
+#documentImport .doc-pan.doc-zoom .doc-preview{width:250%;height:auto;max-width:none}
+#documentImport .doc-mask{position:relative;max-width:100%;width:fit-content;margin:auto;touch-action:none;cursor:crosshair;user-select:none;-webkit-touch-callout:none}
+#documentImport .doc-mask img{display:block;max-width:100%;max-height:55vh;pointer-events:none}
+#documentImport #docMaskLayer,#documentImport #docMaskLayer span{position:absolute;pointer-events:none}
+#documentImport #docMaskLayer{inset:0}
+#documentImport #docMaskLayer span{background:#000;outline:1px solid #fff}
+#documentImport #docCompare{margin:12px 0;padding:8px 12px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+#documentImport #docCompare summary{cursor:pointer;min-height:44px;padding:10px 0;font-weight:700}
+#documentImport .doc-sent,#documentImport .doc-advice{color:var(--forest)}
 </style>
 
   <link rel="manifest" href="/manifest.json">
@@ -2083,6 +2096,11 @@ details:is(.settlement-paste,.settlement-holdings,.settlement-batches,.finance-s
   </div>
   <div class="sbody">
     <input type="hidden" id="rId">
+    <div class="tx-conflict" id="rInvalidReceipt" hidden>
+      <strong>지난 요청의 첫 글자를 확인해 주세요.</strong>
+      <p>수식 기호(=,+,-,@)로 시작해 저장할 수 없어요. 요청을 취소해도 아래 입력값은 남아요.</p>
+      <button class="btn" type="button" onclick="releaseInvalidRecurring()">저장 불가 요청 취소</button>
+    </div>
     
     <div class="f-grp">
       <div class="label">결제일 / 입금일</div>
@@ -2112,6 +2130,11 @@ details:is(.settlement-paste,.settlement-holdings,.settlement-batches,.finance-s
       <div class="label">내역 (이름)</div>
       <input type="text" id="rDesc" aria-label="정기거래 내역" class="inp" placeholder="예: 넷플릭스, 관리비, 월급">
     </div>
+    <div class="f-grp">
+      <label class="label" for="rSource">결제수단 / 계좌 별칭 (선택)</label>
+      <input type="text" id="rSource" class="inp" list="fSourceOptions" maxlength="80" autocomplete="off" placeholder="예: 생활비 통장">
+      <p class="subnote">번호 대신 별칭만 적어 주세요. 다음 자동 입력과 새 정산 초안부터 적용돼요.</p>
+    </div>
     
     <div class="f-grp" style="display:flex; justify-content:space-between; align-items:center;">
       <div class="label" style="margin-bottom:0;">종료 설정 (언제까지?)</div>
@@ -2137,7 +2160,7 @@ details:is(.settlement-paste,.settlement-holdings,.settlement-batches,.finance-s
       <button class="btn" id="recCancelBtn" style="flex:1; background:var(--line-soft); color:var(--muted)">취소</button>
       <button class="btn" id="recSubmitBtn" style="flex:2; background:var(--forest); color:#fff">저장하기</button>
     </div>
-    <button class="btn" id="recDeleteBtn" style="width:100%; margin-top:8px; background:var(--expense); color:#fff; display:none;">삭제하기</button>
+    <button class="btn" id="recDeleteBtn" style="width:100%; margin-top:8px; background:var(--expense); color:#fff; display:none;">정기거래 비활성화</button>
   </div>
 </div>
 <div id="syncStatus" role="status" aria-live="polite"></div>
@@ -2217,9 +2240,9 @@ details:is(.settlement-paste,.settlement-holdings,.settlement-batches,.finance-s
 /* GENERATED from client/modules.json. Edit client/; run npm run compose:client in pwa-site. */
 /* ============ 앱 글로벌 상태 (Store) ============ */
 /* @release:start — pwa-site/scripts/build-static.mjs 가 release.json 을 보고 자동으로 채운다. 손으로 고치지 말 것. */
-const APP_VERSION = '4.0.1';
-const APP_BUILT_AT = '2026-12-26T19:08:29+09:00';
-const APP_RELEASE_NOTES = [{"version":"4.0.1","date":"2026-12-26T19:08:29+09:00","notes":["영수증에서 상호와 지점명을 한 번 더 읽어 대조해요. 두 결과가 다르면 상호를 비워 두고 확인을 요청해요.","정산 점검에서 명세서 금액을 아직 입력하지 않은 곳과 금액이 다른 곳을 나눠 보여 드려요. 중복과 정기거래 누락은 확인 후보로 표시해요.","월 소비 분석에 대출 상환액과 수지 잔액을 넣었어요. 월 분석과 정산의 AI 추천은 장부 숫자와 대조하고, 검증하지 못하면 기본 요약을 보여 드려요."]},{"version":"4.0.0","date":"2026-12-26T11:45:40+09:00","notes":["더보기에서 영수증과 명세서를 가져와 검토하세요. 표 파일은 기기에서 읽고 사진·캡처·PDF는 전송을 승인한 뒤 OpenAI로 인식해요.","재무 비서에 질문하면 저장한 거래를 계산해 답해요. 더 자세한 설명이 필요하면 전송할 질문과 집계값을 확인하고 AI 분석을 요청할 수 있어요.","기간 보고서에서 월·분기·연간 수입과 지출, 저축, 자산 변화를 비교하고 결과를 보관하세요. AI 요약은 선택할 수 있어요."]},{"version":"3.7.1","date":"2026-12-26T10:23:59+09:00","notes":["더보기에서 정산 점검 · AI를 열어 이번 달의 출처 누락, 중복 의심, 고정비와 명세서 차이를 미리 확인하세요.","정산에서 입금과 출금 열을 나눈 내역을 붙여넣고, 비슷한 거래를 한 건씩 확인할 수 있어요.","서버에 AI를 연결하면 제공자와 집계 숫자를 확인한 뒤 정산 순서나 소비 분석을 요청할 수 있어요. AI 없이도 점검과 마감은 그대로 가능해요.","홈을 편집하는 동안 다른 탭에서 거래를 입력해도 선택한 내용이 유지돼요. 주거설계 핵심 비교에서는 고른 두 집의 비용을 바로 확인하세요."]},{"version":"3.6.0","date":"2026-12-26T09:43:09+09:00","notes":["저장하지 못한 거래는 같은 탭에서 재로그인에 다시 실패해도 원래 요청 번호로 이어서 저장할 수 있어요.","로그아웃 전에 이 탭에만 남은 재무계획을 파일로 보관할 수 있어요. 로그인 만료 후에는 열어 둔 계획을 다시 불러와요.","최근 입력순에서 거래일이 섞여 있어도 순서를 유지해요. 추이와 리포트에서 연 내역은 저장된 거래를 먼저 보여 줘요.","홈 바로가기 세 개와 큰 글자를 고를 수 있어요. 빠른 입력에서는 내 최근 거래와 즐겨찾는 양식을 확인하세요.","함께 확인에서 내가 입력한 미분류 거래를 구분하고, 소비 리포트에서 지출 증가와 예산 초과 예상 항목을 확인해요.","연결한 납입 실적으로 저축 목표 시점을 추정하고, 선택한 집 후보의 월 부담과 장기 순자산을 비교해요."]},{"version":"3.5.3","date":"2026-12-25T18:31:43+09:00","notes":["여러 탭에서 같은 거래를 전송하고 취소할 때 저장 상태를 다시 확인해요. 재무·주거 계획도 다른 탭의 최신 초안을 보호해요.","기기에 저장하지 못한 거래를 다시 열면 원래 입력이 복원돼요. 아직 보내지 않은 입력은 직접 버릴 수 있어요.","월 회고 작성 중 로그인이 만료되면 다시 로그인해 공동본과 초안을 비교할 수 있어요.","월 목록에서 더보기를 눌러도 날짜별 합계가 같아요. 소비 달력은 실제로 불러온 거래 수에 맞춰 누락 여부를 알려 드려요."]},{"version":"3.5.1","date":"2026-12-25T16:28:46+09:00","notes":["새로고침 뒤에도 주거설계 초안을 확인하고, 로그아웃 전에 공동 저장하거나 파일로 보관할 수 있어요.","백업 전에 저장이 확인되지 않은 거래를 월별로 열어 전송 상태와 거절 사유를 볼 수 있어요.","거래가 많은 달에도 입력한 날짜의 중복 거래를 확인하고, 확인이 어려우면 그 이유를 알려 드려요.","소비 리포트의 금액을 누르면 같은 기간의 거래가 열려요. 월 전체와 비교 기간을 바로 오갈 수 있어요."]},{"version":"3.5.0","date":"2026-12-24T19:00:24+09:00","notes":["휴대폰에서 자주 쓴 거래를 저장한 양식 위에 최대 세 개까지 바로 보여 드려요.","거래가 많아도 입력할 때마다 같은 내역을 다시 분류하지 않고, 홈에서 소비 리포트가 중복 조회되는 일을 줄였어요.","백업 전에 저장 미확인 거래와 초안을 안내하고, 최근 삭제한 거래와 이번 접속에서 확인한 사본을 쉽게 찾을 수 있어요.","로그아웃을 확인하면 서버 응답을 기다리는 동안에도 이 기기의 장부 화면을 바로 가려요."]},{"version":"3.4.0","date":"2026-12-24T18:44:29+09:00","notes":["홈의 오늘 확인할 일에서 가까운 정기거래, 예산, 비슷한 거래와 저장 상태를 확인해요.","이번 달 소비 리포트에서 같은 기간의 지출과 고정비를 비교하고 월말 예산 예상액을 확인해요.","월 정산에서 차이가 큰 대사를 먼저 보여 주고 마감 전 확인 진행률과 살펴볼 내역을 알려 드려요.","재무계획에서 목표 달성률, 남은 금액과 월평균 필요액을 연결한 실적 기준으로 볼 수 있어요.","빠른 입력에서 자주 쓴 내역과 결제수단을 추천하고 같은 거래가 있을 때 저장 전에 확인해요."]}];
+const APP_VERSION = '4.1.0';
+const APP_BUILT_AT = '2026-12-26T19:41:50+09:00';
+const APP_RELEASE_NOTES = [{"version":"4.1.0","date":"2026-12-26T19:41:50+09:00","notes":["월 소비와 기간 보고서에서 같은 날짜까지 비교해요. 지난 3·6·12개월 평균과 등록한 정기지출을 반영한 월말 예상액도 확인할 수 있어요.","외부 AI는 GPT-6.3 Astra로 통일했어요. 월 공동 한도는 300회·추정 20달러예요. 재무 비서와 보고서의 숫자도 장부와 대조해요.","재무 비서에서 작년의 특정 달과 분기를 구분하고, 이어 묻기에 앞선 질문의 기간을 적용해요.","영수증을 전송하기 전에 사진을 줄이거나 가리고, 검토할 때 원본을 확대할 수 있어요. 작성 중 화면을 떠나면 먼저 확인해요.","정기거래에 결제수단을 넣을 수 있어요. 다른 기기의 변경을 확인하고, 저장이 거절된 입력은 고쳐서 다시 보낼 수 있어요."]},{"version":"4.0.1","date":"2026-12-26T19:08:29+09:00","notes":["영수증에서 상호와 지점명을 한 번 더 읽어 대조해요. 두 결과가 다르면 상호를 비워 두고 확인을 요청해요.","정산 점검에서 명세서 금액을 아직 입력하지 않은 곳과 금액이 다른 곳을 나눠 보여 드려요. 중복과 정기거래 누락은 확인 후보로 표시해요.","월 소비 분석에 대출 상환액과 수지 잔액을 넣었어요. 월 분석과 정산의 AI 추천은 장부 숫자와 대조하고, 검증하지 못하면 기본 요약을 보여 드려요."]},{"version":"4.0.0","date":"2026-12-26T11:45:40+09:00","notes":["더보기에서 영수증과 명세서를 가져와 검토하세요. 표 파일은 기기에서 읽고 사진·캡처·PDF는 전송을 승인한 뒤 OpenAI로 인식해요.","재무 비서에 질문하면 저장한 거래를 계산해 답해요. 더 자세한 설명이 필요하면 전송할 질문과 집계값을 확인하고 AI 분석을 요청할 수 있어요.","기간 보고서에서 월·분기·연간 수입과 지출, 저축, 자산 변화를 비교하고 결과를 보관하세요. AI 요약은 선택할 수 있어요."]},{"version":"3.7.1","date":"2026-12-26T10:23:59+09:00","notes":["더보기에서 정산 점검 · AI를 열어 이번 달의 출처 누락, 중복 의심, 고정비와 명세서 차이를 미리 확인하세요.","정산에서 입금과 출금 열을 나눈 내역을 붙여넣고, 비슷한 거래를 한 건씩 확인할 수 있어요.","서버에 AI를 연결하면 제공자와 집계 숫자를 확인한 뒤 정산 순서나 소비 분석을 요청할 수 있어요. AI 없이도 점검과 마감은 그대로 가능해요.","홈을 편집하는 동안 다른 탭에서 거래를 입력해도 선택한 내용이 유지돼요. 주거설계 핵심 비교에서는 고른 두 집의 비용을 바로 확인하세요."]},{"version":"3.6.0","date":"2026-12-26T09:43:09+09:00","notes":["저장하지 못한 거래는 같은 탭에서 재로그인에 다시 실패해도 원래 요청 번호로 이어서 저장할 수 있어요.","로그아웃 전에 이 탭에만 남은 재무계획을 파일로 보관할 수 있어요. 로그인 만료 후에는 열어 둔 계획을 다시 불러와요.","최근 입력순에서 거래일이 섞여 있어도 순서를 유지해요. 추이와 리포트에서 연 내역은 저장된 거래를 먼저 보여 줘요.","홈 바로가기 세 개와 큰 글자를 고를 수 있어요. 빠른 입력에서는 내 최근 거래와 즐겨찾는 양식을 확인하세요.","함께 확인에서 내가 입력한 미분류 거래를 구분하고, 소비 리포트에서 지출 증가와 예산 초과 예상 항목을 확인해요.","연결한 납입 실적으로 저축 목표 시점을 추정하고, 선택한 집 후보의 월 부담과 장기 순자산을 비교해요."]},{"version":"3.5.3","date":"2026-12-25T18:31:43+09:00","notes":["여러 탭에서 같은 거래를 전송하고 취소할 때 저장 상태를 다시 확인해요. 재무·주거 계획도 다른 탭의 최신 초안을 보호해요.","기기에 저장하지 못한 거래를 다시 열면 원래 입력이 복원돼요. 아직 보내지 않은 입력은 직접 버릴 수 있어요.","월 회고 작성 중 로그인이 만료되면 다시 로그인해 공동본과 초안을 비교할 수 있어요.","월 목록에서 더보기를 눌러도 날짜별 합계가 같아요. 소비 달력은 실제로 불러온 거래 수에 맞춰 누락 여부를 알려 드려요."]},{"version":"3.5.1","date":"2026-12-25T16:28:46+09:00","notes":["새로고침 뒤에도 주거설계 초안을 확인하고, 로그아웃 전에 공동 저장하거나 파일로 보관할 수 있어요.","백업 전에 저장이 확인되지 않은 거래를 월별로 열어 전송 상태와 거절 사유를 볼 수 있어요.","거래가 많은 달에도 입력한 날짜의 중복 거래를 확인하고, 확인이 어려우면 그 이유를 알려 드려요.","소비 리포트의 금액을 누르면 같은 기간의 거래가 열려요. 월 전체와 비교 기간을 바로 오갈 수 있어요."]},{"version":"3.5.0","date":"2026-12-24T19:00:24+09:00","notes":["휴대폰에서 자주 쓴 거래를 저장한 양식 위에 최대 세 개까지 바로 보여 드려요.","거래가 많아도 입력할 때마다 같은 내역을 다시 분류하지 않고, 홈에서 소비 리포트가 중복 조회되는 일을 줄였어요.","백업 전에 저장 미확인 거래와 초안을 안내하고, 최근 삭제한 거래와 이번 접속에서 확인한 사본을 쉽게 찾을 수 있어요.","로그아웃을 확인하면 서버 응답을 기다리는 동안에도 이 기기의 장부 화면을 바로 가려요."]}];
 /* @release:end */
 const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbwjFv7OSDc6T4vD0nUQA5E-W1QazAEU5dowQroEXard5DCMtP0FiMRlwtIjuEfDzo8phA/exec';
 const APP_CACHE_VERSION = 5;
@@ -7004,6 +7027,9 @@ function homeSaveStatusHtml(ym,loaded){
     <p>${esc(r.data.date)} · ${esc(r.data.desc || r.data.cat)} · ${fmt(r.data.amount)}</p>
     <p>${esc(r.lastError || '입력 내용을 확인해 주세요.')}</p>
     <label>거래 날짜 <input type="date" value="${esc(r.data.date)}"></label><br>
+    <label>내역 <input type="text" data-correct="desc" value="${esc(r.data.desc || '')}"></label><br>
+    <label>메모 <input type="text" data-correct="memo" value="${esc(r.data.memo || '')}"></label><br>
+    <label>결제수단 <input type="text" data-correct="source" maxlength="80" value="${esc(r.data.source || '')}"></label><br>
     <button type="button" onclick="resolveRejectedTx(this,false)">확인 후 다시 저장</button>
     <button type="button" onclick="resolveRejectedTx(this,true)">초안 삭제</button>
   </section>`;
@@ -7777,7 +7803,7 @@ function recurringReviewHtml(){
   const items=data.recurringReview.map((r,i)=>{
     const matches=(r.matches||[]).map(tx=>'<li>'+esc([tx.date,tx.desc,tx.source,fmt(tx.amount)].filter(Boolean).join(' · '))+'</li>').join('');
     const action=r.error?'<p>'+esc(r.error)+'</p>':'<button type="button" class="btn" onclick="confirmSeparateRecurring('+i+')">별도 거래로 추가</button>';
-    return '<div><b>'+esc([r.date,r.name,fmt(r.amount)].join(' · '))+'</b><ul>'+matches+'</ul>'+action+'</div>';
+    return '<div><b>'+esc([r.date,r.name,r.source,fmt(r.amount)].filter(Boolean).join(' · '))+'</b><ul>'+matches+'</ul>'+action+'</div>';
   });
   return '<section class="rec-budget-summary recurring-review"><strong>자동 입력 보류 · '+items.length+'건</strong>'+
     '<p>같은 달에 내역이 비슷한 거래가 있어요. 이미 기록했다면 그대로 두세요. 별도 결제일 때만 추가해 주세요.</p>'+items.join('')+'</section>';
@@ -7880,6 +7906,7 @@ function renderRecurring() {
         <div class="s">
           <span class="tag">매월 ${esc(String(r.day || '?'))}일</span>
           <span class="tag">${esc(r.cat)}</span>
+          ${r.source ? '<span class="tag">'+esc(r.source)+'</span>' : ''}
           <span class="tag rec-schedule-state">${esc(scheduleState)}</span>
           ${r.endYm ? `<span class="tag" style="background:#fbe9e6;color:var(--expense);">~${esc(String(r.endYm).replace('-','.'))} 종료</span>` : ''}
         </div>
@@ -8654,7 +8681,7 @@ function renderAi(){
     ${history.length?`<section class="smart-history"><h2>최근 분석 기록</h2>
       <small>저장 당시의 분석이에요. 현재 장부와 다를 수 있어요.</small>
       ${history.map((h,i)=>`<details data-group="history${i}"><summary>${esc(ymLabel(h.ym))} · ${h.mode==='settlement'?'정산':h.mode==='report'?((h.period==='year'?'연간':h.period==='quarter'?'분기':'월간')+' 보고서'):'소비'} <small>${esc(h.when||'')}</small></summary>
-        <div class="smart-text">${esc(h.coaching||'')}</div></details>`).join('')}</section>`:''}
+        ${smartAnalysisMeta(h)}<div class="smart-text">${esc(h.coaching||'')}</div></details>`).join('')}</section>`:''}
   </div>`;
   if(el.dataset.aiSection===ym+mode)el.querySelectorAll('details').forEach(d=>{if(oldOpen.has(d.dataset.group))d.open=true;});
   el.dataset.aiSection=ym+mode;
@@ -8692,32 +8719,87 @@ function smartCheckHtml(check){
     group('ambiguous','기존 거래와 대조할 정기거래',check.ambiguousCount,'건','비슷한 내역이 있거나 정기거래 연결이 불분명해요. 추가 전에 확인하세요.',check.ambiguous.map(r=>evidence(r,false)).join(''))+
     group('other','미분류 · 기타',t.unclassifiedCount,'건','분류를 확인하면 예산과 소비 리포트가 더 정확해져요.',check.other.map(r=>evidence(r)).join(''));
 }
+function smartAnalysisMeta(item){
+  const name=item.provider==='openai'?'OpenAI':item.provider==='groq'?'Groq':'';
+  const cost=Number.isFinite(item.estimatedUsd)?'요청 추정액 '+item.estimatedUsd+' USD':'';
+  const parts=[name,item.model,cost].filter(Boolean);
+  return parts.length?`<small>${esc(parts.join(' · '))}</small>`:'';
+}
+function smartUsageHtml(s,beforeSend){
+  const u=s?.usage;
+  if(!u || s.provider!=='openai')return '';
+  return `<small>${esc(ymLabel(u.month))} 공동 사용 ${u.used}/${u.limit}회${u.usdLimit!=null?' · 월 추정액 '+u.estimatedUsd+' / 한도 '+u.usdLimit+' USD':''}</small>
+    ${beforeSend && u.reserveUsd!=null?`<small>요청 전 한도에서 ${u.reserveUsd} USD를 확보하고, 응답 사용량으로 추정액을 조정해요.</small>`:''}`;
+}
+function smartMonthDay(value){
+  return String(value).replace(/^(\d{4})(\d{2})(\d{2})$/,'$1-$2-$3');
+}
+function smartMonthlyInsights(s){
+  const t=s?.totals;
+  if(!t?.throughDate)return '';
+  const scope=smartMonthDay(t.throughDate),prev=smartMonthDay(t.previousThroughDate);
+  const pending=(STATE.pending||[]).filter(r=>r.status!=='confirmed' && String(r.data?.date||'').slice(0,7)===s.ym).length;
+  const change=t.expenseChange;
+  const period=t.remainingDays?'같은 시점까지':'월 전체';
+  const summary=`<section id="monthlyFacts" class="smart-total">
+    <span>${esc(scope)}까지 · 저장 거래 ${comma(t.transactions)}건</span>
+    <h2>${t.transactions?'지출 '+fmt(t.expense):'저장된 거래가 없어요'}</h2>
+    ${t.transactions?`<p>수입 ${fmt(t.income)} · 수지 잔액 ${fmt(t.left)}</p>
+      <p>${t.previousTransactions?`${esc(prev)}까지와 비교해 ${!change?'지출이 같아요':fmt(Math.abs(change))+(change>0?' 늘었어요':' 줄었어요')}`:'전월 비교 기간에 거래가 없어 증감 계산을 보류했어요.'}</p>
+      ${t.topIncrease>0 && s.local?.increaseCategory?`<p>가장 많이 늘어난 분류 · <b>${esc(s.local.increaseCategory)}</b> +${fmt(t.topIncrease)}</p>`:''}`:''}
+    ${t.futureCount?`<small>오늘 이후 날짜로 저장된 ${comma(t.futureCount)}건은 집계에서 뺐어요.</small>`:''}
+    ${pending?`<small>저장 미확인 ${comma(pending)}건은 반영되지 않았을 수 있어요.</small>`:''}
+    </section>`;
+  if(!t.transactions)return summary;
+  const windows=[3,6,12].filter(n=>t['months'+n]>0);
+  const averages=windows.length?`<section class="smart-provider" id="monthlyAverages">
+    <h2>이전 달 평균 지출</h2><small>${period} · 거래가 기록된 달만 계산했어요.</small>
+    <dl>${windows.map(n=>`<div><dt>직전 ${n}개월 중 ${t['months'+n]}개월</dt><dd>${fmt(t['average'+n])}</dd></div>`).join('')}</dl>
+    ${t.aboveUsual?`<p>평소보다 큰 지출이에요. 직전 6개월 중 기록이 있는 ${t.months6}개월 평균보다 30% 이상 많아요.</p>`:''}</section>`:'';
+  const forecast=t.remainingDays && Number.isFinite(t.projectedExpense)?`<section class="smart-provider" id="monthlyForecast">
+    <h2>월말 예상 지출 ${fmt(t.projectedExpense)}</h2>
+    <p>현재 지출 ${fmt(t.expense)} · 미기록 정기지출 ${fmt(t.upcomingExpense)} · 예상 변동비 ${fmt(t.projectedExpense-t.expense-t.upcomingExpense)}</p>
+    <small>오늘까지 정기 표시가 없는 변동비의 하루 평균이 남은 ${t.remainingDays}일 동안 이어진다고 가정했어요. 등록된 정기지출은 오늘 예정분부터 더해요.</small>
+    ${Number.isFinite(t.budgetPerDay)?`<p><b>내일부터 하루 ${fmt(t.budgetPerDay)}</b></p>
+      <small>예산을 정한 분류만 계산했어요. 남은 예산에서 해당 분류의 정기지출 예정액을 먼저 뺐어요.</small>`:''}</section>`:'';
+  return summary+averages+forecast;
+}
 function smartAiHtml(p){
-  const s=p.status, u=s?.usage;
+  const s=p.status;
   const labels={transactions:'확정 거래',missingSourceCount:'출처 미입력',missingSourceAmount:'출처 미입력 금액',
     duplicateGroups:'중복 의심 묶음',recurringMissingCount:'정기거래·고정비 후보',recurringMissingAmount:'후보 예정액',
     unclassifiedCount:'미분류·기타',statementMissingCount:'명세서 미입력',statementDiffCount:'차이가 있는 곳',
     statementAbsDiff:'차이 절댓값 합계',matchedCount:'일치한 곳',income:'수입',expense:'지출',save:'저축·투자',
     repay:'대출 상환',left:'잔액',savingRate:'저축률',fixedExpense:'고정비',variableExpense:'변동비',
     previousIncome:'전월 수입',previousExpense:'전월 지출',previousSave:'전월 저축·투자',
-    hasBudget:'예산 설정',budget:'예산',budgetSpent:'예산 사용',budgetLeft:'남은 예산'};
-  const format=(k,v)=>k==='hasBudget'?(v?'있음':'없음'):k==='savingRate'?v+'%':
-    (k.endsWith('Count') || k==='transactions' || k==='duplicateGroups')?comma(v):fmt(v);
+    hasBudget:'예산 설정',budget:'예산',budgetSpent:'예산 사용',budgetLeft:'남은 예산',
+    throughDate:'집계 종료일',previousThroughDate:'전월 비교 종료일',previousTransactions:'전월 거래 수',
+    remainingDays:'남은 일수',futureCount:'제외한 미래 거래 수',expenseChange:'전월 대비 지출 증감',
+    topIncrease:'분류 중 최대 증가액',aboveUsual:'평균보다 30% 이상 증가',upcomingExpense:'남은 정기지출 예정액',
+    projectedExpense:'월말 예상 지출',budgetPerDay:'하루 예산 참고액'};
+  for(const n of [3,6,12]){
+    labels['months'+n]='직전 '+n+'개월 중 기록한 달';
+    labels['average'+n]='직전 '+n+'개월 평균 지출';
+  }
+  const format=(k,v)=>k==='hasBudget'?(v?'있음':'없음'):k==='savingRate'?(s.totals.income>0?v+'%':'계산 보류 (전송값 0)'):
+    k.endsWith('Date')?smartMonthDay(v):k==='remainingDays'?v+'일':k.startsWith('months')?v+'개월':
+    k==='aboveUsual'?(v?'예':'아니요'):
+    (k.endsWith('Count') || /transactions$/i.test(k) || k==='duplicateGroups')?comma(v):fmt(v);
   const entries=Object.entries(s?.totals||{});
-  const provider=s?.provider==='openai'?'OpenAI':s?.provider==='groq'?'Groq':'';
+  const provider=s?.provider==='openai'?'OpenAI':'';
   const btn=p.mode==='settlement'?'previewSettlementAi()':"openSmartCheck('monthly')";
   const body=!s?`<p>먼저 전송할 집계값과 제공자, 사용 한도를 확인하세요. 이 단계에서는 외부로 보내지 않아요.</p>
     <button class="smart-action" onclick="${btn}" ${p.busy?'disabled':''}>${p.busy?'확인 중…':'AI 연결 · 전송 항목 확인'}</button>`:
     `${provider?`<b>${provider} · ${esc(s.model)}</b>`:''}
-    ${provider && u?`<p>${esc(ymLabel(u.month))} 공동 사용 ${u.used}/${u.limit}회${u.usdLimit!=null?' · 추정 '+u.estimatedUsd+' / '+u.usdLimit+' USD':''}</p>`:''}
+    ${smartUsageHtml(s,!s.cached && s.ready)}
     ${!s.cached && p.mode==='monthly' && !(STATE.aiHistory||[]).some(h=>h.ym===p.ym && (!h.mode || h.mode==='monthly'))?'<p>아직 분석한 기록이 없어요.</p>':''}
     ${entries.length?`<details data-group="preview"><summary>전송 집계 ${entries.length}개 보기</summary>
       <dl>${entries.map(([k,v])=>`<div><dt>${esc(labels[k]||k)}</dt><dd>${esc(format(k,v))}</dd></div>`).join('')}</dl></details>`:''}
-    ${s.cached?`<div class="smart-text">${esc(s.cached.coaching)}</div><small>${esc(s.cached.when)} · 같은 집계로 저장한 결과예요.</small>`:
-      !s.ready?`<p>${esc(s.reason||'지금은 분석할 수 없어요.')}</p>${!s.snapshotId?'<small>관리자가 비공개 서버에서 AI 제공자와 키를 설정하면 사용할 수 있어요. 키를 가계부에 입력하지 마세요.</small>':''}`:
-      `<p>선택 월과 집계 숫자만 ${provider}에 보내요. 이름·내역·계좌·메모는 제외해요. 분석은 공동 장부에 남으며, 거래와 마감은 그대로 유지돼요.</p>
+    ${s.cached?`<div class="smart-text">${esc(s.cached.coaching)}</div><small>${esc(s.cached.when)} · 같은 집계로 저장한 결과예요.</small>${smartAnalysisMeta(s.cached)}`:
+      !s.ready || !provider?`<p>${esc(s.reason||'지금은 분석할 수 없어요.')}</p>${!s.snapshotId?'<small>관리자가 비공개 서버에서 OpenAI를 설정하면 사용할 수 있어요. 키를 가계부에 입력하지 마세요.</small>':''}`:
+      `<p>선택 월과 ${p.mode==='monthly'?'기간별 통계·예측을 포함한 ':''}집계 숫자만 ${provider}에 보내요. 이름·분류명·내역·계좌·메모는 제외해요. 분석은 공동 장부에 남으며, 거래와 마감은 그대로 유지돼요.</p>
       <button class="smart-action" id="runAiBtn" onclick="triggerAiAnalysis()" ${p.busy?'disabled':''}>${p.busy?'분석 중…':provider+'에 보내기 확인'}</button>`}`;
-  return `<section class="smart-provider" id="aiPrivacy"><h2>${p.mode==='settlement'?'AI로 점검 순서 정리':'전월과 소비 비교'}</h2>
+  return `${p.mode==='monthly'?smartMonthlyInsights(s):''}<section class="smart-provider" id="aiPrivacy"><h2>${p.mode==='settlement'?'AI로 점검 순서 정리':'전월과 소비 비교'}</h2>
     ${s?.cached?'':`<p>금액은 장부에서 계산해요. AI는 먼저 확인할 항목만 제안해요.</p>
       <small>AI가 제시한 값이 장부와 다르거나 응답을 검증하기 어려우면 장부 기준 요약을 보여 드려요.</small>`}
     ${p.aiError?`<p role="alert">${esc(p.aiError)}</p>`:''}${body}</section>`;
@@ -8850,8 +8932,12 @@ function documentImportHtml(){
     `<section class="smart-provider">
       <h2>거래를 파일에서 가져오기</h2>
       <p>사진·캡처·PDF는 전송에 동의하면 OpenAI로 최대 20건을 읽어요. CSV·TSV와 단일 시트 XLSX는 이 기기에서 최대 300건을 읽어요.</p>
-      <p class="finance-alert">카드·계좌번호, 이름, 주소와 연락처는 파일을 선택하기 전에 가려 주세요. 필요한 거래 부분만 잘라서 올리면 좋아요.</p>
-      <label>파일 한 개 · 최대 3MB
+      <p class="finance-alert">카드·계좌번호, 이름, 주소와 연락처를 먼저 가려 주세요. 사진은 다음 화면에서 가릴 수도 있어요.</p>
+      <p>JPG·PNG·WebP 사진은 최대 15MB까지 선택하면 기기에서 3MB 이하로 줄여요. PDF와 표는 최대 3MB예요.</p>
+      <label class="doc-camera">영수증 촬영
+        <input type="file" id="documentCamera" accept="image/jpeg,image/png,image/webp" capture="environment" onchange="chooseDocumentFile(this)">
+      </label>
+      <label>기기에서 파일 한 개 선택
         <input type="file" id="documentFile" accept=".jpg,.jpeg,.png,.webp,.pdf,.csv,.tsv,.xlsx" onchange="chooseDocumentFile(this)">
       </label>
       <details><summary>표 파일 형식 보기</summary>
@@ -8873,29 +8959,63 @@ function renderDocumentImport(){
   const root=document.getElementById('documentImport');
   if(root && documentImportCurrent(documentImportState)){
     root.outerHTML=documentImportHtml();
+    if(documentImportState.masks && !documentImportState.busy)drawDocumentMasks();
     if(documentImportState.rows.length && !documentImportState.busy)updateDocumentChecks(documentImportState);
   }
 }
+function documentMaskHtml(d){
+  return `<section class="smart-provider">
+    <h2>개인정보 가리기</h2>
+    <p>사진 위에서 가릴 부분의 한쪽 모서리부터 반대편까지 끌어 주세요. 여러 곳을 가릴 수 있어요. 적용 뒤에는 원본을 다시 선택해야 되돌릴 수 있어요.</p>
+    <div class="doc-mask" id="docMaskSurface" onpointerdown="documentMaskPointer(event)" onpointermove="documentMaskPointer(event)"
+      onpointerup="documentMaskPointer(event)" onpointercancel="documentMaskPointer(event)" onlostpointercapture="documentMaskPointer(event)">
+      <img id="docMaskPhoto" draggable="false" alt="가릴 영역을 선택할 사진" src="${esc(d.url)}">
+      <div id="docMaskLayer" aria-hidden="true"></div>
+    </div>
+    <div class="smart-head"><strong id="docMaskCount" role="status">0곳 선택</strong>
+      <button type="button" class="text-action" id="docMaskUndo" disabled onclick="documentImportState.masks.pop();drawDocumentMasks()">마지막 취소</button></div>
+    <button class="smart-action" type="button" id="docMaskApply" disabled onclick="applyDocumentMasks()">가리기 적용 후 확인</button>
+    <button class="text-action" type="button" onclick="startDocumentMask(false)">편집 취소</button>
+  </section>`;
+}
+function documentPhotoHtml(d,review){
+  return `<div class="doc-photo">
+    <div class="smart-head">
+      <button type="button" class="text-action" aria-pressed="false" onclick="toggleDocumentZoom(this)">사진 확대</button>
+      ${review?'<button type="button" class="text-action" onclick="dismissDocumentPhoto()">사진만 지우기</button>':
+        '<button type="button" class="text-action" id="docMaskStart" onclick="startDocumentMask(true)">개인정보 가리기</button>'}
+    </div>
+    <div class="doc-pan" tabindex="0"><img class="doc-preview" src="${esc(d.url)}" alt="${review?'대조할 전송 사진':'전송할 사진 미리보기'}"></div>
+  </div>`;
+}
+function toggleDocumentZoom(button){
+  const pan=button.closest('.doc-photo').querySelector('.doc-pan');
+  const zoom=pan.classList.toggle('doc-zoom');
+  button.setAttribute('aria-pressed',String(zoom));
+  button.textContent=zoom?'사진 축소':'사진 확대';
+}
 function documentPreviewHtml(d){
+  if(d.masks)return documentMaskHtml(d);
   const s=d.status,u=s?.usage;
   const pdf=d.params.mimeType==='application/pdf';
   const preview=pdf?
     `<p class="finance-alert">PDF는 이 화면에서 미리 볼 수 없어요. 보내기 전에 기기에서 원본을 직접 확인해 주세요.
       모든 페이지가 전송돼요. 필요한 부분만 보내려면 캡처를 이용하세요.</p>`:
-    `<img class="doc-preview" src="${esc(d.url)}" alt="선택한 사진 미리보기">`;
+    documentPhotoHtml(d,false);
   return `<section class="smart-provider">
     <h2>보낼 파일 확인</h2>
     <p>${esc(d.params.mimeType.split('/')[1].toUpperCase())} · ${comma(Math.ceil(d.params.bytes/1024))}KB</p>
+    ${d.reduced || d.masked?`<p class="finance-alert">${d.reduced?'기기에서 사진을 줄였어요. ':''}${d.masked?'선택한 부분을 가렸어요. ':''}전송할 최종 사진의 글자와 가림 상태를 확인하세요.</p>`:''}
     ${preview}
     <label>문서 종류<select id="documentKind" onchange="changeDocumentKind(this.value)">
       <option value="receipt" ${d.kind==='receipt'?'selected':''}>영수증</option>
       <option value="statement" ${d.kind==='statement'?'selected':''}>카드·계좌 명세서</option>
     </select></label>
-    <p>개인정보가 보이면 비우기를 누르고 가린 파일을 다시 선택하세요.</p>
+    ${pdf?'<p>개인정보가 보이면 비우기를 누르고 가린 파일을 다시 선택하세요.</p>':''}
+    ${s?.usage?.reserveUsd!=null?`<p>${pdf?'PDF는 긴 문서 처리에 대비해 최대 ':'사진은 '}${esc(s.usage.reserveUsd)} USD를 월 한도에서 먼저 확보해요. 응답 후 실제 사용량으로 계산한 추정 비용만 차감해요. 사용량을 확인하지 못하면 확보한 금액을 유지해요.</p>`:''}
     ${s?.ready?`<p><strong>OpenAI · ${esc(s.model)}</strong></p>
       <p>${esc(ymLabel(u.month))} 공동 사용 ${esc(u.used)}/${esc(u.limit)}회
-      ${u.usdLimit!=null?' · 추정 비용 '+esc(u.estimatedUsd)+' / '+esc(u.usdLimit)+' USD':''}
-      ${u.reserveUsd!=null?' · 이번 요청에 '+esc(u.reserveUsd)+' USD 한도 확보':''}</p>
+      ${u.usdLimit!=null?' · 추정 비용 '+esc(u.estimatedUsd)+' / '+esc(u.usdLimit)+' USD':''}</p>
       <p class="finance-alert">파일 전체와 문서 종류를 OpenAI에 보내요. 가리지 않은 개인정보도 포함되고 AI 사용료가 발생할 수 있어요.</p>
       <label class="doc-check"><input type="checkbox" id="documentConsent" onchange="document.getElementById('documentSend').disabled=!this.checked">내용을 확인했고 이 파일의 외부 전송에 동의해요.</label>
       <button type="button" class="smart-action" id="documentSend" disabled onclick="sendDocumentFile()">OpenAI에 보내기 확인</button>`:
@@ -8922,8 +9042,10 @@ function documentRowHtml(d,r,i,current){
       <label>분류<select id="docCat${i}" onchange="editDocumentField(${i},'cat',this.value)">${documentCategoryOptions(r)}</select></label>
     </div>
     <label>내역${receipt?' · 상호와 지점명':''}<input data-doc-desc ${receipt?'aria-describedby="receiptNameHint"':''} value="${esc(r.desc)}" maxlength="100" oninput="editDocumentField(${i},'desc',this.value)"></label>
+    <button type="button" class="text-action doc-advice" id="docAdvice${i}" hidden onclick="applyDocumentAdvice(${i})"></button>
     <label>결제수단 별칭(선택)<input value="${esc(r.source)}" maxlength="80" placeholder="예시 생활비 카드" oninput="editDocumentField(${i},'source',this.value)"></label>
     <p id="docFlag${i}" class="doc-flag" role="status"></p>
+    <p id="docCompare${i}" class="finance-caption" hidden></p>
     ${current?`<button class="smart-action" type="button" id="docAction${i}" onclick="openDocumentQuickEntry(${i})">이 거래를 빠른 입력으로</button>`:
       `<label class="doc-check"><input type="checkbox" id="docAction${i}" onchange="editDocumentField(${i},'selected',this.checked)">확인하고 초안에 포함</label>`}
   </article>`;
@@ -8934,10 +9056,12 @@ function documentRowsHtml(d){
   const check=documentReview(d);
   return `<section id="documentReview">
     <h2>${d.rows.length}건 검토</h2>
+    ${!d.local && (d.model || d.estimatedUsd!=null)?`<p class="finance-caption" id="docUsage">OpenAI${d.model?' · '+esc(d.model):''}${d.estimatedUsd!=null?' · 이번 요청 추정 비용 '+esc(d.estimatedUsd)+' USD':''}</p>`:''}
     ${d.truncated?'<p class="finance-alert" role="alert">일부 거래만 읽었어요. 빠진 거래는 원본에서 확인해 주세요.</p>':''}
     ${!d.local && d.kind==='receipt'?'<p id="receiptNameHint" class="finance-alert"><strong>상호와 지점명을 영수증 원본과 대조하세요.</strong> 글자를 잘못 읽었거나 지점명이 빠졌다면 아래 내역에서 고쳐 주세요.</p>':''}
     <p>${d.local?'표를 이 기기에서 읽었어요.':'인식한 값은 실제 파일과 다를 수 있어요.'} 날짜·입출금 방향·금액·분류를 확인해 주세요. 선택한 달 밖의 거래와 중복 후보는 제외해요.</p>
     <p>${current?'이번 달 거래는 한 건씩 빠른 입력에서 수정하고 직접 저장하세요.':'선택한 거래만 공동 정산 초안에 추가해요. 거래 저장은 정산에서 따로 진행하세요.'}</p>
+    ${d.url?`<details id="docCompare"><summary>전송한 사진과 대조하기</summary>${documentPhotoHtml(d,true)}</details>`:''}
     ${check.incomplete?'<button class="smart-action" id="documentCheckMonth" type="button" onclick="checkDocumentMonth()">이 달의 남은 거래를 불러와 중복 확인</button>':''}
     ${d.rows.slice(start,start+DOCUMENT_PAGE_SIZE).map((r,j)=>documentRowHtml(d,r,start+j,current)).join('')}
     ${pages>1?`<nav class="finance-actions" aria-label="검토할 거래 목록">
@@ -8962,6 +9086,18 @@ function updateDocumentChecks(d){
     const flag=document.getElementById('docFlag'+i);
     flag.textContent=check.blocked || check.issues[i] || (check.incomplete?'전체 거래 대조 필요':'');
     flag.hidden=!flag.textContent;
+    flag.classList.toggle('doc-sent',!!row.quickId);
+    if(row.quickId){
+      action.textContent='빠른 입력으로 넘긴 거래';
+      action.closest('article').querySelectorAll('input,select').forEach(input=>input.disabled=true);
+    }
+    const compare=document.getElementById('docCompare'+i),match=check.matches[i];
+    compare.hidden=!match;
+    compare.textContent=match?'비교 거래 · '+match.desc+' · '+(match.cat||'미분류')+' · '+(match.source||'결제수단 미입력'):'';
+    const advice=document.getElementById('docAdvice'+i);
+    const cat=row.type && !row.cat && !row.quickId && quickEntryCategoryAdvice(row.desc,row.type).category;
+    advice.hidden=!cat;
+    advice.textContent=cat?'추천 분류 적용 · '+cat:'';
   });
   const append=document.getElementById('documentAppend');
   if(append){
@@ -8972,8 +9108,8 @@ function updateDocumentChecks(d){
   if(error){error.textContent=d.error;error.hidden=!d.error;}
 }
 function ledgerChatPreview(turn,chat){
-  const s=turn.status,u=s?.usage, a=turn.answer;
-  const provider=s?.provider==='openai'?'OpenAI':s?.provider==='groq'?'Groq':'';
+  const s=turn.status,a=turn.answer;
+  const provider=s?.provider==='openai'?'OpenAI':'';
   const labels={startDate:'기간 시작',throughDate:'기간 끝',previousStartDate:'비교 시작',previousThroughDate:'비교 끝',
     transactions:'건수',income:'수입',expense:'지출',save:'저축·투자',repay:'대출 상환',left:'수지 잔액',savingRate:'저축률',
     fixedExpense:'고정비',variableExpense:'변동비',previousTransactions:'이전 건수',previousExpense:'이전 지출',
@@ -8983,13 +9119,13 @@ function ledgerChatPreview(turn,chat){
     netAssets:'순자산',assetsDate:'자산 기준일',goalAmount:'목표액',remainingGoal:'목표까지 차액',estimatedMonths:'예상 개월',
     scenarioAmount:'가정한 지출',scenarioLeft:'가정한 잔액'};
   const value=(k,n)=>k.endsWith('Date')?String(n).replace(/^(\d{4})(\d{2})(\d{2})?$/,(_,y,m,d)=>y+'-'+m+(d?'-'+d:'')):
-    k==='savingRate'?n+'%':k==='estimatedMonths'?n+'개월':/Count$|transactions/i.test(k)?comma(n)+'건':fmt(n);
+    k==='savingRate'?(s.totals.income>0?n+'%':'계산 보류 (전송값 0)'):k==='estimatedMonths'?n+'개월':/Count$|transactions/i.test(k)?comma(n)+'건':fmt(n);
   if(turn.stale)return '<p>집계가 변경되어 전송을 중지했어요.</p>';
   if(!s)return `<button class="text-action" type="button" id="chatPreview" ${chat.busy?'disabled':''} onclick="requestChatExplanation()">${chat.busy==='preview'?'전송 항목 확인 중…':'AI 설명 · 전송 항목 확인'}</button>`;
-  const usage=provider && u?`<small>${provider} · ${esc(ymLabel(u.month))} ${u.used}/${u.limit}회${u.usdLimit!=null?' · 추정 '+u.estimatedUsd+' / '+u.usdLimit+' USD':''}</small>`:'';
+  const usage=smartUsageHtml(s,!turn.answerAi && s.ready);
   if(turn.answerAi)return usage;
-  if(!s.ready)return `${usage}<p>${esc(s.reason||'AI 연결을 확인해 주세요.')} 장부에서 계산한 답변은 계속 볼 수 있어요.</p>`;
-  return `${usage}<p>질문에 적은 문구가 그대로 전달돼요. 이름과 연락처 등 민감한 내용은 삭제한 뒤 다시 질문하세요.</p>
+  if(!s.ready || !provider)return `${usage}<p>${esc(s.reason||'OpenAI 연결을 확인해 주세요.')} 장부에서 계산한 답변은 계속 볼 수 있어요.</p>`;
+  return `${smartAnalysisMeta(s)}${usage}<p>질문에 적은 문구가 그대로 전달돼요. 이름과 연락처 등 민감한 내용은 삭제한 뒤 다시 질문하세요.</p>
     <div class="chat-prompt">${turn.params.previousQuestion?'앞선 질문 · '+esc(turn.params.previousQuestion)+'<br>':''}
       질문 · ${esc(turn.params.question)}<br>${esc(a.label)} 기준</div>
     <details><summary>전송할 집계 ${Object.keys(s.totals).length}개</summary><dl>
@@ -9013,7 +9149,7 @@ function renderLedgerChat(root,force=false){
       ${a.lines.map(line=>`<p>${esc(line)}</p>`).join('')}
       ${a.facts.length?`<dl>${a.facts.map(item=>`<div><dt>${esc(item.label)}</dt><dd>${esc(item.value)}</dd></div>`).join('')}</dl>`:''}
       <small>${esc(a.from)} ~ ${esc(a.through)}<br>비교 · ${esc(a.previousFrom)} ~ ${esc(a.previousThrough)}</small>
-      ${turn.answerAi?`<div class="chat-explanation"><b>AI 설명</b><p>${esc(turn.answerAi)}</p><small>계산 근거는 위의 장부 수치를 확인하세요.</small></div>`:''}
+      ${turn.answerAi?`<div class="chat-explanation"><b>AI 설명</b><p class="smart-text">${esc(turn.answerAi)}</p>${smartAnalysisMeta(turn.status)}<small>계산 근거는 위의 장부 수치를 확인하세요.</small></div>`:''}
       ${turn===last?`<div id="chatExternal">${ledgerChatPreview(turn,chat)}</div>`:''}
     </article>`;
   };
@@ -9026,7 +9162,7 @@ function renderLedgerChat(root,force=false){
       <div class="period-tabs" aria-label="질문 기간">${[['month','월간'],['quarter','분기'],['year','연간']].map(([k,t])=>
         `<button type="button" ${disabled} aria-pressed="${chat.period===k}" onclick="chooseChatPeriod('${k}')">${t}</button>`).join('')}</div>
       <small>${esc(ymLabel(chat.ym))} 기준 · 질문에서 지정한 월·분기·연도가 우선해요.</small>
-      ${last?`<label class="chat-link"><input id="chatLink" type="checkbox" ${chat.link?'checked':''} ${disabled} onchange="ledgerChatState().link=this.checked">직전 질문과 이어서 묻기</label>`:''}
+      ${last?`<label class="chat-link"><input id="chatLink" type="checkbox" ${chat.link?'checked':''} ${disabled} onchange="ledgerChatState().link=this.checked">직전 질문과 이어서 묻기 · ${esc(last.answer.label)} 기준</label>`:''}
       <label for="ledgerAsk">질문</label>
       <textarea id="ledgerAsk" maxlength="250" rows="2" placeholder="예) 올해 식비가 얼마나 늘었어?" ${disabled} oninput="ledgerChatState().draft=this.value">${esc(chat.draft)}</textarea>
       <small>가맹점은 따옴표로 묶으세요. 개인 정보·계좌번호는 입력하지 마세요.</small>
@@ -9185,7 +9321,7 @@ function periodReportText(r){
 
 function periodAiHtml(p){
   const s=p.status,u=s?.usage;
-  const provider=s?.provider==='openai'?'OpenAI':s?.provider==='groq'?'Groq':'';
+  const provider=s?.provider==='openai'?'OpenAI':'';
   const labels={transactions:'거래 수',...Object.fromEntries(periodMetrics()),fixedExpense:'고정비',variableExpense:'변동비'};
   const entries=Object.entries(s?.totals||{});
   const preview=entries.map(([key,value])=>{
@@ -9199,9 +9335,9 @@ function periodAiHtml(p){
       ${preview?`<details id="periodPreview"><summary>전송 집계 ${entries.length}개 보기</summary>
         <p>${esc(p.data.label)} · ${esc(s.from)} ~ ${esc(s.to)} · ${esc(s.through)}까지</p>
         <p class="period-note">거래가 없는 기간은 0으로, 수입이 없는 기간의 저축률은 0%로 전송돼요.</p><dl>${preview}</dl></details>`:''}
-      ${s.cached?`<div class="smart-text">${esc(s.cached.coaching)}</div><small>${esc(s.cached.when)} · 같은 집계로 저장한 요약이에요. 숫자는 장부와 함께 확인해 주세요.</small>`:
+      ${s.cached?`<div class="smart-text">${esc(s.cached.coaching)}</div><small>${esc(s.cached.when)} · 같은 집계로 저장한 요약이에요. ${s.cached.estimatedUsd!=null?'생성 당시 추정 '+esc(s.cached.estimatedUsd)+' USD':''}</small>`:
         !s.ready?`<p>${esc(s.reason || '지금은 요약할 수 없어요.')}</p>`:
-        `<p>선택 기간과 집계 숫자만 ${provider}에 보내요. 이름·내역·분류명·자산 기록은 제외해요. 요약은 공동 장부에 남아요.</p>
+        `<p>장부에서 금액과 증감을 계산하고 AI가 먼저 볼 근거를 고릅니다. 선택 기간과 집계 숫자만 ${provider}에 보내요. 이름·내역·분류명·자산 기록은 제외해요. 요약은 공동 장부에 남아요.</p>
           <button class="smart-action" id="periodRunAi" onclick="confirmPeriodAi()" ${p.busy?'disabled':''}>${p.busy?'요약 중…':provider+'에 보내기 확인'}</button>`}`;
   return `<section class="smart-provider" id="periodAi"><h2>AI로 기간 요약</h2>
     ${p.aiError?`<p role="alert">${esc(p.aiError)}</p>`:''}${answer}
@@ -11514,8 +11650,15 @@ function resolveRejectedTx(button,discard){
   const row=STATE.pending.find(e=>e.clientId===id);
   if(!row || row.status!=='rejected' || STATE.sync.inFlight)return toast('저장 상태가 바뀌었어요. 동기화 후 다시 확인해 주세요.',true);
   const date=panel.querySelector('input').value;
+  const data={...row.data,date};
   if(!discard){
     if(!date)return toast('실제 거래 날짜를 선택해 주세요.',true);
+    for(const key of ['desc','memo','source']){
+      const field=panel.querySelector('[data-correct="'+key+'"]');
+      if(field && field.value!==field.defaultValue)data[key]=field.value.trim();
+    }
+    const invalid=invalidTransactionText(data);
+    if(invalid)return toast(invalid.message,true);
     if(STATE.settlement?.isClosed && date.slice(0,7)===(STATE.settlement.ym || STATE.ym)){
       return toast('마감된 달이에요. 날짜를 확인하거나 정산을 다시 열어 주세요.',true);
     }
@@ -11523,7 +11666,7 @@ function resolveRejectedTx(button,discard){
   }
   const message=discard ? '저장되지 않은 이 초안만 지울까요?' : date+' 날짜로 다시 저장할까요?';
   const auth=appAuthSnapshot(),expected=JSON.stringify(row);
-  if(!confirm((row.data.desc || row.data.cat)+' · '+fmt(row.data.amount)+'\n'+message))return;
+  if(!confirm((data.desc || data.cat)+' · '+fmt(data.amount)+'\n'+message))return;
   return withPendingQueueLock(()=>{
     if(!appAuthCurrent(auth))return;
     const disk=pendingReceiptOnDisk(id);
@@ -11535,7 +11678,7 @@ function resolveRejectedTx(button,discard){
       return toast('다른 탭에서 처리한 거래예요. 최신 내용을 확인해 주세요.',true);
     }
     if(discard)STATE.pending=STATE.pending.filter(e=>e.clientId!==id);
-    else Object.assign(row,{data:{...row.data,date},status:'queued',attempts:0,nextRetryAt:0,
+    else Object.assign(row,{data,status:'queued',attempts:0,nextRetryAt:0,
       permanent:false,needsAttention:false,lastError:''});
     const saved=persistPendingQueue();
     if(!saved)STATE.pending=loadPendingQueue();
@@ -12197,6 +12340,7 @@ function renderAll(){
 
 function switchView(v){
   if(STATE.settlementClosing && v!=='settlement')return toast('정산 마감 중이에요. 완료 후 이동해 주세요.',true);
+  if(v!=='ai' && typeof confirmDocumentExit==='function' && !confirmDocumentExit())return false;
   const moreChildren = ['ai','review','recurring','settlement','transfers','plans','finance','housing','trend'];
   const tabView = moreChildren.indexOf(v) > -1 ? 'more' : v;
   document.getElementById('monthNav')?.classList.toggle('is-hidden', ['trend','plans','finance','housing','asset'].includes(v));
@@ -12251,7 +12395,7 @@ function openSettlement(ym){
   const currentYm = STATE.currentYm || todayStr().slice(0,7);
   // 지정이 없으면: 남은 정산 달 → 지금 보는 지난달 → 이번 달 기준 지난달 순으로 연다.
   const target = ym || STATE.pendingSettlementYm || (STATE.ym && STATE.ym < currentYm ? STATE.ym : shiftYmClient(currentYm, -1));
-  if (target && target !== STATE.ym) changeMonth(monthsBetween(STATE.ym, target));
+  if (target && target !== STATE.ym && changeMonth(monthsBetween(STATE.ym, target))===false)return;
   switchView('settlement');
 }
 
@@ -12267,6 +12411,7 @@ let PENDING_SHELL_REFRESH_CACHE='';
 function attemptSafeWorkerUpgrade(){
   const cache=PENDING_SHELL_REFRESH_CACHE;
   if(!cache)return false;
+  if(typeof documentWorkInProgress==='function' && documentWorkInProgress())return false;
   if(typeof hasLockedQuickAttempts==='function' && hasLockedQuickAttempts())return false;
   const key='sey_sw_reloaded_'+cache;
   try{if(sessionStorage.getItem(key)){PENDING_SHELL_REFRESH_CACHE='';return false;}}catch(e){return false;}
@@ -12352,7 +12497,9 @@ function onLedgerBack(event){
       if(STATE.ym!==report.originYm)changeMonth(monthsBetween(STATE.ym,report.originYm));
       STATE.monthMode=report.originMode;
     }
-    if(next && next!==view && ['home','list','asset','more','recurring','ai','review','settlement','transfers','plans','finance','housing','trend'].includes(next))switchView(next);
+    if(next && next!==view && ['home','list','asset','more','recurring','ai','review','settlement','transfers','plans','finance','housing','trend'].includes(next)){
+      if(switchView(next)===false)history.pushState({ledgerView:view},'');
+    }
   }finally{restoringRoute=false;}
 }
 function quickHistoryName(value){
@@ -14432,6 +14579,22 @@ function submitQuickTx(closeAfter,checked){
     });
   }
 
+  const invalid=invalidTransactionText(data);
+  if(invalid){
+    // 반복·초안에서 넘어온 메모는 평소 빠른입력에서 숨겨져 있다.
+    if(invalid.key==='memo' && memoInp){
+      const corrected=prompt(invalid.message+'\n메모를 수정한 뒤 다시 저장해 주세요.',data.memo);
+      if(corrected!==null){
+        memoInp.value=corrected;
+        memoInp.dispatchEvent(new Event('input',{bubbles:true}));
+        return toast('메모를 바꿨어요. 확인 후 다시 저장해 주세요.');
+      }
+      return;
+    }
+    (invalid.key==='desc'?descInp:invalid.key==='source'?sourceInp:null)?.focus?.();
+    return toast(invalid.message,true);
+  }
+
   if (STATE.editing) {
     const auth=appAuthSnapshot();
     if(!STATE.editing.txId)return toast('거래 ID가 없어 수정할 수 없어요. 원본을 확인해 주세요.',true);
@@ -14499,6 +14662,7 @@ function submitQuickTx(closeAfter,checked){
      !confirm([date,type,cat,source,wonInputText(amount)+'원'].filter(Boolean).join(' · ')+
        '\n이 구분으로 계속 저장할까요? 지출이라면 취소 후 ‘오늘 지출로’를 눌러 주세요.'))return;
   const entry = queueTransaction(retryId ? retry.data : data,retryId,!!retry && retry.neverSent!==true);
+  if(typeof documentQuickSubmitted==='function')documentQuickSubmitted(entry);
   if (!entry.durable) {
     saveUndurableQuickTx(entry,closeAfter,amtInp,descInp);
     return;
@@ -14520,6 +14684,16 @@ function submitQuickTx(closeAfter,checked){
 
   finishQuickTxInputs(closeAfter,amtInp,descInp);
   flushPendingQueue();
+}
+
+function invalidTransactionText(data){
+  const labels={desc:'내역',memo:'메모',source:'결제수단',cat:'분류',fixed:'고정 구분',settlementBatch:'정산 묶음'};
+  for(const [key,label] of Object.entries(labels)){
+    const value=String(data[key]??'');
+    if(/^\s*[=+\-@]/.test(value))return {key,message:label+' 첫 글자에 수식 기호(=,+,-,@)를 쓸 수 없어요.'};
+    if(key==='source' && (value.trim().length>80 || /[\u0000-\u001f\u007f]/.test(value)))
+      return {key,message:'결제수단은 줄바꿈과 제어문자 없이 80자 이내로 입력해 주세요.'};
+  }
 }
 
 function editTx(row){
@@ -14726,6 +14900,7 @@ function restoreDeletedTx(tx,ym,auth,fromList=false){
 function changeMonth(delta){
   if(!STATE.ym) return;
   if(STATE.settlementSending || STATE.settlementClosing)return toast('정산 저장이 끝난 뒤 이동해 주세요.',true);
+  if(Number(delta) && typeof confirmDocumentExit==='function' && !confirmDocumentExit())return false;
   STATE.bulkMode=false;STATE.bulkSelection?.clear();
   STATE.list.calendarDate='';
   STATE.list.similarOnly=false;
@@ -15083,9 +15258,55 @@ function applyQuickEntryText(){
       }catch(e){}
       return null;
     }
+    function clearRecurringReceipt(rec){
+      if(!recurringReceiptValid(rec))return false;
+      try{
+        const keys=[RECURRING_CREATE_RECEIPT_KEY,recurringCreateReceiptKey()];
+        for(const key of keys){
+          const raw=localStorage.getItem(key);
+          if(!raw)continue;
+          const saved=JSON.parse(raw);
+          if(!recurringReceiptValid(saved) || saved.id!==rec.id)continue;
+          if(JSON.stringify(saved)!==JSON.stringify(rec))return false;
+          safeRemove(key);
+          if(localStorage.getItem(key)!==null)return false;
+        }
+        if(STATE.unconfirmedRecurringCreate?.id===rec.id)STATE.unconfirmedRecurringCreate=null;
+        return true;
+      }catch(e){return false;}
+    }
+    function releaseInvalidRecurring(){
+      const rec=unconfirmedRecurringCreate();
+      // 구버전에서 생성된 요청 중 서버가 락·쓰기 전에 항상 거부하는 경우만 취소 가능하다.
+      if(STATE.editingRecurring || STATE.recurringSaveInFlight || rec?.id!==document.getElementById('rId').value ||
+          ![rec.name,rec.cat].some(value=>/^\s*[=+\-@]/.test(value)))return;
+      if(!confirm('저장할 수 없는 지난 요청만 취소할까요? 입력값을 고쳐서 저장하거나 창을 닫을 수 있어요.'))return;
+      if(!clearRecurringReceipt(rec))return toast('기기 보관 상태를 확인할 수 없어요. 다시 열어 주세요.',true);
+      document.getElementById('rId').value='';
+      document.getElementById('rInvalidReceipt').hidden=true;
+      document.getElementById('rDesc').focus();
+      toast('지난 요청을 취소했어요. 내용을 고쳐서 저장해 주세요.');
+    }
+    function resolveRecurringConflict(current){
+      const rec=STATE.editingRecurring;
+      if(!current || !rec || current.id!==rec.id)return toast('정기거래를 다시 불러와 주세요.',true);
+      STATE.recurrings=STATE.recurrings.map(r=>r.id===current.id?{...r,...current}:r);
+      renderRecurring();
+      const labels={name:'내역',day:'매월 결제일',amount:'금액',type:'구분',cat:'분류',enabled:'사용 여부',endYm:'종료월',source:'결제수단'};
+      const display=(k,v)=>k==='enabled'?(v?'사용':'비활성'):k==='amount'?fmt(v):String(v||'없음');
+      const changes=Object.keys(labels).filter(k=>String(rec[k]??'')!==String(current[k]??''))
+        .map(k=>labels[k]+' '+display(k,rec[k])+' → '+display(k,current[k]));
+      if(confirm('공동 장부에서 정기거래가 바뀌어 저장하지 않았어요.\n'+changes.join('\n')+
+          '\n\n내 입력을 버리고 최신 내용으로 다시 열까요? 취소하면 입력값을 유지해요.')){
+        if(typeof dropTabDraft==='function')dropTabDraft('rec');
+        editRecurring(rec.id);
+      }
+    }
     function openRecurringModal() {
       openDialogSheet('recSheet','#rDay');
       const sheet=document.getElementById('recSheet');
+      if(sheet)sheet.inert=false;
+      document.getElementById('rInvalidReceipt').hidden=true;
       if(sheet?.dataset)sheet.dataset.changed='';
       document.getElementById('recSheetTitle').textContent = STATE.editingRecurring ? '정기거래 수정' : '새 정기거래 추가';
       
@@ -15095,13 +15316,16 @@ function applyQuickEntryText(){
         document.getElementById('rDay').value = retry ? String(retry.day) : '';
         document.getElementById('rAmount').value = retry ? wonInputText(retry.amount) : '';
         document.getElementById('rDesc').value = retry ? retry.name : '';
+        document.getElementById('rSource').value = retry?.source || '';
         document.getElementById('rEnabled').checked = retry ? retry.enabled !== false : true;
         document.getElementById('rEndYmToggle').checked = !!(retry && retry.endYm);
         document.getElementById('rEndYmContainer').style.display = retry && retry.endYm ? 'flex' : 'none';
         document.getElementById('rEndYm').value = retry ? retry.endYm || '' : '';
         STATE.form.rType = retry ? retry.type : '지출';
         STATE.form.rCat = retry ? retry.cat : null;
-        if(retry)toast('앞선 정기거래의 저장 결과가 불확실해요. 원래 내용 그대로 동일 ID로 확인·재시도해 주세요.');
+        if(retry && [retry.name,retry.cat].some(value=>/^\s*[=+\-@]/.test(value)))
+          document.getElementById('rInvalidReceipt').hidden=false;
+        else if(retry)toast('앞선 정기거래의 저장 결과가 불확실해요. 원래 내용 그대로 동일 ID로 확인·재시도해 주세요.');
       }
       
       document.getElementById('recDeleteBtn').style.display = STATE.editingRecurring ? 'block' : 'none';
@@ -15143,6 +15367,7 @@ function applyQuickEntryText(){
       const day = document.getElementById('rDay').value.trim();
       const amtStr = document.getElementById('rAmount').value.trim();
       const desc = document.getElementById('rDesc').value.trim();
+      const source = document.getElementById('rSource').value.trim();
       const enabled = document.getElementById('rEnabled').checked;
       const id = document.getElementById('rId').value;
       
@@ -15153,6 +15378,10 @@ function applyQuickEntryText(){
       if(amount===null)
         return toast('금액은 0보다 큰 안전한 원 단위 정수로 입력하세요.',true);
       if(!desc) return toast('내역(이름)을 입력하세요.', true);
+      if([desc,STATE.form.rCat,source].some(value=>/^\s*[=+\-@]/.test(value)))
+        return toast('내역·분류·결제수단은 수식 기호(=,+,-,@)로 시작할 수 없어요.',true);
+      if(source.length>80 || /[\u0000-\u001f\u007f]/.test(source))
+        return toast('결제수단은 줄바꿈과 제어문자 없이 80자 이내로 입력해 주세요.',true);
       if(!['지출','수입','저축','대출상환'].includes(STATE.form.rType) || !STATE.form.rCat)
         return toast('정기거래 구분·분류를 확인해 주세요.',true);
       
@@ -15174,12 +15403,17 @@ function applyQuickEntryText(){
         enabled: enabled,
         endYm: endYm
       };
+      // 빈 신규 별칭 키는 생략해 구버전 미확인 요청의 원문·ID를 유지한다.
+      if(!creating || source)rec.source=source;
+      if(!creating)rec.expected=STATE.editingRecurring;
       // Existing recurring.user stays in the server row (including blanks).
       // Matching previously posted recurring expenses depends on this value.
       if(creating){
         rec.user=STATE.sessionUser || 'member_b';
         rec.createOnly=true;
         const previous=unconfirmedRecurringCreate();
+        if(previous && !document.getElementById('rInvalidReceipt').hidden)
+          return toast('위에서 저장 불가 요청을 먼저 취소해 주세요.',true);
         if(previous && JSON.stringify(previous)!==JSON.stringify(rec)){
           toast('앞선 정기거래 저장 여부가 불확실해요. 내용 수정 대신 원래 요청을 먼저 재시도해 주세요.',true);
           return;
@@ -15202,18 +15436,17 @@ function applyQuickEntryText(){
       api('saveRecurring', rec).then(res => {
         if(!authCurrent())return;
         STATE.recurringSaveInFlight=false;
-        if(creating && STATE.unconfirmedRecurringCreate && STATE.unconfirmedRecurringCreate.id===rec.id){
-          // A successful ACK may retire only this user's exact request.
-          const stored=unconfirmedRecurringCreate();
-          if(stored && stored.id===rec.id && stored.user===rec.user){
-            safeRemove(recurringCreateReceiptKey());
-            try {
-              const legacy=JSON.parse(localStorage.getItem(RECURRING_CREATE_RECEIPT_KEY)||'null');
-              if(recurringReceiptValid(legacy) && legacy.id===rec.id)safeRemove(RECURRING_CREATE_RECEIPT_KEY);
-            }catch(e){}
-            STATE.unconfirmedRecurringCreate=null;
+        if(!creating && form)form.inert=false;
+        if(!creating && res?.conflict)return resolveRecurringConflict(res.current);
+        if(res?.rejected){
+          if(creating){
+            openRecurringModal();
+            if(clearRecurringReceipt(rec))document.getElementById('rId').value='';
           }
+          return toast(res.error,true);
         }
+        if(!res || res.ok===false)throw Error(res?.error || '저장 응답을 확인해 주세요.');
+        if(creating && STATE.unconfirmedRecurringCreate?.id===rec.id)clearRecurringReceipt(rec);
         if(typeof dropTabDraft==='function')dropTabDraft('rec',recoveryKey);
         if(!creating){if(form)form.inert=false;closeRecurringModal();}
         STATE.recurrings = (res && (res.rows || res.recurrings)) || [];
@@ -15236,11 +15469,12 @@ function applyQuickEntryText(){
     function editRecurring(id) {
       const rec = (STATE.recurrings||[]).find(r => String(r.id) === String(id));
       if(!rec) return;
-      STATE.editingRecurring = rec;
+      STATE.editingRecurring = {...rec};
       document.getElementById('rId').value = rec.id;
       document.getElementById('rDay').value = rec.day || '';
       document.getElementById('rAmount').value = wonInputText(rec.amount);
       document.getElementById('rDesc').value = rec.name || '';
+      document.getElementById('rSource').value = rec.source || '';
       document.getElementById('rEnabled').checked = rec.enabled !== false;
       
       if (rec.endYm) {
@@ -15259,21 +15493,32 @@ function applyQuickEntryText(){
     }
 
     function deleteRecurring() {
-      if(!confirm('이 정기거래를 삭제하시겠습니까?')) return;
+      if(STATE.recurringSaveInFlight || !STATE.editingRecurring)return;
+      if(!confirm('이 정기거래를 비활성화할까요? 이미 기록한 거래는 유지돼요.')) return;
       const id = document.getElementById('rId').value;
       const recoveryKey=typeof draftContext==='function'?draftContext('rec'):null;
-      closeRecurringModal();
-      toast('삭제 중...');
-      api('deleteRecurring', id).then(res => {
+      const auth=appAuthSnapshot(),form=document.getElementById('recSheet');
+      STATE.recurringSaveInFlight=true;
+      form.inert=true;
+      toast('비활성화 중...');
+      api('deleteRecurring', id, STATE.editingRecurring).then(res => {
+        if(!appAuthCurrent(auth))return;
+        STATE.recurringSaveInFlight=false;
+        form.inert=false;
+        if(res?.conflict)return resolveRecurringConflict(res.current);
+        if(!res || res.ok===false)throw Error(res?.error || '응답을 확인해 주세요.');
+        closeRecurringModal();
         if(recoveryKey)dropTabDraft('rec',recoveryKey);
         STATE.recurrings = (res && (res.rows || res.recurrings)) || [];
         if (res && res.status) STATE.recurringStatus = res.status;
         renderRecurring();
         renderHome();
         refreshVisibleMonth(true,{forceFull:true}).catch(()=>{});
-        toast('삭제 완료');
+        toast('비활성화했어요.');
       }).catch(e => {
-        toast('삭제 실패', true);
+        if(appAuthCurrent(auth))toast('비활성화 결과를 확인하지 못했어요. '+e.message, true);
+      }).finally(()=>{
+        if(appAuthCurrent(auth)){form.inert=false;STATE.recurringSaveInFlight=false;attemptSafeWorkerUpgrade();}
       });
     }
     // ===== 일괄 편집 제어 로직 =====
@@ -15522,7 +15767,10 @@ async function confirmSeparateRecurring(index){
     // ===== 🤖 AI 분석 트리거 로직 =====
 function openSmartCheck(mode='settlement'){
   if(STATE.settlementClosing)return;
-  if(STATE.aiMode==='documents' && mode!=='documents')clearDocumentImport();
+  if(STATE.aiMode==='documents' && mode!=='documents'){
+    if(!confirmDocumentExit())return;
+    clearDocumentImport();
+  }
   if(STATE.aiMode==='reports')clearPeriodReport(true);
   STATE.aiPanel=null;
   STATE.aiMode=['monthly','documents','assistant','reports'].includes(mode)?mode:'settlement';
@@ -15576,8 +15824,8 @@ async function previewSettlementAi(){
 async function triggerAiAnalysis(){
   const p=STATE.aiPanel,s=p?.status;
   if(!p || !isCurrentAiPanel(p) || p.busy || p.error || !s?.ready || !s.snapshotId || s.cached ||
-     s.mode!==p.mode || s.ym!==p.ym || !['openai','groq'].includes(s.provider))return;
-  const provider=s.provider==='openai'?'OpenAI':'Groq';
+     s.mode!==p.mode || s.ym!==p.ym || s.provider!=='openai')return;
+  const provider='OpenAI';
   if(!confirm(ymLabel(p.ym)+' '+(p.mode==='monthly'?'소비':'정산')+' 집계 수치를 '+provider+'에 보내고 분석 결과를 공동 장부에 저장할까요?\nAPI 사용료가 발생할 수 있어요. 거래나 마감 상태는 바꾸지 않아요.'))return;
   p.busy=true;
   p.aiError='';
@@ -15588,7 +15836,8 @@ async function triggerAiAnalysis(){
     if(!appAuthCurrent(p.auth))return;
     if(!r?.ok || !r.coaching || r.ym!==p.ym || r.mode!==p.mode || r.provider!==s.provider)
       throw Error('결과가 일치하지 않아요. 기록을 다시 확인해 주세요.');
-    const report={when:r.when,ym:p.ym,mode:p.mode,provider:r.provider,coaching:r.coaching};
+    const report={when:r.when,ym:p.ym,mode:p.mode,provider:r.provider,coaching:r.coaching,
+      model:r.model||s.model,estimatedUsd:r.estimatedUsd};
     STATE.aiHistory=[report,...(STATE.aiHistory||[]).filter(h=>h.ym!==report.ym ||
       h.when!==report.when || h.coaching!==report.coaching)].slice(0,8);
     if(!isCurrentAiPanel(p)){
@@ -15883,6 +16132,7 @@ async function readStatementWorkbook(file){
 }
 // 원본·검토 행·동의는 현재 화면에서만 유지한다. 승인한 거래 필드만 기존 입력 흐름에 넘긴다.
 const DOCUMENT_MAX_BYTES=3*1024*1024;
+const DOCUMENT_PHOTO_MAX_BYTES=15*1024*1024;
 const DOCUMENT_PAGE_SIZE=6;
 const DOCUMENT_TYPES=['지출','수입','저축','대출상환'];
 let documentImportState=null;
@@ -15892,9 +16142,21 @@ function documentImportCurrent(d){
   return !!d && d===documentImportState && STATE.aiMode==='documents' && STATE.ym===d.ym &&
     d.owner===STATE.sessionUser && appAuthCurrent(d.auth);
 }
+function documentWorkInProgress(){
+  const d=documentImportState;
+  return documentImportCurrent(d) && !!(d.busy || d.url || d.rows.length);
+}
+function confirmDocumentExit(){
+  if(!documentWorkInProgress())return true;
+  const d=documentImportState;
+  const message=d.sending?'이미 보낸 요청은 취소되지 않으며 응답을 받을 수 없어요.':
+    d.rows.length?'아직 저장하지 않은 거래와 검토 중인 수정 내용은 복구할 수 없어요.':'선택한 파일과 편집 내용은 사라져요.';
+  return confirm(message+'\n이 화면의 파일과 검토 목록을 비울까요?');
+}
 function releaseDocumentFile(d){
   if(d.url)URL.revokeObjectURL(d.url);
   d.url='';d.blob=null;d.params=null;d.status=null;
+  d.masks=null;d.stroke=null;
 }
 function clearDocumentImport(){
   if(documentImportState){
@@ -15911,6 +16173,7 @@ function newDocumentImport(){
 }
 function resetDocumentImport(){
   if(!documentImportCurrent(documentImportState))return;
+  if((documentImportState.rows.length || documentImportState.busy || documentImportState.masks) && !confirmDocumentExit())return;
   newDocumentImport();
   renderDocumentImport();
 }
@@ -15930,21 +16193,54 @@ function documentReview(d){
   const rows=d.rows.map(r=>({date:r.date,amount:parseWonInput(r.amount),type:r.type,cat:r.cat,
     desc:r.desc.trim(),source:r.source.trim()}));
   const issues=d.rows.map(r=>documentEntryProblem(r,d.ym));
+  const matches=[];
   const incomplete=settlementImportIncomplete();
   const blocked=documentMonthBlock(d);
   if(!incomplete){
     const checked=settlementImportMatches(rows.filter((_,i)=>!issues[i]),settlementDraftForSync(d.ym));
     checked.duplicates.forEach((row,i)=>{
-      const origin=checked.matches[i].origin;
-      issues[rows.indexOf(row)]='중복 후보 · '+(origin==='붙여넣은 내역'?'이 파일':origin);
+      const index=rows.indexOf(row),match=checked.matches[i];
+      const origin=match.origin==='붙여넣은 내역'?'이 파일':match.origin;
+      issues[index]='중복 후보 · '+origin+' · '+(match.exact?'일치':'유사');
+      matches[index]=match;
     });
   }
+  d.rows.forEach((row,i)=>{
+    if(!row.quickId)return;
+    issues[i]=documentQuickStatus(row.quickId);
+    matches[i]=null;
+  });
   const allowed=issues.map(issue=>!issue && !incomplete && !blocked);
-  return {rows,issues,allowed,incomplete,blocked};
+  return {rows,issues,allowed,incomplete,blocked,matches};
+}
+function documentQuickStatus(id){
+  const pending=STATE.pending?.find(p=>p.clientId===id);
+  if(pending?.status==='rejected')return '저장 거절 · 홈에서 확인해 주세요.';
+  if(pending?.needsAttention || STATE.undurableQuickTx?.clientId===id)return '저장 결과 확인 필요 · 홈에서 확인해 주세요.';
+  if(pending && pending.status!=='confirmed')return '저장 대기 · 중복 추가 방지';
+  const saved=STATE.transactions?.some(t=>!t.syncState && (t.txId===id || t.clientId===id));
+  return pending || saved?'장부 저장 완료 · 중복 추가 방지':'빠른 입력으로 넘긴 거래 · 저장 상태를 확인해 주세요.';
+}
+function documentQuickSubmitted(entry){
+  const d=documentImportState;
+  if(!documentImportCurrent(d) || d.quick?.epoch!==QUICK_TX_FORM_EPOCH)return;
+  const r=d.rows[d.quick.index];
+  d.quick=null;
+  if(r)r.quickId=entry.clientId;
+}
+function applyDocumentAdvice(i){
+  const d=documentImportState;
+  if(!documentImportCurrent(d) || d.busy)return;
+  const r=d.rows[i];
+  if(!r?.type || r.cat || r.quickId)return;
+  const cat=quickEntryCategoryAdvice(r.desc,r.type).category;
+  if(!cat)return;
+  document.getElementById('docCat'+i).value=cat;
+  editDocumentField(i,'cat',cat);
 }
 function editDocumentField(i,key,value){
   const d=documentImportState;
-  if(!documentImportCurrent(d) || d.busy || !d.rows[i] ||
+  if(!documentImportCurrent(d) || d.busy || !d.rows[i] || d.rows[i].quickId ||
       !['date','amount','type','cat','desc','source','selected'].includes(key))return;
   const r=d.rows[i];
   if(key!=='selected')r.selected=false;
@@ -15998,6 +16294,7 @@ function openDocumentQuickEntry(i){
       return toast('이 탭에 보관한 빠른 입력이 있어요. 먼저 빠른 입력에서 초안을 복원하거나 삭제해 주세요.',true);
   }catch(e){return toast('이 탭의 빠른 입력 초안을 확인하지 못했어요.',true);}
   openQuickEntryModal();
+  d.quick={index:i,epoch:QUICK_TX_FORM_EPOCH};
   Object.assign(STATE.form,{type:row.type,cat:row.cat,typeManual:true,catManual:true,needsCategory:false});
   document.getElementById('fAmount').value=wonInputText(row.amount);
   document.getElementById('fDate').value=row.date;
@@ -16109,14 +16406,14 @@ function documentMediaType(bytes){
 
 function changeDocumentKind(kind){
   const d=documentImportState;
-  if(!documentImportCurrent(d) || d.busy || !d.params || !['receipt','statement'].includes(kind))return;
+  if(!documentImportCurrent(d) || d.busy || d.masks || !d.params || !['receipt','statement'].includes(kind))return;
   d.kind=d.params.kind=kind;
   d.status=null;d.error='';
   renderDocumentImport();
 }
 async function checkDocumentProvider(){
   const d=documentImportState;
-  if(!documentImportCurrent(d) || d.busy || !d.params || documentMonthBlock(d))return;
+  if(!documentImportCurrent(d) || d.busy || d.masks || !d.params || documentMonthBlock(d))return;
   d.busy='연결 상태와 사용 한도를 확인하고 있어요.';d.error='';d.status=null;
   renderDocumentImport();
   try{
@@ -16139,10 +16436,10 @@ function documentBase64(blob){
 }
 async function sendDocumentFile(){
   const d=documentImportState,s=d?.status;
-  if(!documentImportCurrent(d) || d.busy || !s?.ready || !d.blob || documentMonthBlock(d) ||
+  if(!documentImportCurrent(d) || d.busy || d.masks || !s?.ready || !d.blob || documentMonthBlock(d) ||
       !document.getElementById('documentConsent')?.checked)return;
   if(!confirm('문서 파일 전체와 문서 종류를 OpenAI에 보낼까요?\n가리지 않은 개인정보도 전송돼요. AI 사용료가 발생할 수 있어요.'))return;
-  d.status=null;d.busy='문서에서 거래를 읽고 있어요. 화면을 닫아도 이미 보낸 요청은 취소되지 않아요.';d.error='';
+  d.status=null;d.sending=true;d.busy='문서에서 거래를 읽고 있어요. 화면을 닫아도 이미 보낸 요청은 취소되지 않아요.';d.error='';
   renderDocumentImport();
   try{
     const base64=await documentBase64(d.blob);
@@ -16156,10 +16453,112 @@ async function sendDocumentFile(){
     if(!res.rows.length)throw Error('거래를 찾지 못했어요. 필요한 부분만 선명하게 찍어 주세요.');
     d.rows=res.rows.map(({date,desc,type,amount,uncertain})=>documentReviewRow({date,desc,type,amount,uncertain}));
     d.truncated=res.truncated===true;
-    releaseDocumentFile(d);
+    d.model=typeof res.model==='string'?res.model:'';
+    d.estimatedUsd=Number.isFinite(res.estimatedUsd)?res.estimatedUsd:null;
+    // 사진은 사용자가 마지막으로 확인한 파일의 URL만 대조용으로 남긴다.
+    if(d.params.mimeType==='application/pdf')releaseDocumentFile(d);
+    else{d.blob=null;d.params=null;d.status=null;}
   }catch(e){
     d.error=(e.message || '인식에 실패했어요.')+' 다시 보내기 전에 사용량을 확인해 주세요.';
-  }finally{if(documentImportCurrent(d)){d.busy='';renderDocumentImport();}}
+  }finally{if(documentImportCurrent(d)){d.sending=false;d.busy='';renderDocumentImport();}}
+}
+function dismissDocumentPhoto(){
+  const d=documentImportState;
+  if(!documentImportCurrent(d) || !d.rows.length)return;
+  releaseDocumentFile(d);
+  document.getElementById('docCompare')?.remove();
+}
+function startDocumentMask(editing){
+  const d=documentImportState;
+  if(!documentImportCurrent(d) || d.busy || !d.params?.mimeType.startsWith('image/'))return;
+  d.status=null;d.error='';d.stroke=null;d.masks=editing?[]:null;
+  renderDocumentImport();
+}
+function drawDocumentMasks(){
+  const d=documentImportState;
+  const layer=document.getElementById('docMaskLayer');
+  if(!layer || !documentImportCurrent(d) || !d.masks)return;
+  layer.replaceChildren();
+  const rectangles=d.stroke?d.masks.concat(d.stroke):d.masks;
+  for(const {x,y,w,h} of rectangles){
+    const box=document.createElement('span');
+    Object.assign(box.style,{left:x*100+'%',top:y*100+'%',width:w*100+'%',height:h*100+'%'});
+    layer.appendChild(box);
+  }
+  document.getElementById('docMaskCount').textContent=d.masks.length+'곳 선택';
+  for(const key of ['docMaskApply','docMaskUndo'])document.getElementById(key).disabled=!d.masks.length || !!d.stroke;
+}
+function documentMaskPointer(event){
+  const d=documentImportState;
+  if(!documentImportCurrent(d) || d.busy || !d.masks || !event.isPrimary)return;
+  const area=event.currentTarget,rect=area.getBoundingClientRect();
+  if(!rect.width || !rect.height)return;
+  const pos=(v,min,length)=>Math.min(1,Math.max(0,(v-min)/length));
+  const x=pos(event.clientX,rect.left,rect.width),y=pos(event.clientY,rect.top,rect.height);
+  if(event.type==='pointerdown'){
+    if(event.button!==0 || d.stroke)return;
+    area.setPointerCapture(event.pointerId);
+    d.stroke={id:event.pointerId,x0:x,y0:y,x,y,w:0,h:0};
+  }else{
+    const s=d.stroke;
+    if(!s || s.id!==event.pointerId)return;
+    s.x=Math.min(s.x0,x);s.y=Math.min(s.y0,y);
+    s.w=Math.abs(x-s.x0);s.h=Math.abs(y-s.y0);
+    if(event.type!=='pointermove'){
+      if(event.type==='pointerup' && s.w*rect.width>1 && s.h*rect.height>1)d.masks.push(s);
+      d.stroke=null;
+    }
+  }
+  drawDocumentMasks();
+}
+async function prepareDocumentPhoto(d,image,masks){
+  // 가리기는 실제 픽셀을 덮어쓴 뒤 새 파일로 내보낸다. 원래 파일이나 EXIF를 첨부하지 않는다.
+  const w=image.naturalWidth,h=image.naturalHeight;
+  if(!w || !h || w*h>48e6)throw Error('사진 해상도가 너무 커요. 필요한 부분만 캡처해 주세요.');
+  const canvas=document.createElement('canvas');
+  try{
+    for(const [edge,quality] of [[2560,.91],[2048,.84],[1600,.77]]){
+      if(!documentImportCurrent(d))return;
+      const scale=Math.min(1,edge/Math.max(w,h));
+      const width=canvas.width=Math.max(1,Math.round(w*scale));
+      const height=canvas.height=Math.max(1,Math.round(h*scale));
+      const ctx=canvas.getContext('2d');
+      if(!ctx || !canvas.toBlob)throw Error('사진을 처리할 수 없어요. 가린 사진을 직접 선택해 주세요.');
+      ctx.fillStyle='#fff';ctx.fillRect(0,0,width,height);
+      ctx.drawImage(image,0,0,width,height);
+      ctx.fillStyle='#000';
+      for(const r of masks){
+        const x=Math.floor(r.x*width),y=Math.floor(r.y*height);
+        ctx.fillRect(x-2,y-2,Math.ceil((r.x+r.w)*width)-x+4,Math.ceil((r.y+r.h)*height)-y+4);
+      }
+      const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg',quality));
+      if(blob?.size && blob.size<=DOCUMENT_MAX_BYTES && blob.type==='image/jpeg')return blob;
+    }
+    throw Error('3MB 이하로 줄이지 못했어요. 필요한 부분을 잘라 주세요.');
+  }finally{canvas.width=canvas.height=0;}
+}
+async function setDocumentFile(d,blob){
+  const hash=new Uint8Array(await crypto.subtle.digest('SHA-256',await blob.arrayBuffer()));
+  if(!documentImportCurrent(d))return;
+  const url=URL.createObjectURL(blob);
+  releaseDocumentFile(d);
+  d.url=url;d.blob=blob;
+  d.params={mimeType:blob.type,bytes:blob.size,digest:Array.from(hash,b=>b.toString(16).padStart(2,'0')).join(''),kind:d.kind};
+}
+async function applyDocumentMasks(){
+  const d=documentImportState;
+  if(!documentImportCurrent(d) || d.busy || !d.masks?.length || d.stroke)return;
+  const image=document.getElementById('docMaskPhoto');
+  d.busy='이 기기에서 사진의 선택한 부분을 가리고 있어요.';d.error='';d.status=null;
+  renderDocumentImport();
+  try{
+    await image.decode();
+    const blob=await prepareDocumentPhoto(d,image,d.masks);
+    if(!documentImportCurrent(d))return;
+    await setDocumentFile(d,blob);
+    d.masked=true;
+  }catch(e){d.error='가리기를 적용하지 못했어요. 영역을 확인하고 다시 시도해 주세요.';}
+  finally{if(documentImportCurrent(d)){d.busy='';renderDocumentImport();}}
 }
 async function chooseDocumentFile(input){
   const file=input.files?.[0];
@@ -16170,8 +16569,10 @@ async function chooseDocumentFile(input){
   renderDocumentImport();
   try{
     if(documentMonthBlock(d))throw Error(documentMonthBlock(d));
-    if(!file.size || file.size>DOCUMENT_MAX_BYTES)throw Error('비어 있지 않은 3MB 이하 파일 한 개를 선택해 주세요.');
     const ext=file.name.toLowerCase().split('.').pop();
+    const photo=['jpg','jpeg','png','webp'].includes(ext);
+    if(!file.size || file.size>(photo?DOCUMENT_PHOTO_MAX_BYTES:DOCUMENT_MAX_BYTES))
+      throw Error('비어 있지 않은 사진은 15MB, 나머지는 3MB 이하로 선택해 주세요.');
     const bytes=new Uint8Array(await file.arrayBuffer());
     if(!documentImportCurrent(d))return;
     if(['csv','tsv','xlsx'].includes(ext)){
@@ -16185,17 +16586,20 @@ async function chooseDocumentFile(input){
       const mimeType=documentMediaType(bytes);
       const expected={jpg:'image/jpeg',jpeg:'image/jpeg',png:'image/png',webp:'image/webp',pdf:'application/pdf'}[ext];
       if(!mimeType || expected!==mimeType || (file.type && file.type!=='application/octet-stream' && file.type!==mimeType))
-        throw Error('파일 형식을 확인해 주세요. JPG·PNG·WebP·PDF와 CSV·TSV·XLSX를 지원해요.');
-      d.blob=new Blob([bytes],{type:mimeType});
-      d.url=URL.createObjectURL(d.blob);
+        throw Error('파일 형식을 확인해 주세요. JPG·PNG·WebP 사진과 3MB 이하 PDF·CSV·TSV·XLSX를 지원해요.');
+      let blob=new Blob([bytes],{type:mimeType});
       if(mimeType!=='application/pdf'){
         const image=new Image();
+        d.url=URL.createObjectURL(blob);
         image.src=d.url;
         try{await image.decode();}catch(e){throw Error('사진을 열 수 없어요. 다시 저장한 뒤 선택해 주세요.');}
+        if(file.size>DOCUMENT_MAX_BYTES){
+          blob=await prepareDocumentPhoto(d,image,[]);
+          d.reduced=true;
+        }
       }else d.kind='statement';
       if(!documentImportCurrent(d))return;
-      const hash=new Uint8Array(await crypto.subtle.digest('SHA-256',bytes));
-      d.params={mimeType,bytes:file.size,digest:Array.from(hash,b=>b.toString(16).padStart(2,'0')).join(''),kind:d.kind};
+      await setDocumentFile(d,blob);
     }
   }catch(e){
     releaseDocumentFile(d);
@@ -16228,26 +16632,34 @@ function chooseChatPeriod(period){
   chat.period=period;
   refreshLedgerChat(chat);
 }
-function ledgerQuestionRange(ym,period,question,today){
-  let month=ym;
-  const text=question.replace(/\s+/g,'');
-  const prevDate=/(지난달|저번달|전월|지난분기|전분기|작년|지난해|전년)(대비|보다|과|와|이랑|랑|비교)/;
+function ledgerQuestionRange(ym,period,question,today,previous){
+  // 인용한 내역의 숫자는 기간이 아니다. 비교 대상과 조회 대상도 분리한다.
+  const prompt=question.replace(/["“'‘「][^"”'’」]*["”'’」]/g,'').replace(/\s+/g,'');
+  const compare=prompt.match(/(지난달|저번달|전월|지난분기|전분기|작년|지난해|전년)(대비|보다|과|와|이랑|랑|비교)/);
+  const text=compare?prompt.replace(compare[0],''):prompt;
   const explicitYear=text.match(/(20\d{2})년/);
-  const explicitMonth=text.match(/(?:^|[^\d])(1[012]|0?[1-9])월/);
-  const quarter=text.match(/([1-4])분기/);
-  const baseYear=explicitYear?.[1]||ym.slice(0,4);
-  if(explicitMonth){month=baseYear+'-'+pad(Number(explicitMonth[1]));period='month';}
-  else if(quarter){month=baseYear+'-'+pad(Number(quarter[1])*3-2);period='quarter';}
-  else if(explicitYear){month=baseYear+'-01';period='year';}
-  else if(/이번달|이달/.test(text)){month=today;period='month';}
-  else if(/이번분기/.test(text)){month=today;period='quarter';}
-  else if(/올해|금년/.test(text)){month=today;period='year';}
-  else if(!prevDate.test(text)){
-    if(/지난달|저번달|전월/.test(text)){month=shiftYmClient(ym,-1);period='month';}
-    else if(/지난분기|전분기/.test(text)){month=shiftYmClient(ym,-3);period='quarter';}
-    else if(/작년|지난해|전년/.test(text)){month=shiftYmClient(ym,-12);period='year';}
+  const explicitMonth=text.match(/(\d+)월/), quarter=text.match(/(\d+)분기/);
+  const year=Number(today.slice(0,4));
+  const relativeYear=/재작년/.test(text)?year-2:/작년|지난해|전년/.test(text)?year-1:/올해|금년/.test(text)?year:null;
+  const baseYear=explicitYear?.[1]||relativeYear||(previous?.month||ym).slice(0,4);
+  if(explicitMonth){
+    const n=Number(explicitMonth[1]);
+    if(n<1 || n>12)throw Error('월은 1월부터 12월 사이로 입력하세요.');
+    return {month:baseYear+'-'+pad(n),period:'month'};
   }
-  return {month,period};
+  if(quarter){
+    const n=Number(quarter[1]);
+    if(n<1 || n>4)throw Error('분기는 1분기부터 4분기 사이로 입력하세요.');
+    return {month:baseYear+'-'+pad(n*3-2),period:'quarter'};
+  }
+  if(explicitYear || relativeYear)return {month:baseYear+'-01',period:'year'};
+  if(/이번달|이달/.test(text))return {month:today,period:'month'};
+  if(/이번분기/.test(text))return {month:today,period:'quarter'};
+  if(/지난달|저번달|전월/.test(text))return {month:shiftYmClient(ym,-1),period:'month'};
+  if(/지난분기|전분기/.test(text))return {month:shiftYmClient(ym,-3),period:'quarter'};
+  if(compare)period=/분기/.test(compare[1])?'quarter':/달|월/.test(compare[1])?'month':'year';
+  else if(previous)period=previous.params.period;
+  return {month:previous?.month||ym,period};
 }
 function ledgerChatSample(el){
   const chat=ledgerChatState();
@@ -16265,9 +16677,13 @@ async function askLedgerQuestion(){
   if(chat.busy)return;
   const question=String(document.getElementById('ledgerAsk')?.value||'').trim();
   if(!question || question.length>250)return toast('질문을 250자 이내로 입력해 주세요.',true);
-  const {month,period}=ledgerQuestionRange(chat.ym,chat.period,question,chat.day.slice(0,7));
+  const previous=chat.link?chat.turns.at(-1):null;
+  let range;
+  try{range=ledgerQuestionRange(chat.ym,chat.period,question,chat.day.slice(0,7),previous);}
+  catch(e){chat.error=e.message;refreshLedgerChat(chat);return;}
+  const {month,period}=range;
   const params={question,period};
-  if(chat.link && chat.turns.length)params.previousQuestion=chat.turns.at(-1).params.question;
+  if(previous)params.previousQuestion=previous.params.question;
   chat.draft=question;
   chat.error='';
   chat.busy='local';
@@ -16299,10 +16715,9 @@ async function requestChatExplanation(send=false){
   if(chat.busy || !turn || turn.answerAi || turn.stale)return;
   const {month,params,status}=turn;
   if(send){
-    if(!status?.ready || !status.snapshotId || !['openai','groq'].includes(status.provider) ||
+    if(!status?.ready || !status.snapshotId || status.provider!=='openai' ||
       !chatMatchesPreview(status.totals,turn.answer.totals))return;
-    const name=status.provider==='openai'?'OpenAI':'Groq';
-    if(!confirm(name+'에 표시한 질문'+(params.previousQuestion?' 두 개':'')+'와 기간·집계 숫자를 보낼까요?\nAPI 사용료가 발생할 수 있어요. 공동 장부에는 대화를 저장하지 않아요.'))return;
+    if(!confirm('OpenAI에 표시한 질문'+(params.previousQuestion?' 두 개':'')+'와 기간·집계 숫자를 보낼까요?\nAPI 사용료가 발생할 수 있어요. 공동 장부에는 대화를 저장하지 않아요.'))return;
   }
   chat.busy=send?'sending':'preview';
   chat.error='';
@@ -16315,7 +16730,7 @@ async function requestChatExplanation(send=false){
     if(send){
       if(result.provider!==status.provider || !result.ok || !result.coaching)throw Error('설명을 받지 못했어요.');
       turn.answerAi=result.coaching;
-      turn.status={...status,usage:result.usage||status.usage};
+      turn.status={...status,model:result.model||status.model,estimatedUsd:result.estimatedUsd,usage:result.usage||status.usage};
     }else{
       if(result.totals && !chatMatchesPreview(result.totals,turn.answer.totals)){
         turn.stale=true;
@@ -16425,8 +16840,8 @@ async function previewPeriodAi(){
 async function confirmPeriodAi(){
   const p=STATE.periodReport,s=p?.status;
   if(!currentPeriodReport(p) || p.busy || p.error || !s?.ready || !s.snapshotId || s.cached ||
-      s.mode!=='report' || s.period!==p.period || s.ym!==p.ym || !['openai','groq'].includes(s.provider))return;
-  const provider=s.provider==='openai'?'OpenAI':'Groq';
+      s.mode!=='report' || s.period!==p.period || s.ym!==p.ym || s.provider!=='openai')return;
+  const provider='OpenAI';
   if(!confirm(p.data.label+' 보고서의 기간과 집계 수치를 '+provider+'에 보내고 요약을 공동 장부에 저장할까요?\nAPI 사용료가 발생할 수 있어요. 거래와 마감은 바꾸지 않아요.'))return;
   p.busy=true;
   p.aiError='';
@@ -16436,7 +16851,7 @@ async function confirmPeriodAi(){
     if(!appAuthCurrent(p.auth))return;
     if(!r?.ok || !r.coaching || r.mode!=='report' || r.ym!==p.ym || r.period!==p.period || r.provider!==s.provider)
       throw Error('선택 기간과 결과가 일치하지 않아요.');
-    const entry={when:r.when,ym:r.ym,mode:r.mode,period:r.period,provider:r.provider,coaching:r.coaching};
+    const entry={when:r.when,ym:r.ym,mode:r.mode,period:r.period,provider:r.provider,model:r.model,estimatedUsd:r.estimatedUsd,coaching:r.coaching};
     STATE.aiHistory=[entry,...(STATE.aiHistory||[]).filter(h=>h.when!==r.when || h.coaching!==r.coaching || h.ym!==r.ym)].slice(0,8);
     if(currentPeriodReport(p))p.status={...s,...r,cached:entry};
   }catch(e){
@@ -18968,7 +19383,9 @@ function tabDraftFields(kind){
 function tabDraftOriginal(kind){
   if(kind==='rec' && STATE.editingRecurring){
     const rec=STATE.editingRecurring;
-    return ['day','amount','name','type','cat','endYm','enabled'].map(k=>String(rec[k]??''));
+    const keys=['day','amount','name','type','cat','endYm','enabled'];
+    if(rec.source)keys.push('source');
+    return keys.map(k=>String(rec[k]??''));
   }
   const tx=kind==='quick' && STATE.editing;
   return tx ? ['date','amount','desc','source','type','cat'].map(k=>String(tx[k]??'')) : null;
@@ -18983,6 +19400,7 @@ function captureTabDraft(kind){
   const {type,cat,rType,rCat}=STATE.form;
   const {typeManual,catManual,fixed}=STATE.form;
   const chips=kind==='quick'?{type,cat,typeManual:!!typeManual,catManual:!!catManual,fixed}:kind==='rec'?{rType,rCat}:{};
+  if(kind==='rec')chips.rSource=document.getElementById('rSource').value;
   if(kind==='quick' && !STATE.editing){
     if(STATE.form.continuing)chips.continuing=true;
     chips.memo=document.getElementById('fMemo')?.value || '';
@@ -19064,7 +19482,10 @@ function offerTabDraft(kind,container,keepKey){
         STATE.form.needsCategory=!!saved.needsCategory || (!STATE.editing && !!STATE.form.cat && !availableQuickEntryCategories(STATE.form.type).includes(STATE.form.cat));
         renderFormChips();
       }
-      if(kind==='rec')renderRecurringFormChips();
+      if(kind==='rec'){
+        document.getElementById('rSource').value=typeof chips.rSource==='string'?chips.rSource:'';
+        renderRecurringFormChips();
+      }
       tabDraftFields(kind).forEach((id,i)=>{
         const field=document.getElementById(id);
         if(field.type==='checkbox')field.checked=values[i]===true;
@@ -19141,7 +19562,8 @@ function bindApp(){
   });
   window.addEventListener('popstate',onLedgerBack);
   window.addEventListener('beforeunload',event=>{
-    if(!STATE.undurableQuickTx && !hasLockedQuickAttempts() && !quickDraftChanged() && !document.querySelector('#recSheet.on[data-changed="yes"]') &&
+    if(!(typeof documentWorkInProgress==='function' && documentWorkInProgress()) &&
+       !STATE.undurableQuickTx && !hasLockedQuickAttempts() && !quickDraftChanged() && !document.querySelector('#recSheet.on[data-changed="yes"]') &&
        !STATE.settlementOperation && !Object.keys(STATE.internalTransfers?.transferDraftChangedMonths||{}).length &&
        !Object.values(STATE.reviewMonths || {}).some(r=>reviewEdited(r).length))return;
     event.preventDefault();event.returnValue='';
