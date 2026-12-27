@@ -3,7 +3,7 @@
 <head>
 <base target="_top">
 <meta charset="utf-8">
-<meta name="app-version" content="4.1.0">
+<meta name="app-version" content="4.3.0">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <meta name="description" content="부부가 함께 쓰는 빠르고 편한 공동 가계부">
 <meta name="theme-color" content="#f4f6f5">
@@ -1912,6 +1912,142 @@ details:is(.settlement-paste,.settlement-holdings,.settlement-batches,.finance-s
 #documentImport #docCompare{margin:12px 0;padding:8px 12px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
 #documentImport #docCompare summary{cursor:pointer;min-height:44px;padding:10px 0;font-weight:700}
 #documentImport .doc-sent,#documentImport .doc-advice{color:var(--forest)}
+.smart-month .ai-meter{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:4px 10px;margin:16px 0}
+.smart-month .ai-meter progress{margin:3px 0;height:8px;border-radius:8px}
+.smart-month .ai-meter strong,#expenseChanges strong{color:var(--forest)}
+#expenseChanges h3{font-size:14px;margin:16px 0 4px;color:var(--muted)}
+#expenseChanges .change-line{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 10px;padding:10px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}
+#expenseChanges .change-line small{grid-column:1/-1}
+.scenario-controls{display:grid;grid-template-columns:minmax(0,1fr) 82px;gap:10px;margin:12px 0}
+.scenario-controls label{font-size:13px;font-weight:700;min-width:0}
+.scenario-controls select{background:var(--card);border:1px solid var(--line);color:var(--ink);padding:7px;border-radius:10px;min-height:44px;width:100%;margin-top:4px;font-size:16px}
+#cutResult,#ledgerIntent blockquote{display:block;background:color-mix(in srgb,var(--forest) 7%,var(--card));border-radius:12px;padding:12px;margin:8px 0;line-height:1.55;overflow-wrap:anywhere;color:var(--forest);font-weight:700}
+#ledgerIntent .text-action{min-height:44px}
+#ledgerIntent p{white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:360px){.scenario-controls{grid-template-columns:1fr}}
+/* 홈의 AI 입구와 저장 상태는 개인 바로가기 세 칸과 독립적으로 유지한다. */
+#v-home .home-utility{display:flex;justify-content:space-between;gap:12px;align-items:center;margin:0 0 8px}
+@media(max-width:759px){
+  #v-home .home-utility{margin:-8px 0 6px}
+  #v-home .living-allowance{padding:14px 16px 2px}
+  #v-home .living-allowance .living-cadence{margin-top:7px;padding-top:7px}
+  #v-home .living-allowance .living-caution{margin-top:6px}
+  #v-home .living-details{margin-top:6px}
+  #v-home .dashboard{row-gap:9px}
+}
+#v-home .home-utility .home-sync-note,#v-home .home-utility>span{margin:0;line-height:1.45;text-align:right;text-wrap:balance;color:var(--muted);font-size:12px}
+#v-home.home-large .home-utility .home-sync-note{font-size:14px}
+#homeAiHub{flex:none;display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 15px;border-radius:24px;background:var(--forest);color:var(--on-accent);font-weight:750;font-size:15px;border:0}
+#homeAiHub .icon{width:19px;height:19px}
+#v-home.home-large #homeAiHub{font-size:17px}
+#v-home .home-picks nav button[data-pick]{overflow-wrap:anywhere;min-width:0}
+#homeEdit{min-width:44px}
+.more-ai-heading button,.budget-card button.budget-gauge-row,.home-category.bar,#otherBudgets summary{background:none;color:var(--ink);font:inherit;text-align:left;display:block;width:100%;padding:0;min-height:44px;border:0}
+.more-ai-heading button,#otherBudgets summary{display:flex;align-items:center;justify-content:space-between;color:var(--forest);font-weight:700}
+.more-ai-heading button span,#otherBudgets summary{font-size:14px}
+.budget-card button.budget-gauge-row{padding:6px 0;overflow-wrap:anywhere;margin-bottom:6px}
+.budget-card button.budget-gauge-row:last-child{margin-bottom:0}
+.budget-card button .budget-gauge-head,.home-category.bar .head{flex-wrap:wrap;gap:6px;overflow-wrap:anywhere}
+.budget-card button .budget-gauge-head>span,.home-category.bar .head .nm{min-width:0;max-width:100%}
+.budget-card button .budget-gauge-head .icon,.home-category .e{flex:none}
+.budget-card .budget-gauge-track,.budget-card .budget-gauge-fill,.home-category .track,.home-category .fill{display:block}
+.home-category[data-type="수입"] .fill{background:var(--income)}
+.home-category[data-type="수입"] .amt{color:var(--income)}
+#otherBudgets{border-top:1px solid var(--line)}
+#otherBudgets summary{justify-content:center;cursor:pointer}
+#otherBudgets summary::-webkit-details-marker{display:none}
+#otherBudgets[open] summary span:first-child,#otherBudgets:not([open]) summary span:last-child{display:none}
+@media(hover:hover){.home-category.bar:hover,.budget-card button.budget-gauge-row:hover{background:var(--line-soft)}}
+/* 월 구분 → 분류 → 거래 */
+#categoryOverview{max-width:760px;margin:auto;font-variant-numeric:tabular-nums;word-break:keep-all;overflow-wrap:anywhere}
+.category-head,.category-hero>div:first-child{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:6px}
+.category-head{font-weight:650;color:var(--muted);font-size:13px}
+#v-list .category-back{display:block;min-height:44px;color:var(--forest);font-size:14px;font-weight:750;padding:6px 4px}
+.category-tabs{display:grid;grid-template-columns:1fr 1fr 1.3fr 1.2fr;padding:4px;border-radius:15px;background:var(--line-soft)}
+.category-tabs button{font-size:14px;font-weight:650;min-height:44px;border-radius:12px;color:var(--muted);padding:4px}
+.category-tabs button[aria-pressed=true]{background:var(--card);color:var(--forest);font-weight:800;box-shadow:var(--shadow)}
+.category-hero{background:var(--hero);color:#fff;border-radius:var(--r);padding:18px;margin:12px 0}
+.category-hero h2,.category-hero p{margin:0;font-size:13px;font-weight:600;line-height:1.5;color:#d3eee1}
+.category-hero p{margin-top:10px}
+.category-total{display:block;font-size:clamp(24px,6vw,30px);line-height:1.35;letter-spacing:-.03em}
+.category-hero button{font-size:14px;font-weight:700;min-height:44px;padding:0 12px;border-radius:12px;background:#ffffff18;color:#fff}
+.category-strip{display:flex;height:10px;border-radius:6px;overflow:hidden;margin-top:14px}
+.category-strip i{display:block}
+.category-card.card{padding:0 16px}
+.category-row{display:grid;grid-template-columns:10px minmax(0,1fr) auto auto;gap:10px;align-items:center;min-height:58px;width:100%;padding:10px 0;text-align:left;font-size:15px;line-height:1.45}
+.category-row+.category-row{border-top:1px solid var(--line-soft)}
+.category-row i{width:10px;height:10px;border-radius:50%}
+.category-row small,.category-caption{font-size:13px;font-weight:550;color:var(--muted)}
+.category-row>span:last-child{color:var(--muted);font-size:20px}
+.category-amount{text-align:right;max-width:46vw}
+.category-amount small{display:block}
+.category-empty{padding:25px 4px;text-align:center;font-size:14px;color:var(--muted);line-height:1.65}
+.category-query.text-action{min-height:44px;margin-top:10px;max-width:100%;overflow-wrap:anywhere}
+.category-ask{display:flex;justify-content:center;align-items:center;gap:8px;min-height:48px;margin-top:12px;padding:10px;width:100%;background:var(--line-soft);border-radius:14px;color:var(--forest);font-size:14px;font-weight:750}
+.category-ask svg{height:17px;width:17px;flex-shrink:0}
+.category-caption{text-align:center;margin:12px 0}
+@media(max-width:370px){
+  .category-tabs button{font-size:12px;padding:3px}
+  .category-hero{padding:14px}
+  .category-hero button{font-size:13px;padding:0 8px}
+  .category-card.card{padding:0 12px}
+  .category-row{gap:7px;font-size:14px}
+}
+/* AI 도우미 · 조회, 전송 미리보기, 새 요청을 분리한다. */
+.ai-hub-options{display:grid;border-radius:var(--r);background:var(--card);border:1px solid var(--line);padding:0 14px;margin:12px 0}
+.ai-hub-options button{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;text-align:left;padding:15px 0;color:var(--ink)}
+.ai-hub-options button+button,.ai-disclosure>div+div{border-top:1px solid var(--line-soft)}
+.ai-hub-options strong{display:block;font-size:16px;letter-spacing:-.025em}
+.ai-hub-options button>span:last-child{color:var(--muted);font-size:22px}
+.ai-hub-options .ai-hub-symbol{display:grid;place-items:center;background:color-mix(in srgb,var(--forest) 10%,var(--card));width:38px;height:38px;color:var(--forest);border-radius:13px}
+.ai-hub-options button:active strong{color:var(--forest)}
+.ai-return,.ai-task-status,.chat-answer-total{display:flex;align-items:center;justify-content:space-between;gap:0 10px;flex-wrap:wrap}
+.ai-task-status{border-radius:14px;padding:6px 12px;color:var(--forest);background:color-mix(in srgb,var(--forest) 10%,var(--card));font-weight:700}
+.ai-task-status>button,.chat-answer-total button{margin-left:auto}
+.chat-answer-total strong{color:var(--forest);font-size:17px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.ai-disclosure{margin:10px 0;padding:2px 12px;border-radius:12px;background:color-mix(in srgb,var(--forest) 6%,var(--card))}
+.ai-disclosure>div{display:grid;grid-template-columns:5em minmax(0,1fr);align-items:baseline;gap:6px;padding:10px 0}
+.ai-disclosure b{color:var(--forest)}
+#aiPrivacy,#periodAi{scroll-margin-top:calc(66px + env(safe-area-inset-top,0px))}
+@media(max-width:390px){.ai-hub-options{padding:0 10px}.ai-hub-options button{gap:8px;padding:12px 0}.ai-hub-options .ai-hub-symbol{width:32px;height:32px}.ai-hub-options small{font-size:12px}.ai-task-status{padding:9px 12px 3px}}
+/* 유형별 정기거래와 정산의 남은 작업 */
+.rec-budget-metrics>button{min-width:0;text-align:left;background:var(--bg);border:1px solid var(--line-soft);border-radius:12px;padding:11px 12px;line-height:1.5}
+.rec-budget-metrics>button[aria-pressed=true],.review-metrics button[aria-expanded=true]{background:color-mix(in srgb,var(--forest) 8%,var(--card));border-color:var(--forest)}
+.rec-budget-metrics>button[aria-pressed=true] span:before{content:'✓ ';color:var(--forest)}
+.rec-budget-metrics small,.rec-filter-status,.rec-annual summary,.settlement-review>small{font-size:12px;color:var(--muted);line-height:1.6}
+.rec-budget-metrics small,.settlement-review>small{display:block;margin-top:5px}
+.rec-filter-status{margin-top:8px;display:flex;align-items:center;justify-content:space-between}
+.rec-annual summary,.rec-filter-status button{color:var(--forest);font-weight:700}
+#recGroups .subnote{padding:12px 0;margin:0}
+#settlementReview .settle-remaining{justify-content:flex-start;gap:6px;margin-top:8px}
+.settle-remaining button{flex:auto;min-height:44px;padding:7px 10px;font-weight:700;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--forest);font-size:13px}
+
+/* 자산은 먼저 조회하고, 명시적인 수정 버튼에서만 편집 */
+#v-asset .wallet-card-stack{align-items:start}
+#v-asset .wallet-card>summary{display:block;cursor:pointer;overflow-wrap:anywhere}
+#v-asset .wallet-card>summary::after{content:none}
+.wallet-card .wallet-head{font-size:13px;color:var(--muted);font-weight:700}
+.wallet-card .wallet-disclosure{margin-left:auto;white-space:nowrap;color:var(--forest)}
+.wallet-disclosure::after{content:' ＋'}
+.wallet-card[open] .wallet-disclosure::after{content:' −'}
+.wallet-change,.wallet-reference{display:block;color:var(--muted);font-size:13px;line-height:1.6;margin-top:6px;overflow-wrap:anywhere}
+.wallet-reference{padding:12px 0 0;border-top:1px solid var(--line)}
+.wallet-card .wallet-edit{width:100%;margin-top:12px;font-size:14px;font-weight:700;color:var(--forest);background:var(--bg)}
+
+/* 내부이체와 월 회고 */
+#transferNew{padding-block:8px}
+#transferNewHeading{cursor:pointer;color:var(--forest);font-weight:700;font-size:15px}
+#transferNew .transfer-form{padding:10px 0}
+#transferLedger{scroll-margin-top:80px}
+#transferLedger [data-filter-label],#v-transfers .transfer-total strong{overflow-wrap:anywhere}
+#v-transfers .transfer-total{gap:6px 12px;padding-bottom:8px}
+#v-transfers .text-action{color:var(--forest)}
+.review-metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.review-metrics .mini{padding:12px 6px}
+.review-metrics .mini span{display:block;overflow-wrap:anywhere}
+.review-metrics .mini .v{font-size:clamp(14px,4.2vw,18px)}
+.review-formula{margin-top:10px;border-radius:12px;background:var(--bg);padding:12px 12px 2px;font-size:14px;line-height:1.65;overflow-wrap:anywhere}
+.review-formula .text-action{display:block;color:var(--forest)}
 </style>
 
   <link rel="manifest" href="/manifest.json">
@@ -2240,9 +2376,9 @@ details:is(.settlement-paste,.settlement-holdings,.settlement-batches,.finance-s
 /* GENERATED from client/modules.json. Edit client/; run npm run compose:client in pwa-site. */
 /* ============ 앱 글로벌 상태 (Store) ============ */
 /* @release:start — pwa-site/scripts/build-static.mjs 가 release.json 을 보고 자동으로 채운다. 손으로 고치지 말 것. */
-const APP_VERSION = '4.1.0';
-const APP_BUILT_AT = '2026-12-26T19:41:50+09:00';
-const APP_RELEASE_NOTES = [{"version":"4.1.0","date":"2026-12-26T19:41:50+09:00","notes":["월 소비와 기간 보고서에서 같은 날짜까지 비교해요. 지난 3·6·12개월 평균과 등록한 정기지출을 반영한 월말 예상액도 확인할 수 있어요.","외부 AI는 GPT-6.3 Astra로 통일했어요. 월 공동 한도는 300회·추정 20달러예요. 재무 비서와 보고서의 숫자도 장부와 대조해요.","재무 비서에서 작년의 특정 달과 분기를 구분하고, 이어 묻기에 앞선 질문의 기간을 적용해요.","영수증을 전송하기 전에 사진을 줄이거나 가리고, 검토할 때 원본을 확대할 수 있어요. 작성 중 화면을 떠나면 먼저 확인해요.","정기거래에 결제수단을 넣을 수 있어요. 다른 기기의 변경을 확인하고, 저장이 거절된 입력은 고쳐서 다시 보낼 수 있어요."]},{"version":"4.0.1","date":"2026-12-26T19:08:29+09:00","notes":["영수증에서 상호와 지점명을 한 번 더 읽어 대조해요. 두 결과가 다르면 상호를 비워 두고 확인을 요청해요.","정산 점검에서 명세서 금액을 아직 입력하지 않은 곳과 금액이 다른 곳을 나눠 보여 드려요. 중복과 정기거래 누락은 확인 후보로 표시해요.","월 소비 분석에 대출 상환액과 수지 잔액을 넣었어요. 월 분석과 정산의 AI 추천은 장부 숫자와 대조하고, 검증하지 못하면 기본 요약을 보여 드려요."]},{"version":"4.0.0","date":"2026-12-26T11:45:40+09:00","notes":["더보기에서 영수증과 명세서를 가져와 검토하세요. 표 파일은 기기에서 읽고 사진·캡처·PDF는 전송을 승인한 뒤 OpenAI로 인식해요.","재무 비서에 질문하면 저장한 거래를 계산해 답해요. 더 자세한 설명이 필요하면 전송할 질문과 집계값을 확인하고 AI 분석을 요청할 수 있어요.","기간 보고서에서 월·분기·연간 수입과 지출, 저축, 자산 변화를 비교하고 결과를 보관하세요. AI 요약은 선택할 수 있어요."]},{"version":"3.7.1","date":"2026-12-26T10:23:59+09:00","notes":["더보기에서 정산 점검 · AI를 열어 이번 달의 출처 누락, 중복 의심, 고정비와 명세서 차이를 미리 확인하세요.","정산에서 입금과 출금 열을 나눈 내역을 붙여넣고, 비슷한 거래를 한 건씩 확인할 수 있어요.","서버에 AI를 연결하면 제공자와 집계 숫자를 확인한 뒤 정산 순서나 소비 분석을 요청할 수 있어요. AI 없이도 점검과 마감은 그대로 가능해요.","홈을 편집하는 동안 다른 탭에서 거래를 입력해도 선택한 내용이 유지돼요. 주거설계 핵심 비교에서는 고른 두 집의 비용을 바로 확인하세요."]},{"version":"3.6.0","date":"2026-12-26T09:43:09+09:00","notes":["저장하지 못한 거래는 같은 탭에서 재로그인에 다시 실패해도 원래 요청 번호로 이어서 저장할 수 있어요.","로그아웃 전에 이 탭에만 남은 재무계획을 파일로 보관할 수 있어요. 로그인 만료 후에는 열어 둔 계획을 다시 불러와요.","최근 입력순에서 거래일이 섞여 있어도 순서를 유지해요. 추이와 리포트에서 연 내역은 저장된 거래를 먼저 보여 줘요.","홈 바로가기 세 개와 큰 글자를 고를 수 있어요. 빠른 입력에서는 내 최근 거래와 즐겨찾는 양식을 확인하세요.","함께 확인에서 내가 입력한 미분류 거래를 구분하고, 소비 리포트에서 지출 증가와 예산 초과 예상 항목을 확인해요.","연결한 납입 실적으로 저축 목표 시점을 추정하고, 선택한 집 후보의 월 부담과 장기 순자산을 비교해요."]},{"version":"3.5.3","date":"2026-12-25T18:31:43+09:00","notes":["여러 탭에서 같은 거래를 전송하고 취소할 때 저장 상태를 다시 확인해요. 재무·주거 계획도 다른 탭의 최신 초안을 보호해요.","기기에 저장하지 못한 거래를 다시 열면 원래 입력이 복원돼요. 아직 보내지 않은 입력은 직접 버릴 수 있어요.","월 회고 작성 중 로그인이 만료되면 다시 로그인해 공동본과 초안을 비교할 수 있어요.","월 목록에서 더보기를 눌러도 날짜별 합계가 같아요. 소비 달력은 실제로 불러온 거래 수에 맞춰 누락 여부를 알려 드려요."]},{"version":"3.5.1","date":"2026-12-25T16:28:46+09:00","notes":["새로고침 뒤에도 주거설계 초안을 확인하고, 로그아웃 전에 공동 저장하거나 파일로 보관할 수 있어요.","백업 전에 저장이 확인되지 않은 거래를 월별로 열어 전송 상태와 거절 사유를 볼 수 있어요.","거래가 많은 달에도 입력한 날짜의 중복 거래를 확인하고, 확인이 어려우면 그 이유를 알려 드려요.","소비 리포트의 금액을 누르면 같은 기간의 거래가 열려요. 월 전체와 비교 기간을 바로 오갈 수 있어요."]},{"version":"3.5.0","date":"2026-12-24T19:00:24+09:00","notes":["휴대폰에서 자주 쓴 거래를 저장한 양식 위에 최대 세 개까지 바로 보여 드려요.","거래가 많아도 입력할 때마다 같은 내역을 다시 분류하지 않고, 홈에서 소비 리포트가 중복 조회되는 일을 줄였어요.","백업 전에 저장 미확인 거래와 초안을 안내하고, 최근 삭제한 거래와 이번 접속에서 확인한 사본을 쉽게 찾을 수 있어요.","로그아웃을 확인하면 서버 응답을 기다리는 동안에도 이 기기의 장부 화면을 바로 가려요."]}];
+const APP_VERSION = '4.3.0';
+const APP_BUILT_AT = '2026-12-27T16:42:09+09:00';
+const APP_RELEASE_NOTES = [{"version":"4.3.0","date":"2026-12-27T16:42:09+09:00","notes":["홈에서 수입·지출·저축·상환을 눌러 분류별 금액과 건수, 비중을 확인하세요. 분류를 누르면 해당 거래만 볼 수 있어요.","AI 도우미에서 장부 질문, 소비 분석, 영수증, 정산 점검과 기간 보고서를 열 수 있어요. 전송할 내용과 AI 사용 횟수를 먼저 보여 드려요.","예산을 누르면 지출 내역이 열려요. 정기거래는 유형과 기록 상태를 나눠 보고 월 정산은 남은 단계로 바로 이동해요.","자산은 상세와 수정을 구분하고, 이체는 월간 흐름을 먼저 보여 드려요. 월 회고에서도 금액의 근거를 확인할 수 있어요."]},{"version":"4.2.0","date":"2026-12-26T20:30:40+09:00","notes":["재무 비서에서 원하는 두 기간 비교, 최근 몇 달 합계, 월별 저축률과 절약 가정을 조회할 수 있어요. 월 납입액과 목표액을 따로 확인해요.","어려운 질문은 승인한 한 문장만 Astra로 다듬고, 조건을 확인한 뒤 장부에서 조회할 수 있어요.","영수증에서 수정한 금액과 원본을 구분해요. 정산 초안에 일부만 추가하면 남은 거래를 이어서 검토할 수 있어요.","정기거래 이름 변경과 공동 장부의 저장 확인을 개선했어요. 동기화 중에도 거절된 입력의 수정 내용을 유지해요.","홈 바로가기에 영수증, 비서, 소비 분석과 보고서를 넣을 수 있어요. 소비 분석에서 분류별 증감과 절약 가능액을 살펴보세요.","더보기에서 AI 기능별 사용량과 남은 예산을 확인할 수 있어요."]},{"version":"4.1.0","date":"2026-12-26T19:41:50+09:00","notes":["월 소비와 기간 보고서에서 같은 날짜까지 비교해요. 지난 3·6·12개월 평균과 등록한 정기지출을 반영한 월말 예상액도 확인할 수 있어요.","외부 AI는 GPT-6.3 Astra로 통일했어요. 월 공동 한도는 300회·추정 20달러예요. 재무 비서와 보고서의 숫자도 장부와 대조해요.","재무 비서에서 작년의 특정 달과 분기를 구분하고, 이어 묻기에 앞선 질문의 기간을 적용해요.","영수증을 전송하기 전에 사진을 줄이거나 가리고, 검토할 때 원본을 확대할 수 있어요. 작성 중 화면을 떠나면 먼저 확인해요.","정기거래에 결제수단을 넣을 수 있어요. 다른 기기의 변경을 확인하고, 저장이 거절된 입력은 고쳐서 다시 보낼 수 있어요."]},{"version":"4.0.1","date":"2026-12-26T19:08:29+09:00","notes":["영수증에서 상호와 지점명을 한 번 더 읽어 대조해요. 두 결과가 다르면 상호를 비워 두고 확인을 요청해요.","정산 점검에서 명세서 금액을 아직 입력하지 않은 곳과 금액이 다른 곳을 나눠 보여 드려요. 중복과 정기거래 누락은 확인 후보로 표시해요.","월 소비 분석에 대출 상환액과 수지 잔액을 넣었어요. 월 분석과 정산의 AI 추천은 장부 숫자와 대조하고, 검증하지 못하면 기본 요약을 보여 드려요."]},{"version":"4.0.0","date":"2026-12-26T11:45:40+09:00","notes":["더보기에서 영수증과 명세서를 가져와 검토하세요. 표 파일은 기기에서 읽고 사진·캡처·PDF는 전송을 승인한 뒤 OpenAI로 인식해요.","재무 비서에 질문하면 저장한 거래를 계산해 답해요. 더 자세한 설명이 필요하면 전송할 질문과 집계값을 확인하고 AI 분석을 요청할 수 있어요.","기간 보고서에서 월·분기·연간 수입과 지출, 저축, 자산 변화를 비교하고 결과를 보관하세요. AI 요약은 선택할 수 있어요."]},{"version":"3.7.1","date":"2026-12-26T10:23:59+09:00","notes":["더보기에서 정산 점검 · AI를 열어 이번 달의 출처 누락, 중복 의심, 고정비와 명세서 차이를 미리 확인하세요.","정산에서 입금과 출금 열을 나눈 내역을 붙여넣고, 비슷한 거래를 한 건씩 확인할 수 있어요.","서버에 AI를 연결하면 제공자와 집계 숫자를 확인한 뒤 정산 순서나 소비 분석을 요청할 수 있어요. AI 없이도 점검과 마감은 그대로 가능해요.","홈을 편집하는 동안 다른 탭에서 거래를 입력해도 선택한 내용이 유지돼요. 주거설계 핵심 비교에서는 고른 두 집의 비용을 바로 확인하세요."]},{"version":"3.6.0","date":"2026-12-26T09:43:09+09:00","notes":["저장하지 못한 거래는 같은 탭에서 재로그인에 다시 실패해도 원래 요청 번호로 이어서 저장할 수 있어요.","로그아웃 전에 이 탭에만 남은 재무계획을 파일로 보관할 수 있어요. 로그인 만료 후에는 열어 둔 계획을 다시 불러와요.","최근 입력순에서 거래일이 섞여 있어도 순서를 유지해요. 추이와 리포트에서 연 내역은 저장된 거래를 먼저 보여 줘요.","홈 바로가기 세 개와 큰 글자를 고를 수 있어요. 빠른 입력에서는 내 최근 거래와 즐겨찾는 양식을 확인하세요.","함께 확인에서 내가 입력한 미분류 거래를 구분하고, 소비 리포트에서 지출 증가와 예산 초과 예상 항목을 확인해요.","연결한 납입 실적으로 저축 목표 시점을 추정하고, 선택한 집 후보의 월 부담과 장기 순자산을 비교해요."]},{"version":"3.5.3","date":"2026-12-25T18:31:43+09:00","notes":["여러 탭에서 같은 거래를 전송하고 취소할 때 저장 상태를 다시 확인해요. 재무·주거 계획도 다른 탭의 최신 초안을 보호해요.","기기에 저장하지 못한 거래를 다시 열면 원래 입력이 복원돼요. 아직 보내지 않은 입력은 직접 버릴 수 있어요.","월 회고 작성 중 로그인이 만료되면 다시 로그인해 공동본과 초안을 비교할 수 있어요.","월 목록에서 더보기를 눌러도 날짜별 합계가 같아요. 소비 달력은 실제로 불러온 거래 수에 맞춰 누락 여부를 알려 드려요."]}];
 /* @release:end */
 const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbwjFv7OSDc6T4vD0nUQA5E-W1QazAEU5dowQroEXard5DCMtP0FiMRlwtIjuEfDzo8phA/exec';
 const APP_CACHE_VERSION = 5;
@@ -6212,7 +6348,7 @@ function renderSettlementView(){
     const pending = STATE.pendingSettlementYm;
     el.innerHTML = back + `<div class="settlement-empty"><strong>정산은 달이 끝난 뒤에 해요.</strong>
       ${STATE.ym===todayYm?'<button type="button" class="smart-entry" onclick="openSmartCheck(\'settlement\')">이번 달 미리 점검하기 ›</button>':''}
-      ${STATE.ym===todayYm?'<button type="button" class="text-action" onclick="openDocumentImport()">영수증 · 명세서 가져오기</button>':''}
+      ${STATE.ym===todayYm?'<button type="button" class="text-action" onclick="openDocumentImport()">영수증·명세서 가져오기</button>':''}
       <span>${pending ? esc(ymLabel(pending)) + ' 정산이 남아 있어요.' : '지금은 마감할 지난달이 없어요.'}</span>
       ${pending ? `<div class="settlement-actions" style="justify-content:center;margin-top:12px"><button type="button" data-ym="${esc(pending)}" onclick="openSettlement(this.dataset.ym)">${esc(ymLabel(pending))} 정산하기</button></div>` : ''}</div>`;
     return;
@@ -6294,9 +6430,12 @@ function settlementReviewHtml(draft,rows,ck){
       validateSettlementInvestments(settlementHoldingRowsForEdit(),true)
   ];
   const count=ready.filter(Boolean).length;
-  const names=['거래','대사','투자·자산'].filter((_,i)=>!ready[i]);
-  return `<div><strong>마감 전 확인 ${count}/3</strong><span>${names.length?'남은 항목 · '+names.join(', '):'최종 확인 후 마감해 주세요.'}</span></div>
-    <progress value="${count}" max="3" aria-label="마감 전 확인한 항목"></progress>`;
+  const remaining=['거래','대사','투자·자산'].map((name,i)=>ready[i]?'':
+    `<button type="button" data-remaining="${i+1}" onclick="goSettlementStep(${i+1})">${name} ›</button>`).join('');
+  return `<div><strong>마감 전 확인 ${count}/3</strong><span>${remaining?'남은 항목 바로가기':'세 항목을 모두 확인했어요.'}</span></div>
+    <progress value="${count}" max="3" aria-label="마감 전 확인한 항목"></progress>
+    ${remaining?'<div class="settle-remaining">'+remaining+'</div>':''}
+    <small>거래와 투자·자산 확인 표시는 마지막 마감 단계에서 해요.</small>`;
 }
 
 function updateSettlementReview(rows){
@@ -6437,8 +6576,8 @@ function renderSettlementHome(el, activeSource){
       <div id="settlementReview" class="settlement-review" role="status">${settlementReviewHtml(draft,reconRows,ck)}</div>
     </section>
 
-    <button type="button" class="smart-entry" onclick="openSmartCheck('settlement')">${icon('spark')} 정산 점검 · AI <span>누락과 중복 확인 ›</span></button>
-    ${step===1?'<button type="button" class="text-action" onclick="openDocumentImport()">영수증 · 명세서 파일 가져오기</button>':''}
+    <button type="button" class="smart-entry" onclick="openSmartCheck('settlement')">${icon('spark')} 정산 점검 <span>누락과 중복 확인 ›</span></button>
+    ${step===1?'<button type="button" class="text-action" onclick="openDocumentImport()">영수증·명세서 파일 가져오기</button>':''}
     <nav class="step-nav" aria-label="월 정산 단계">${['거래','대사','자산','마감'].map((label,i)=>`<button type="button" aria-pressed="${step===i+1}" onclick="goSettlementStep(${i+1})">${i+1} ${label}</button>`).join('')}</nav>
     <div class="work-result" role="status" data-work-result ${STATE.workMessage?.ym===STATE.ym?'':'hidden'}>${esc(STATE.workMessage?.ym===STATE.ym?STATE.workMessage.text:'')}</div>
     <section data-step="1"  ${step===1?'':'hidden'} class="settlement-card">
@@ -6887,7 +7026,9 @@ const HOME_LINKS = {
   report:['소비 리포트','chart'],shared:['함께 확인','receipt'],plans:['우리 계획','target'],
   budget:['예산 관리','coin'],settlement:['월 정산','note'],recurring:['정기거래','repeat'],
   trend:['지출 추이','bars'],review:['월 회고','save'],transfers:['계좌 이체','swap'],
-  finance:['재무계획','bank'],housing:['주거설계','building']
+  finance:['재무계획','bank'],housing:['주거설계','building'],
+  documents:['영수증·명세서','receipt'],assistant:['재무 비서','spark'],monthly:['AI 소비 분석','chart'],
+  reports:['기간 보고서','bars'],usage:['AI 사용량·비용','spark']
 };
 function displaySettingsKey(){
   if(!STATE.authToken || !STATE.sessionUser)return '';
@@ -6978,6 +7119,7 @@ function openHomePick(id){
   if(!STATE.authToken || !Object.hasOwn(HOME_LINKS,id))return;
   if(id==='settlement')return openSettlement();
   if(id==='budget')return openBudgetModal();
+  if(['documents','assistant','monthly','reports','usage'].includes(id))return openSmartCheck(id);
   if(id!=='report' && id!=='shared')return switchView(id);
   const box=id==='shared'?document.querySelector('#v-home .shared-review'):
     document.getElementById('monthReport') || document.getElementById('homeInsights');
@@ -7050,12 +7192,85 @@ function homeSaveStatusHtml(ym,loaded){
     rejected.filter(r=>!belongs(r)).map(rejection).join('');
 }
 
+// 동기화로 홈을 다시 그려도 같은 거절 원본의 편집값만 이어받는다.
+// 변경 전 값은 숨김 필드·기기 저장소에 추가하지 않고 현재 탭의 DOM에만 연결한다.
+function keepRejectedEdits(el){
+  const old=new Map();
+  const focused=document.activeElement;
+  for(const panel of el.querySelectorAll?.('.rejected-tx') || []){
+    old.set(panel.dataset.clientId,panel);
+  }
+  return ()=>{
+    const rejected=new Map((STATE.pending || []).filter(r=>r.status==='rejected').map(r=>[r.clientId,r]));
+    for(const panel of el.querySelectorAll?.('.rejected-tx') || []){
+      const id=panel.dataset.clientId,row=rejected.get(id),prior=old.get(id);
+      if(!row)continue;
+      panel._editOrigin=JSON.stringify([typeof APP_AUTH_EPOCH==='number'?APP_AUTH_EPOCH:0,
+        STATE.sessionUser,row.createdAt,row.data]);
+      if(panel._editOrigin!==prior?._editOrigin)continue;
+      const fields=panel.querySelectorAll('input');
+      prior.querySelectorAll('input').forEach((input,index)=>{
+        const next=fields[index];
+        if(!next || next.type!==input.type || next.dataset.correct!==input.dataset.correct)return;
+        if(input.value!==input.defaultValue)next.value=input.value;
+        if(input!==focused)return;
+        next.focus({preventScroll:true});
+        if(input.selectionStart!=null)next.setSelectionRange(input.selectionStart,input.selectionEnd,input.selectionDirection);
+      });
+    }
+  };
+}
+
+// 홈과 내역이 같은 분류·비중을 사용하도록 월 내역 전체를 집계한다.
+function homeCategoryBars(rows,type,partial,limit){
+  if(partial)return '<p class="subnote">남은 거래를 불러온 뒤 분류별 합계를 볼 수 있어요.</p>';
+  const {ordered,total}=overviewGroups(rows,type);
+  if(!ordered.length)return '<p class="subnote">이달 '+type+' 내역이 없어요.</p>';
+  return ordered.slice(0,limit).map(({cat,count,amount})=>{
+    const pct=total>0?Math.min(100,Math.max(0,amount/total*100)):0;
+    return `<button type="button" class="bar home-category" data-type="${type}" data-category="${esc(cat)}"
+        onclick="openCategoryTransactions(this.dataset.type,this.dataset.category)">
+      <span class="head"><span class="nm"><span class="e">${emo(cat)}</span>${esc(overviewCategoryLabel(cat))} · ${count}건</span>
+      <span class="amt">${fmt(amount)}<small>${overviewShare(amount,total)} ›</small></span></span>
+      <span class="track"><span class="fill" style="width:${pct}%"></span></span></button>`;
+  }).join('');
+}
+
+function homeBudgetProgress(items,ym,expanded){
+  // 순위와 초과 여부는 반올림 전 실제 사용액으로 판단한다.
+  const budgets=items.map(b=>({cat:String(b.category || b.cat || '').trim(),
+    target:Number(b.budget || b.target || 0),spent:Number(b.spent || 0)}))
+    .filter(b=>b.cat && b.target>0 && Number.isFinite(b.spent))
+    .sort((a,b)=>b.spent/b.target-a.spent/a.target);
+  function gauge({cat,target,spent}){
+    const ratio=spent/target, over=spent>target;
+    const pct=Math.round(ratio*100);
+    const cls=spent>=target?'over':ratio>=.8?'warn':'safe';
+    const label=spent===target?'100% 사용 · 예산 도달':over?
+      (pct>100?pct+'% 사용 · '+(pct-100)+'% 초과':fmt(spent-target)+' 초과'):
+      (pct>=100?fmt(target-spent)+' 남음':pct+'% 사용');
+    return `<button type="button" class="budget-gauge-row" data-budget-category="${esc(cat)}"
+        onclick="openCategoryTransactions('지출',this.dataset.budgetCategory)">
+      <span class="budget-gauge-head">
+        <span>${emo(cat)} ${esc(cat)} › <small>${fmt(spent)} / ${fmt(target)}</small></span>
+        <span class="pct-badge ${cls}">${label}</span>
+      </span>
+      <span class="budget-gauge-track"><span class="budget-gauge-fill ${cls}" style="width:${Math.min(100,Math.max(0,ratio*100))}%"></span></span>
+    </button>`;
+  }
+  const top=budgets.slice(0,4).map(gauge).join('');
+  return budgets.length<=4?top:top+`<details id="otherBudgets" data-ym="${esc(ym)}" ${expanded?'open':''}>
+    <summary><span>전체 예산 ${budgets.length}개 보기</span><span>상위 4개만 보기</span></summary>
+    ${budgets.slice(4).map(gauge).join('')}</details>`;
+}
+
 function renderHome(){
   // 정산 작업 함수들은 끝나고 renderHome() 을 부른다. 정산 화면이 열려 있으면 그쪽을 다시 그린다.
   const settleView = document.getElementById('v-settlement');
   if (settleView && settleView.classList && settleView.classList.contains('on')) renderSettlementView();
   const el=document.getElementById('v-home');
   if(!el) return;
+  const restoreRejected=keepRejectedEdits(el);
   const editor=el.querySelector('#homeOptions');
   const focusIndex=editor && !editor.hidden && editor.contains(document.activeElement)
     ?Array.from(editor.querySelectorAll('select,input,button')).indexOf(document.activeElement):-1;
@@ -7078,6 +7293,7 @@ function renderHome(){
       <div class="skeleton skeleton-card" style="margin-top:16px"></div>
       <div class="skeleton skeleton-card"></div>
     `;
+    restoreRejected();
     return;
   }
   const s=STATE.summary;
@@ -7100,19 +7316,6 @@ function renderHome(){
       <div><strong>${Number(settleParts[1])}월 정산이 아직 안 끝났어요</strong><span>거래·카드 대사·투자값을 맞추고 마감해요</span></div>
       <span class="go">정산하기 ›</span>
     </button>` : '';
-  const cats = s.cats || [];
-  const maxCat = cats.length? cats[0].amt : 1;
-  const topCats = cats.slice(0,3);
-
-  let bars = topCats.length ? topCats.map(c=>{
-    const pct = Math.max(4, Math.round(c.amt/maxCat*100));
-    const sharePct = s.expense>0? Math.round(c.amt/s.expense*100):0;
-    return `<div class="bar">
-      <div class="head"><div class="nm"><span class="e">${emo(c.cat)}</span>${esc(c.cat)}</div>
-      <div class="amt">${fmt(c.amt)}<small>${sharePct}%</small></div></div>
-      <div class="track"><div class="fill" style="width:${pct}%"></div></div></div>`;
-  }).join('') : `<div class="empty">이번 달 지출이 아직 없어요</div>`;
-
   const monthRows = STATE.transactions || [];
   let recent5 = txByDate(monthRows).slice(0,5).map(row=>txRow(row,'home')).join('') ||
     `<div class="empty">아직 입력된 거래가 없어요</div>`;
@@ -7202,26 +7405,6 @@ function renderHome(){
     </details>
   </section>` : '';
 
-  // 한 공동 장부의 전체 수입을 카테고리별로 집계한다.
-  const incomeCatsMap = {};
-  (monthRows || []).forEach(t => {
-    if (t.type === '수입') {
-      const c = t.cat || '기타수입';
-      incomeCatsMap[c] = (incomeCatsMap[c] || 0) + Number(t.amount || 0);
-    }
-  });
-
-  const incomeCats = Object.keys(incomeCatsMap).map(k => ({ cat: k, amt: incomeCatsMap[k] })).sort((a,b) => b.amt - a.amt);
-  const maxIncomeCat = incomeCats.length ? incomeCats[0].amt : 1;
-  const incomeBars = incomeCats.length ? incomeCats.map(c => {
-    const pct = Math.max(4, Math.round(c.amt / maxIncomeCat * 100));
-    const sharePct = s.income > 0 ? Math.round(c.amt / s.income * 100) : 0;
-    return `<div class="bar">
-      <div class="head"><div class="nm"><span class="e">${emo(c.cat)}</span>${esc(c.cat)}</div>
-      <div class="amt" style="color:var(--forest);">${fmt(c.amt)}<small>${sharePct}%</small></div></div>
-      <div class="track"><div class="fill" style="width:${pct}%; background:var(--income);"></div></div></div>`;
-  }).join('') : `<div class="empty">이번 달 수입 기록이 아직 없어요</div>`;
-
   // 현재까지의 금액을 지난달 전체와 비교한다는 점을 문구에 정확히 표시한다.
   let compareBadgeHtml = '';
   const previousYm=ymParts[1]==='01'?(Number(ymParts[0])-1)+'-12':ymParts[0]+'-'+String(Number(ymParts[1])-1).padStart(2,'0');
@@ -7264,24 +7447,10 @@ function renderHome(){
   // 카테고리 예산 경고 게이지 바 계산
   const budgetCats = (STATE.budget && (STATE.budget.items || STATE.budget.rows)) || [];
   const actions=isCurrentMonth ? todayActionsHtml({today,partial,similar,budgetCats,reserveItems,settleYm}) : '';
-  const budgetGaugesHtml = budgetCats.length ? budgetCats.slice(0,4).map(b => {
-    const target = Number(b.budget || b.target || 1);
-    const spent = Number(b.spent || 0);
-    const pct = Math.round((spent / target) * 100);
-    let cls = 'safe';
-    if (pct >= 100) cls = 'over';
-    else if (pct >= 80) cls = 'warn';
-
-    return `<div class="budget-gauge-row">
-      <div class="budget-gauge-head">
-        <span>${emo(b.category || b.cat)} ${esc(b.category || b.cat)} <small>${fmt(spent)} / ${fmt(target)}</small></span>
-        <span class="pct-badge ${cls}">${pct > 100 ? pct+'% 사용 · '+(pct-100)+'% 초과' : pct===100 ? '100% 사용 · 예산 도달' : pct+'% 사용'}</span>
-      </div>
-      <div class="budget-gauge-track">
-        <div class="budget-gauge-fill ${cls}" style="width:${Math.min(100, pct)}%"></div>
-      </div>
-    </div>`;
-  }).join('') : '';
+  const prevBudget=el.querySelector('#otherBudgets');
+  const budgetGaugesHtml=homeBudgetProgress(budgetCats,selectedYm,prevBudget?.dataset?.ym===selectedYm && prevBudget.open);
+  const waiting=saveStatusRows().some(r=>r.status==='rejected' || (saveStatusMonth(r) || selectedYm)===selectedYm);
+  const saveStatus=homeSaveStatusHtml(selectedYm,true);
 
   const balanceHtml=`    <div class="balance">
       <div class="lab">${isCurrentMonth ? '이번 달 남은 돈' : isPastMonth ? monthLabel + ' 결산 잔액' : monthLabel + ' 계획 잔액'}</div>
@@ -7293,7 +7462,11 @@ function renderHome(){
   const pref=displaySettings();
   el.classList?.toggle?.('home-large',pref.large);
   el.innerHTML = `
-    ${homeSaveStatusHtml(selectedYm,true)}
+    <div class="home-utility">
+      <button type="button" id="homeAiHub" onclick="openAiHub()">${icon('spark')} AI 도우미</button>
+      ${waiting?'<span>질문 · 소비 분석 · 영수증</span>':saveStatus}
+    </div>
+    ${waiting?saveStatus:''}
     ${actions}
     <div class="dashboard">
     <section class="home-money">
@@ -7303,7 +7476,7 @@ function renderHome(){
         <button class="btn" onclick="loadRemainingMonth()" ${STATE.serverMonth.loadingMore?'disabled':''}>남은 내역 확인</button></aside>`:''}
       <div class="summary-grid" role="group" aria-label="구분별 합계와 내역">
         ${[['수입','수입',s.income,'in'],['지출','지출',s.expense,'out'],['저축','저축·투자',s.save,'sv'],['대출상환','대출상환',s.repay,'repay']].map(([type,label,value,tone])=>
-          `<button type="button" class="mini" data-kind="${type}" onclick="openMonthList(this.dataset.kind)" aria-label="${label} ${fmt(value || 0)} 내역 보기">
+          `<button type="button" class="mini" data-kind="${type}" onclick="openCategoryOverview(this.dataset.kind)" aria-label="${label} ${fmt(value || 0)} 분류별 요약 보기">
             <span class="l">${label} <span aria-hidden="true">›</span></span><span class="v ${tone}">${fmt(value || 0)}</span>
           </button>`).join('')}
       </div>
@@ -7347,12 +7520,13 @@ function renderHome(){
           ${ddayWarning}
           <button class="text-action" onclick="switchView('recurring')" style="margin-top:10px">정기거래 관리</button>
         </div>` : ''}
-        <div class="insight-block"><div class="insight-title">지출 TOP 3</div><div class="bars">${bars}</div></div>
-        <div class="insight-block"><div class="insight-title">수입원 분석</div><div class="bars">${incomeBars}</div></div>
+        <div class="insight-block"><div class="insight-title">지출 TOP 3</div><div class="bars">${homeCategoryBars(monthRows,'지출',partial,3)}</div></div>
+        <div class="insight-block"><div class="insight-title">수입원 분석</div><div class="bars">${homeCategoryBars(monthRows,'수입',partial)}</div></div>
       </div>
     </details>
     </section></div>
   `;
+  restoreRejected();
   if(focusIndex>=0){
     const next=el.querySelector('#homeOptions');
     if(next && !next.hidden)next.querySelectorAll('select,input,button')[focusIndex]?.focus({preventScroll:true});
@@ -7441,6 +7615,20 @@ function releaseOverviewHtml(){
     <details class="app-release-list" ${v3?'':'open'}><summary>업데이트 내역 보기</summary>${releaseHistoryHtml()}</details>
     <p class="release-hint">더보기에서 ‘새 소식 보기’를 누르면 언제든 다시 볼 수 있어요.</p>`;
 }
+function filterTransferLedger(account=''){
+  const ledger=document.getElementById('transferLedger');
+  if(!ledger)return;
+  let visible=0;
+  for(const item of ledger.querySelectorAll('.transfer-entry')){
+    item.hidden=!!account && item.dataset.from!==account && item.dataset.to!==account;
+    if(!item.hidden)visible++;
+  }
+  ledger.querySelector('[data-filter-label]').textContent=account?account+' · '+visible+'건':'';
+  ledger.querySelector('[data-clear-filter]').hidden=!account;
+  ledger.querySelector('h2').focus({preventScroll:true});
+  ledger.scrollIntoView({block:'start'});
+}
+
 function renderTransfers(){
   const el=document.getElementById('v-transfers');
   if(!el)return;
@@ -7449,6 +7637,8 @@ function renderTransfers(){
   const ym=STATE.ym || todayStr().slice(0,7);
   const store=STATE.internalTransfers;
   const draft=ensureInternalTransferDraft(ym);
+  const oldForm=el.querySelector?.('#transferNew');
+  const wasOpen=oldForm?.dataset.ym===ym && oldForm.open;
   const sameMonth=store.ym===ym;
   const rows=sameMonth ? store.rows : [];
   const offline=!internalTransferOnline();
@@ -7495,11 +7685,12 @@ function renderTransfers(){
       </div>
       <div class="transfer-account-total"><span>${numbersUncertain?'이번 달 유입·유출 전체 확인 불가':parts.length>1?totals.join(' · '):''}</span>
         <strong>${numbersUncertain?'순변동 확인 불가':`기록상 순변동 ${fmt(account.net)}`}</strong></div>
+      ${account.transferCount && !account.unclassified && !transferIncomplete?`<button type="button" class="text-action" data-account="${esc(account.account)}" onclick="filterTransferLedger(this.dataset.account)">이체 ${account.transferCount}건 보기 ›</button>`:''}
     </div>`;
   }).join('') : '<p class="transfer-empty">계좌명이 있는 확정 기록이 아직 없어요.</p>';
   const listHtml=rows.length ? rows.filter(item=>item && typeof item==='object').map(item=>{
     const id=String(item.id == null ? '' : item.id);
-    return `<article class="transfer-entry" role="listitem">
+    return `<article class="transfer-entry" role="listitem" data-from="${esc(String(item.fromAccount||'').trim())}" data-to="${esc(String(item.toAccount||'').trim())}">
       <div class="transfer-entry-main">
         <span class="transfer-entry-date">${esc(item.date || '')}</span>
         <strong>${esc(item.fromAccount || '출금 계좌 미상')} <span aria-hidden="true">→</span> ${esc(item.toAccount || '입금 계좌 미상')}</strong>
@@ -7530,8 +7721,14 @@ function renderTransfers(){
     ${hint&&!offline?`<p class="transfer-status error" role="alert">${esc(hint)}</p>`:''}
     ${store.notice&&sameMonth?`<p class="transfer-status" role="status" aria-live="polite">${esc(store.notice)}</p>`:''}
     ${loading?'<p class="transfer-status" role="status">서버 이체 내역을 확인 중이에요…</p>':''}
-    <section class="transfer-card" aria-labelledby="transferNewHeading">
-      <h2 id="transferNewHeading">새 이체 기록</h2>
+    <div class="transfer-total">
+      <span>이번 달 내부 이동 총액</span><strong class="num">${transferIncomplete?'확인 불가':fmt(flow.totals.internalMoved)}</strong>
+      <span>${sameMonth?Number(store.count)||0:0}건${transferIncomplete?' · 일부 확인 불가':''}</span>
+      <small>일반 거래 합계에 미포함 · 입금과 출금을 한 번만 합산해요.</small>
+      <button type="button" class="text-action" onclick="filterTransferLedger()">전체 이체 원장 보기 ›</button>
+    </div>
+    <details id="transferNew" class="transfer-card" data-ym="${esc(ym)}" ${wasOpen||store.pendingSave||receipt?'open':''}>
+      <summary id="transferNewHeading">새 이체 기록${draft.fromAccount||draft.toAccount||draft.amount||draft.memo?' · 작성 중':''}</summary>
       <form class="transfer-form" onsubmit="submitInternalTransfer(event)" autocomplete="off">
         <label>이체 날짜<input id="internalTransferDate" name="date" type="date" required min="${esc(ym)}-01" max="${esc(lastDateOfYm(ym))}" value="${esc(draft.date)}" oninput="updateInternalTransferDraft('date',this.value)" ${actionBlocked?'disabled':''}></label>
         <label class="account-send">보내는 계좌<input id="internalTransferFrom" name="fromAccount" type="text" required maxlength="80" list="internalTransferAccountNames" placeholder="예: 주거래 통장" value="${esc(draft.fromAccount)}" oninput="updateInternalTransferDraft('fromAccount',this.value)" ${actionBlocked?'disabled':''}></label>
@@ -7542,21 +7739,22 @@ function renderTransfers(){
         <div class="transfer-submit-row"><span>일반 거래 합계에 미포함</span>
           <button class="transfer-submit" type="submit" ${actionBlocked?'disabled':''}>${store.busy?'처리 중…':receipt||store.pendingSave?'같은 요청 ID로 저장 확인':'이체 기록 저장'}</button></div>
       </form>
-    </section>
-    <section class="transfer-card" aria-labelledby="transferLedgerHeading">
-      <div class="transfer-section-title"><h2 id="transferLedgerHeading">${esc(ymLabel(ym))} 이체 원장</h2><span>${sameMonth?Number(store.count)||0:0}건${transferIncomplete?' · 일부 확인 불가':''}</span></div>
-      <div class="transfer-total"><span>이번 달 내부 이동 총액</span><strong class="num">${transferIncomplete?'확인 불가':fmt(flow.totals.internalMoved)}</strong><small>양쪽 계좌의 입금·출금을 중복 합산하지 않은 이체 금액</small></div>
-      <div class="transfer-entries" role="list" aria-label="확정된 내부이체 기록">${listHtml}</div>
-    </section>
+    </details>
     <section class="transfer-card" aria-labelledby="transferAccountHeading">
       <div class="transfer-section-title"><h2 id="transferAccountHeading">결제수단별 월간 입출 흐름</h2><span>확정 거래와 내부이체만</span></div>
       ${limited?`<p class="transfer-status error" role="status">일부 기록이 누락됐을 수 있어 계좌별 순변동과 전체 이체 총액은 확인할 수 없어요. ${esc(warnings.join(' '))}</p>`:''}
       ${duplicateCandidates.length?`<p class="transfer-status error" role="status">같은 날짜·출금계좌·금액의 일반 저축/대출상환과 내부이체가 ${duplicateCandidates.length}건 함께 있어요. 서로 다른 실제 거래인지 원장에서 직접 대조해 주세요. 자동 병합·삭제하지 않았어요.</p>`:''}
       <p class="transfer-note">일반 수입은 유입, 일반 지출·저축·대출상환은 유출로 구분해요. 내부이체 입·출 방향은 따로 표시하고 출처 없는 거래는 미분류로 남겨요.</p>
       <div class="transfer-account-list" role="list">${accountsHtml}</div>
+    </section>
+    <section id="transferLedger" class="transfer-card" aria-labelledby="transferLedgerHeading">
+      <div class="transfer-section-title"><h2 id="transferLedgerHeading" tabindex="-1">${esc(ymLabel(ym))} 이체 원장</h2><span data-filter-label></span></div>
+      <button type="button" class="text-action" data-clear-filter hidden onclick="filterTransferLedger()">전체 보기</button>
+      <div class="transfer-entries" role="list" aria-label="확정된 내부이체 기록">${listHtml}</div>
     </section>`;
   if(!actionBlocked && !store.pendingSave && !receipt && typeof offerTabDraft==='function')
     offerTabDraft('transfer',el.querySelector?.('.transfer-form'),keepKey);
+  if(el.querySelector?.('#transferNew .tab-recovery button'))el.querySelector('#transferNew').open=true;
 }
 
 function backupReadiness(){
@@ -7713,10 +7911,12 @@ function renderMore(){
       <button class="more-item" onclick="switchView('recurring')"><span class="more-icon">${icon('repeat')}</span>정기거래</button>
       <button class="more-item" onclick="switchView('trend')"><span class="more-icon">${icon('bars')}</span>지출 추이</button>
       <button class="more-item" onclick="switchView('review')"><span class="more-icon">${icon('note')}</span>월정리 · 회고</button>
-      <button class="more-item" onclick="openSmartCheck('settlement')"><span class="more-icon">${icon('spark')}</span>정산 점검 · AI</button>
-    </div></section><section><h3>가계부 도우미</h3><div class="more-grid">
-      <button class="more-item" onclick="openDocumentImport()"><span class="more-icon">${icon('receipt')}</span>영수증 · 명세서</button>
+      <button class="more-item" onclick="openSmartCheck('settlement')"><span class="more-icon">${icon('spark')}</span>정산 점검</button>
+    </div></section><section><h3 class="more-ai-heading"><button type="button" onclick="openAiHub()">AI 도우미 <span>모든 기능 보기 ›</span></button></h3><div class="more-grid">
+      <button class="more-item" onclick="openDocumentImport()"><span class="more-icon">${icon('receipt')}</span>영수증·명세서</button>
       <button class="more-item" onclick="openSmartCheck('assistant')"><span class="more-icon">${icon('spark')}</span>재무 비서</button>
+      <button class="more-item" onclick="openSmartCheck('monthly')"><span class="more-icon">${icon('chart')}</span>AI 소비 분석</button>
+      <button class="more-item" onclick="openSmartCheck('usage')"><span class="more-icon">${icon('bars')}</span>AI 사용량·비용</button>
       <button class="more-item" onclick="openPeriodReport()"><span class="more-icon">${icon('chart')}</span>기간 보고서</button>
     </div></section><section><h3>자산과 계획</h3><div class="more-grid">
       <button class="more-item" onclick="switchView('transfers')"><span class="more-icon" aria-hidden="true">${icon('swap')}</span>계좌간 이체</button>
@@ -7797,16 +7997,28 @@ function renderMore(){
   el.querySelectorAll?.('details').forEach(node=>{if(expanded.has(node.id))node.open=true;});
 }
 
-function recurringReviewHtml(){
+function recurringReviewHtml(type=''){
   const data=STATE.settlement;
   if(data?.ym!==STATE.ym || data.isClosed || !data.recurringReview?.length)return '';
   const items=data.recurringReview.map((r,i)=>{
+    if(type && !(STATE.recurrings || []).some(item=>item && item.id===r.recurringId && item.type===type))return '';
     const matches=(r.matches||[]).map(tx=>'<li>'+esc([tx.date,tx.desc,tx.source,fmt(tx.amount)].filter(Boolean).join(' · '))+'</li>').join('');
     const action=r.error?'<p>'+esc(r.error)+'</p>':'<button type="button" class="btn" onclick="confirmSeparateRecurring('+i+')">별도 거래로 추가</button>';
     return '<div><b>'+esc([r.date,r.name,r.source,fmt(r.amount)].filter(Boolean).join(' · '))+'</b><ul>'+matches+'</ul>'+action+'</div>';
-  });
+  }).filter(Boolean);
+  if(!items.length)return '';
   return '<section class="rec-budget-summary recurring-review"><strong>자동 입력 보류 · '+items.length+'건</strong>'+
     '<p>같은 달에 내역이 비슷한 거래가 있어요. 이미 기록했다면 그대로 두세요. 별도 결제일 때만 추가해 주세요.</p>'+items.join('')+'</section>';
+}
+
+function selectRecurringGroup(type){
+  const el=document.getElementById('v-recurring');
+  const current=el.querySelector('.rec-budget-metrics');
+  if(!current)return;
+  current.dataset.type=current.dataset.type===type?'':type;
+  renderRecurring();
+  const buttons=Array.from(el.querySelectorAll('.rec-budget-metrics button'));
+  buttons.find(button=>button.dataset.type===type)?.focus({preventScroll:true});
 }
 
 function renderRecurring() {
@@ -7829,15 +8041,20 @@ function renderRecurring() {
     </div>`;
   }
   
-  const incomes = recurrings.filter(r => r.type === '수입');
-  const expenses = recurrings.filter(r => r.type !== '수입');
   const displayYm = STATE.ym || todayStr().slice(0,7);
+  const previous=el.querySelector?.('.rec-budget-metrics');
+  const groups=[['지출','월 정기 지출','고정 지출'],['저축','월 정기 저축','저축·투자'],
+    ['대출상환','월 대출 상환','대출상환'],['수입','월 정기 수입','고정 수입']];
+  const selected=previous?.dataset.ym===displayYm && groups.some(g=>g[0]===previous.dataset.type)?previous.dataset.type:'';
   const partial=STATE.serverMonth?.ym===displayYm && STATE.serverMonth.count>STATE.serverMonth.transactions.length;
   const recurringAllowance = !partial && displayYm === todayStr().slice(0,7) && typeof calculateLivingAllowance === 'function'
     ? calculateLivingAllowance({ym: displayYm,today:todayStr(),summary:STATE.summary || {},
       recurrings,transactions:STATE.transactions || [],recurringStatus:status}) : null;
   const recordedIds = new Set((recurringAllowance && recurringAllowance.settledItems || []).map(item=>String(item.id || '')));
   const unrecordedIds = new Set((recurringAllowance && recurringAllowance.reservedItems || []).map(item=>String(item.id || '')));
+  const pendingIds=new Set((recurringAllowance?.pendingItems || []).map(item=>item.id));
+  const incomeIds=new Set((recurringAllowance?.incomeItems || []).map(item=>item.id));
+  const heldIds=new Set((STATE.settlement?.ym===displayYm?STATE.settlement.recurringReview || []:[]).map(item=>item.recurringId));
   // Monthly and annualized numbers are schedule estimates, never proof that
   // the money has actually moved. Disabled and expired schedules are excluded.
   const seenScheduledIds = new Set();
@@ -7873,32 +8090,50 @@ function renderRecurring() {
     ? (recurringAllowance.subscriptionCandidates || [])
     : scheduled.filter(r => String(r.type || '').trim() === '지출' &&
       subscriptionPattern.test(String(r.name || '')+' '+String(r.desc || '')));
+  const scheduledSet=new Set(scheduled);
+  const stateOf=r=>{
+    if([false,0,'false','FALSE'].includes(r.enabled))return '비활성';
+    if(r.endYm && String(r.endYm)<displayYm)return '종료';
+    if(!scheduledSet.has(r))return '설정 확인';
+    const id=String(r.id || '');
+    if(heldIds.has(id))return '자동 입력 보류';
+    if(recordedIds.has(id))return '이미 기록';
+    if(pendingIds.has(id))return '저장 대기';
+    if(unrecordedIds.has(id))return '미기록 · 예약 반영';
+    if(incomeIds.has(id))return '미기록 · 수입 예정';
+    return r.lastRunYm===displayYm?'자동 실행 기록 있음 · 장부 대조 필요':'입력 여부 확인 필요';
+  };
+  const metrics=groups.map(([type,label])=>{
+    const targets=scheduled.filter(r=>String(r.type).trim()===type);
+    const statusCounts=new Map();
+    for(const r of targets){
+      const state=stateOf(r);
+      const label=state==='자동 입력 보류'?'보류':state==='이미 기록'?'기록':state.startsWith('미기록')?'미기록':state==='저장 대기'?state:'확인 필요';
+      statusCounts.set(label,(statusCounts.get(label)||0)+1);
+    }
+    const counts=Array.from(statusCounts,([status,n])=>status+' '+n).join(' · ');
+    return `<button type="button" data-type="${type}" aria-pressed="${selected===type}" aria-controls="recGroups" onclick="selectRecurringGroup(this.dataset.type)">
+      <span>${label} · ${targets.length}건</span><strong class="${type==='수입'?'income':''}">${type==='수입'?'+':''}${fmt(scheduledTotal(type))}</strong>
+      <small>${counts || '예정 없음'}</small></button>`;
+  }).join('');
   const recurringSummaryHtml = `<section class="rec-budget-summary" aria-labelledby="recBudgetTitle">
     <div class="rec-budget-heading"><h3 id="recBudgetTitle">정기거래 월간 계획</h3><span>${esc(ymLabel(displayYm))} 기준 · 추정</span></div>
-    <div class="rec-budget-metrics">
-      <div><span>월 정기 지출</span><strong>${fmt(monthlyExpense)}</strong></div>
-      <div><span>월 정기 저축</span><strong>${fmt(monthlySaving)}</strong></div>
-      <div><span>월 대출 상환</span><strong>${fmt(monthlyRepay)}</strong></div>
-      <div><span>월 정기 수입</span><strong class="income">+${fmt(monthlyIncome)}</strong></div>
-    </div>
+    <div class="rec-budget-metrics" data-ym="${esc(displayYm)}" data-type="${selected}" role="group" aria-label="유형별 정기거래 보기">${metrics}</div>
+    <div class="rec-filter-status" role="status">${selected?selected+'만 보는 중 <button class="text-action" type="button" onclick="selectRecurringGroup(\'\')">전체 보기</button>':'금액을 누르면 해당 유형만 볼 수 있어요.'}</div>
+    <details class="rec-annual"><summary>연간 환산과 구독 후보 보기</summary>
     <div class="rec-budget-annual"><span>매달 같은 일정 가정 시 연간 환산</span>
       <strong>지출·저축·상환 ${fmt(monthlyOutflow * 12)} / 수입 ${fmt(monthlyIncome * 12)}</strong></div>
     <p class="rec-budget-note">등록된 금액을 12배 한 단순 환산이며 실제 입금·결제 확정액이 아니에요.${hasScheduledEnd ? ' 종료월이 있는 거래는 실제 연간 합계가 다를 수 있어요.' : ''}${hasInvalidSchedules ? ' 설정이 불명확하거나 중복된 정기거래는 합계에서 제외했으니 확인해 주세요.' : ''} 과거 금액 변화 기록이 없어 인상·인하 여부는 판정하지 않아요.</p>
     ${possibleSubscriptions.length ? `<div class="rec-budget-subscriptions"><strong>구독·멤버십 후보 ${possibleSubscriptions.length}건</strong>
       <span>${possibleSubscriptions.map(r => `${esc(r.name || r.desc || r.cat || '이름 없음')} (${fmt(Number(r.amount) || 0)})`).join(' · ')}</span>
       <small>이름으로 추측한 후보예요. 실제 구독 여부는 직접 확인해 주세요.</small></div>` : ''}
+    </details>
   </section>`;
   
   const renderItem = (r) => {
     const icoColor = catColorClass(r.cat);
     const disabledStyle = r.enabled === false ? 'opacity:0.5; filter:grayscale(1);' : '';
-    const recurringId = String(r.id || '');
-    const held=STATE.settlement?.ym===displayYm && STATE.settlement.recurringReview?.some(item=>item.recurringId===recurringId);
-    const scheduleState = r.enabled === false ? '비활성' : held ? '자동 입력 보류' :
-      (r.endYm && String(r.endYm) < displayYm ? '종료' :
-      (recordedIds.has(recurringId) ? '이미 기록' :
-      (unrecordedIds.has(recurringId) ? '미기록 · 예약 반영' :
-      (r.lastRunYm === displayYm ? '자동 실행 기록 있음 · 장부 대조 필요' : '입력 여부 확인 필요'))));
+    const scheduleState=stateOf(r);
     return `<div class="tx" style="${disabledStyle}">
       <div class="ico ${icoColor}">${emo(r.cat)}</div>
       <div class="mid">
@@ -7920,20 +8155,16 @@ function renderRecurring() {
     <div class="home-section-head"><h2 class="page-title">정기거래</h2><button class="btn primary" onclick="openRecurringModal()">＋ 새 정기거래 추가</button></div>
     ${partial?'<p class="subnote">기록을 모두 불러온 뒤 자동 입력 여부를 대조해 주세요.</p>':''}
     ${bannerHtml}
-    ${recurringReviewHtml()}
     ${recurringSummaryHtml}
-    
-    <div class="sec-title">고정 지출 (${expenses.length}건)</div>
-    <div class="tx-list rec-list">
-      ${expenses.length ? expenses.map(renderItem).join('') : '<div style="padding:20px;text-align:center;color:var(--muted);font-size:13px">등록된 고정 지출이 없어요.</div>'}
-    </div>
-    
-    <div class="sec-title" style="margin-top:20px;">고정 수입 (${incomes.length}건)</div>
-    <div class="tx-list rec-list">
-      ${incomes.length ? incomes.map(renderItem).join('') : '<div style="padding:20px;text-align:center;color:var(--muted);font-size:13px">등록된 고정 수입이 없어요.</div>'}
-    </div>
-    
-
+    ${recurringReviewHtml(selected)}
+    <div id="recGroups">${[...groups,['','','유형 확인 필요']].map(([type,,heading])=>{
+      if(selected && type!==selected)return '';
+      const entries=recurrings.filter(r=>r && (type?String(r.type).trim()===type:!groups.some(g=>g[0]===String(r.type).trim())));
+      if(!type && !entries.length)return '';
+      const count=entries.filter(r=>scheduledSet.has(r)).length;
+      return `<section data-group="${type}"><div class="sec-title">${heading} · 예정 ${count}건${count<entries.length?' / 등록 '+entries.length+'건':''}</div>
+        <div class="tx-list rec-list">${entries.length?entries.map(renderItem).join(''):'<p class="subnote">등록된 '+heading+(type==='저축'?'가':'이')+' 없어요.</p>'}</div></section>`;
+    }).join('')}</div>
   `;
 }
 
@@ -8239,6 +8470,158 @@ function renderSpendingCalendar(){
   </section>`;
 }
 
+// 홈에서 연 한 달의 금액을 분류별로 살펴본 뒤 기존 내역 화면으로 이어 간다.
+// 금액이나 검색어는 브라우저 방문 기록에 남기지 않는다.
+const OVERVIEW_TYPES=['수입','지출','저축','대출상환'];
+function overviewTypeLabel(type){
+  return type==='저축'?'저축·투자':type;
+}
+function overviewCategoryLabel(category){
+  return category==='미분류'?'미분류 (지정)':category==='전체'?'전체 (지정)':category || '미분류';
+}
+function overviewShare(amount,total){
+  if(total<=0)return '';
+  const value=amount/total*100;
+  return value>0 && value<0.05?'0.1% 미만':Math.round(value*10)/10+'%';
+}
+function openCategoryOverview(type,returnView='home'){
+  beginCategoryTrail(type,returnView,false);
+}
+function openCategoryTransactions(type,category,returnView='home'){
+  beginCategoryTrail(type,returnView,true,category);
+}
+function beginCategoryTrail(type,origin,direct,category){
+  if(!STATE.authToken || !STATE.ym || !OVERVIEW_TYPES.includes(type))return;
+  const current=document.querySelector('.view.on')?.id.slice(2);
+  const scroll=window.scrollY;
+  clearTimeout(listSearchTimer);
+  setListScope('month');
+  resetListFilters(false);
+  STATE.bulkMode=false;
+  STATE.bulkSelection?.clear();
+  const trail={origin:origin==='review'?'review':'home',originY:scroll,type,direct,
+    detail:direct,scrollY:0,tracked:current===origin && canTrackRoute()};
+  const key=String(category ?? '').trim();
+  Object.assign(STATE.list,{type,category:key,unclassified:category!=null && !key,categoryTrail:trail,
+    scrollY:0,returnSearch:null,calendarMode:'list',showFilters:false,expandCats:false});
+  switchView('list',{categoryEntry:true});
+}
+function changeOverviewType(type){
+  const trail=STATE.list.categoryTrail;
+  if(!trail || !OVERVIEW_TYPES.includes(type))return;
+  trail.type=STATE.list.type=type;
+  trail.scrollY=0;
+  renderList();
+  document.querySelector('[data-category-kind][aria-pressed="true"]')?.focus({preventScroll:true});
+}
+function drillIntoCategory(category){
+  const trail=STATE.list.categoryTrail;
+  if(!trail || trail.detail)return;
+  trail.scrollY=window.scrollY;
+  trail.detail=true;
+  const key=String(category ?? '').trim();
+  Object.assign(STATE.list,{category:key,unclassified:category!=null && !key,pageSize:40});
+  if(canTrackRoute()){
+    try{
+      history.pushState({ledgerView:'list',categoryDetail:true},'');
+      trail.pushed=true;
+    }catch(e){/* 내장 브라우저에서도 화면의 분류 복귀 버튼을 사용할 수 있다. */}
+  }
+  renderList();
+  document.querySelector('[data-category-back]')?.focus({preventScroll:true});
+  window.scrollTo(0,0);
+}
+function restoreCategoryOverview(){
+  const trail=STATE.list.categoryTrail;
+  if(!trail)return;
+  clearTimeout(listSearchTimer);
+  const key=STATE.list.unclassified?'':STATE.list.category || null;
+  trail.detail=trail.pushed=false;
+  STATE.bulkMode=false;
+  STATE.bulkSelection?.clear();
+  // 검색어는 유지하고 분류 선택만 해제한다.
+  Object.assign(STATE.list,{type:trail.type,category:'',unclassified:false,pageSize:40,
+    calendarMode:'list',showFilters:false,expandCats:false});
+  renderList();
+  const target=key==null?document.querySelector('[data-category-all]'):
+    Array.from(document.querySelectorAll('.category-row')).find(row=>row.dataset.category===key);
+  target?.focus({preventScroll:true});
+  window.scrollTo(0,trail.scrollY);
+}
+function categoryBack(){
+  const trail=STATE.list.categoryTrail;
+  if(!trail)return;
+  const toOverview=trail.detail && !trail.direct;
+  if(canTrackRoute() && history.state?.ledgerView==='list' && (toOverview?trail.pushed:trail.tracked)){
+    history.back();
+    return;
+  }
+  if(toOverview)return restoreCategoryOverview();
+  resetListFilters(false);
+  switchView(trail.origin);
+  window.scrollTo(0,trail.originY);
+}
+function categoryBackHtml(trail){
+  if(!trail)return '';
+  const name=trail.detail && !trail.direct?overviewTypeLabel(trail.type)+' 분류':trail.origin==='review'?'월정리 · 회고':'홈';
+  return `<button type="button" class="category-back" data-category-back onclick="categoryBack()">‹ ${esc(name)}${name==='홈'?'으로':'로'}</button>`;
+}
+function askOverviewQuestion(){
+  const type=STATE.list.categoryTrail?.type;
+  if(!OVERVIEW_TYPES.includes(type) || STATE.ym>todayStr().slice(0,7))return;
+  const label=type==='대출상환'?'대출 상환액':type;
+  openLedgerPrompt(ymLabel(STATE.ym)+' '+label+'은 총 얼마야?');
+}
+
+function overviewGroups(rows,type,query=''){
+  const groups=new Map();
+  let total=0,count=0,pending=0;
+  for(const tx of rows){
+    if(tx.type!==type || (query && !matchesListQuery(tx,query)))continue;
+    const cat=String(tx.cat || '').trim();
+    if(!groups.has(cat))groups.set(cat,{cat,count:0,amount:0});
+    const group=groups.get(cat);
+    group.count++;count++;
+    const amount=Number(tx.amount || 0);
+    group.amount+=amount;total+=amount;
+    if(tx.syncState || String(tx.row).startsWith('temp_'))pending++;
+  }
+  const ordered=[...groups.values()].sort((a,b)=>b.amount-a.amount || a.cat.localeCompare(b.cat,'ko'));
+  return {ordered,total,count,pending};
+}
+function categoryOverviewHtml(trail,coverage){
+  const type=trail.type,label=overviewTypeLabel(type);
+  const tabs=OVERVIEW_TYPES.map(kind=>
+    `<button type="button" data-category-kind="${kind}" aria-pressed="${kind===type}" onclick="changeOverviewType(this.dataset.categoryKind)">${overviewTypeLabel(kind)}</button>`).join('');
+  const heading=`<div class="category-head">${categoryBackHtml(trail)}<span>분류별 한눈에 보기</span></div>
+    <div class="category-tabs" role="group" aria-label="거래 구분">${tabs}</div>`;
+  if(coverage)return heading+coverage+'<p class="subnote">월 내역을 모두 불러오면 분류별 금액을 보여 드려요.</p>';
+  const query=String(STATE.list.query || '').trim().toLowerCase();
+  const {ordered,total,count,pending}=overviewGroups(STATE.transactions || [],type,query);
+  const colors=['#56bd94','#71a3d9','#e9ae52','#b79bd7','#de827a','#94b6b8'];
+  const composition=total>0 && ordered.every(item=>item.amount>=0);
+  const strip=composition?`<div class="category-strip" aria-hidden="true">${ordered.map((item,i)=>
+    `<i style="width:${item.amount/total*100}%;background:${colors[i%colors.length]}"></i>`).join('')}</div>`:'';
+  const amountRows=ordered.map((item,i)=>`<button type="button" class="category-row" data-category="${esc(item.cat)}" onclick="drillIntoCategory(this.dataset.category)">
+      <i aria-hidden="true" style="background:${colors[i%colors.length]}"></i>
+      <span><b>${esc(overviewCategoryLabel(item.cat))}</b> <small>${item.count}건</small></span>
+      <span class="category-amount"><strong>${fmt(item.amount)}</strong>${composition?`<small>${overviewShare(item.amount,total)}</small>`:''}</span>
+      <span aria-hidden="true">›</span></button>`).join('');
+  const queryHtml=query?`<button type="button" class="text-action category-query" onclick="clearListSearch()">‘${esc(STATE.list.query)}’ 검색 해제 ×</button>`:'';
+  const none=query?'검색 조건에 맞는 거래가 없어요. 검색어를 지워 보세요.':
+    STATE.settlement?.isClosed?'마감된 달에 기록한 거래가 없어요. 다른 달을 선택해 보세요.':
+    '기록한 거래가 없어요. ＋ 버튼으로 거래를 입력하거나 다른 달을 선택해 보세요.';
+  const question=!query && count && STATE.ym<=todayStr().slice(0,7)?
+    `<button type="button" data-category-ask class="category-ask" onclick="askOverviewQuestion()">${icon('spark')} ${label} 질문 준비 · AI 차감 없음</button>`:'';
+  return heading+queryHtml+`<div class="category-hero">
+      <div><div><h2>${esc(ymLabel(STATE.ym))} ${label} · ${count}건</h2><strong class="category-total">${fmt(total)}</strong></div>
+        <button type="button" data-category-all onclick="drillIntoCategory()">${query?'검색 내역':'전체 내역'} ›</button></div>
+      ${strip}
+      ${pending?`<p role="status">저장 확인 전 ${pending}건 포함 · 금액이 달라질 수 있어요.</p>`:''}
+    </div>
+    <div class="card category-card">${amountRows || `<p class="category-empty">${none}</p>`}</div>
+    ${question}<p class="category-caption">계좌 간 이체 제외${STATE.settlement?.isClosed?' · 마감된 달':''}</p>`;
+}
 function rangeLabel(){
   const count=['meaning','minAmount','maxAmount'].filter(k=>String(STATE.list[k] || '').trim()).length;
   return count?'조건 '+count:'조건';
@@ -8249,7 +8632,7 @@ function matchesListQuery(t,query){
 }
 function matchesListFilters(t){
   const {type,category,unclassified}=STATE.list;
-  return (!type || t.type===type) && (!category || t.cat===category) &&
+  return (!type || t.type===type) && (!category || String(t.cat || '').trim()===category) &&
     (!unclassified || !String(t.cat || '').trim());
 }
 
@@ -8267,8 +8650,9 @@ function reportPeriodHtml(period,pending=[]){
   if(!period)return '';
   const label=period.fullMonth?'월 전체':'비교 기간 1~'+period.day+'일';
   const include=period.includePending;
-  const scope=period.source==='trend'?'지출 추이':label;
-  const toggle=period.source==='trend'?'':`<button type="button" class="text-action" data-report-period="${period.fullMonth?'comparison':'month'}"
+  const scope=period.source==='trend'?'지출 추이':period.source==='assistant'?'답변 기준 · '+(period.fullMonth?'월 전체':'1~'+period.day+'일'):label;
+  const toggle=period.source==='assistant'?`<button type="button" class="text-action" data-chat-return onclick="openSmartCheck('assistant')">재무 비서로 ›</button>`:
+    period.source==='trend'?'':`<button type="button" class="text-action" data-report-period="${period.fullMonth?'comparison':'month'}"
     onclick="toggleReportPeriod()">${period.fullMonth?'비교 기간 보기':'월 전체 보기'}</button>`;
   const amount=pending.reduce((n,t)=>n+Number(t.amount || 0),0);
   const waiting=pending.length || include?`<div class="report-period report-pending">
@@ -8283,7 +8667,8 @@ function renderList(){
   const rejectedCount=(STATE.pending || []).filter(row=>row.status==='rejected').length;
   const recovery=rejectedCount ? '<div class="list-remote-error" role="status">저장 거절 '+rejectedCount+'건 · 합계에서 제외 <button type="button" data-show-rejected onclick="showRejectedTransactions()">홈에서 확인</button></div>' : '';
   const wholeHistory = STATE.list.scope === 'all';
-  const back=STATE.list.returnSearch?'<button class="btn" onclick="returnToSearch()">‹ 전체 검색으로 복귀</button>':'';
+  const trail=!wholeHistory && STATE.list.categoryTrail;
+  const back=trail?categoryBackHtml(trail):STATE.list.returnSearch?'<button class="btn" onclick="returnToSearch()">‹ 전체 검색으로 복귀</button>':'';
   if(wholeHistory && STATE.authToken && STATE.list.remoteRevision!==undefined &&
      STATE.list.remoteRevision!==Number(STATE.revision||0)){
     requestWholeHistoryTransactions({skipRender:true});
@@ -8298,6 +8683,10 @@ function renderList(){
     el.innerHTML = back+`<div class="empty" role="${STATE.monthLoadState === 'error' ? 'alert' : 'status'}">${esc(ymLabel(STATE.ym))} ${STATE.monthLoadState === 'error' ? '장부 불러오기 실패 · ' + esc(STATE.monthLoadError || '') : '장부 불러오는 중…'} ${STATE.monthLoadState === 'error' ? '<button type="button" onclick="retryMonthLoad()">다시 시도</button>' : ''}</div>`;
     return;
   }
+  if(trail && !trail.detail){
+    el.innerHTML=recovery+`<section id="categoryOverview">${categoryOverviewHtml(trail,coverage)}</section>`;
+    return;
+  }
   if(!wholeHistory && STATE.list.calendarMode === 'calendar'){
     el.innerHTML=`<div class="scope-line"><div class="list-scope-toggle" role="group" aria-label="검색 기간">
       <button type="button" class="on" onclick="setListScope('month')">${STATE.ym===todayStr().slice(0,7)?'이번 달':esc(ymLabel(STATE.ym))}</button>
@@ -8306,8 +8695,8 @@ function renderList(){
     return;
   }
   const period=!wholeHistory && STATE.list.reportPeriod?.ym===STATE.ym ? STATE.list.reportPeriod : null;
-  if(period && partial){
-    el.innerHTML=recovery+coverage+'<p class="list-readonly-note">월 내역을 모두 불러오면 해당 기간의 거래와 합계를 표시해요.</p><button class="btn reset-filters" onclick="resetListFilters()">필터 초기화</button>';
+  if((period || trail) && partial){
+    el.innerHTML=back+recovery+coverage+'<p class="list-readonly-note">월 내역을 모두 불러오면 해당 기간의 거래와 합계를 표시해요.</p><button class="btn reset-filters" onclick="resetListFilters()">필터 초기화</button>';
     return;
   }
   const query = String(STATE.list.query || '').trim().toLowerCase();
@@ -8377,10 +8766,11 @@ function renderList(){
     </div>
   `;
   const categoryAmount = wholeHistory ? (remoteSummary ? Number((remoteSummary.byType[selectedType] || {}).amount || 0) : null) : txs.reduce((a,t)=>a+Number(t.amount || 0),0);
-  const selectedCategoryLabel=STATE.list.unclassified ? '미분류' : STATE.list.category;
-  const catTotalHtml = (selectedType && (selectedCategoryLabel || period)) ? `
+  const selectedCategoryLabel=STATE.list.unclassified ? '미분류' :
+    trail && STATE.list.category ? overviewCategoryLabel(STATE.list.category) : STATE.list.category;
+  const catTotalHtml = (selectedType && (selectedCategoryLabel || period || trail)) ? `
     <div class="list-cat-total">${selectedCategoryLabel?emo(selectedCategoryLabel):''} ${esc(selectedCategoryLabel || selectedType)} 합계 <strong>${categoryAmount == null ? '확인 중' : fmt(categoryAmount)}</strong>
-      <span>${totalCount}건${selectedCategoryLabel && categoryAmount != null && typeAmount > 0 ? ' · ' + selectedType + '의 ' + Math.round(categoryAmount / typeAmount * 100) + '%' : ''}</span></div>` : '';
+      <span>${totalCount}건${selectedCategoryLabel && categoryAmount != null && typeAmount > 0 ? ' · ' + selectedType + '의 ' + (trail?overviewShare(categoryAmount,typeAmount):Math.round(categoryAmount / typeAmount * 100) + '%') : ''}</span></div>` : '';
 
   const defaultCatsByType = {
     '지출': ['식비', '교통/차량', '주거/통신', '쇼핑/문화', '경조/이벤트', '건강/의료', '용돈', '기타'],
@@ -8401,10 +8791,10 @@ function renderList(){
   targetCats=[...new Set(targetCats.concat(historicalCats).map(cat=>String(cat || '').trim()).filter(Boolean))];
   const recentCats=(wholeHistory?STATE.list.remoteRows:monthRows).slice(0,12).map(t=>t.cat);
   const cats = ['전체',...new Set([STATE.list.category,...recentCats,...targetCats].filter(c=>c && targetCats.includes(c)))];
-  const filterChipsHtml = cats.map(c => {
-    const isSelected = !STATE.list.unclassified && ((!STATE.list.category && c === '전체') || (STATE.list.category === c));
-    const catVal = c === '전체' ? '' : c;
-    return `<button type="button" class="cat-scroll-chip ${isSelected?'on':''}" data-cat="${esc(catVal)}" onclick="filterByCat(this.dataset.cat)">${c==='전체'?'전체':emo(c)+' '+esc(c)}</button>`;
+  const filterChipsHtml = cats.map((c,i) => {
+    const catVal = i===0 ? '' : c;
+    const isSelected = !STATE.list.unclassified && (STATE.list.category || '')===catVal;
+    return `<button type="button" class="cat-scroll-chip ${isSelected?'on':''}" data-cat="${esc(catVal)}" onclick="filterByCat(this.dataset.cat)">${i===0?'전체':emo(c)+' '+esc(trail?overviewCategoryLabel(c):c)}</button>`;
   }).join('') + (unclassifiedCount || STATE.list.unclassified ? `<button type="button" class="cat-scroll-chip ${STATE.list.unclassified?'on':''}" onclick="filterUnclassified()">미분류 ${unclassifiedCount == null ? '확인 중' : unclassifiedCount+'건'}</button>` : '');
 
   const rows = STATE.list.remoteLoading && wholeHistory && !visibleRows.length
@@ -8524,6 +8914,7 @@ function renderAsset(){
   const latest=new Map();
   for(const snap of snaps)if(snap.ym && !latest.has(snap.ym))latest.set(snap.ym,snap);
   const lastSnap=latest.get(prev);
+  const recent=snaps.find(snap=>snap.ym && snap.ym<=todayYm);
   const trend=[...latest.values()].sort((a,b)=>a.ym.localeCompare(b.ym)).slice(-6);
   const max=Math.max(1,...trend.map(r=>Math.abs(r.total)));
   const gross=assetDefs.filter(d=>!d.debt).reduce((n,d)=>n+Number(items[d.key]?.value||0),0);
@@ -8559,29 +8950,35 @@ function renderAsset(){
     if (lastSnap && lastSnap[d.key] !== undefined) {
       const diff = curVal - lastSnap[d.key];
       if (diff > 0) {
-        diffHtml = `<div style="font-size:12px; color:${d.debt ? 'var(--expense)' : 'var(--income)'}; margin-top:4px;">▲ ${comma(diff)}</div>`;
+        diffHtml = `<span style="color:${d.debt ? 'var(--expense)' : 'var(--income)'}">▲ ${comma(diff)}원</span>`;
       } else if (diff < 0) {
-        diffHtml = `<div style="font-size:12px; color:${d.debt ? 'var(--income)' : 'var(--expense)'}; margin-top:4px;">▼ ${comma(Math.abs(diff))}</div>`;
+        diffHtml = `<span style="color:${d.debt ? 'var(--income)' : 'var(--expense)'}">▼ ${comma(Math.abs(diff))}원</span>`;
       } else {
-        diffHtml = `<div style="font-size:12px; color:var(--muted); margin-top:4px;">- 변동 없음</div>`;
+        diffHtml = '변동 없음';
       }
     }
 
-    return `<button type="button" class="wallet-card" onclick="openAssetEditModal('${d.key}', '${d.label}')" aria-label="${d.label} 금액 수정" style="display:flex; flex-direction:column; align-items:flex-start;">
-      <div style="width:100%; display:flex; justify-content:space-between; align-items:flex-start;">
-        <div>
-          <div class="wallet-head">
-            <div class="wallet-icon">${icon(d.icon)}</div>
-            <div style="font-size:13px;font-weight:700;color:var(--muted)">${d.label}${!d.debt&&gross?' · '+Math.round(curVal/gross*100)+'%':''}</div>
-          </div>
-          <div class="wallet-val" style="${d.debt?'color:var(--expense)':''}">${fmt(curVal)}</div>
-          ${diffHtml}
-        </div>
-        <div style="font-size:12px; color:var(--muted); opacity:0.6;">수정 ›</div>
+    const expanded=el.querySelector?.('#wallet-'+d.key)?.open;
+    const snapshot=recent && recent[d.key]!==undefined
+      ? '최근 기록 · '+esc(recent.when || recent.ym)+' · '+fmt(recent[d.key]):'최근 기록 없음';
+    return `<details id="wallet-${d.key}" class="wallet-card" ${expanded?'open':''}>
+      <summary>
+        <span class="wallet-head">
+          <span class="wallet-icon">${icon(d.icon)}</span>
+          <span>${d.label}${!d.debt&&gross>0?' · '+Math.round(curVal/gross*100)+'%':''}</span>
+          <span class="wallet-disclosure">상세</span>
+        </span>
+        <span class="wallet-val" style="${d.debt?'color:var(--expense)':''}">${fmt(curVal)}</span>
+        ${diffHtml?'<span class="wallet-change">전월 대비 '+diffHtml+'</span>':''}
+      </summary>
+      <div class="wallet-reference">
+        현재 장부 · ${esc(todayStr())}<br>${snapshot}
+        <br>${d.debt?'총자산에서 차감하는 대출 잔액이에요.':gross>0?'총자산 '+fmt(gross)+' 중 '+(curVal/gross*100).toFixed(1)+'%':'총자산 비중을 계산할 수 없어요.'}
       </div>
       ${subsHtml}
-      ${canRestore ? `<div class="wallet-hint">한 줄로 합쳐져 있어요 · 눌러서 원본 세부항목 불러오기</div>` : ''}
-    </button>`;
+      ${canRestore ? '<div class="wallet-hint">금액 수정에서 원본 세부항목을 확인할 수 있어요.</div>' : ''}
+      <button type="button" class="btn wallet-edit" onclick="openAssetEditModal('${d.key}', '${d.label}')" aria-label="${d.label} 금액 수정">금액 수정</button>
+    </details>`;
   }).join('');
 
   const curTotal = a.total || 0;
@@ -8630,26 +9027,80 @@ function renderAsset(){
   `;
 }
 
+function aiHubHtml(){
+  const tools=[
+    ['assistant','재무 비서','장부에 질문하기','spark','금액 조회 0회 · 추가 설명 1회'],
+    ['monthly','AI 소비 분석','어디에서 더 썼지?','chart','전월 비교 0회 · AI 제안 1회'],
+    ['documents','영수증·명세서','사진이나 파일로 입력하기','receipt','표 읽기 0회 · 사진 또는 PDF 1회'],
+    ['settlement','정산 점검','중복·빠진 내역 찾기','note','장부 점검 0회 · AI 제안 1회'],
+    ['reports','기간 보고서','월·분기·연간 흐름 보기','bars','보고서 조회 0회 · AI 요약 1회']
+  ];
+  return `<div class="smart-month" id="aiHub">
+    <div class="smart-head"><h1>AI 도우미</h1><button type="button" class="text-action" onclick="switchView('home')">홈으로</button></div>
+    <section class="smart-total"><h2>어떤 일을 도와드릴까요?</h2>
+      <small>장부에서 계산할 때는 AI를 쓰지 않아요. OpenAI로 보내기 전에는 내용과 사용 횟수를 확인해요.</small></section>
+    <nav aria-label="AI 도우미 작업" class="ai-hub-options">${tools.map(([mode,name,title,symbol,cost])=>
+      `<button type="button" data-ai-task="${mode}" onclick="openSmartCheck('${mode}')">
+        <span class="ai-hub-symbol">${icon(symbol)}</span>
+        <span><strong>${title}</strong><small>${name} · ${cost}</small></span><span aria-hidden="true">›</span>
+      </button>`).join('')}</nav>
+    <button class="smart-entry" type="button" onclick="openSmartCheck('usage')">AI 사용량·비용 <span>공동 한도 확인 ›</span></button>
+    ${smartHistoryHtml(true)}
+  </div>`;
+}
+function smartHistoryHtml(showEmpty=false){
+  const history=(STATE.aiHistory||[]).slice(0,8);
+  if(!history.length && !showEmpty)return '';
+  return `<section class="smart-history"><h2>최근 분석 기록 · 공동 장부</h2>
+    <small>${history.length?'저장 당시의 분석이에요. 현재 장부와 다를 수 있어요. 다시 읽기는 0회예요.':'아직 저장된 공동 분석이 없어요.'}</small>
+    ${history.map((h,i)=>`<details data-group="history${i}"><summary>${esc(ymLabel(h.ym))} · ${h.mode==='settlement'?'정산':h.mode==='report'?((h.period==='year'?'연간':h.period==='quarter'?'분기':'월간')+' 보고서'):'소비'} <small>${esc(h.when||'')}</small></summary>
+      ${smartAnalysisMeta(h)}<div class="smart-text">${esc(h.coaching||'')}</div></details>`).join('')}
+    ${showEmpty?'<small>재무 비서 문답은 이 탭에만 남고 월 이동이나 잠금 시 사라져요.</small>':''}</section>`;
+}
 function smartToolsHtml(selected){
-  const tools=[['documents','가져오기','receipt'],['assistant','재무 비서','spark'],['reports','보고서','chart']];
-  return `<nav class="smart-tools" aria-label="가계부 도우미">${tools.map(([id,label,symbol])=>
-    `<button type="button" aria-pressed="${id===selected}" onclick="openSmartCheck('${id}')">${icon(symbol)}${label}</button>`).join('')}</nav>`;
+  return `<nav class="ai-return" aria-label="도우미 이동">
+    <button class="text-action" type="button" onclick="openAiHub()">‹ AI 도우미</button>
+    ${selected==='usage'?'':'<button class="text-action" type="button" onclick="openSmartCheck(\'usage\')">AI 사용량·비용 ›</button>'}
+  </nav>`;
+}
+function smartDisclosure(payload,location){
+  return `<div class="ai-disclosure"><div><b>보낼 내용</b><span>${esc(payload)}</span></div>
+    <div><b>결과 위치</b><span>${esc(location)}</span></div></div>`;
+}
+function aiTaskStatus(p,id){
+  const cached=p.status?.cached,report=id==='periodAi';
+  const status=cached?'저장한 분석 · '+(cached.when||'공동 장부'):p.aiError?'요청 상태를 확인해 주세요':
+    p.busy?'처리 중…':p.status && !p.status.ready?'장부 계산 완료 · AI 사용 불가':'장부 계산 완료 · AI 미사용';
+  const action=cached?'저장된 분석 보기':p.aiError || (p.status && !p.status.ready)?'상태 확인':'보낼 내용 보기';
+  const click=!p.status && !p.aiError?(report?'previewPeriodAi()':p.mode==='settlement'?'previewSettlementAi()':'showAiPreview(\'aiPrivacy\')'):
+    "showAiPreview('"+id+"')";
+  return `<div class="ai-task-status">
+    <span>${esc(status)}</span>
+    <button type="button" class="text-action" data-ai-preview="${id}" onclick="${click}" ${p.busy?'disabled':''}>${action} · 0회 ›</button>
+  </div>`;
 }
 function renderAi(){
   const el=document.getElementById('v-ai');
   if(!el || !STATE.authToken || !STATE.ym)return;
   const tool=STATE.aiMode;
-  const titles={documents:'영수증 · 명세서',assistant:'재무 비서',reports:'기간 보고서'};
+  if(tool==='hub'){
+    const open=[...el.querySelectorAll('#aiHub details[open]')].map(d=>d.dataset.group);
+    el.dataset.aiSection='hub';
+    el.innerHTML=aiHubHtml();
+    el.querySelectorAll('#aiHub details').forEach(d=>{d.open=open.includes(d.dataset.group);});
+    return;
+  }
+  const titles={documents:'영수증·명세서',assistant:'재무 비서',reports:'기간 보고서',usage:'AI 사용량·비용'};
   if(Object.prototype.hasOwnProperty.call(titles,tool)){
     const section=STATE.ym+tool;
     if(el.dataset.aiSection!==section || !el.querySelector('#smartToolBody')){
       el.innerHTML=`<div class="smart-month">
-        <div class="smart-head"><h1>${titles[tool]}</h1>
-          <button class="text-action" onclick="openSmartCheck()">정산 점검</button></div>
-        ${smartToolsHtml(tool)}<div id="smartToolBody"></div></div>`;
+        ${smartToolsHtml(tool)}<div class="smart-head"><h1>${titles[tool]}</h1></div>
+        <div id="smartToolBody"></div></div>`;
       el.dataset.aiSection=section;
     }
     const root=el.querySelector('#smartToolBody');
+    if(tool==='usage')return loadAiUsagePanel(root);
     if(tool==='assistant')return renderLedgerChat(root);
     if(tool==='documents' && root.querySelector('#documentImport') && documentImportCurrent(documentImportState)){
       if(documentImportState.rows.length)updateDocumentChecks(documentImportState);
@@ -8668,20 +9119,16 @@ function renderAi(){
   const oldOpen=new Set([...el.querySelectorAll('details[open]')].map(d=>d.dataset.group));
   const body=future?'<p>이번 달이나 이전 달을 선택해 주세요.</p>':p.loading?
     '<p role="status"><span class="spinner"></span> 저장한 장부를 확인하고 있어요…</p>':
-    p.error?'<p role="alert">'+esc(p.error)+'</p>':(preview?smartCheckHtml(p.check):'')+smartAiHtml(p);
-  const history=(STATE.aiHistory||[]).slice(0,8);
+    p.error?'<p role="alert">'+esc(p.error)+'</p>':aiTaskStatus(p,'aiPrivacy')+(preview?smartCheckHtml(p.check):'')+smartAiHtml(p);
   el.innerHTML=`<div class="smart-month">
-    <div class="smart-head"><h1>${esc(ymLabel(ym))} ${preview?'정산 점검':'소비 분석'}</h1>
+    ${smartToolsHtml(mode)}
+    <div class="smart-head"><h1>${esc(ymLabel(ym))} ${preview?'정산 점검':'AI 소비 분석'}</h1>
       <button class="text-action" onclick="openSmartCheck(STATE.aiMode)" ${p.busy || p.loading?'disabled':''}>새로고침</button></div>
     <div class="smart-tabs"><button aria-pressed="${preview}" onclick="openSmartCheck('settlement')">정산 점검</button>
       <button aria-pressed="${!preview}" onclick="openSmartCheck('monthly')">AI 소비 분석</button></div>
-    ${smartToolsHtml(mode)}
     ${body}
     ${preview && ym<todayStr().slice(0,7)?'<button class="smart-entry" onclick="openSettlement(STATE.ym)">월 정산 열기 ›</button>':''}
-    ${history.length?`<section class="smart-history"><h2>최근 분석 기록</h2>
-      <small>저장 당시의 분석이에요. 현재 장부와 다를 수 있어요.</small>
-      ${history.map((h,i)=>`<details data-group="history${i}"><summary>${esc(ymLabel(h.ym))} · ${h.mode==='settlement'?'정산':h.mode==='report'?((h.period==='year'?'연간':h.period==='quarter'?'분기':'월간')+' 보고서'):'소비'} <small>${esc(h.when||'')}</small></summary>
-        ${smartAnalysisMeta(h)}<div class="smart-text">${esc(h.coaching||'')}</div></details>`).join('')}</section>`:''}
+    ${smartHistoryHtml()}
   </div>`;
   if(el.dataset.aiSection===ym+mode)el.querySelectorAll('details').forEach(d=>{if(oldOpen.has(d.dataset.group))d.open=true;});
   el.dataset.aiSection=ym+mode;
@@ -8728,9 +9175,83 @@ function smartAnalysisMeta(item){
 function smartUsageHtml(s,beforeSend){
   const u=s?.usage;
   if(!u || s.provider!=='openai')return '';
-  return `<small>${esc(ymLabel(u.month))} 공동 사용 ${u.used}/${u.limit}회${u.usdLimit!=null?' · 월 추정액 '+u.estimatedUsd+' / 한도 '+u.usdLimit+' USD':''}</small>
-    ${beforeSend && u.reserveUsd!=null?`<small>요청 전 한도에서 ${u.reserveUsd} USD를 확보하고, 응답 사용량으로 추정액을 조정해요.</small>`:''}`;
+  const remaining=Math.max(0,u.remaining??(u.limit-u.used));
+  const cost=u.usdLimit==null?'':' · 월 추정액 '+u.estimatedUsd+' / 한도 '+u.usdLimit+' USD';
+  return `<small>${esc(ymLabel(u.month))} 공동 사용 ${esc(u.used)}/${esc(u.limit)}회 · ${remaining}회 남음${esc(cost)}</small>
+    ${beforeSend && u.reserveUsd!=null?`<small>요청 전 ${esc(u.reserveUsd)} USD를 한도에서 확보해요. 응답 사용량으로 추정액을 조정하며 사용량을 모르면 확보액이 유지돼요.</small>`:''}`;
 }
+function aiUsagePanelHtml(s){
+  const {usage:u,reserves:r,groups}=s;
+  const labels={monthly:'소비 분석',settlement:'정산 점검',question:'비서 설명',intent:'질문 다듬기',
+    photo:'사진 인식',pdf:'PDF 인식',report:'기간 보고서',previous:'기능별 집계 이전'};
+  const money=v=>v.toFixed(6).replace(/0+$/,'').replace(/\.$/,'')+' USD';
+  const left=Math.max(0,Math.round((u.usdLimit-u.estimatedUsd)*1e6)/1e6);
+  const meter=(name,used,limit,remaining)=>`<div class="ai-meter">
+    <b>${name}</b><strong>${remaining} 남음</strong>
+    <progress aria-label="${name} 사용률" value="${limit?Math.min(1,used/limit):0}" max="1"></progress></div>`;
+  return `<section id="usagePanel" class="smart-total">
+    <div class="smart-head"><h2>${esc(ymLabel(u.month))} 공동 사용량</h2>
+      <button type="button" class="text-action" onclick="openSmartCheck('usage')">새로고침</button></div>
+    <small>${esc(s.model)} · 두 작성자 합산 · 서울 기준 매월 1일 초기화</small>
+    ${meter('호출 '+u.used+' / '+u.limit+'회',u.used,u.limit,u.remaining+'회')}
+    ${meter('추정 '+money(u.estimatedUsd)+' / '+money(u.usdLimit),u.estimatedUsd,u.usdLimit,money(left))}
+    ${s.busy?'<p role="status">진행 중인 요청은 확보액을 포함해요. 완료 뒤 다시 확인하세요.</p>':''}
+    ${!s.ready?`<p>${esc(s.reason)}</p>`:''}
+    <small>조회한 거래 월과 관계없이 실제 요청한 달에 반영해요. 이 화면은 가계부 추정치예요. OpenAI 청구액과 크레딧 잔액은 별도로 확인하세요.</small>
+    </section>
+    <section class="smart-provider"><h2>기능별 사용 내역</h2>
+    ${groups.length?`<dl>${groups.map(g=>`<div><dt>${esc(labels[g.mode]||'기타')} · ${g.used}회</dt><dd>${money(g.estimatedUsd)}</dd></div>`).join('')}</dl>`:
+      '<p>이번 달에 호출한 기록이 없어요.</p>'}
+    <small>저장된 요약을 다시 보거나 장부에서 직접 계산하면 차감되지 않아요.</small></section>
+    <section class="smart-provider"><h2>요청 전 필요한 여유 금액</h2>
+    <dl>${[['text','질문·분석'],['photo','사진 한 장'],['pdf','PDF 전체']].map(([id,label])=>
+      `<div><dt>${label}</dt><dd>${money(r[id])}${!u.remaining?' · 횟수 소진':left<r[id]?' · 잔여액 부족':''}</dd></div>`).join('')}</dl>
+    <small>요청마다 1회와 위 금액을 확보한 뒤 응답 토큰으로 다시 계산해요. 실패한 요청도 횟수가 차감되며 사용량을 알 수 없으면 확보액이 유지돼요.</small></section>`;
+}
+
+function spendingBreakdownHtml(s){
+  const {increases=[],decreases=[],flexible=[]}=s.local||{};
+  const t=s.totals;
+  const table=(items,title,sign)=>!items.length?'':`<h3>${title}</h3>${items.map(item=>
+    `<div class="change-line"><b>${esc(item.name||'미분류')}</b>
+     <strong>${sign}${fmt(Math.abs(item.current-item.previous))}</strong>
+     <small>전월 ${item.previousCount}건 ${fmt(item.previous)} → 이번 ${item.count}건 ${fmt(item.current)}</small></div>`).join('')}`;
+  const changes=!increases.length && !decreases.length?'':`<section class="smart-provider" id="expenseChanges">
+    <h2>어디에서 달라졌나요?</h2><small>${t.remainingDays?'같은 시점까지':'월 전체'} · 증감액이 큰 순서로 각각 최대 3개예요.</small>
+    ${table(increases,'늘어난 지출','+')}${table(decreases,'줄어든 지출','−')}
+    <small>분류 이름과 세부 내역은 외부로 보내지 않아요.</small></section>`;
+  const choices=flexible.filter(x=>x.variable>0 && x.variable<=Number.MAX_SAFE_INTEGER/12);
+  if(!choices.length)return changes;
+  const ym=s.ym;
+  const key=JSON.stringify(choices);
+  const panel=STATE.aiPanel;
+  const last=panel?.simulation;
+  const choice=last?.key===key?last:{index:0,percent:10};
+  const rows=choices.map((c,i)=>`<option value="${i}" ${i===choice.index?'selected':''}>${esc(c.name)} · ${fmt(c.variable)}</option>`).join('');
+  const rates=[5,10,15,20,30].map(n=>`<option value="${n}" ${n===choice.percent?'selected':''}>${n}%</option>`).join('');
+  return changes+`<section class="smart-provider" id="expenseScenario">
+    <h2>다음 달에 줄여 본다면</h2>
+    <small>${esc(ymLabel(ym))} ${t.remainingDays?'현재까지':'전체'} 지출 중 고정비와 등록 정기거래를 뺀 분류 상위 3개예요.</small>
+    <div class="scenario-controls"><label>변동 지출<select id="cutCategory" onchange="updateCutScenario()">${rows}</select></label>
+      <label>줄일 비율<select id="cutRate" onchange="updateCutScenario()">${rates}</select></label></div>
+    <output aria-live="polite" id="cutResult">${cutScenarioText(choices[choice.index],choice.percent)}</output>
+    <small>선택한 지출액이 매달 같다고 가정해요. 월중에는 현재까지의 금액만 사용해요. 실제 예산은 바뀌지 않아요.</small></section>`;
+}
+function cutScenarioText(c,rate){
+  const monthly=Math.round(c.variable*rate/100);
+  return `월 ${fmt(monthly)} · 1년 ${fmt(monthly*12)} 절약 가능<br><small>한 달 목표 ${fmt(c.variable-monthly)} · ${fmt(c.variable)}에서 ${rate}% 절감</small>`;
+}
+function updateCutScenario(){
+  const panel=STATE.aiPanel;
+  if(!panel || !isCurrentAiPanel(panel))return;
+  const choices=(panel.status?.local?.flexible||[]).filter(x=>x.variable>0 && x.variable<=Number.MAX_SAFE_INTEGER/12);
+  const index=Number(document.getElementById('cutCategory').value);
+  const percent=Number(document.getElementById('cutRate').value);
+  if(!choices[index] || ![5,10,15,20,30].includes(percent))return;
+  panel.simulation={index,percent,key:JSON.stringify(choices)};
+  document.getElementById('cutResult').innerHTML=cutScenarioText(choices[index],percent);
+}
+
 function smartMonthDay(value){
   return String(value).replace(/^(\d{4})(\d{2})(\d{2})$/,'$1-$2-$3');
 }
@@ -8762,7 +9283,7 @@ function smartMonthlyInsights(s){
     <small>오늘까지 정기 표시가 없는 변동비의 하루 평균이 남은 ${t.remainingDays}일 동안 이어진다고 가정했어요. 등록된 정기지출은 오늘 예정분부터 더해요.</small>
     ${Number.isFinite(t.budgetPerDay)?`<p><b>내일부터 하루 ${fmt(t.budgetPerDay)}</b></p>
       <small>예산을 정한 분류만 계산했어요. 남은 예산에서 해당 분류의 정기지출 예정액을 먼저 뺐어요.</small>`:''}</section>`:'';
-  return summary+averages+forecast;
+  return summary+spendingBreakdownHtml(s)+averages+forecast;
 }
 function smartAiHtml(p){
   const s=p.status;
@@ -8789,7 +9310,7 @@ function smartAiHtml(p){
   const provider=s?.provider==='openai'?'OpenAI':'';
   const btn=p.mode==='settlement'?'previewSettlementAi()':"openSmartCheck('monthly')";
   const body=!s?`<p>먼저 전송할 집계값과 제공자, 사용 한도를 확인하세요. 이 단계에서는 외부로 보내지 않아요.</p>
-    <button class="smart-action" onclick="${btn}" ${p.busy?'disabled':''}>${p.busy?'확인 중…':'AI 연결 · 전송 항목 확인'}</button>`:
+    <button class="smart-action" onclick="${btn}" ${p.busy?'disabled':''}>${p.busy?'확인 중…':'보낼 내용 보기 · 0회'}</button>`:
     `${provider?`<b>${provider} · ${esc(s.model)}</b>`:''}
     ${smartUsageHtml(s,!s.cached && s.ready)}
     ${!s.cached && p.mode==='monthly' && !(STATE.aiHistory||[]).some(h=>h.ym===p.ym && (!h.mode || h.mode==='monthly'))?'<p>아직 분석한 기록이 없어요.</p>':''}
@@ -8797,9 +9318,10 @@ function smartAiHtml(p){
       <dl>${entries.map(([k,v])=>`<div><dt>${esc(labels[k]||k)}</dt><dd>${esc(format(k,v))}</dd></div>`).join('')}</dl></details>`:''}
     ${s.cached?`<div class="smart-text">${esc(s.cached.coaching)}</div><small>${esc(s.cached.when)} · 같은 집계로 저장한 결과예요.</small>${smartAnalysisMeta(s.cached)}`:
       !s.ready || !provider?`<p>${esc(s.reason||'지금은 분석할 수 없어요.')}</p>${!s.snapshotId?'<small>관리자가 비공개 서버에서 OpenAI를 설정하면 사용할 수 있어요. 키를 가계부에 입력하지 마세요.</small>':''}`:
-      `<p>선택 월과 ${p.mode==='monthly'?'기간별 통계·예측을 포함한 ':''}집계 숫자만 ${provider}에 보내요. 이름·분류명·내역·계좌·메모는 제외해요. 분석은 공동 장부에 남으며, 거래와 마감은 그대로 유지돼요.</p>
-      <button class="smart-action" id="runAiBtn" onclick="triggerAiAnalysis()" ${p.busy?'disabled':''}>${p.busy?'분석 중…':provider+'에 보내기 확인'}</button>`}`;
-  return `${p.mode==='monthly'?smartMonthlyInsights(s):''}<section class="smart-provider" id="aiPrivacy"><h2>${p.mode==='settlement'?'AI로 점검 순서 정리':'전월과 소비 비교'}</h2>
+      `${smartDisclosure(p.mode==='monthly'?'선택 월과 통계·예측 집계 숫자':'선택 월과 정산 점검 집계 숫자','공동 장부 · 거래와 마감은 그대로')}
+      <small>이름·분류명·거래 내역·계좌·메모는 OpenAI에 보내지 않아요.</small>
+      <button class="smart-action" id="runAiBtn" onclick="triggerAiAnalysis()" ${p.busy?'disabled':''}>${p.busy?'분석 중…':'AI 분석 요청 · 1회'}</button>`}`;
+  return `${p.mode==='monthly'?smartMonthlyInsights(s):''}<section class="smart-provider" id="aiPrivacy" tabindex="-1"><h2>${p.mode==='settlement'?'AI로 점검 순서 정리':'전월과 소비 비교'}</h2>
     ${s?.cached?'':`<p>금액은 장부에서 계산해요. AI는 먼저 확인할 항목만 제안해요.</p>
       <small>AI가 제시한 값이 장부와 다르거나 응답을 검증하기 어려우면 장부 기준 요약을 보여 드려요.</small>`}
     ${p.aiError?`<p role="alert">${esc(p.aiError)}</p>`:''}${body}</section>`;
@@ -8859,14 +9381,22 @@ function renderReview(){
     <div class="sec-title" style="margin-top:8px">${esc(ymLabel(currentYm))} 월정리 &amp; 부부 회고</div>
     
     <div class="card" style="margin-bottom:16px;">
-      <div style="font-size:14px; font-weight:700; margin-bottom:12px; color:var(--muted)">이번 달 결산 요약</div>
-      <div class="mini3" style="margin-top:0; margin-bottom:12px;">
-        <div class="mini"><div class="l">총수입</div><div class="v in">${fmt(s.income)}</div></div>
-        <div class="mini"><div class="l">총지출</div><div class="v out">${fmt(s.expense)}</div></div>
+      <div style="font-size:14px; font-weight:700; margin-bottom:12px; color:var(--muted)">${esc(ymLabel(currentYm))} 결산 요약</div>
+      <div class="mini3 review-metrics" style="margin-top:0; margin-bottom:12px;">
+        <button type="button" class="mini" data-kind="수입" onclick="openCategoryOverview(this.dataset.kind,'review')"><span class="l">총수입 ›</span><span class="v in">${fmt(s.income)}</span></button>
+        <button type="button" class="mini" data-kind="지출" onclick="openCategoryOverview(this.dataset.kind,'review')"><span class="l">총지출 ›</span><span class="v out">${fmt(s.expense)}</span></button>
       </div>
-      <div class="mini3" style="margin-top:0;">
-        <div class="mini"><div class="l">저축률</div><div class="v sv">${s.savingRate}%</div></div>
-        <div class="mini"><div class="l">남은 돈</div><div class="v" style="color:var(--forest);">${fmt(s.left)}</div></div>
+      <div class="mini3 review-metrics" style="margin-top:0;">
+        <button type="button" class="mini" aria-controls="reviewSaving" aria-expanded="false" onclick="toggleReviewFormula(this)"><span class="l">저축률 · 계산식</span><span class="v sv">${s.income>0?s.savingRate+'%':'계산 보류'}</span></button>
+        <button type="button" class="mini" aria-controls="reviewLeft" aria-expanded="false" onclick="toggleReviewFormula(this)"><span class="l">남은 돈 · 계산식</span><span class="v" style="color:var(--forest);">${fmt(s.left)}</span></button>
+      </div>
+      <div id="reviewSaving" class="review-formula" hidden>
+        ${s.income>0?`저축·투자 ${fmt(s.save)} ÷ 수입 ${fmt(s.income)} × 100 ≈ ${s.savingRate}%`:'수입이 없어 저축률을 계산하지 않았어요.'}
+        <button type="button" class="text-action" onclick="openCategoryOverview('저축','review')">저축·투자 내역 ›</button>
+      </div>
+      <div id="reviewLeft" class="review-formula" hidden>
+        수입 ${fmt(s.income)} − 지출 ${fmt(s.expense)} − 저축·투자 ${fmt(s.save)} − 대출상환 ${fmt(s.repay)}${s.unclassified?' − 유형 미분류 '+fmt(s.unclassified):''} = ${fmt(s.left)}
+        <button type="button" class="text-action" onclick="openCategoryOverview('대출상환','review')">대출상환 내역 ›</button>
       </div>
     </div>
 
@@ -8922,16 +9452,23 @@ function renderReview(){
     field.oninput=()=>{r.draft[key]=field.value;};
   }
 }
+
+function toggleReviewFormula(button){
+  const el=document.getElementById(button.getAttribute('aria-controls'));
+  el.hidden=!el.hidden;
+  button.setAttribute('aria-expanded',String(!el.hidden));
+}
 function documentImportHtml(){
   const d=documentImportCurrent(documentImportState)?documentImportState:newDocumentImport();
   const blocked=documentMonthBlock(d);
-  const content=blocked?`<p role="alert">${esc(blocked)}</p>`:
+  const content=blocked && !d.rows.length?`<p role="alert">${esc(blocked)}</p>`:
     d.busy?`<p role="status">${esc(d.busy)}</p>`:
     d.rows.length?documentRowsHtml(d):
     d.url?documentPreviewHtml(d):
     `<section class="smart-provider">
       <h2>거래를 파일에서 가져오기</h2>
-      <p>사진·캡처·PDF는 전송에 동의하면 OpenAI로 최대 20건을 읽어요. CSV·TSV와 단일 시트 XLSX는 이 기기에서 최대 300건을 읽어요.</p>
+      <p><b>AI 1회</b> · 사진·캡처·PDF는 전송에 동의하면 OpenAI로 최대 20건을 읽어요.</p>
+      <p><b>AI 0회</b> · CSV·TSV와 단일 시트 XLSX는 이 기기에서 최대 300건을 읽어요.</p>
       <p class="finance-alert">카드·계좌번호, 이름, 주소와 연락처를 먼저 가려 주세요. 사진은 다음 화면에서 가릴 수도 있어요.</p>
       <p>JPG·PNG·WebP 사진은 최대 15MB까지 선택하면 기기에서 3MB 이하로 줄여요. PDF와 표는 최대 3MB예요.</p>
       <label class="doc-camera">영수증 촬영
@@ -8952,7 +9489,7 @@ function documentImportHtml(){
     </div>
     <p id="documentError" role="alert" ${d.error?'':'hidden'}>${esc(d.error)}</p>
     ${content}
-    <p class="finance-caption">파일과 검토 목록은 화면을 떠나거나 월을 바꾸면 지워져요. 장부에는 자동으로 기록하지 않아요.</p>
+    <p class="finance-caption">검토 목록은 이 화면에만 남아요. 다른 달은 ‘이어서 검토’를 이용하세요. 일반 월 이동이나 화면 이탈 시 파일과 검토 목록이 지워져요. 장부에는 자동으로 기록하지 않아요.</p>
   </section>`;
 }
 function renderDocumentImport(){
@@ -8996,7 +9533,7 @@ function toggleDocumentZoom(button){
 }
 function documentPreviewHtml(d){
   if(d.masks)return documentMaskHtml(d);
-  const s=d.status,u=s?.usage;
+  const s=d.status;
   const pdf=d.params.mimeType==='application/pdf';
   const preview=pdf?
     `<p class="finance-alert">PDF는 이 화면에서 미리 볼 수 없어요. 보내기 전에 기기에서 원본을 직접 확인해 주세요.
@@ -9012,16 +9549,15 @@ function documentPreviewHtml(d){
       <option value="statement" ${d.kind==='statement'?'selected':''}>카드·계좌 명세서</option>
     </select></label>
     ${pdf?'<p>개인정보가 보이면 비우기를 누르고 가린 파일을 다시 선택하세요.</p>':''}
-    ${s?.usage?.reserveUsd!=null?`<p>${pdf?'PDF는 긴 문서 처리에 대비해 최대 ':'사진은 '}${esc(s.usage.reserveUsd)} USD를 월 한도에서 먼저 확보해요. 응답 후 실제 사용량으로 계산한 추정 비용만 차감해요. 사용량을 확인하지 못하면 확보한 금액을 유지해요.</p>`:''}
+    ${smartUsageHtml(s,true)}
     ${s?.ready?`<p><strong>OpenAI · ${esc(s.model)}</strong></p>
-      <p>${esc(ymLabel(u.month))} 공동 사용 ${esc(u.used)}/${esc(u.limit)}회
-      ${u.usdLimit!=null?' · 추정 비용 '+esc(u.estimatedUsd)+' / '+esc(u.usdLimit)+' USD':''}</p>
+      ${smartDisclosure((pdf?'PDF 모든 페이지':'최종 사진 전체')+'와 문서 종류','이 화면에서 검토 · 장부에 자동 입력 안 함')}
       <p class="finance-alert">파일 전체와 문서 종류를 OpenAI에 보내요. 가리지 않은 개인정보도 포함되고 AI 사용료가 발생할 수 있어요.</p>
       <label class="doc-check"><input type="checkbox" id="documentConsent" onchange="document.getElementById('documentSend').disabled=!this.checked">내용을 확인했고 이 파일의 외부 전송에 동의해요.</label>
-      <button type="button" class="smart-action" id="documentSend" disabled onclick="sendDocumentFile()">OpenAI에 보내기 확인</button>`:
+      <button type="button" class="smart-action" id="documentSend" disabled onclick="sendDocumentFile()">AI 문서 인식 요청 · 1회</button>`:
       `${s?`<p role="status">${esc(s.reason || '지금은 문서를 인식할 수 없어요.')}</p>`:''}
       <p>먼저 가계부 서버에서 파일 종류·크기·식별값으로 사용 가능 여부를 확인해요. 이때 파일 자체는 보내지 않아요.</p>
-      <button type="button" class="smart-action" id="documentCheck" onclick="checkDocumentProvider()">AI 연결과 사용 한도 확인</button>`}
+      <button type="button" class="smart-action" id="documentCheck" onclick="checkDocumentProvider()">보낼 내용과 한도 확인 · 0회</button>`}
   </section>`;
 }
 function documentCategoryOptions(row){
@@ -9030,8 +9566,9 @@ function documentCategoryOptions(row){
 }
 function documentRowHtml(d,r,i,current){
   const receipt=!d.local && d.kind==='receipt';
-  return `<article class="smart-provider" data-document-row="${i}">
+  return `<article class="smart-provider" data-document-row="${i}" data-version="${r.displayVersion||0}">
     <h2>${i+1}번째 거래${r.uncertain?' · 원본과 대조 필요':receipt?' · 상호 확인':''}</h2>
+    ${r.original?`<p class="finance-caption">빠른 입력 전 · ${esc(r.original)}</p>`:''}
     <div class="finance-grid">
       <label>거래 날짜<input type="date" value="${esc(r.date)}" oninput="editDocumentField(${i},'date',this.value)"></label>
       <label>금액(원)<input inputmode="numeric" value="${esc(r.amount)}" oninput="editDocumentField(${i},'amount',this.value)"></label>
@@ -9046,6 +9583,7 @@ function documentRowHtml(d,r,i,current){
     <label>결제수단 별칭(선택)<input value="${esc(r.source)}" maxlength="80" placeholder="예시 생활비 카드" oninput="editDocumentField(${i},'source',this.value)"></label>
     <p id="docFlag${i}" class="doc-flag" role="status"></p>
     <p id="docCompare${i}" class="finance-caption" hidden></p>
+    <button type="button" class="text-action" id="docSeparate${i}" hidden onclick="confirmDocumentSeparate(${i})"></button>
     ${current?`<button class="smart-action" type="button" id="docAction${i}" onclick="openDocumentQuickEntry(${i})">이 거래를 빠른 입력으로</button>`:
       `<label class="doc-check"><input type="checkbox" id="docAction${i}" onchange="editDocumentField(${i},'selected',this.checked)">확인하고 초안에 포함</label>`}
   </article>`;
@@ -9059,17 +9597,22 @@ function documentRowsHtml(d){
     ${!d.local && (d.model || d.estimatedUsd!=null)?`<p class="finance-caption" id="docUsage">OpenAI${d.model?' · '+esc(d.model):''}${d.estimatedUsd!=null?' · 이번 요청 추정 비용 '+esc(d.estimatedUsd)+' USD':''}</p>`:''}
     ${d.truncated?'<p class="finance-alert" role="alert">일부 거래만 읽었어요. 빠진 거래는 원본에서 확인해 주세요.</p>':''}
     ${!d.local && d.kind==='receipt'?'<p id="receiptNameHint" class="finance-alert"><strong>상호와 지점명을 영수증 원본과 대조하세요.</strong> 글자를 잘못 읽었거나 지점명이 빠졌다면 아래 내역에서 고쳐 주세요.</p>':''}
-    <p>${d.local?'표를 이 기기에서 읽었어요.':'인식한 값은 실제 파일과 다를 수 있어요.'} 날짜·입출금 방향·금액·분류를 확인해 주세요. 선택한 달 밖의 거래와 중복 후보는 제외해요.</p>
+    <p>${d.local?'표를 이 기기에서 읽었어요.':'인식한 값은 실제 파일과 다를 수 있어요.'} 날짜·입출금 방향·금액·분류를 확인하세요. 일치하는 중복은 제외하고, 유사 거래만 대조 후 별도로 추가할 수 있어요.</p>
+    ${d.drafted?`<p role="status">${d.drafted}건을 정산 초안에 추가했어요. 미선택 거래는 이 화면에 남아 있어요.</p><button class="btn" id="docOpenDraft" type="button" onclick="switchView('settlement')">정산 초안 보기</button>`:''}
+    <div id="docOtherMonths" class="smart-head" hidden>
+      <label>다른 달<select id="docTargetMonth"></select></label>
+      <button type="button" class="btn" id="docContinue" onclick="continueDocumentMonth(document.getElementById('docTargetMonth').value)">이어서 검토</button>
+    </div>
     <p>${current?'이번 달 거래는 한 건씩 빠른 입력에서 수정하고 직접 저장하세요.':'선택한 거래만 공동 정산 초안에 추가해요. 거래 저장은 정산에서 따로 진행하세요.'}</p>
     ${d.url?`<details id="docCompare"><summary>전송한 사진과 대조하기</summary>${documentPhotoHtml(d,true)}</details>`:''}
-    ${check.incomplete?'<button class="smart-action" id="documentCheckMonth" type="button" onclick="checkDocumentMonth()">이 달의 남은 거래를 불러와 중복 확인</button>':''}
+    <button class="smart-action" id="documentCheckMonth" type="button" ${check.incomplete?'':'hidden'} onclick="checkDocumentMonth()">이 달의 남은 거래를 불러와 중복 확인</button>
     ${d.rows.slice(start,start+DOCUMENT_PAGE_SIZE).map((r,j)=>documentRowHtml(d,r,start+j,current)).join('')}
     ${pages>1?`<nav class="finance-actions" aria-label="검토할 거래 목록">
       <button type="button" class="btn" ${d.page?'':'disabled'} onclick="pageDocumentRows(${d.page-1})">이전</button>
       ${d.page+1} / ${pages}
       <button type="button" class="btn" ${d.page+1<pages?'':'disabled'} onclick="pageDocumentRows(${d.page+1})">다음</button>
     </nav>`:''}
-    ${current?'':'<button class="smart-action" id="documentAppend" type="button" disabled onclick="appendDocumentDraft()">선택한 거래를 정산 초안에 추가</button>'}
+    ${current?'':'<p id="docSummary" class="finance-caption"></p><button class="smart-action" id="documentAppend" type="button" disabled onclick="appendDocumentDraft()">선택한 거래를 정산 초안에 추가</button>'}
   </section>`;
 }
 function updateDocumentChecks(d){
@@ -9077,16 +9620,26 @@ function updateDocumentChecks(d){
   const check=documentReview(d);
   let count=0;
   d.rows.forEach((row,i)=>{
+    if(row.approved && row.approved!==check.approvals[i]){delete row.approved;row.selected=false;}
     if(!check.allowed[i])row.selected=false;
     if(row.selected)count++;
-    const action=document.getElementById('docAction'+i);
+    let action=document.getElementById('docAction'+i);
     if(!action)return;
+    if(row.quickId){
+      const saved=STATE.transactions?.find(t=>!t.syncState && (t.txId===row.quickId || t.clientId===row.quickId));
+      reflectDocumentSubmission(row,saved);
+      const article=action.closest('article');
+      if(Number(article.dataset.version)!==(row.displayVersion||0)){
+        article.outerHTML=documentRowHtml(d,row,i,true);
+        action=document.getElementById('docAction'+i);
+      }
+    }
     action.disabled=!check.allowed[i];
     if(action.type==='checkbox')action.checked=row.selected;
     const flag=document.getElementById('docFlag'+i);
-    flag.textContent=check.blocked || check.issues[i] || (check.incomplete?'전체 거래 대조 필요':'');
+    flag.textContent=check.blocked || check.issues[i] || (check.incomplete?'전체 거래 대조 필요':row.approved?'별도 거래로 확인했어요.':'');
     flag.hidden=!flag.textContent;
-    flag.classList.toggle('doc-sent',!!row.quickId);
+    flag.classList.toggle('doc-sent',!!row.approved || (!!row.quickId && flag.textContent.includes('저장 완료')));
     if(row.quickId){
       action.textContent='빠른 입력으로 넘긴 거래';
       action.closest('article').querySelectorAll('input,select').forEach(input=>input.disabled=true);
@@ -9094,21 +9647,71 @@ function updateDocumentChecks(d){
     const compare=document.getElementById('docCompare'+i),match=check.matches[i];
     compare.hidden=!match;
     compare.textContent=match?'비교 거래 · '+match.desc+' · '+(match.cat||'미분류')+' · '+(match.source||'결제수단 미입력'):'';
+    const separate=document.getElementById('docSeparate'+i);
+    separate.hidden=!check.approvals[i];
+    separate.textContent=row.approved?'별도 거래 확인 취소':'별도 거래로 확인';
     const advice=document.getElementById('docAdvice'+i);
     const cat=row.type && !row.cat && !row.quickId && quickEntryCategoryAdvice(row.desc,row.type).category;
     advice.hidden=!cat;
     advice.textContent=cat?'추천 분류 적용 · '+cat:'';
   });
+  const more=document.getElementById('documentCheckMonth');
+  if(more)more.hidden=!check.incomplete;
+  const picker=document.getElementById('docTargetMonth');
+  if(picker){
+    const months=documentReviewMonths(d),key=months.join(',');
+    if(picker.dataset.months!==key){
+      const selected=picker.value;
+      picker.innerHTML=months.map(ym=>`<option value="${ym}">${esc(ymLabel(ym))}</option>`).join('');
+      if(months.includes(selected))picker.value=selected;
+      picker.dataset.months=key;
+    }
+    document.getElementById('docOtherMonths').hidden=!months.length;
+  }
   const append=document.getElementById('documentAppend');
   if(append){
+    document.getElementById('docSummary').textContent=documentDraftSummary(d).replaceAll('\n',' / ')+' (입출금 구분 없이 더한 금액)';
     append.disabled=!count;
     append.textContent=count?count+'건을 정산 초안에 추가':'선택한 거래를 정산 초안에 추가';
   }
   const error=document.getElementById('documentError');
   if(error){error.textContent=d.error;error.hidden=!d.error;}
 }
+// 서버 답변을 바꾸지 않고, 한 구분의 합계만 묻는 경우 그 금액을 앞으로 옮긴다.
+// 일부 수신·다른 월·이전 리비전의 내역으로 서버 합계의 건수를 추정하지 않는다.
+function ledgerAnswerSummary(turn){
+  const a=turn?.answer;
+  if(!a || a.clarify || a.totals.matchedExpense!=null || turn.params.previousQuestion)return;
+  const text=turn.params.question.replace(/\s+/g,'');
+  const m=text.match(/^(?:(?:20\d\d년)?\d{1,2}월|이번달|이달|지난달|이번분기|올해|작년)?(?:의|에)?(?:총)?(수입|소득|지출|소비|저축(?:·투자)?|대출상환|상환)(?:액|금액)?(?:은|는|이|가)?(?:총|합계)?얼마(?:야|예요|인가요|지|였어)?[?.!？]*$/);
+  if(!m)return;
+  const [type,key]=/수입|소득/.test(m[1])?['수입','income']:/지출|소비/.test(m[1])?['지출','expense']:
+    /저축/.test(m[1])?['저축','save']:['대출상환','repay'];
+  const amount=a.totals[key],result={type,amount,label:type==='저축'?'저축·투자':type};
+  const base=STATE.serverMonth;
+  if(a.period!=='month' || turn.params.spanMonths || STATE.ym!==a.ym || base?.ym!==a.ym ||
+    !Number.isFinite(amount) || !Array.isArray(base.transactions) || base.count!==base.transactions.length ||
+    a.revision!==base.revision || base.revision!==STATE.revision || a.from!==a.ym+'-01' || a.through.slice(0,7)!==a.ym)return result;
+  const period={ym:a.ym,source:'assistant',day:Number(a.through.slice(8)),fullMonth:a.through===lastDateOfYm(a.ym),includePending:false};
+  const rows=reportPeriodRows(period,base.transactions);
+  const matches=rows.filter(r=>r.type===type);
+  if(rows.length===a.totals.transactions && matches.reduce((sum,r)=>sum+Number(r.amount),0)===amount){
+    result.count=matches.length;
+    result.period=period;
+  }
+  return result;
+}
+function openLedgerAnswerRows(){
+  const chat=STATE.ledgerChat;
+  if(!ledgerChatCurrent(chat) || STATE.aiMode!=='assistant' || chat.busy)return;
+  const summary=ledgerAnswerSummary(chat.turns.at(-1));
+  if(!summary?.period)return toast('저장 내역을 다시 확인한 뒤 질문해 주세요.',true);
+  openMonthList(summary.type,summary.period,'');
+}
+
 function ledgerChatPreview(turn,chat){
   const s=turn.status,a=turn.answer;
+  if(a.clarify)return '';
   const provider=s?.provider==='openai'?'OpenAI':'';
   const labels={startDate:'기간 시작',throughDate:'기간 끝',previousStartDate:'비교 시작',previousThroughDate:'비교 끝',
     transactions:'건수',income:'수입',expense:'지출',save:'저축·투자',repay:'대출 상환',left:'수지 잔액',savingRate:'저축률',
@@ -9117,21 +9720,24 @@ function ledgerChatPreview(turn,chat){
     matchedCount:'관련 건수',previousMatchedCount:'이전 관련 건수',topCategoryExpense:'최대 분류 지출',topIncrease:'최대 증가액',
     budget:'예산',budgetSpent:'예산 사용액',budgetLeft:'남은 예산',upcomingCount:'예정 건수',upcomingAmount:'예정액',
     netAssets:'순자산',assetsDate:'자산 기준일',goalAmount:'목표액',remainingGoal:'목표까지 차액',estimatedMonths:'예상 개월',
+    monthlySaving:'가정한 월 저축액',cutPercent:'절감 비율',cutSaving:'추가 저축 가능액',
     scenarioAmount:'가정한 지출',scenarioLeft:'가정한 잔액'};
   const value=(k,n)=>k.endsWith('Date')?String(n).replace(/^(\d{4})(\d{2})(\d{2})?$/,(_,y,m,d)=>y+'-'+m+(d?'-'+d:'')):
-    k==='savingRate'?(s.totals.income>0?n+'%':'계산 보류 (전송값 0)'):k==='estimatedMonths'?n+'개월':/Count$|transactions/i.test(k)?comma(n)+'건':fmt(n);
+    k==='cutPercent'?n+'%':k==='savingRate'?(s.totals.income>0?n+'%':'계산 보류 (전송값 0)'):k==='estimatedMonths'?n+'개월':/Count$|transactions/i.test(k)?comma(n)+'건':fmt(n);
   if(turn.stale)return '<p>집계가 변경되어 전송을 중지했어요.</p>';
-  if(!s)return `<button class="text-action" type="button" id="chatPreview" ${chat.busy?'disabled':''} onclick="requestChatExplanation()">${chat.busy==='preview'?'전송 항목 확인 중…':'AI 설명 · 전송 항목 확인'}</button>`;
+  if(!s)return `<button class="text-action" type="button" id="chatPreview" ${chat.busy?'disabled':''} onclick="requestChatExplanation()">${chat.busy==='preview'?'전송 항목 확인 중…':'AI 설명 · 보낼 내용 보기 · 0회'}</button>`;
   const usage=smartUsageHtml(s,!turn.answerAi && s.ready);
   if(turn.answerAi)return usage;
   if(!s.ready || !provider)return `${usage}<p>${esc(s.reason||'OpenAI 연결을 확인해 주세요.')} 장부에서 계산한 답변은 계속 볼 수 있어요.</p>`;
-  return `${smartAnalysisMeta(s)}${usage}<p>질문에 적은 문구가 그대로 전달돼요. 이름과 연락처 등 민감한 내용은 삭제한 뒤 다시 질문하세요.</p>
+  return `${smartAnalysisMeta(s)}${usage}
+    ${smartDisclosure((turn.params.previousQuestion?'앞 질문과 이번 질문':'이번 질문')+' 및 기간·집계 숫자','이 탭의 문답 · 장부 변경 없음')}
+    <p>질문에 적은 문구가 그대로 전달돼요. 이름과 연락처 등 민감한 내용은 삭제한 뒤 다시 질문하세요.</p>
     <div class="chat-prompt">${turn.params.previousQuestion?'앞선 질문 · '+esc(turn.params.previousQuestion)+'<br>':''}
       질문 · ${esc(turn.params.question)}<br>${esc(a.label)} 기준</div>
     <details><summary>전송할 집계 ${Object.keys(s.totals).length}개</summary><dl>
     ${Object.entries(s.totals).map(([k,n])=>`<div><dt>${esc(labels[k]||k)}</dt><dd>${esc(value(k,n))}</dd></div>`).join('')}
     </dl></details>
-    <button id="chatSend" class="smart-action" type="button" ${chat.busy?'disabled':''} onclick="requestChatExplanation(true)">${chat.busy==='sending'?'설명 작성 중…':provider+'에 보내기 확인'}</button>`;
+    <button id="chatSend" class="smart-action" type="button" ${chat.busy?'disabled':''} onclick="requestChatExplanation(true)">${chat.busy==='sending'?'설명 작성 중…':'AI 설명 요청 · 1회'}</button>`;
 }
 
 function renderLedgerChat(root,force=false){
@@ -9140,16 +9746,21 @@ function renderLedgerChat(root,force=false){
   if(!force && root._chat===chat)return;
   root._chat=chat;
   const last=chat.turns.at(-1), disabled=chat.busy?'disabled':'';
-  const samples=['어디에 가장 많이 썼어?','예산 얼마나 남았어?', '저축률은 얼마야?', '“커피”에 얼마 썼어?', '30만원 더 쓰면 얼마나 남아?', '순자산 3억까지 얼마나 걸릴까?'];
+  const samples=['어디에 가장 많이 썼어?','예산 얼마나 남았어?', '최근 6개월 동안 “커피”에 얼마 썼어?',
+    '지난달 식비를 20% 줄이면 얼마나 더 저축해?', '매달 100만원씩 저축하면 순자산 1억까지 얼마나 걸려?',
+    '작년 1월과 올해 1월 지출 비교', '최근 3개월 월별 저축률 비교'];
   const turnHtml=turn=>{
-    const a=turn.answer;
+    const a=turn.answer,summary=turn===last?ledgerAnswerSummary(turn):null;
     return `<div class="chat-bubble">${esc(turn.params.question)}</div>
     <article class="chat-reply" ${turn===last?'id="chatLatest"':''}>
-      <small>장부 계산 · ${esc(a.label)} ${a.partial?'진행 중':''} · ${comma(a.totals.transactions)}건</small>
+      ${summary?`<div class="chat-answer-total"><strong>${summary.label} ${fmt(summary.amount)}${summary.count==null?'':' · '+comma(summary.count)+'건'}</strong>
+        ${summary.count?`<button type="button" id="chatEvidence" class="text-action" ${disabled} onclick="openLedgerAnswerRows()">근거 내역 보기 ›</button>`:''}</div>`:''}
+      <small>장부 계산 · ${esc(a.label)} ${a.partial?'진행 중':''} · 전체 ${comma(a.totals.transactions)}건</small>
       ${a.lines.map(line=>`<p>${esc(line)}</p>`).join('')}
       ${a.facts.length?`<dl>${a.facts.map(item=>`<div><dt>${esc(item.label)}</dt><dd>${esc(item.value)}</dd></div>`).join('')}</dl>`:''}
       <small>${esc(a.from)} ~ ${esc(a.through)}<br>비교 · ${esc(a.previousFrom)} ~ ${esc(a.previousThrough)}</small>
       ${turn.answerAi?`<div class="chat-explanation"><b>AI 설명</b><p class="smart-text">${esc(turn.answerAi)}</p>${smartAnalysisMeta(turn.status)}<small>계산 근거는 위의 장부 수치를 확인하세요.</small></div>`:''}
+      <small>이 탭에서만 표시 · 월 이동이나 잠금 시 사라져요.</small>
       ${turn===last?`<div id="chatExternal">${ledgerChatPreview(turn,chat)}</div>`:''}
     </article>`;
   };
@@ -9161,15 +9772,17 @@ function renderLedgerChat(root,force=false){
     <form onsubmit="event.preventDefault();askLedgerQuestion()" class="chat-compose">
       <div class="period-tabs" aria-label="질문 기간">${[['month','월간'],['quarter','분기'],['year','연간']].map(([k,t])=>
         `<button type="button" ${disabled} aria-pressed="${chat.period===k}" onclick="chooseChatPeriod('${k}')">${t}</button>`).join('')}</div>
-      <small>${esc(ymLabel(chat.ym))} 기준 · 질문에서 지정한 월·분기·연도가 우선해요.</small>
+      <small>${esc(ymLabel(chat.ym))} 기준 · “3월과 6월”은 두 달을 비교하고 “3월부터 6월”은 기간 전체를 계산해요. 진행 중인 기간은 같은 날짜까지 비교해요.</small>
       ${last?`<label class="chat-link"><input id="chatLink" type="checkbox" ${chat.link?'checked':''} ${disabled} onchange="ledgerChatState().link=this.checked">직전 질문과 이어서 묻기 · ${esc(last.answer.label)} 기준</label>`:''}
       <label for="ledgerAsk">질문</label>
       <textarea id="ledgerAsk" maxlength="250" rows="2" placeholder="예) 올해 식비가 얼마나 늘었어?" ${disabled} oninput="ledgerChatState().draft=this.value">${esc(chat.draft)}</textarea>
       <small>가맹점은 따옴표로 묶으세요. 개인 정보·계좌번호는 입력하지 마세요.</small>
-      <button class="smart-action" id="chatAsk" type="submit" ${disabled}>${chat.busy==='local'?'계산 중…':'장부에서 답 찾기'}</button>
+      <button class="smart-action" id="chatAsk" type="submit" ${disabled}>${chat.busy==='local'?'계산 중…':'장부에서 답 찾기 · AI 0회'}</button>
     </form>
+    <div id="ledgerIntent"></div>
     <div class="chat-samples">${samples.map(x=>`<button class="text-action" ${disabled} type="button" onclick="ledgerChatSample(this)">${esc(x)}</button>`).join('')}</div>
   </section>`;
+  if(typeof renderLedgerIntent==='function')renderLedgerIntent(root.querySelector('#ledgerIntent'),chat);
 }
 function periodReportHtml(){
   const p=periodReportPanel();
@@ -9202,7 +9815,7 @@ function periodReportBody(p){
   const canShare=!!navigator.share || !!navigator.clipboard?.writeText;
   const actions=`<div class="period-actions"><button id="periodSave" onclick="exportPeriodReport()">텍스트 저장</button>
     ${canShare?`<button id="periodShare" onclick="exportPeriodReport(true)">${navigator.share?'공유하기':'보고서 복사'}</button>`:''}</div>`;
-  return nav+totals+periodComparisonHtml(r)+periodCategoriesHtml(r)+periodMonthsHtml(r)+periodAssetsHtml(r)+
+  return nav+(s.count?aiTaskStatus(p,'periodAi'):'')+totals+periodComparisonHtml(r)+periodCategoriesHtml(r)+periodMonthsHtml(r)+periodAssetsHtml(r)+
     ((s.count || r.assets.length)?actions:'')+(s.count?periodAiHtml(p):'');
 }
 
@@ -9320,7 +9933,7 @@ function periodReportText(r){
 }
 
 function periodAiHtml(p){
-  const s=p.status,u=s?.usage;
+  const s=p.status;
   const provider=s?.provider==='openai'?'OpenAI':'';
   const labels={transactions:'거래 수',...Object.fromEntries(periodMetrics()),fixedExpense:'고정비',variableExpense:'변동비'};
   const entries=Object.entries(s?.totals||{});
@@ -9331,17 +9944,18 @@ function periodAiHtml(p){
   }).join('');
   const answer=!s?`<p>기간 보고서는 AI 연결 없이도 볼 수 있어요. 요약이 필요하면 제공자와 전송 항목을 먼저 확인하세요.</p>`:
     `${provider?`<b>${provider} · ${esc(s.model)}</b>`:''}
-      ${provider && u?`<p>${esc(ymLabel(u.month))} 공동 사용 ${u.used}/${u.limit}회${u.usdLimit!=null?' · 추정 '+u.estimatedUsd+' / '+u.usdLimit+' USD':''}</p>`:''}
+      ${smartUsageHtml(s,!s.cached && s.ready)}
       ${preview?`<details id="periodPreview"><summary>전송 집계 ${entries.length}개 보기</summary>
         <p>${esc(p.data.label)} · ${esc(s.from)} ~ ${esc(s.to)} · ${esc(s.through)}까지</p>
         <p class="period-note">거래가 없는 기간은 0으로, 수입이 없는 기간의 저축률은 0%로 전송돼요.</p><dl>${preview}</dl></details>`:''}
       ${s.cached?`<div class="smart-text">${esc(s.cached.coaching)}</div><small>${esc(s.cached.when)} · 같은 집계로 저장한 요약이에요. ${s.cached.estimatedUsd!=null?'생성 당시 추정 '+esc(s.cached.estimatedUsd)+' USD':''}</small>`:
         !s.ready?`<p>${esc(s.reason || '지금은 요약할 수 없어요.')}</p>`:
-        `<p>장부에서 금액과 증감을 계산하고 AI가 먼저 볼 근거를 고릅니다. 선택 기간과 집계 숫자만 ${provider}에 보내요. 이름·내역·분류명·자산 기록은 제외해요. 요약은 공동 장부에 남아요.</p>
-          <button class="smart-action" id="periodRunAi" onclick="confirmPeriodAi()" ${p.busy?'disabled':''}>${p.busy?'요약 중…':provider+'에 보내기 확인'}</button>`}`;
-  return `<section class="smart-provider" id="periodAi"><h2>AI로 기간 요약</h2>
+        `${smartDisclosure('선택 기간과 집계 숫자','공동 장부 · 거래와 마감은 그대로')}
+          <small>이름·내역·분류명·자산 기록은 OpenAI에 보내지 않아요.</small>
+          <button class="smart-action" id="periodRunAi" onclick="confirmPeriodAi()" ${p.busy?'disabled':''}>${p.busy?'요약 중…':'AI 요약 요청 · 1회'}</button>`}`;
+  return `<section class="smart-provider" id="periodAi" tabindex="-1"><h2>AI로 기간 요약</h2>
     ${p.aiError?`<p role="alert">${esc(p.aiError)}</p>`:''}${answer}
-    ${!s || !s.ready && !s.cached?`<button class="smart-action" id="periodCheckAi" onclick="previewPeriodAi()" ${p.busy?'disabled':''}>${p.busy?'확인 중…':'AI 연결 · 전송 항목 확인'}</button>`:''}</section>`;
+    ${!s || !s.ready && !s.cached?`<button class="smart-action" id="periodCheckAi" onclick="previewPeriodAi()" ${p.busy?'disabled':''}>${p.busy?'확인 중…':'보낼 내용 보기 · 0회'}</button>`:''}</section>`;
 }
 function renderBudgetItems(items){
   const container = document.getElementById('budgetItemsContainer');
@@ -10879,12 +11493,17 @@ function invalidateAppAuth(){
   STATE.finance=null;
   STATE.trend=null;
   STATE.monthReport=null;
+  if(STATE.list?.categoryTrail){
+    Object.assign(STATE.list,{categoryTrail:null,type:'',category:'',unclassified:false,query:'',scrollY:0});
+    if(typeof document!=='undefined')document.getElementById('v-list')?.replaceChildren?.();
+  }
   if(STATE.list?.reportPeriod)Object.assign(STATE.list,{reportPeriod:null,type:'',category:'',unclassified:false});
   STATE.monthReportFlight=null;
   if(STATE.form){delete STATE.form.quickHistory;delete STATE.form.sourceRecent;}
   if(typeof document!=='undefined'){
     for(const id of ['todayTasks','monthReport'])document.getElementById(id)?.remove?.();
-    for(const id of ['frequentChips','templateChips','personalQuick','sourceChips','fSourceOptions','recommendBox','backupResult'])document.getElementById(id)?.replaceChildren?.();
+    for(const id of ['frequentChips','templateChips','personalQuick','sourceChips','fSourceOptions','recommendBox','backupResult',
+        'v-asset','v-transfers','v-recurring'])document.getElementById(id)?.replaceChildren?.();
   }
   STATE.deletedTxs=null;
   STATE.transactionExport=null;
@@ -11814,18 +12433,56 @@ function flushPendingQueue(options,lockedAuth){
   });
 }
 
+function confirmedReceiptIds(ym){
+  return (STATE.pending || []).filter(row=>row.status==='confirmed' &&
+    (!ym || String(row.data?.date || '').slice(0,7)===ym) &&
+    typeof row.clientId==='string' && /^[A-Za-z0-9._:-]{8,140}$/.test(row.clientId))
+    .slice(0,200).map(row=>row.clientId);
+}
+
+// 같은 조회에서 확인된 요청만 정리한다. 미응답·목록 누락만으로는 장부 저장을 확정하지 않는다.
+function retireConfirmedReceipts(ids,checks,revision){
+  if(!ids.length || !Array.isArray(checks) || !Number.isSafeInteger(revision) || revision<0)return '';
+  const requested=new Set(ids), verified=new Map();
+  for(const item of checks){
+    if(!requested.has(item?.clientId))continue;
+    if(verified.has(item.clientId)){verified.set(item.clientId,null);continue;}
+    verified.set(item.clientId,item);
+  }
+  const before=STATE.pending.length;
+  let deleted=0,moved=0;
+  STATE.pending=STATE.pending.filter(row=>{
+    if(row.status!=='confirmed' || row.insertRevision>revision)return true;
+    const match=verified.get(row.clientId);
+    if(match?.deleted===true)deleted++;
+    else if(match?.deleted===false && /^20\d\d-(0[1-9]|1[0-2])$/.test(match.ym)){
+      if(String(row.data?.date || '').slice(0,7)!==match.ym)moved++;
+    }else return true;
+    return false;
+  });
+  if(before===STATE.pending.length)return '';
+  if(!persistPendingQueue())return '기기에 남은 저장 기록을 다시 확인해 주세요.';
+  const changes=[deleted && '삭제 '+deleted+'건',moved && '다른 달로 이동 '+moved+'건'].filter(Boolean);
+  return changes.length?'접수 후 장부에서 변경됐어요 · '+changes.join(' · '):'';
+}
+
 function refreshBootData(silent){
   if (STATE.sync.bootPromise) return STATE.sync.bootPromise;
   const startedYm = STATE.ym;
   const auth=appAuthSnapshot();
-  const promise = api('getBoot').then(data => {
+  const ids=STATE.pending?.length?confirmedReceiptIds():[];
+  const request=ids.length?api('getBoot',ids):api('getBoot');
+  const promise = request.then(data => {
     if(!appAuthCurrent(auth))return data;
     if(newerMonthExists(data)){
       if(data.ym===STATE.ym && Number(loadMonthCache(data.ym)?.revision || 0)>Number(STATE.revision || 0))applyMonthData(loadMonthCache(data.ym));
       renderAll();
       return data;
     }
+    const checks=data.receiptChecks;
+    if(checks)delete data.receiptChecks;
     saveBootCache(data);
+    const change=checks?retireConfirmedReceipts(ids,checks,data.revision):'';
     const otherMonth = STATE.monthMode === 'manual' && (data.ym !== startedYm || STATE.ym !== startedYm);
     if (STATE.monthMode !== 'manual') applyBootData(data);
     else {
@@ -11839,7 +12496,7 @@ function refreshBootData(silent){
     refreshInternalTransferIfVisible();
       if(typeof financeRefreshIfVisible==='function')financeRefreshIfVisible();
       if(typeof housingRefreshIfVisible==='function')housingRefreshIfVisible();
-    if (!silent) toast('최신 장부로 동기화 완료');
+    if (change || !silent) toast(change || '최신 장부로 동기화 완료');
     renderSyncStatus();
     // 지난달 등 다른 달을 보고 있으면 부트 데이터에는 그 달 거래가 없다. 보고 있는 달도 새로 받아온다.
     if (otherMonth && STATE.ym === startedYm) refreshVisibleMonth(true, { forceFull:true }).catch(()=>{});
@@ -11869,7 +12526,9 @@ function refreshVisibleMonth(silent, options){
   const requestId = ++STATE.requestSeq;
   const writeEpoch=STATE.settlementWriteEpoch;
   const knownRevision=!opt.forceFull && Number(STATE.revision || 0) > 0 ? Number(STATE.revision) : 0;
-  const request=knownRevision ? api('getMonthData',ym,knownRevision) : api('getMonthData',ym);
+  const ids=STATE.pending?.length?confirmedReceiptIds(ym):[];
+  const request=ids.length ? api('getMonthData',ym,null,ids) :
+    knownRevision ? api('getMonthData',ym,knownRevision) : api('getMonthData',ym);
   return request.then(data => {
     if(!appAuthCurrent(auth))return data;
     if (requestId !== STATE.requestSeq || STATE.ym !== ym) return data;
@@ -11891,7 +12550,10 @@ function refreshVisibleMonth(silent, options){
       if(newer && newer.revision>STATE.revision){applyMonthData(newer);renderAll();}
       return data;
     }
+    const checks=data.receiptChecks;
+    if(checks)delete data.receiptChecks;
     saveMonthCache(ym, data);
+    const change=checks?retireConfirmedReceipts(ids,checks,data.revision):'';
     applyMonthData(data);
     mergePendingTransactions();
     renderAll();
@@ -11899,7 +12561,7 @@ function refreshVisibleMonth(silent, options){
       if(typeof financeRefreshIfVisible==='function')financeRefreshIfVisible();
       if(typeof housingRefreshIfVisible==='function')housingRefreshIfVisible();
     renderSyncStatus();
-    if (!silent) toast(ymLabel(ym)+' 최신 데이터');
+    if (change || !silent) toast(change || ymLabel(ym)+' 최신 데이터');
     return data;
   }).catch(err => {
     if(!appAuthCurrent(auth))return;
@@ -12338,7 +13000,7 @@ function renderAll(){
   renderView(active ? active.id.replace('v-', '') : 'home');
 }
 
-function switchView(v){
+function switchView(v,options){
   if(STATE.settlementClosing && v!=='settlement')return toast('정산 마감 중이에요. 완료 후 이동해 주세요.',true);
   if(v!=='ai' && typeof confirmDocumentExit==='function' && !confirmDocumentExit())return false;
   const moreChildren = ['ai','review','recurring','settlement','transfers','plans','finance','housing','trend'];
@@ -12353,6 +13015,12 @@ function switchView(v){
     if(t.dataset.view===v)t.setAttribute?.('aria-current','page');else t.removeAttribute?.('aria-current');
   });
   const current=document.querySelector('.view.on');
+  if(current?.id==='v-list' && v!=='list' && STATE.list?.reportPeriod?.source==='assistant')resetListFilters(false);
+  if(v==='list' && !options?.categoryEntry && !restoringRoute && STATE.list?.categoryTrail){
+    // 하단 내역 탭은 언제나 일반 검색과 거래 편집을 바로 연다.
+    resetListFilters(false);
+    STATE.list.scrollY=0;
+  }
   if(current?.id==='v-ai' && v!=='ai'){
     if(typeof clearDocumentImport==='function')clearDocumentImport();
     if(typeof clearPeriodReport==='function')clearPeriodReport(true);
@@ -12490,8 +13158,19 @@ function onLedgerBack(event){
       returnToSearch();return;
     }
     const next=event.state?.ledgerView;
+    const trail=view==='list' && STATE.list?.categoryTrail;
+    if(trail && next==='list' && trail.pushed && !event.state?.categoryDetail){
+      restoreCategoryOverview();
+      return;
+    }
+    if(trail && next===trail.origin){
+      resetListFilters(false);
+      switchView(next);
+      window.scrollTo(0,trail.originY);
+      return;
+    }
     const report=view==='list' && STATE.list?.reportPeriod;
-    if(report && report.ym===STATE.ym && next===(report.source==='trend'?'trend':'home')){
+    if(report && report.source!=='assistant' && report.ym===STATE.ym && next===(report.source==='trend'?'trend':'home')){
       resetListFilters(false);
       if(next==='home' && STATE.monthReport)STATE.monthReport.returnYm=report.originYm;
       if(STATE.ym!==report.originYm)changeMonth(monthsBetween(STATE.ym,report.originYm));
@@ -14906,6 +15585,10 @@ function changeMonth(delta){
   STATE.list.similarOnly=false;
   const newYm = shiftYmClient(STATE.ym, Number(delta));
   if(newYm!==STATE.ym){
+    if(STATE.list.categoryTrail){
+      STATE.list.categoryTrail.scrollY=0;
+      STATE.list.categoryTrail.originY=0;
+    }
     if(typeof clearDocumentImport==='function')clearDocumentImport();
     if(typeof clearPeriodReport==='function')clearPeriodReport(true);
     STATE.ledgerChat=null;
@@ -15765,6 +16448,29 @@ async function confirmSeparateRecurring(index){
     }
 
     // ===== 🤖 AI 분석 트리거 로직 =====
+function openAiHub(){openSmartCheck('hub');}
+
+// 요약에서 선택한 질문은 입력만 한다. 기존 질문을 덮어쓰거나 API를 자동 실행하지 않는다.
+function openLedgerPrompt(question){
+  if(!STATE.authToken || !STATE.ym || !question || STATE.settlementClosing)return;
+  const chat=ledgerChatState();
+  if(chat.busy)return toast('진행 중인 질문이 끝나면 다시 열어 주세요.',true);
+  if(chat.draft.trim() && chat.draft.trim()!==question && !confirm('작성 중인 질문을 선택한 질문으로 바꿀까요?'))return;
+  if(!openSmartCheck('assistant'))return;
+  chat.period='month';
+  chat.link=false;
+  chat.error='';
+  chat.intent=null;
+  chat.draft=question;
+  refreshLedgerChat(chat);
+  document.getElementById('ledgerAsk')?.scrollIntoView({block:'center'});
+}
+function showAiPreview(id){
+  const target=document.getElementById(id);
+  if(!target || !target.closest('.view.on'))return;
+  target.scrollIntoView({block:'start'});
+  target.focus({preventScroll:true});
+}
 function openSmartCheck(mode='settlement'){
   if(STATE.settlementClosing)return;
   if(STATE.aiMode==='documents' && mode!=='documents'){
@@ -15773,12 +16479,13 @@ function openSmartCheck(mode='settlement'){
   }
   if(STATE.aiMode==='reports')clearPeriodReport(true);
   STATE.aiPanel=null;
-  STATE.aiMode=['monthly','documents','assistant','reports'].includes(mode)?mode:'settlement';
+  STATE.aiMode=['hub','monthly','documents','assistant','reports','usage'].includes(mode)?mode:'settlement';
   switchView('ai');
+  return true;
 }
 function isCurrentAiPanel(p){
   return STATE.aiPanel===p && p.ym===STATE.ym && appAuthCurrent(p.auth) &&
-    p.revision===Number(STATE.revision||0) && p.day===todayStr();
+    (p.mode==='usage' || p.revision===Number(STATE.revision||0)) && p.day===todayStr();
 }
 function redrawAiPanel(p){
   if(isCurrentAiPanel(p) && document.getElementById('v-ai')?.classList.contains('on'))renderAi();
@@ -15818,7 +16525,7 @@ async function previewSettlementAi(){
     p.busy=false;
     redrawAiPanel(p);
     if(isCurrentAiPanel(p) && document.getElementById('v-ai')?.classList.contains('on'))
-      document.getElementById('aiPrivacy')?.scrollIntoView({block:'nearest'});
+      showAiPreview('aiPrivacy');
   }
 }
 async function triggerAiAnalysis(){
@@ -15826,7 +16533,7 @@ async function triggerAiAnalysis(){
   if(!p || !isCurrentAiPanel(p) || p.busy || p.error || !s?.ready || !s.snapshotId || s.cached ||
      s.mode!==p.mode || s.ym!==p.ym || s.provider!=='openai')return;
   const provider='OpenAI';
-  if(!confirm(ymLabel(p.ym)+' '+(p.mode==='monthly'?'소비':'정산')+' 집계 수치를 '+provider+'에 보내고 분석 결과를 공동 장부에 저장할까요?\nAPI 사용료가 발생할 수 있어요. 거래나 마감 상태는 바꾸지 않아요.'))return;
+  if(!confirm(ymLabel(p.ym)+' '+(p.mode==='monthly'?'소비':'정산')+' 집계 수치를 '+provider+'에 보내고 분석 결과를 공동 장부에 저장할까요?\nAI 1회 사용 · API 사용료가 발생할 수 있어요. 거래나 마감 상태는 바꾸지 않아요.'))return;
   p.busy=true;
   p.aiError='';
   redrawAiPanel(p);
@@ -15854,6 +16561,92 @@ async function triggerAiAnalysis(){
     redrawAiPanel(p);
   }
 }
+function renderLedgerIntent(root,chat){
+  if(!root)return;
+  const row=chat.intent, status=row?.status;
+  const button=(id,text,handler,primary=false)=>`<button type="button" class="${primary?'smart-action':'text-action'}" id="${id}" onclick="${handler}()" ${chat.busy?'disabled':''}>${text}</button>`;
+  const start=button('intentCheck','AI로 질문 다듬기 · 미리보기 0회','previewLedgerIntent');
+  const cancel=button('intentCancel','닫기','clearLedgerIntent');
+  const message=row?.error?`<p role="alert">${esc(row.error)}</p>`:'';
+  const body=!row || row.error?message+start:
+    row.result?`<small>${row.result.action==='lookup'?'제안된 조회문 · 조건과 금액을 확인하세요':'조금 더 알려 주세요'}</small>
+      <p>${esc(row.result.query)}</p>${smartAnalysisMeta(status)}
+      ${row.result.action==='lookup'?button('intentApply','질문에 적용','applyLedgerIntent',true):''}${cancel}`:
+    !status?'<p role="status">전송 항목을 확인하고 있어요…</p>':
+    `<p>OpenAI · ${esc(status.model)}에 이 질문 한 문장만 보내요. 거래와 이전 대화는 포함하지 않아요.</p>
+      ${smartDisclosure('현재 질문 한 문장','이 탭에만 제안 · 적용 전까지 원문 유지')}
+      <small>질문 다듬기와 답변의 AI 설명을 모두 요청하면 총 2회를 사용해요.</small>
+      <blockquote>${esc(row.question)}</blockquote>${smartUsageHtml(status,true)}
+      ${status.ready?button('intentSend',chat.busy?'해석 중…':'질문만 보내기 · 1회','sendLedgerIntent',true):`<p>${esc(status.reason)}</p>`}${cancel}`;
+  root.innerHTML=body;
+  const field=document.getElementById('ledgerAsk');
+  if(field)field.oninput=()=>{
+    if(!ledgerChatCurrent(chat))return;
+    chat.draft=field.value;
+    if(chat.intent){chat.intent=null;renderLedgerIntent(root,chat);}
+  };
+}
+function clearLedgerIntent(){
+  const chat=ledgerChatState();
+  if(!chat.busy){chat.intent=null;refreshLedgerChat(chat);}
+}
+function applyLedgerIntent(){
+  const chat=ledgerChatState(),row=chat.intent;
+  if(chat.busy || row?.result?.action!=='lookup' || chat.draft.trim()!==row.question)return;
+  chat.draft=row.result.query;
+  chat.intent=null;
+  chat.link=false;
+  refreshLedgerChat(chat);
+  document.getElementById('ledgerAsk')?.focus();
+}
+function previewLedgerIntent(){return runLedgerIntent(false);}
+function sendLedgerIntent(){return runLedgerIntent(true);}
+async function runLedgerIntent(send){
+  const chat=ledgerChatState();
+  if(chat.busy)return;
+  const question=document.getElementById('ledgerAsk')?.value.trim();
+  if(!question || question.length>250)return toast('먼저 다듬을 질문을 입력해 주세요.',true);
+  if(chat.link)return toast('AI 질문 다듬기는 한 문장만 사용해요. 이어 묻기를 해제해 주세요.',true);
+  chat.draft=question;
+  const row=send?chat.intent:(chat.intent={question});
+  const s=row?.status;
+  if(send && (!s?.ready || !s.snapshotId || s.provider!=='openai' || s.question!==question || row.result || row.error))
+    return clearLedgerIntent();
+  const params={question};
+  chat.busy=send?'intentSend':'intentPreview';
+  refreshLedgerChat(chat);
+  try{
+    const r=send?await api('runAiAnalysis',chat.ym,{mode:'intent',params,provider:s.provider,snapshotId:s.snapshotId,consent:true}):
+      await api('getAiStatus',chat.ym,'intent',params);
+    if(chat.intent!==row || !ledgerChatCurrent(chat))return;
+    if(!r || r.mode!=='intent' || r.ym!==chat.ym || r.provider!=='openai' || (r.ready && question!==r.question) ||
+       (send && (!r.ok || !r.intent?.query || !['lookup','clarify'].includes(r.intent.action))))
+      throw Error('질문 해석을 다시 확인해 주세요.');
+    row.status=r;
+    if(send)row.result=r.intent;
+  }catch(e){
+    row.error=e.message || '질문을 다듬지 못했어요. 장부에서 직접 조회할 수 있어요.';
+  }finally{
+    chat.busy='';
+    refreshLedgerChat(chat);
+    if(ledgerChatCurrent(chat) && STATE.aiMode==='assistant')
+      document.getElementById('ledgerIntent')?.scrollIntoView({block:'nearest'});
+  }
+}
+function loadAiUsagePanel(el){
+  const month=todayStr().slice(0,7);
+  let p=STATE.aiPanel;
+  if(!p || p.mode!=='usage' || p.month!==month || !isCurrentAiPanel(p)){
+    p=STATE.aiPanel={mode:'usage',ym:STATE.ym,month,day:todayStr(),revision:Number(STATE.revision||0),auth:appAuthSnapshot()};
+    api('getAiStatus',month,'usage').then(s=>{
+      if(!s?.usage || s.mode!=='usage' || !Array.isArray(s.groups))throw Error('사용량을 다시 확인해 주세요.');
+      p.status=s;
+    }).catch(e=>{p.error=e.message || '사용량을 불러오지 못했어요.';}).finally(()=>redrawAiPanel(p));
+  }
+  el.innerHTML=p.error?`<p role="alert">${esc(p.error)}</p><button class="text-action" onclick="openSmartCheck('usage')">다시 시도</button>`:
+    p.status?aiUsagePanelHtml(p.status):'<p role="status">공동 사용량을 불러오고 있어요…</p>';
+}
+
 function inspectSmartTx(el){
   const p=STATE.aiPanel;
   if(!p || !isCurrentAiPanel(p))return openSmartCheck();
@@ -16193,16 +16986,33 @@ function documentReview(d){
   const rows=d.rows.map(r=>({date:r.date,amount:parseWonInput(r.amount),type:r.type,cat:r.cat,
     desc:r.desc.trim(),source:r.source.trim()}));
   const issues=d.rows.map(r=>documentEntryProblem(r,d.ym));
-  const matches=[];
+  const matches=[],approvals=[];
   const incomplete=settlementImportIncomplete();
   const blocked=documentMonthBlock(d);
   if(!incomplete){
-    const checked=settlementImportMatches(rows.filter((_,i)=>!issues[i]),settlementDraftForSync(d.ym));
+    // 이미 제출한 행은 원본 대신 장부·실제 저장 대기 목록으로 대조한다.
+    const eligible=rows.filter((_,i)=>!issues[i] && !d.rows[i].quickId);
+    const checked=settlementImportMatches(eligible,settlementDraftForSync(d.ym));
+    const seen=new Set(),repeated=new Set();
+    for(const row of eligible){
+      const key=settlementDedupeKey(row);
+      if(seen.has(key))repeated.add(row);
+      seen.add(key);
+    }
     checked.duplicates.forEach((row,i)=>{
-      const index=rows.indexOf(row),match=checked.matches[i];
+      const index=rows.indexOf(row);
+      // 장부에 유사 건이 먼저 있어도 파일 안에서 정확히 겹친 두 번째 행은 허용하지 않는다.
+      const match=repeated.has(row)?{...row,origin:'이 파일',exact:true}:checked.matches[i];
       const origin=match.origin==='붙여넣은 내역'?'이 파일':match.origin;
       issues[index]='중복 후보 · '+origin+' · '+(match.exact?'일치':'유사');
       matches[index]=match;
+      if(!match.exact && !blocked){
+        approvals[index]=JSON.stringify([row,match,STATE.revision]);
+        if(approvals[index]===d.rows[index].approved){
+          issues[index]='';
+          row.forceDuplicate=true;
+        }
+      }
     });
   }
   d.rows.forEach((row,i)=>{
@@ -16211,7 +17021,23 @@ function documentReview(d){
     matches[i]=null;
   });
   const allowed=issues.map(issue=>!issue && !incomplete && !blocked);
-  return {rows,issues,allowed,incomplete,blocked,matches};
+  return {rows,issues,allowed,incomplete,blocked,matches,approvals};
+}
+function confirmDocumentSeparate(i){
+  const d=documentImportState;
+  if(!documentImportCurrent(d) || d.busy)return;
+  const check=documentReview(d),key=check.approvals[i],match=check.matches[i];
+  if(!key)return updateDocumentChecks(d);
+  const r=d.rows[i];
+  if(r.approved===key)delete r.approved;
+  else{
+    const detail=row=>[row.desc,row.cat,row.source||'결제수단 미입력'].join(' · ');
+    if(!confirm(r.date+' · '+fmt(check.rows[i].amount)+'\n비교 거래 · '+detail(match)+'\n가져온 거래 · '+detail(r)+
+      '\n결제 내역을 대조하셨나요? 별도 거래로 확인한 뒤에도 직접 저장해야 해요.'))return;
+    r.approved=key;
+  }
+  r.selected=false;
+  updateDocumentChecks(d);
 }
 function documentQuickStatus(id){
   const pending=STATE.pending?.find(p=>p.clientId===id);
@@ -16226,7 +17052,21 @@ function documentQuickSubmitted(entry){
   if(!documentImportCurrent(d) || d.quick?.epoch!==QUICK_TX_FORM_EPOCH)return;
   const r=d.rows[d.quick.index];
   d.quick=null;
-  if(r)r.quickId=entry.clientId;
+  if(r){
+    r.quickId=entry.clientId;
+    r.selected=false;
+    delete r.approved;
+    reflectDocumentSubmission(r,entry.data);
+  }
+}
+function reflectDocumentSubmission(row,data){
+  if(!data)return;
+  const values={date:data.date,amount:String(data.amount),type:data.type,cat:data.cat||'',
+    desc:data.desc||data.cat||'',source:data.source||''};
+  if(Object.keys(values).every(k=>values[k]===row[k]))return;
+  if(!row.original)row.original=[row.date,row.type,row.desc,row.cat,fmt(parseWonInput(row.amount)),row.source].filter(Boolean).join(' · ');
+  Object.assign(row,values);
+  row.displayVersion=(row.displayVersion||0)+1;
 }
 function applyDocumentAdvice(i){
   const d=documentImportState;
@@ -16243,7 +17083,7 @@ function editDocumentField(i,key,value){
   if(!documentImportCurrent(d) || d.busy || !d.rows[i] || d.rows[i].quickId ||
       !['date','amount','type','cat','desc','source','selected'].includes(key))return;
   const r=d.rows[i];
-  if(key!=='selected')r.selected=false;
+  if(key!=='selected'){r.selected=false;delete r.approved;}
   r[key]=value;
   if(key==='type'){
     r.cat='';
@@ -16303,12 +17143,57 @@ function openDocumentQuickEntry(i){
   renderFormChips();
   showQuickDateHint();
 }
+function documentDraftSummary(d){
+  const selected=[],others=[],outside=[];
+  for(const row of d.rows){
+    if(row.quickId)continue;
+    const otherMonth=/^20\d\d-(0[1-9]|1[0-2])-/.test(row.date) && row.date.slice(0,7)!==d.ym;
+    (otherMonth?outside:row.selected?selected:others).push(row);
+  }
+  function describe(title,group){
+    const amounts=group.map(row=>parseWonInput(row.amount));
+    const total=amounts.reduce((sum,n)=>sum+(n||0),0);
+    const amount=amounts.every(Boolean) && Number.isSafeInteger(total)?fmt(total):'금액 확인 필요';
+    return title+' '+group.length+'건'+(group.length?' · '+amount:'');
+  }
+  return [describe('선택',selected),describe('미선택',others),describe('다른 달',outside)].join('\n');
+}
+function documentReviewMonths(d){
+  const months=new Set();
+  for(const r of d.rows){
+    const ym=r.date.slice(0,7);
+    if(!r.quickId && /^20\d\d-(0[1-9]|1[0-2])$/.test(ym) && ym!==d.ym && ym<=todayStr().slice(0,7))
+      months.add(ym);
+  }
+  return [...months].sort();
+}
+function continueDocumentMonth(target){
+  const d=documentImportState;
+  if(!documentImportCurrent(d) || d.busy || !documentReviewMonths(d).includes(target))return;
+  if(STATE.settlementSending || STATE.settlementClosing || STATE.settlementOperation || d.unsavedDraft)
+    return toast('정산 초안 저장 상태를 먼저 확인해 주세요.',true);
+  if(!confirm(ymLabel(target)+' 거래를 이어서 검토할까요?\n이 탭에서 미처리 행과 수정값을 유지해요. 사진과 선택 표시는 지워지고 다른 달에 자동으로 추가하지 않아요.'))return;
+  // 일반 월 이동은 기존대로 비운다. 명시적 이어보기에서만 같은 로그인 탭으로 검토값을 전달한다.
+  const rows=d.rows.filter(r=>!r.quickId);
+  for(const row of rows){row.selected=false;delete row.approved;}
+  const delta=monthsBetween(d.ym,target);
+  clearDocumentImport();
+  changeMonth(delta);
+  if(!appAuthCurrent(d.auth) || STATE.sessionUser!==d.owner || STATE.aiMode!=='documents')return;
+  const next=newDocumentImport();
+  Object.assign(next,{rows,kind:d.kind,local:d.local,truncated:d.truncated,model:d.model,estimatedUsd:d.estimatedUsd});
+  next.page=Math.max(0,Math.floor(rows.findIndex(row=>row.date.startsWith(next.ym+'-'))/DOCUMENT_PAGE_SIZE));
+  renderDocumentImport();
+  document.getElementById('documentReview')?.scrollIntoView({block:'start'});
+}
 function appendDocumentDraft(){
   const d=documentImportState;
   if(!documentImportCurrent(d) || d.busy || d.ym>=todayStr().slice(0,7))return;
   const ids=d.rows.flatMap((r,i)=>r.selected?[i]:[]);
   if(!checkedDocumentRows(d,ids))return;
-  if(!confirm(ymLabel(d.ym)+'에 선택한 '+ids.length+'건을 공동 정산 초안에 추가할까요?\n다른 작성자도 초안을 볼 수 있어요. 거래 저장과 마감은 정산에서 따로 진행하세요.'))return;
+  if(!confirm(ymLabel(d.ym)+' 선택 거래를 공동 정산 초안에 추가할까요?\n'+documentDraftSummary(d)+
+    '\n합계는 입출금 구분 없이 더한 금액이에요. 다른 작성자도 초안을 볼 수 있어요. 거래 저장과 마감은 정산에서 따로 진행하세요.'+
+    (ids.length<d.rows.length?'\n남은 거래는 이 화면에서 계속 검토할 수 있어요.':'')))return;
   const rows=checkedDocumentRows(d,ids);
   if(!rows)return;
   if(STATE.settlement?.ym!==d.ym || STATE.settlementSending || STATE.settlementClosing || STATE.settlementOperation)
@@ -16325,8 +17210,18 @@ function appendDocumentDraft(){
   const next={...draft,rows:draft.rows.concat(rows.map(row=>settlementRowSeed({...row,imported:true})))};
   const saved=saveSettlementDraft(next);
   (STATE.settlementSteps ||= {})[d.ym]=1;
-  clearDocumentImport();
-  switchView('settlement');
+  d.rows=d.rows.filter(r=>!r.selected);
+  if(d.rows.length){
+    d.unsavedDraft=!saved;
+    d.drafted=(d.drafted||0)+rows.length;
+    d.page=Math.min(d.page,Math.ceil(d.rows.length/DOCUMENT_PAGE_SIZE)-1);
+    d.error=saved?'':'이 기기에 초안을 보관하지 못했어요. 다른 달로 이동하기 전에 정산에서 공유 상태를 확인하세요.';
+    renderDocumentImport();
+    document.getElementById('documentReview')?.scrollIntoView({block:'start'});
+  }else{
+    clearDocumentImport();
+    switchView('settlement');
+  }
   toast(saved?rows.length+'건을 정산 초안에 추가했어요. 내용을 확인한 뒤 거래로 저장해 주세요.':
     '초안을 기기에 보관하지 못했어요. 이 탭을 닫지 말고 공유 상태를 확인해 주세요.',!saved);
 }
@@ -16438,7 +17333,7 @@ async function sendDocumentFile(){
   const d=documentImportState,s=d?.status;
   if(!documentImportCurrent(d) || d.busy || d.masks || !s?.ready || !d.blob || documentMonthBlock(d) ||
       !document.getElementById('documentConsent')?.checked)return;
-  if(!confirm('문서 파일 전체와 문서 종류를 OpenAI에 보낼까요?\n가리지 않은 개인정보도 전송돼요. AI 사용료가 발생할 수 있어요.'))return;
+  if(!confirm('문서 파일 전체와 문서 종류를 OpenAI에 보낼까요?\n가리지 않은 개인정보도 전송돼요. AI 1회 사용 · API 사용료가 발생할 수 있어요.'))return;
   d.status=null;d.sending=true;d.busy='문서에서 거래를 읽고 있어요. 화면을 닫아도 이미 보낸 요청은 취소되지 않아요.';d.error='';
   renderDocumentImport();
   try{
@@ -16633,39 +17528,72 @@ function chooseChatPeriod(period){
   refreshLedgerChat(chat);
 }
 function ledgerQuestionRange(ym,period,question,today,previous){
-  // 인용한 내역의 숫자는 기간이 아니다. 비교 대상과 조회 대상도 분리한다.
-  const prompt=question.replace(/["“'‘「][^"”'’」]*["”'’」]/g,'').replace(/\s+/g,'');
-  const compare=prompt.match(/(지난달|저번달|전월|지난분기|전분기|작년|지난해|전년)(대비|보다|과|와|이랑|랑|비교)/);
-  const text=compare?prompt.replace(compare[0],''):prompt;
-  const explicitYear=text.match(/(20\d{2})년/);
-  const explicitMonth=text.match(/(\d+)월/), quarter=text.match(/(\d+)분기/);
+  // 가맹점 이름 속 숫자는 날짜로 해석하지 않는다. 서로 다른 두 기간은 하나씩 해석한다.
+  const text=question.replace(/["“'‘「][^"”'’」]*["”'’」]/g,'').replace(/\s+/g,'');
+  const base=previous?.month||ym;
+  if(/내년|내후년|다음(?:달|월|주|분기|해)|오는달|다다음달|내달|내일|모레/.test(text))
+    throw Error('아직 시작하지 않은 기간이에요. 이번 달까지의 기간으로 물어보세요.');
+  if(/(?:오늘|어제|그제|지난주|이번주|주간|상반기|하반기|전반기|후반기|일별|\d+일(?:부터|까지|간|동안|에|의|[~〜～-]|$)|\d+월\d+일|분기(?:부터|[~〜～-])|년(?:부터|[~〜～-]))/.test(text))
+    throw Error('월·분기·연도 단위로 물어보세요. 여러 달 합계는 시작 월과 끝 월을 적어 주세요.');
+  const span=text.match(/(?:최근|지난)(\d+)개월/);
+  if(span){
+    const size=Number(span[1]);
+    if(size<1 || size>12)throw Error('연속 기간은 1~12개월 사이로 지정하세요.');
+    if(/\d+월|\d+분기|올해|작년|이번달|지난달/.test(text))throw Error('최근 몇 개월인지 또는 시작·종료 월 한 가지 방식으로 지정해 주세요.');
+    return {month:shiftYmClient(today,1-size),period:'month',...(size>1?{spanMonths:size}:{})};
+  }
+
+  let inheritedYear=Number(base.slice(0,4));
   const year=Number(today.slice(0,4));
-  const relativeYear=/재작년/.test(text)?year-2:/작년|지난해|전년/.test(text)?year-1:/올해|금년/.test(text)?year:null;
-  const baseYear=explicitYear?.[1]||relativeYear||(previous?.month||ym).slice(0,4);
-  if(explicitMonth){
-    const n=Number(explicitMonth[1]);
-    if(n<1 || n>12)throw Error('월은 1월부터 12월 사이로 입력하세요.');
-    return {month:baseYear+'-'+pad(n),period:'month'};
+  const entries=[];
+  const tokens=/(20\d{2}년|재작년|작년|지난해|전년|올해|금년)(?:(\d+)(월|분기))?|(\d+)(월|분기)|(이번달|이달|지난달|저번달|전월|이번분기|지난분기|전분기)/g;
+  for(const match of text.matchAll(tokens)){
+    const [,y,n1,k1,n2,k2,rel]=match;
+    if(y)inheritedYear=y.endsWith('년') && /^20/.test(y)?Number(y.slice(0,4)):
+      y==='재작년'?year-2:/작년|지난해|전년/.test(y)?year-1:year;
+    const n=Number(n1||n2), unit=k1||k2;
+    if(unit==='월' && (n<1 || n>12))throw Error('월은 1월부터 12월 사이로 입력하세요.');
+    if(unit==='분기' && (n<1 || n>4))throw Error('분기는 1분기부터 4분기 사이로 입력하세요.');
+    const kind=rel?(/분기/.test(rel)?'quarter':'month'):unit==='월'?'month':unit?'quarter':'year';
+    const step=kind==='month'?1:kind==='quarter'?3:12;
+    let month=inheritedYear+'-'+pad(unit?(n-1)*step+1:1);
+    if(rel){
+      const m=/이번|이달/.test(rel)?today:shiftYmClient(base,-step);
+      month=shiftYmClient(m,-((Number(m.slice(5))-1)%step));
+      inheritedYear=Number(month.slice(0,4));
+    }
+    entries.push({month,period:kind,step,rel,y});
   }
-  if(quarter){
-    const n=Number(quarter[1]);
-    if(n<1 || n>4)throw Error('분기는 1분기부터 4분기 사이로 입력하세요.');
-    return {month:baseYear+'-'+pad(n*3-2),period:'quarter'};
+  if(!entries.length){
+    if(!previous)return {month:ym,period};
+    const {period:kind,compareYm,spanMonths}=previous.params;
+    return {month:base,period:kind,...(compareYm?{compareYm}:{}),...(spanMonths?{spanMonths}:{})};
   }
-  if(explicitYear || relativeYear)return {month:baseYear+'-01',period:'year'};
-  if(/이번달|이달/.test(text))return {month:today,period:'month'};
-  if(/이번분기/.test(text))return {month:today,period:'quarter'};
-  if(/지난달|저번달|전월/.test(text))return {month:shiftYmClient(ym,-1),period:'month'};
-  if(/지난분기|전분기/.test(text))return {month:shiftYmClient(ym,-3),period:'quarter'};
-  if(compare)period=/분기/.test(compare[1])?'quarter':/달|월/.test(compare[1])?'month':'year';
-  else if(previous)period=previous.params.period;
-  return {month:previous?.month||ym,period};
+  const [a,b]=entries;
+  if(!b){
+    if(!/줄이|줄여|절약|아끼|절감/.test(text) && /(?:지난달|저번달|전월|지난분기|전분기|작년|지난해|전년)(?:대비|보다|과|와|이랑|랑|비교)/.test(text))
+      return {month:a.rel?base:today,period:a.period};
+    return {month:a.month,period:a.period};
+  }
+  if(entries.length!==2 || a.period!==b.period)
+    throw Error('같은 단위의 기간 두 개를 지정하세요. 예) 작년 11월과 올해 11월');
+  if(a.period==='month' && /(?:월|달)(?:부터|[~〜～-])/.test(text)){
+    const size=monthsBetween(a.month,b.month)+1;
+    if(size<1 || size>12)throw Error('시작 월부터 종료 월까지 1~12개월을 지정하세요.');
+    return {month:a.month,period:'month',...(size>1?{spanMonths:size}:{})};
+  }
+  if(a.month===b.month)throw Error('서로 다른 두 기간을 선택해 주세요.');
+  const [first,last]=a.month<b.month?[a,b]:[b,a];
+  const direct=shiftYmClient(first.month,first.step)===last.month;
+  return {month:last.month,period:last.period,...(direct?{}:{compareYm:first.month})};
 }
 function ledgerChatSample(el){
   const chat=ledgerChatState();
   if(chat.busy)return;
   chat.link=false;
   chat.draft=el.textContent.trim();
+  chat.intent=null;
+  refreshLedgerChat(chat);
   const input=document.getElementById('ledgerAsk');
   input.value=chat.draft;
   const link=document.getElementById('chatLink');
@@ -16676,13 +17604,16 @@ async function askLedgerQuestion(){
   const chat=ledgerChatState();
   if(chat.busy)return;
   const question=String(document.getElementById('ledgerAsk')?.value||'').trim();
+  chat.intent=null;
+  if(typeof renderLedgerIntent==='function')renderLedgerIntent(document.getElementById('ledgerIntent'),chat);
   if(!question || question.length>250)return toast('질문을 250자 이내로 입력해 주세요.',true);
   const previous=chat.link?chat.turns.at(-1):null;
   let range;
   try{range=ledgerQuestionRange(chat.ym,chat.period,question,chat.day.slice(0,7),previous);}
   catch(e){chat.error=e.message;refreshLedgerChat(chat);return;}
-  const {month,period}=range;
-  const params={question,period};
+  const {month,...scope}=range;
+  const period=scope.period;
+  const params={question,...scope};
   if(previous)params.previousQuestion=previous.params.question;
   chat.draft=question;
   chat.error='';
@@ -16712,12 +17643,12 @@ function chatMatchesPreview(a,b){
 }
 async function requestChatExplanation(send=false){
   const chat=ledgerChatState(),turn=chat.turns.at(-1);
-  if(chat.busy || !turn || turn.answerAi || turn.stale)return;
+  if(chat.busy || !turn || turn.answerAi || turn.stale || turn.answer.clarify)return;
   const {month,params,status}=turn;
   if(send){
     if(!status?.ready || !status.snapshotId || status.provider!=='openai' ||
       !chatMatchesPreview(status.totals,turn.answer.totals))return;
-    if(!confirm('OpenAI에 표시한 질문'+(params.previousQuestion?' 두 개':'')+'와 기간·집계 숫자를 보낼까요?\nAPI 사용료가 발생할 수 있어요. 공동 장부에는 대화를 저장하지 않아요.'))return;
+    if(!confirm('OpenAI에 표시한 질문'+(params.previousQuestion?' 두 개':'')+'와 기간·집계 숫자를 보낼까요?\nAI 1회 사용 · API 사용료가 발생할 수 있어요. 공동 장부에는 대화를 저장하지 않아요.'))return;
   }
   chat.busy=send?'sending':'preview';
   chat.error='';
@@ -16833,7 +17764,7 @@ async function previewPeriodAi(){
   }finally{
     p.busy=false;
     redrawPeriodReport(p);
-    if(currentPeriodReport(p) && STATE.aiMode==='reports')document.getElementById('periodAi')?.scrollIntoView({block:'nearest'});
+    if(currentPeriodReport(p) && STATE.aiMode==='reports')showAiPreview('periodAi');
   }
 }
 
@@ -16842,7 +17773,7 @@ async function confirmPeriodAi(){
   if(!currentPeriodReport(p) || p.busy || p.error || !s?.ready || !s.snapshotId || s.cached ||
       s.mode!=='report' || s.period!==p.period || s.ym!==p.ym || s.provider!=='openai')return;
   const provider='OpenAI';
-  if(!confirm(p.data.label+' 보고서의 기간과 집계 수치를 '+provider+'에 보내고 요약을 공동 장부에 저장할까요?\nAPI 사용료가 발생할 수 있어요. 거래와 마감은 바꾸지 않아요.'))return;
+  if(!confirm(p.data.label+' 보고서의 기간과 집계 수치를 '+provider+'에 보내고 요약을 공동 장부에 저장할까요?\nAI 1회 사용 · API 사용료가 발생할 수 있어요. 거래와 마감은 바꾸지 않아요.'))return;
   p.busy=true;
   p.aiError='';
   redrawPeriodReport(p);
@@ -17163,6 +18094,7 @@ function setListScope(scope){
   if(STATE.list.scope === next) return;
   clearTimeout(listSearchTimer);
   STATE.list.returnSearch=null;
+  STATE.list.categoryTrail=null;
   STATE.list.reportPeriod=null;
   STATE.list.scope=next;
   STATE.list.similarOnly=false;
@@ -17304,7 +18236,7 @@ async function loadRemainingMonth(){
   }
 }
 function resetListFilters(refresh=true){
-  Object.assign(STATE.list,{type:'',category:'',unclassified:false,similarOnly:false,reportPeriod:null,query:'',meaning:'',minAmount:'',maxAmount:'',pageSize:40});
+  Object.assign(STATE.list,{type:'',category:'',unclassified:false,similarOnly:false,reportPeriod:null,categoryTrail:null,query:'',meaning:'',minAmount:'',maxAmount:'',pageSize:40});
   if(refresh)refreshTransactionList();
 }
 
