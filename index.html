@@ -3,10 +3,10 @@
 <head>
 <base target="_top">
 <meta charset="utf-8">
-<meta name="app-version" content="5.0.0">
+<meta name="app-version" content="5.4.0">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <meta name="description" content="부부가 함께 쓰는 빠르고 편한 공동 가계부">
-<meta name="theme-color" content="#f4f6f5">
+<meta name="theme-color" content="#486353">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="sey콩콩 가계부">
@@ -23,7 +23,7 @@
   --cat-food:#b9532b; --cat-traffic:#2c69a8; --cat-home:#1d7552; --cat-shop:#7d55b5; --cat-event:#ab4376; --cat-health:#17768a;
   --shadow:0 1px 2px #14231e0a,0 6px 20px #14231e0a; --shadow-pop:0 10px 36px #14231e2e;
   --r:20px; --r-md:14px; --r-sm:12px; --r-xs:8px;
-  --tabh:64px; --safe-b:env(safe-area-inset-bottom,0px);
+  --tabh:64px; --safe-b:env(safe-area-inset-bottom,0px); --safe-t:env(safe-area-inset-top,0px);
   font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Segoe UI","Malgun Gothic",system-ui,sans-serif;
 }
 body.dark-mode{
@@ -40,7 +40,21 @@ body{background:var(--bg);color:var(--ink);font-size:15px;line-height:1.5;oversc
 button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
 input,select,textarea{font-family:inherit;font-size:16px}
 .sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
-:focus-visible{outline:3px solid color-mix(in srgb,var(--forest) 65%,#fff);outline-offset:3px}
+:focus-visible{outline:3px solid var(--forest);outline-offset:3px}
+.skip-content{position:fixed;z-index:65;inset:calc(10px + var(--safe-t)) auto auto 12px;transform:translateY(calc(-160% - var(--safe-t)));padding:12px 18px;background:var(--card);color:var(--forest);border-radius:12px}
+.skip-content:focus{transform:none}
+#ledgerMain{scroll-margin-top:calc(88px + var(--safe-t))}
+.skeleton{border-radius:var(--r);background:linear-gradient(100deg,var(--line-soft) 25%,var(--line) 48%,var(--line-soft) 70%);background-size:220% 100%;animation:loading-surface 1.8s ease-in-out infinite}
+.skeleton-balance{height:154px;margin-bottom:12px}
+.skeleton-mini{height:76px}
+.skeleton-card{height:114px;margin-top:12px}
+@keyframes loading-surface{from{background-position:100% 0}to{background-position:-100% 0}}
+.housing-ref-preview{margin-block:16px;min-width:0;max-width:100%;border:1px solid var(--line);border-radius:var(--r-md);padding:14px;background:var(--card)}
+.housing-ref-preview>div[role=region]{overflow:auto;overscroll-behavior-inline:contain;margin-block:12px}
+.housing-ref-table{width:100%;min-width:590px;border-collapse:collapse;font-size:14px;text-align:left;font-variant-numeric:tabular-nums}
+.housing-ref-table :is(th,td){border-bottom:1px solid var(--line);padding:12px 10px;overflow-wrap:anywhere;text-align:left;vertical-align:top}
+.housing-ref-table th{background:var(--line-soft);font-weight:700}
+.housing-ref-table tbody tr:focus-within{background:var(--gold-soft)}
 
 /* =====  Apple Frosted Glass PIN Gate ===== */
 #gate{position:fixed;inset:0;background:linear-gradient(180deg,#fbfbfd 0%,#f2f2f7 100%);
@@ -61,7 +75,7 @@ body.dark-mode #gate{background:linear-gradient(180deg,#1c1c1e 0%,#000000 100%)}
   padding:16px 0 16px 14px;border-radius:20px;border:1px solid var(--line);
   background:var(--card);color:var(--ink);box-shadow:0 10px 30px rgba(0,0,0,0.05);
   font-variant-numeric:tabular-nums;transition:all .2s}
-#pin:focus{outline:none;border-color:var(--forest);box-shadow:0 0 0 4px #14231e1f}
+#pin:focus{border-color:var(--forest);box-shadow:0 0 0 4px #14231e1f}
 #pin.shake{animation:shake .4s}
 @keyframes shake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
 .auto-login-wrap{margin-top:16px;display:flex;align-items:center;justify-content:center}
@@ -69,7 +83,7 @@ body.dark-mode #gate{background:linear-gradient(180deg,#1c1c1e 0%,#000000 100%)}
 body.dark-mode .auto-login-label{background:rgba(255,255,255,0.06);color:#a1a1a6}
 .auto-login-label input[type="checkbox"]{width:17px;height:17px;accent-color:var(--forest);cursor:pointer;border-radius:4px}
 #gateBtn{margin-top:14px;width:220px;padding:16px;border-radius:20px;
-  background:var(--forest);color:#fff;font-weight:700;font-size:16px;
+  background:var(--forest);color:var(--on-accent);font-weight:700;font-size:16px;
   box-shadow:0 8px 20px #14231e1f;transition:transform .15s cubic-bezier(.34,1.56,.64,1)}
 #gateBtn:active{transform:scale(.96)}
 #gateMsg{color:var(--expense);font-size:13px;height:18px;margin-top:12px;font-weight:700}
@@ -81,7 +95,7 @@ body.dark-mode .auto-login-label{background:rgba(255,255,255,0.06);color:#a1a1a6
 header.top{position:sticky;top:0;z-index:30;
   background:rgba(255,255,255,0.85);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
   color:var(--ink);border-bottom:1px solid rgba(0,0,0,0.06);
-  padding:8px 14px;padding-top:calc(8px + env(safe-area-inset-top,0px));
+  padding:8px 14px;padding-top:calc(8px + var(--safe-t));
   border-radius:0 0 18px 18px;transition:background .25s}
 body.dark-mode header.top{background:rgba(28,28,30,0.85);border-bottom-color:rgba(255,255,255,0.08)}
 
@@ -131,11 +145,11 @@ main{padding:18px 16px 0}
 .dday-strip{display:flex;gap:8px;overflow-x:auto;padding:4px 0 2px;-webkit-overflow-scrolling:touch}
 .dday-strip::-webkit-scrollbar{display:none}
 .dday-chip{flex:0 0 auto;padding:10px 15px;border-radius:14px;background:var(--card);box-shadow:var(--shadow);border:1px solid var(--line-soft);font-size:13px;font-weight:700;display:flex;align-items:center;gap:8px}
-.dday-chip .badge{padding:3px 8px;border-radius:999px;background:var(--gold-soft);color:#705312;font-size:12px;font-weight:700}
+.dday-chip .badge{padding:3px 8px;border-radius:999px;background:var(--gold-soft);color:var(--gold);font-size:12px;font-weight:700}
 .dday-chip.imminent .badge{background:rgba(255,59,48,.08);color:var(--expense)}
 .text-action{min-height:36px;padding:6px 10px;border-radius:12px;background:var(--line-soft);font-size:12px;font-weight:700;color:var(--forest)}
 .del-tx-btn{min-width:36px;min-height:36px;font-size:14px;padding:6px;border-radius:12px;color:var(--muted);transition:transform .12s,background .12s;margin-left:2px;border:none;background:none;cursor:pointer}
-.del-tx-btn:hover{background:#fbe9e6;color:var(--expense)}
+.del-tx-btn:hover{background:color-mix(in srgb,var(--expense) 9%,var(--card));color:var(--expense)}
 .del-tx-btn:active{transform:scale(.88)}
 .edit-tx-btn{min-width:36px;min-height:36px;font-size:14px;padding:6px;border-radius:12px;color:var(--muted);transition:transform .12s,background .12s;margin-left:0;border:none;background:none;cursor:pointer}
 .edit-tx-btn:hover{background:#e8f0fe;color:var(--forest)}
@@ -172,8 +186,8 @@ main{padding:18px 16px 0}
 .insight-title{font-size:12px;font-weight:700;color:var(--muted);margin:0 2px 9px}
 
 .compare-badge{margin-top:12px;padding:9px 14px;border-radius:12px;font-size:13px;font-weight:700;display:flex;align-items:center;gap:6px}
-.compare-badge.safe{background:rgba(52,199,89,.2);color:#34c759}
-.compare-badge.warn{background:rgba(255,159,10,.22);color:#ff9f0a}
+.compare-badge.safe{background:color-mix(in srgb,var(--forest) 8%,var(--card));color:var(--forest)}
+.compare-badge.warn{background:var(--gold-soft);color:var(--gold)}
 
 .forecast-card{margin-top:16px;background:var(--card);border:1px solid var(--line-soft)}
 .forecast-head{display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:700;margin-bottom:8px}
@@ -317,7 +331,7 @@ body.dark-mode .tabbar{background:rgba(28,28,30,0.85);border-top-color:rgba(255,
 .tabbar .tab .ic{font-size:22px;line-height:1;opacity:.6;transition:.15s}
 .tabbar .tab.active{color:var(--forest)}
 .tabbar .tab.active .ic{opacity:1}
-.tabbar .add{flex:0 0 auto;width:60px;height:60px;border-radius:50%;background:var(--forest);color:#fff;
+.tabbar .add{flex:0 0 auto;width:60px;height:60px;border-radius:50%;background:var(--forest);color:var(--on-accent);
   font-size:34px;font-weight:300;display:flex;align-items:center;justify-content:center;margin-top:-20px;
   box-shadow:0 8px 20px #14231e1f;transition:transform .15s cubic-bezier(.34,1.56,.64,1)}
 .tabbar .add:active{transform:scale(.92)}
@@ -334,6 +348,7 @@ body.dark-mode .tabbar{background:rgba(28,28,30,0.85);border-top-color:rgba(255,
 .sheet .shead h2{font-size:18px;font-weight:700}
 .sheet .shead .x{font-size:22px;color:var(--muted);width:44px;height:44px;display:flex;align-items:center;justify-content:center}
 .sheet .sbody{overflow-y:auto;padding:0 24px 20px}
+:is(#recSheet,#bulkCatSheet,#assetEditSheet,#budgetSheet,#releaseSheet){padding-bottom:var(--safe-b)}
 .field{margin-bottom:18px}
 .field>label{display:block;font-size:13px;font-weight:700;color:var(--muted);margin-bottom:8px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
@@ -353,9 +368,9 @@ body.dark-mode .tabbar{background:rgba(28,28,30,0.85);border-top-color:rgba(255,
 .smart-entry-choices select{display:block;width:100%;min-height:44px;margin-top:4px;font-size:16px}
 .smart-entry-help{margin-top:6px;font-size:12px;line-height:1.5;color:var(--muted)}
 .smart-entry-actions{display:flex;justify-content:flex-end;margin-top:8px}
-.smart-entry-actions button{min-height:44px;padding:8px 14px;border-radius:12px;background:var(--forest);color:#fff;font-weight:700;font-size:13px}
+.smart-entry-actions button{min-height:44px;padding:8px 14px;border-radius:12px;background:var(--forest);color:var(--on-accent);font-weight:700;font-size:13px}
 .smart-entry-actions button:disabled{opacity:.45;cursor:not-allowed}
-.home-smart-trigger{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;min-height:56px;margin:12px 0;padding:12px 16px;border-radius:14px;background:var(--forest);color:#fff;font-size:14px;text-align:left}
+.home-smart-trigger{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;min-height:56px;margin:12px 0;padding:12px 16px;border-radius:14px;background:var(--forest);color:var(--on-accent);font-size:14px;text-align:left}
 .home-smart-copy{display:flex;flex-direction:column;gap:3px;min-width:0}
 .home-smart-copy strong{font-weight:700}
 .home-smart-copy small{font-size:12px;font-weight:500;opacity:.9}
@@ -365,16 +380,19 @@ body.dark-mode .home-smart-trigger{color:#102b1c}
 .repeat-tx-btn:focus-visible,.home-smart-trigger:focus-visible,.smart-entry-actions button:focus-visible{outline:3px solid var(--forest);outline-offset:2px}
 .repeat-entry-notice:not([hidden]){margin:8px 0 14px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--line-soft);font-size:12px;font-weight:700;line-height:1.5;color:var(--ink)}
 @media(max-width:420px){.balance{padding:22px}.balance .rate{margin-top:10px}.repeat-tx-btn{padding:6px}.repeat-tx-btn span{display:none}}
-@media(max-width:360px){.header-right{gap:4px}.monthnav{gap:4px}.monthnav .mlabel{min-width:78px;font-size:15px}}
+@media(max-width:360px){header.top{padding-inline:8px}.header-right{gap:4px}.monthnav{gap:4px}.monthnav .mlabel{min-width:78px;font-size:15px}}
 .amount-wrap{position:relative}
 .amount-wrap .won{position:absolute;left:16px;top:50%;transform:translateY(-50%);font-weight:700;
   font-size:24px;color:var(--muted);pointer-events:none}
 #fAmount{width:100%;padding:16px 16px 16px 42px;border:1px solid var(--line);border-radius:14px;background:var(--bg);
   font-size:24px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--ink)}
-.quick-amt-chips{display:flex;gap:6px;margin-top:10px}
+.quick-amt-chips{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+@media(max-width:390px){
+  .quick-amt-chips:has(:nth-child(6)){display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+}
 .quick-amt-chips button{flex:1;padding:9px 0;border-radius:12px;background:var(--line-soft);font-size:13px;font-weight:700;color:var(--ink);transition:transform .1s}
 .quick-amt-chips button:active{transform:scale(.95)}
-.quick-amt-chips button.reset{background:rgba(255,59,48,.08);color:var(--expense);flex:0 0 42px}
+.quick-amt-chips button.reset{background:rgba(255,59,48,.08);color:var(--expense);flex:0 0 44px}
 .compact-chips{margin-top:8px}
 .compact-chips:first-of-type{margin-top:0}
 .household-entry-help{font-size:12px;line-height:1.6;font-weight:700;color:var(--muted);margin:4px 0 8px;overflow-wrap:anywhere}
@@ -387,7 +405,7 @@ body.dark-mode .home-smart-trigger{color:#102b1c}
 .more-item .more-icon{font-size:34px}
 
 @media (min-width:768px){
-  header.top{padding:18px 28px}
+  header.top{padding:calc(18px + var(--safe-t)) 28px 18px}
   .header-left{display:flex}
   .header-right{width:auto;justify-content:flex-end}
   .who{display:block}
@@ -395,7 +413,7 @@ body.dark-mode .home-smart-trigger{color:#102b1c}
   .desktop-nav{display:flex;align-items:center;gap:10px}
   .desktop-nav .tab{padding:9px 16px;border-radius:12px;font-size:14px;font-weight:700;color:var(--muted);display:flex;align-items:center;gap:6px;cursor:pointer;transition:.15s}
   .desktop-nav .tab.active{background:var(--card);color:var(--forest);box-shadow:0 4px 12px rgba(0,0,0,.04)}
-  .desktop-add{min-height:42px;padding:0 20px;border-radius:999px;background:var(--forest);color:#fff;
+  .desktop-add{min-height:42px;padding:0 20px;border-radius:999px;background:var(--forest);color:var(--on-accent);
     font-size:14px;font-weight:700;box-shadow:0 8px 20px #14231e1f;cursor:pointer;transition:transform .15s,filter .15s}
   .desktop-add:active{transform:scale(.96)}
   main{width:100%;max-width:1120px;margin:0 auto;padding:28px 28px 0}
@@ -413,14 +431,14 @@ body.dark-mode .home-smart-trigger{color:#102b1c}
 }
 /* 768~1139px(작은 노트북·창 모드): 헤더가 한 줄에 안 들어가 '내 / 역'처럼 글자가 세로로 쪼개지던 문제 */
 @media (min-width:768px) and (max-width:1139px){
-  header.top{padding:14px 18px}
+  header.top{padding:calc(14px + var(--safe-t)) 18px 14px}
   .who{display:none}
   .brand .name{font-size:16px}
   .desktop-nav{gap:4px}
   .desktop-nav .tab{padding:8px 10px}
   .desktop-add{padding:0 14px}
   .monthnav{gap:4px}
-  .monthnav button,.theme-btn{width:38px;min-width:38px;height:38px;min-height:38px}
+  .monthnav button,.theme-btn{width:44px;min-width:44px;height:44px;min-height:44px}
   .monthnav .mlabel{min-width:78px;font-size:16px}
   main{padding:22px 20px 0}
 }
@@ -448,8 +466,7 @@ body.dark-mode #toast{background:rgba(58,58,60,0.92)}
 #syncStatus.saved{background:var(--forest);color:var(--on-accent)}
 .home-sync-note{color:var(--muted);font-size:12px;text-align:center;margin:0 0 12px}
 .theme-btn.syncing{animation:spin .8s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
-.sync-badge{display:inline-flex;align-items:center;gap:4px;margin-top:4px;font-size:12px;font-weight:700;color:#8a5b11}
+.sync-badge{display:inline-flex;align-items:center;gap:4px;margin-top:4px;font-size:12px;font-weight:700;color:var(--gold)}
 .sync-badge.error{color:var(--expense)}
 
 /* Empty state */
@@ -465,7 +482,7 @@ body.dark-mode #toast{background:rgba(58,58,60,0.92)}
 .sheet-actions{display:flex;gap:10px;padding:16px 0 4px;margin-top:8px}
 .sheet-actions .cancel-btn{flex:1;padding:14px;border-radius:14px;background:var(--line-soft);color:var(--ink);font-size:15px;font-weight:700;border:none;cursor:pointer}
 .sheet-actions .continue-btn{flex:1;padding:14px;border-radius:14px;background:var(--line-soft);color:var(--forest);font-size:15px;font-weight:700;border:none;cursor:pointer}
-.sheet-actions .submit{flex:1.35;padding:14px;border-radius:14px;background:var(--forest);color:#fff;font-size:15px;font-weight:700;border:none;cursor:pointer;
+.sheet-actions .submit{flex:1.35;padding:14px;border-radius:14px;background:var(--forest);color:var(--on-accent);font-size:15px;font-weight:700;border:none;cursor:pointer;
   box-shadow:0 6px 16px #14231e1f;transition:transform .15s cubic-bezier(.34,1.56,.64,1)}
 .sheet-actions .submit:active{transform:scale(.96)}
 .sheet-actions button:disabled{opacity:.55;cursor:wait;transform:none}
@@ -514,7 +531,7 @@ body.dark-mode #toast{background:rgba(58,58,60,0.92)}
 .review-card{background:var(--card);border-radius:var(--r);border:1px solid var(--line-soft);padding:22px;margin-bottom:16px;box-shadow:var(--shadow)}
 .review-field{margin-bottom:16px}
 .review-field label{font-size:13px;font-weight:700;color:var(--muted);display:block;margin-bottom:8px}
-.review-textarea{width:100%;height:76px;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:14px;resize:none;outline:none;transition:border-color .15s}
+.review-textarea{width:100%;height:76px;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:14px;resize:none;transition:border-color .15s}
 .review-textarea:focus{border-color:var(--forest);background:var(--card)}
 
 /* 예산 관리 항목 */
@@ -523,16 +540,16 @@ body.dark-mode #toast{background:rgba(58,58,60,0.92)}
 .budget-edit-label{font-size:14px;font-weight:700;display:flex;align-items:center;gap:8px}
 .budget-edit-label{flex:1;min-width:0}
 .budget-edit-inp{width:118px;text-align:right;font-size:15px;font-weight:700;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
-.budget-edit-inp:focus{border-color:var(--forest);background:var(--card);outline:none}
+.budget-edit-inp:focus{border-color:var(--forest);background:var(--card)}
 .budget-edit-inp:disabled{opacity:.45;text-decoration:line-through}
 .budget-del-btn{margin-left:8px;width:36px;height:36px;flex:none;border:0;border-radius:12px;background:var(--line-soft);color:var(--muted);font-size:14px;cursor:pointer}
-.budget-del-btn:hover{background:var(--expense);color:#fff}
+.sheet .budget-edit-row:not(.is-removed) .budget-del-btn:hover,.budget-del-btn:hover{background:var(--expense);color:var(--on-accent)}
 .budget-edit-row.is-removed .budget-edit-label{opacity:.45;text-decoration:line-through}
 .budget-edit-row.is-removed .budget-del-btn{background:var(--forest);color:#fff}
 .budget-orphan-tag{display:inline-block;margin-left:4px;padding:1px 6px;border-radius:8px;background:var(--line-soft);color:var(--muted);font-size:12px;font-weight:700;vertical-align:middle}
 
 /* 스피너 애니메이션 */
-.spinner{display:inline-block;width:18px;height:18px;border:2.5px solid rgba(255,255,255,0.3);border-radius:50%;border-top-color:#fff;animation:spin .8s linear infinite}
+.spinner{display:inline-block;vertical-align:middle;width:18px;height:18px;border:2.5px solid color-mix(in srgb,currentColor 20%,transparent);border-radius:50%;border-top-color:currentColor;animation:spin .8s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 
 /* 더보기 메뉴 그리드 */
@@ -547,11 +564,11 @@ body.dark-mode #toast{background:rgba(58,58,60,0.92)}
 .settlement-eyebrow{font-size:12px;font-weight:700;color:var(--forest);letter-spacing:.02em}
 .settlement-title-line{display:flex;align-items:center;gap:10px;margin-top:5px}.settlement-title-line h1{font-size:28px;letter-spacing:-.045em;margin:0}.settlement-status{display:inline-flex;align-items:center;min-height:24px;padding:0 9px;border-radius:999px;background:color-mix(in srgb,var(--forest) 15%,transparent);color:var(--forest);font-size:12px;font-weight:700}.settlement-status.closed{color:var(--muted);background:var(--line-soft)}
 .settlement-hero p,.settlement-help,.settlement-close-card p{margin:8px 0 0;color:var(--muted);font-size:13px;line-height:1.6;font-weight:600}.settlement-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:18px}.settlement-metrics>div{padding:11px;border-radius:14px;background:color-mix(in srgb,var(--card) 82%,transparent);border:1px solid var(--line-soft)}.settlement-metrics span{display:block;color:var(--muted);font-size:12px;font-weight:700}.settlement-metrics strong{display:block;margin-top:3px;font-size:16px;letter-spacing:-.02em}
-.settlement-card{margin-bottom:16px;padding:20px;border-radius:20px;background:var(--card);border:1px solid var(--line-soft);box-shadow:var(--shadow)}.settlement-section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}.settlement-section-head>div:first-child{display:flex;align-items:center;gap:9px}.settlement-section-head h2{margin:0;font-size:16px;letter-spacing:-.035em}.settlement-step{display:inline-flex;align-items:center;justify-content:center;width:23px;height:23px;border-radius:50%;background:var(--forest);color:#fff;font-size:12px;font-weight:700}.settlement-section-head button,.settlement-actions button,.settlement-paste button{min-height:34px;padding:7px 10px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font-size:12px;font-weight:700;cursor:pointer}.settlement-section-head button:disabled,.settlement-actions button:disabled{opacity:.42;cursor:not-allowed}
+.settlement-card{margin-bottom:16px;padding:20px;border-radius:20px;background:var(--card);border:1px solid var(--line-soft);box-shadow:var(--shadow)}.settlement-section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}.settlement-section-head>div:first-child{display:flex;align-items:center;gap:9px}.settlement-section-head h2{margin:0;font-size:16px;letter-spacing:-.035em}.settlement-step{display:inline-flex;align-items:center;justify-content:center;width:23px;height:23px;border-radius:50%;background:var(--forest);color:var(--on-accent);font-size:12px;font-weight:700}.settlement-section-head button,.settlement-actions button,.settlement-paste button{min-height:34px;padding:7px 10px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font-size:12px;font-weight:700;cursor:pointer}.settlement-section-head button:disabled,.settlement-actions button:disabled{opacity:.42;cursor:not-allowed}
 .settlement-actions{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}.settlement-actions.bottom{margin-top:12px}.settlement-paste{margin:0 0 12px;padding:12px;border:1px dashed var(--line);border-radius:14px;background:var(--bg)}.settlement-paste summary{cursor:pointer;font-size:13px;font-weight:700}.settlement-paste p{margin:8px 0;color:var(--muted);font-size:12px;line-height:1.5}.settlement-paste textarea{display:block;width:100%;min-height:72px;margin:8px 0;padding:10px;border:1px solid var(--line);border-radius:12px;resize:vertical;background:var(--card);color:var(--ink);font:12px/1.45 ui-monospace,SFMono-Regular,Consolas,monospace}
-.settlement-draft-list{display:grid;gap:10px}.settlement-tx-row{padding:12px;border:1px solid var(--line-soft);border-radius:14px;background:var(--bg)}.settlement-row-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:9px;font-size:12px;color:var(--muted)}.settlement-remove{border:0;background:transparent;color:var(--muted);font-size:12px;font-weight:700;cursor:pointer}.settlement-remove:hover{color:var(--expense)}.settlement-grid{display:grid;gap:8px}.settlement-grid-main{grid-template-columns:1fr 1.25fr .8fr 1fr 1.5fr 1fr}.settlement-grid label,.recon-row label,.investment-row label{display:grid;gap:4px;min-width:0;color:var(--muted);font-size:12px;font-weight:700}.settlement-grid input,.settlement-grid select,.recon-row input,.investment-row input{width:100%;min-width:0;height:35px;padding:0 9px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:inherit;font-size:12px;outline:none}.settlement-grid input:focus,.settlement-grid select:focus,.recon-row input:focus,.investment-row input:focus{border-color:var(--forest);box-shadow:0 0 0 3px color-mix(in srgb,var(--forest) 12%,transparent)}.settlement-desc{min-width:110px}.settlement-empty,.settlement-empty-inline{padding:22px 14px;border:1px dashed var(--line);border-radius:14px;color:var(--muted);font-size:13px;text-align:center}.settlement-empty strong,.settlement-empty span{display:block}.settlement-empty span{margin-top:5px;font-size:12px}.settlement-empty-inline{padding:13px;text-align:left}.settlement-savebar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line-soft);color:var(--muted);font-size:12px;font-weight:700}.settlement-savebar .primary,.settlement-close-card .primary{border:0;border-radius:12px;background:var(--forest);color:#fff;font-weight:700;cursor:pointer;padding:11px 14px}.settlement-savebar .primary:disabled{opacity:.45;cursor:not-allowed}
-.settlement-source-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-bottom:12px}.settlement-source{display:grid;grid-template-columns:1fr auto;gap:2px;padding:10px;border:1px solid var(--line-soft);border-radius:12px;background:var(--bg)}.settlement-source span{font-size:12px;font-weight:700}.settlement-source strong{font-size:14px}.settlement-source small{font-size:12px;color:var(--muted)}.recon-list,.investment-list,.holding-list{display:grid;gap:8px}.recon-row{display:grid;grid-template-columns:minmax(90px,1.1fr) minmax(90px,.9fr) minmax(108px,1fr) minmax(130px,1.25fr) 110px;align-items:end;gap:8px;padding:10px;border:1px solid var(--line-soft);border-radius:12px}.recon-row>div:first-child{display:grid;gap:4px}.recon-row strong{font-size:13px}.recon-row small{font-size:12px;color:var(--muted)}.recon-diff{min-height:35px;display:flex;align-items:center;justify-content:flex-end;color:var(--muted);font-size:12px;font-weight:700}.recon-diff.ok{color:var(--forest)}.recon-diff.warn{color:#b15c00}.investment-row{display:grid;grid-template-columns:minmax(100px,1.2fr) repeat(3,minmax(86px,1fr)) minmax(92px,.9fr) auto;align-items:end;gap:8px;padding:10px;border:1px solid var(--line-soft);border-radius:12px}.investment-row>input{align-self:end}.holding-row{display:grid;grid-template-columns:1fr .7fr 1.2fr repeat(3,minmax(75px,.8fr)) minmax(90px,.9fr) auto;align-items:end;gap:8px;padding:10px;border:1px solid var(--line-soft);border-radius:12px}.holding-row>input{width:100%;min-width:0;height:35px;padding:0 9px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:inherit;font-size:12px;outline:none}.holding-row>input:focus{border-color:var(--forest);box-shadow:0 0 0 3px color-mix(in srgb,var(--forest) 12%,transparent)}.valuation{height:35px;display:flex;align-items:center;justify-content:flex-end;color:var(--forest);font-size:12px}.valuation.minus,.investment-total .minus{color:var(--expense)}.investment-total{display:flex;justify-content:space-between;gap:10px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line-soft);font-size:12px;color:var(--muted)}.investment-total strong{color:var(--forest)}.settlement-close-card{border-color:color-mix(in srgb,var(--forest) 24%,var(--line))}.settlement-close-card .primary.close{margin-top:14px;width:100%;min-height:46px}
-.settlement-import-preview,.settlement-batches,.settlement-holdings{margin-top:12px;padding:12px;border:1px solid var(--line-soft);border-radius:14px;background:var(--bg)}.settlement-import-preview>strong,.settlement-import-preview>span{display:block}.settlement-import-preview>strong{font-size:13px}.settlement-import-preview>span,.settlement-import-preview>div{margin-top:5px;color:var(--muted);font-size:12px;line-height:1.55}.settlement-batches summary,.settlement-holdings summary{cursor:pointer;font-size:13px;font-weight:700}.settlement-batch{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line-soft)}.settlement-batch strong,.settlement-batch span{display:block}.settlement-batch strong{font-size:12px}.settlement-batch span{margin-top:3px;color:var(--muted);font-size:12px}.settlement-batch button{flex:0 0 auto;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--expense);font-size:12px;font-weight:700;padding:7px 8px;cursor:pointer}.settlement-holdings p{margin:8px 0 10px;color:var(--muted);font-size:12px;line-height:1.5}.settlement-checklist{display:grid;gap:9px;margin-top:14px;padding:13px;border-radius:14px;background:var(--bg);border:1px solid var(--line-soft)}.settlement-checklist>label{display:flex;align-items:flex-start;gap:8px;color:var(--ink);font-size:12px;font-weight:700;line-height:1.45}.settlement-checklist input[type=checkbox]{width:17px;height:17px;margin:0;accent-color:var(--forest)}.settlement-checklist .settlement-check-reason{display:grid;gap:5px;margin-top:2px;color:var(--muted)}.settlement-check-reason input{height:35px;padding:0 9px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:inherit;font-size:12px;outline:none}.settlement-check-reason input:focus{border-color:var(--forest)}
+.settlement-draft-list{display:grid;gap:10px}.settlement-tx-row{padding:12px;border:1px solid var(--line-soft);border-radius:14px;background:var(--bg)}.settlement-row-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:9px;font-size:12px;color:var(--muted)}.settlement-remove{border:0;background:transparent;color:var(--muted);font-size:12px;font-weight:700;cursor:pointer}.settlement-remove:hover{color:var(--expense)}.settlement-grid{display:grid;gap:8px}.settlement-grid-main{grid-template-columns:1fr 1.25fr .8fr 1fr 1.5fr 1fr}.settlement-grid label,.recon-row label,.investment-row label{display:grid;gap:4px;min-width:0;color:var(--muted);font-size:12px;font-weight:700}.settlement-grid input,.settlement-grid select,.recon-row input,.investment-row input{width:100%;min-width:0;height:35px;padding:0 9px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:inherit;font-size:12px}.settlement-grid input:focus,.settlement-grid select:focus,.recon-row input:focus,.investment-row input:focus{border-color:var(--forest);box-shadow:0 0 0 3px color-mix(in srgb,var(--forest) 12%,transparent)}.settlement-desc{min-width:110px}.settlement-empty,.settlement-empty-inline{padding:22px 14px;border:1px dashed var(--line);border-radius:14px;color:var(--muted);font-size:13px;text-align:center}.settlement-empty strong,.settlement-empty span{display:block}.settlement-empty span{margin-top:5px;font-size:12px}.settlement-empty-inline{padding:13px;text-align:left}.settlement-savebar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line-soft);color:var(--muted);font-size:12px;font-weight:700}.settlement-savebar .primary,.settlement-close-card .primary{border:0;border-radius:12px;background:var(--forest);color:var(--on-accent);font-weight:700;cursor:pointer;padding:11px 14px}.settlement-savebar .primary:disabled{opacity:.45;cursor:not-allowed}
+.settlement-source-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-bottom:12px}.settlement-source{display:grid;grid-template-columns:1fr auto;gap:2px;padding:10px;border:1px solid var(--line-soft);border-radius:12px;background:var(--bg)}.settlement-source span{font-size:12px;font-weight:700}.settlement-source strong{font-size:14px}.settlement-source small{font-size:12px;color:var(--muted)}.recon-list,.investment-list,.holding-list{display:grid;gap:8px}.recon-row{display:grid;grid-template-columns:minmax(90px,1.1fr) minmax(90px,.9fr) minmax(108px,1fr) minmax(130px,1.25fr) 110px;align-items:end;gap:8px;padding:10px;border:1px solid var(--line-soft);border-radius:12px}.recon-row>div:first-child{display:grid;gap:4px}.recon-row strong{font-size:13px}.recon-row small{font-size:12px;color:var(--muted)}.recon-diff{min-height:35px;display:flex;align-items:center;justify-content:flex-end;color:var(--muted);font-size:12px;font-weight:700}.recon-diff.ok{color:var(--forest)}.recon-diff.warn{color:var(--gold)}.investment-row{display:grid;grid-template-columns:minmax(100px,1.2fr) repeat(3,minmax(86px,1fr)) minmax(92px,.9fr) auto;align-items:end;gap:8px;padding:10px;border:1px solid var(--line-soft);border-radius:12px}.investment-row>input{align-self:end}.holding-row{display:grid;grid-template-columns:1fr .7fr 1.2fr repeat(3,minmax(75px,.8fr)) minmax(90px,.9fr) auto;align-items:end;gap:8px;padding:10px;border:1px solid var(--line-soft);border-radius:12px}.holding-row>input{width:100%;min-width:0;height:35px;padding:0 9px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:inherit;font-size:12px}.holding-row>input:focus{border-color:var(--forest);box-shadow:0 0 0 3px color-mix(in srgb,var(--forest) 12%,transparent)}.valuation{height:35px;display:flex;align-items:center;justify-content:flex-end;color:var(--forest);font-size:12px}.valuation.minus,.investment-total .minus{color:var(--expense)}.investment-total{display:flex;justify-content:space-between;gap:10px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line-soft);font-size:12px;color:var(--muted)}.investment-total strong{color:var(--forest)}.settlement-close-card{border-color:color-mix(in srgb,var(--forest) 24%,var(--line))}.settlement-close-card .primary.close{margin-top:14px;width:100%;min-height:46px}
+.settlement-import-preview,.settlement-batches,.settlement-holdings{margin-top:12px;padding:12px;border:1px solid var(--line-soft);border-radius:14px;background:var(--bg)}.settlement-import-preview>strong,.settlement-import-preview>span{display:block}.settlement-import-preview>strong{font-size:13px}.settlement-import-preview>span,.settlement-import-preview>div{margin-top:5px;color:var(--muted);font-size:12px;line-height:1.55}.settlement-batches summary,.settlement-holdings summary{cursor:pointer;font-size:13px;font-weight:700}.settlement-batch{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line-soft)}.settlement-batch strong,.settlement-batch span{display:block}.settlement-batch strong{font-size:12px}.settlement-batch span{margin-top:3px;color:var(--muted);font-size:12px}.settlement-batch button{flex:0 0 auto;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--expense);font-size:12px;font-weight:700;padding:7px 8px;cursor:pointer}.settlement-holdings p{margin:8px 0 10px;color:var(--muted);font-size:12px;line-height:1.5}.settlement-checklist{display:grid;gap:9px;margin-top:14px;padding:13px;border-radius:14px;background:var(--bg);border:1px solid var(--line-soft)}.settlement-checklist>label{display:flex;align-items:flex-start;gap:8px;color:var(--ink);font-size:12px;font-weight:700;line-height:1.45}.settlement-checklist input[type=checkbox]{width:17px;height:17px;margin:0;accent-color:var(--forest)}.settlement-checklist .settlement-check-reason{display:grid;gap:5px;margin-top:2px;color:var(--muted)}.settlement-check-reason input{height:35px;padding:0 9px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:inherit;font-size:12px}.settlement-check-reason input:focus{border-color:var(--forest)}
 .source-tag{margin-left:4px;background:color-mix(in srgb,var(--forest) 11%,var(--line-soft));color:var(--forest)}
 
 /* 🔔 스마트 알림 및 푸시 센터 스타일 */
@@ -564,15 +581,15 @@ body.dark-mode #toast{background:rgba(58,58,60,0.92)}
 .notif-status-badge.default{background:var(--line-soft);color:var(--muted)}
 .notif-desc{font-size:13px;color:var(--muted);line-height:1.55;margin-bottom:14px}
 .notif-action-row{display:flex;align-items:center;gap:10px;margin-bottom:16px}
-.notif-btn-main{flex:1;min-height:40px;border:0;border-radius:12px;background:var(--forest);color:var(--on-accent);font-size:13px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:opacity .15s}
+.notif-btn-main{flex:1;min-height:44px;border:0;border-radius:12px;background:var(--forest);color:var(--on-accent);font-size:13px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:opacity .15s}
 .notif-btn-main:active{opacity:.85}
-.notif-btn-test{min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font-size:13px;font-weight:700;cursor:pointer}
+.notif-btn-test{min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font-size:13px;font-weight:700;cursor:pointer}
 .notif-btn-test:active{background:var(--line-soft)}
 .notif-options-group{display:grid;gap:10px;padding-top:14px;border-top:1px solid var(--line-soft)}
-.notif-option-label{display:flex;align-items:center;justify-content:space-between;font-size:13px;font-weight:700;color:var(--ink);cursor:pointer}
+.notif-option-label{display:flex;min-height:44px;align-items:center;justify-content:space-between;font-size:13px;font-weight:700;color:var(--ink);cursor:pointer}
 .notif-option-label input[type=checkbox]{width:18px;height:18px;accent-color:var(--forest);cursor:pointer}
 .notif-history{margin-top:14px;padding:12px;border-radius:14px;background:var(--bg);border:1px solid var(--line-soft)}
-.notif-history summary{cursor:pointer;font-size:13px;font-weight:700;color:var(--muted)}
+.notif-history summary{min-height:44px;align-content:center;cursor:pointer;font-size:13px;font-weight:700;color:var(--muted)}
 .notif-history-item{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--line-soft);font-size:12px}
 .notif-history-item:last-child{border-bottom:none}
 
@@ -661,7 +678,7 @@ body.dark-mode #toast{background:rgba(58,58,60,0.92)}
 .spending-detail-group h4{margin:0 0 4px;font-size:12px;font-weight:700;color:var(--muted)}
 .spending-detail-group .tx:last-child{border-bottom:0}
 @media(max-width:420px){.spending-month-grid{gap:3px;padding:5px}.spending-day{min-height:68px;padding:5px 1px}.spending-day-placeholder{min-height:68px}.spending-day-number{font-size:12px}.spending-day-amount{font-size:11px}.spending-week-summary,.spending-topcats,.spending-day-detail{padding:12px}.spending-month-totals strong{font-size:12px}.spending-detail-total{font-size:12px}}
-.list-search-inp{width:100%;height:44px;padding:0 38px 0 40px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:14px;font-weight:600;outline:none;transition:border-color .15s,box-shadow .15s}
+.list-search-inp{width:100%;height:44px;padding:0 38px 0 40px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:14px;font-weight:600;transition:border-color .15s,box-shadow .15s}
 .list-search-inp:focus{border-color:var(--forest);box-shadow:0 0 0 3px color-mix(in srgb,var(--forest) 12%,transparent)}
 .search-clear-btn{position:absolute;right:10px;width:24px;height:24px;border-radius:50%;border:0;background:var(--line-soft);color:var(--muted);font-size:12px;display:flex;align-items:center;justify-content:center;cursor:pointer}
 
@@ -678,7 +695,7 @@ body.dark-mode #toast{background:rgba(58,58,60,0.92)}
 
 /* 🏷️ 버전 표시 · 업데이트 알림 */
 .gate-version{position:absolute;left:0;right:0;bottom:calc(18px + var(--safe-b));font-size:12px;font-weight:700;color:var(--muted);opacity:.8;font-variant-numeric:tabular-nums}
-.ver-pill{margin-left:2px;padding:2px 8px;border-radius:999px;background:var(--line-soft);border:1px solid var(--line);color:var(--muted);font-size:12px;font-weight:700;font-variant-numeric:tabular-nums;cursor:pointer}
+.ver-pill{min-height:44px;min-width:44px;margin-left:2px;padding:2px 8px;border-radius:999px;background:var(--line-soft);border:1px solid var(--line);color:var(--muted);font-size:12px;font-weight:700;font-variant-numeric:tabular-nums;cursor:pointer}
 .ver-pill:empty{display:none}
 .release-banner{max-width:1120px;margin:12px 16px 0;padding:12px 14px;display:flex;align-items:flex-start;justify-content:space-between;gap:10px;border-radius:14px;background:color-mix(in srgb,var(--forest) 10%,var(--card));border:1px solid color-mix(in srgb,var(--forest) 28%,var(--line));box-shadow:var(--shadow);animation:fade .25s ease}
 .release-banner[hidden]{display:none}
@@ -689,7 +706,7 @@ body.dark-mode #toast{background:rgba(58,58,60,0.92)}
 .rb-title span{margin-left:6px;font-size:12px;font-weight:700;color:var(--muted)}
 .rb-notes{margin:6px 0 0 16px;font-size:12px;color:var(--muted);line-height:1.5}
 .rb-actions{display:flex;align-items:center;gap:6px;flex-shrink:0}
-.rb-more{min-height:32px;padding:0 10px;border-radius:12px;background:var(--forest);color:#fff;font-size:12px;font-weight:700}
+.rb-more{min-height:32px;padding:0 10px;border-radius:12px;background:var(--forest);color:var(--on-accent);font-size:12px;font-weight:700}
 .rb-x{width:32px;height:32px;border-radius:12px;background:var(--line-soft);color:var(--muted);font-size:13px}
 .app-info-card{margin-top:16px;padding:16px 18px;border-radius:20px;background:var(--card);border:1px solid var(--line-soft);box-shadow:var(--shadow)}
 .app-info-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
@@ -753,7 +770,7 @@ body.dark-mode .settlement-close-warn{color:var(--gold)}
 .transfer-wide,.transfer-submit-row{grid-column:1/-1}
 .transfer-submit-row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding-top:6px}
 .transfer-submit-row span{font-size:12px;color:var(--muted)}
-.transfer-submit{background:var(--forest);color:#fff;border-radius:12px;min-height:44px;padding:12px 18px;font-weight:700;font-size:13px;flex-shrink:0}
+.transfer-submit{background:var(--forest);color:var(--on-accent);border-radius:12px;min-height:44px;padding:12px 18px;font-weight:700;font-size:13px;flex-shrink:0}
 .transfer-section-title{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
 .transfer-section-title span{font-size:12px;font-weight:700;color:var(--muted);text-align:right}
 .transfer-total{display:flex;align-items:baseline;gap:7px 14px;flex-wrap:wrap;background:var(--line-soft);border-radius:14px;padding:16px;margin:0 0 10px}
@@ -823,11 +840,11 @@ body.dark-mode .transfer-status.error{color:var(--gold)}
 .finance-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:16px 0}
 .finance-card,.finance-section{background:var(--card,var(--bg));border:1px solid var(--line);border-radius:14px;padding:18px;min-width:0;margin:14px 0}
 .finance-card{margin:0;display:flex;flex-direction:column;gap:12px}.finance-card strong{font-size:28px;letter-spacing:-1px;overflow-wrap:anywhere}.finance-card span,.finance-card small{font-size:13px;line-height:1.7;color:var(--muted)}
-.finance-card progress{width:100%;height:10px;accent-color:var(--accent,#39745b)}
+.finance-card progress{width:100%;height:10px;accent-color:var(--forest)}
 .finance-alert{border-left:3px solid #b47728;background:rgba(180,119,40,.09);padding:10px 12px;font-size:13px;line-height:1.6;border-radius:8px;overflow-wrap:anywhere;margin:10px 0}
 .finance-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.finance-grid label,.finance-section>label,.finance-actions label{display:flex;flex-direction:column;gap:7px;font-size:13px;min-width:0}
 #v-finance input,#v-finance select,#v-housing input,#v-housing select,#v-housing textarea{width:100%;min-width:0;box-sizing:border-box;min-height:42px;border:1px solid var(--line);border-radius:8px;padding:9px;background:var(--bg);color:var(--ink);font:inherit}
-#v-finance input[type=checkbox],#v-housing input[type=checkbox]{width:20px;min-height:20px;accent-color:var(--accent,#39745b);flex-shrink:0}.finance-grid .finance-check{flex-direction:row;align-items:center}
+#v-finance input[type=checkbox],#v-housing input[type=checkbox]{width:20px;min-height:20px;accent-color:var(--forest);flex-shrink:0}.finance-grid .finance-check{flex-direction:row;align-items:center}
 .finance-event{padding:14px 0;border-bottom:1px solid var(--line);margin-bottom:12px}.finance-event>.btn{margin-top:10px}.finance-actions{justify-content:flex-start;margin:14px 0}.finance-actions .btn{min-height:42px}
 .finance-section legend,.finance-section h3{font-size:16px;font-weight:700}.finance-section summary{cursor:pointer;font-weight:600}.finance-table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}.finance-table-wrap table{border-collapse:collapse;width:100%;font-size:13px}.finance-table-wrap td,.finance-table-wrap th{padding:10px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap;vertical-align:top}.finance-table-wrap td:first-child,.finance-table-wrap th:first-child{text-align:left}
 #v-finance :focus-visible,#v-housing :focus-visible{outline:3px solid #539c78;outline-offset:2px}#v-finance fieldset:disabled,#v-housing fieldset:disabled{opacity:.65}#v-finance .finance-link{overflow-wrap:anywhere;justify-content:flex-start}
@@ -841,9 +858,9 @@ body.dark-mode .transfer-status.error{color:var(--gold)}
 .housing-subhead{font-size:15px;font-weight:700;margin:18px 0 8px}
 .housing-badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:700;line-height:1.5;white-space:nowrap}
 .housing-badge.confirmed{background:rgba(52,199,89,.15);color:var(--forest)}
-.housing-badge.estimate{background:rgba(0,113,227,.12);color:#0071e3}
+.housing-badge.estimate{background:rgba(0,113,227,.10);color:#0655a3}
 body.dark-mode .housing-badge.estimate{color:#64b5f6}
-.housing-badge.assumption,.housing-badge.warn{background:rgba(255,159,10,.16);color:#b45309}
+.housing-badge.assumption,.housing-badge.warn{background:var(--gold-soft);color:var(--gold)}
 body.dark-mode .housing-badge.assumption,body.dark-mode .housing-badge.warn{color:#fbbf24}
 .housing-badge.danger{background:rgba(255,59,48,.15);color:var(--expense)}
 .housing-chart-box{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px;margin:10px 0;overflow:hidden}
@@ -1107,7 +1124,8 @@ body.dark-mode :is(.home-smart-trigger,.desktop-add,.tabbar .add){color:var(--on
  .housing-index select{min-width:0;flex:1;min-height:48px;border-radius:12px;background:var(--card);color:var(--ink);border:1px solid var(--line);padding:8px}
 }
 @media(min-width:768px){
- .asset-overview,.menu-groups,.wallet-card-stack{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+ .asset-overview,.wallet-card-stack{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+ .menu-groups{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
  .asset-overview{align-items:center}
  .scope-line{justify-content:flex-start;gap:16px}
  .scope-line>div{flex:0 1 285px}
@@ -1149,7 +1167,6 @@ body.dark-mode :is(.home-smart-trigger,.desktop-add,.tabbar .add){color:var(--on
  #sheet .quick-meta{grid-template-columns:1fr}
  .sheet .budget-edit-inp{padding:8px 5px}
 }
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 
 .asset-goal-head{gap:10px;align-items:center}.asset-goal-head b{display:block;font-size:18px}.asset-goal-head .pct{white-space:nowrap}
 #v-asset .asset-actions-bar button{font-size:13px;padding:8px;min-height:48px}
@@ -1169,7 +1186,7 @@ body.dark-mode :is(.home-smart-trigger,.desktop-add,.tabbar .add){color:var(--on
 body.dark-mode .settlement-entry{background:#302817;border-color:#6b5729;color:#ffe3ac}
 body.dark-mode .settlement-entry :is(strong,span,small):not(.go){color:#ffe3ac}
 body.dark-mode :is(.settlement-savebar .primary,.transfer-submit,.budget-del-btn,.transfer-submit-row button){color:var(--on-accent)}
-body.dark-mode .sheet .budget-del-btn:not(.is-removed *){color:var(--expense)}
+body.dark-mode .sheet .budget-del-btn:not(.is-removed *):not(:hover){color:var(--expense)}
 #v-home .plan-shortcuts{display:grid}
 @media(min-width:1000px){.home-deeper .plan-shortcuts{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:375px){
@@ -1191,12 +1208,12 @@ body.dark-mode .sheet .budget-del-btn:not(.is-removed *){color:var(--expense)}
 #gate #gateMsg{height:auto;min-height:20px;max-width:345px}
 #gateBack,.auto-login-label{min-height:44px}
 #v-home .living-allowance .living-cadence span{line-height:1.4}
-#v-list .search-controls{position:sticky;top:60px;background:var(--bg);padding-bottom:5px;z-index:9}
+#v-list .search-controls{position:sticky;top:calc(60px + var(--safe-t));background:var(--bg);padding-bottom:5px;z-index:9}
 #v-list .search-controls[data-mode=all]{position:static}
 #v-list .tx-tools>div{z-index:10}
 #v-list .date-group-header{scroll-margin-top:200px}
 #v-list .search-clear-btn{width:44px;height:44px}
-@media(min-width:768px){#v-list .search-controls{top:82px}}
+@media(min-width:768px){#v-list .search-controls{top:calc(82px + var(--safe-t))}}
 @media(max-height:600px){#v-list .search-controls{position:static}#gate{padding-block:12px}#gate .logo{display:none}}
 .step-nav{scroll-margin-top:74px}
 /* Updates stay outside the scrolling ledger and share its dialog focus/back handling. */
@@ -1210,7 +1227,7 @@ body.dark-mode .sheet .budget-del-btn:not(.is-removed *){color:var(--expense)}
 #releaseBody{--gutter:clamp(14px,4vw,24px);padding:0 var(--gutter) 16px;min-height:0;scrollbar-width:thin;word-break:keep-all;overflow-wrap:anywhere}
 .release-hero{position:relative;margin:0 calc(-1 * var(--gutter));padding:24px 80px 24px var(--gutter);background:linear-gradient(110deg,#0b382f,#156047);color:white}
 .release-hero span{font-size:13px;font-weight:700;letter-spacing:.02em;color:#caf1be}
-.release-hero h2{margin:6px 0 0;font-size:clamp(21px,5.8vw,26px);line-height:1.35;font-weight:700;letter-spacing:-.045em;outline:none}
+.release-hero h2{margin:6px 0 0;font-size:clamp(21px,5.8vw,26px);line-height:1.35;font-weight:700;letter-spacing:-.045em}
 .release-hero svg{position:absolute;right:4%;top:50%;transform:translateY(-50%);width:17%;max-width:77px}
 .release-features{list-style:none;display:grid;gap:9px;margin:16px 0 0;padding:0}
 .release-features li{display:flex;align-items:flex-start;gap:12px;padding:13px;background:var(--bg);border-radius:14px}
@@ -1233,6 +1250,7 @@ body:has(#releaseSheet.on){overflow:hidden}
   font-size:14px;line-height:1.5;overflow-wrap:anywhere;border-radius:14px;flex-shrink:0
 }
 .sheet .save-error{background:#fff1e6;color:#812f19;border:1px solid #edb79e;margin:6px 14px;max-height:24dvh;overflow:auto}
+body.dark-mode .sheet .save-error{background:#391e1b;color:#ffb6ad;border-color:#854b43}
 .sheet .save-error span{flex:1;min-width:0}
 .sheet .save-error button,.calendar-add,#recSheet .inp,details.finance-section>summary,.app-release-list>summary,#v-transfers button{min-height:44px}
 .sheet .save-error button{padding:0 10px;background:transparent;border:1px solid currentColor;border-radius:12px;color:inherit}
@@ -1241,7 +1259,7 @@ body:has(#releaseSheet.on){overflow:hidden}
 details.finance-section>summary,.app-release-list>summary{box-sizing:border-box;padding-block:11px;cursor:pointer}
 .calendar-add{margin:8px 0;width:100%;color:var(--forest);border:1px solid var(--line)}
 #v-list .bulk-actions{flex-wrap:wrap}
-#v-list .spending-day-amount{white-space:nowrap;font-size:clamp(9px,2.5vw,12px)}
+#v-list .spending-day-amount{max-width:100%;white-space:normal;text-align:center}
 #toast.err{white-space:normal;overflow-wrap:anywhere;line-height:1.5;max-height:28dvh;overflow:auto}
 .tab-recovery{grid-column:1/-1;display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
 .tab-recovery label,.tab-recovery button{display:inline-flex;gap:6px;align-items:center;min-height:44px;cursor:pointer}
@@ -1571,7 +1589,7 @@ details:is(.settlement-paste,.settlement-holdings,.settlement-batches,.finance-s
 /* PC: 옆 메뉴 + 넓은 작업 영역 */
 @media(min-width:1100px){
  #app{padding-left:232px}
- header.top{backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--bg);padding:16px 32px}
+ header.top{backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--bg);padding:calc(16px + var(--safe-t)) 32px 16px}
  body.dark-mode header.top{background:var(--bg)}
  .top-inner{max-width:1180px}
  .header-right{width:100%;justify-content:flex-start}
@@ -1598,7 +1616,7 @@ details:is(.settlement-paste,.settlement-holdings,.settlement-batches,.finance-s
  .flow-plot{height:170px}
  #v-list{max-width:none}
  #v-list .list-output,#v-list .search-controls{max-width:960px}
- #v-list .search-controls{top:76px}
+ #v-list .search-controls{top:calc(76px + var(--safe-t))}
  .wallet-card-stack{grid-template-columns:repeat(3,minmax(0,1fr))}
  .asset-actions-bar{margin:12px 0 0}
  .asset-goal-card{margin-bottom:0}
@@ -1780,7 +1798,13 @@ details:is(.settlement-paste,.settlement-holdings,.settlement-batches,.finance-s
 #monthReport,#homeInsights,.shared-review{scroll-margin-top:86px}
 #v-home.home-large :is(.home-section-head .sec-title,.mini .v,.tx .amt,.living-allowance h3){font-size:18px}
 #v-home.home-large :is(.home-picks button,.today-tasks summary,.mini .l,.tx .d,.living-cadence span,.living-result span,.living-caution,.living-details summary,.text-action,.balance-note,.shared-review button,.budget-gauge-head,.month-report p){font-size:16px}
-#v-home.home-large .home-sync-note{font-size:14px}
+#v-home.home-large :is(.flow-head h3,.balance-label,.home-picks button,.flow-more,.dday-chip strong,.tx .title,.tx .sub,.home-section-head button,.today-tasks button,.home-category-row,.budget-gauge-head,.budget-gauge-foot,.shared-review p,.subnote,.flow-note,.flow-table,.flow-table summary,.flow-table :is(td,th),.month-report span,.home-sync-note,.home-utility button){font-size:16px}
+#v-home.home-large :is(.flow-key,.flow-axis,.flow-max,.dday-chip small,.dday-chip .badge,.dday-state,.sync-badge){font-size:14px}
+@media(max-width:460px){
+  #v-home.home-large .home-picks nav{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  #v-home.home-large .home-picks nav button{padding:8px 4px;flex-direction:row}
+  #v-home.home-large .pick-slots{grid-template-columns:1fr}
+}
 #v-home.home-large .living-result strong{font-size:clamp(30px,9vw,42px);overflow-wrap:anywhere}
 .my-review{margin-top:6px;border-block:1px solid var(--line);font-size:14px}
 .my-review summary{color:var(--forest);font-weight:700}
@@ -1798,13 +1822,9 @@ details:is(.settlement-paste,.settlement-holdings,.settlement-batches,.finance-s
   #v-home.home-large .summary-grid .mini{flex-wrap:wrap}
 }
 @media(max-width:700px){
-  #v-home .living-allowance{padding-top:16px}
   #v-home .home-sync-note{margin-bottom:6px}
-  #v-home .living-allowance .living-cadence{margin-top:8px;padding-top:8px}
-  #v-home .living-details{margin-top:6px}
-  #v-home .dashboard{gap:10px}
-  #v-home .entry-pair{margin-bottom:4px}
-  #v-home .home-daily .home-section-head{margin:2px 2px 4px}
+  #v-home .entry-pair{margin-bottom:0}
+  #v-home .home-daily .home-section-head{margin:0 2px}
 }
 .report-focus,.goal-guide .goal-pace{padding:12px 14px;border-radius:var(--r-sm);background:color-mix(in srgb,var(--forest) 8%,var(--card));color:var(--ink);font-size:14px}
 .report-focus strong,.goal-pace b{color:var(--forest)}
@@ -1953,11 +1973,12 @@ details:is(.settlement-paste,.settlement-holdings,.settlement-batches,.finance-s
 #v-home .home-utility{display:flex;justify-content:space-between;gap:12px;align-items:center;margin:0 0 8px}
 @media(max-width:759px){
   #v-home .home-utility{margin:-8px 0 6px}
-  #v-home .living-allowance{padding:14px 16px 2px}
-  #v-home .living-allowance .living-cadence{margin-top:7px;padding-top:7px}
+  #v-home .living-allowance{padding:12px 16px 2px}
+  #v-home .living-allowance .living-cadence{margin-top:6px;padding-top:6px}
   #v-home .living-allowance .living-caution{margin-top:6px}
-  #v-home .living-details{margin-top:6px}
-  #v-home .dashboard{row-gap:9px}
+  #v-home .dashboard{gap:6px}
+  #v-home .overview-basis{margin:4px 0}
+  #v-home .home-picks{margin-top:5px}
 }
 #v-home .home-utility .home-sync-note,#v-home .home-utility>span{margin:0;line-height:1.45;text-align:right;text-wrap:balance;color:var(--muted);font-size:12px}
 #v-home.home-large .home-utility .home-sync-note{font-size:14px}
@@ -2119,6 +2140,7 @@ details:is(.settlement-paste,.settlement-holdings,.settlement-batches,.finance-s
 
 <!-- 서비스 전체 레이아웃 -->
 <div id="app">
+  <a class="skip-content" href="#ledgerMain">본문으로 건너뛰기</a>
   <header class="top">
     <div class="top-inner">
       <div class="header-left">
@@ -2127,12 +2149,13 @@ details:is(.settlement-paste,.settlement-holdings,.settlement-batches,.finance-s
         </div>
       </div>
 
-      <div class="desktop-nav">
+      <nav class="desktop-nav" aria-label="주요 메뉴">
         <button class="tab active" data-view="home" aria-current="page"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 10 12 3l9 7v11h-6v-7H9v7H3Z"/></svg></span>홈</button>
         <button class="tab" data-view="list"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M5 3h14v18l-3-2-4 2-4-2-3 2ZM9 8h6M9 13h6"/></svg></span>내역</button>
         <button class="tab" data-view="asset"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M20 8H5a2 2 0 0 1 0-4h13v4M3 6v12a2 2 0 0 0 2 2h15V8M21 12h-6v4h6Z"/></svg></span>자산</button>
         <button class="tab" data-view="more"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg></span>더보기</button>
         <div class="side-links" role="group" aria-label="관리와 계획">
+          <button type="button" class="side-link" data-view="ai"><span class="ic"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3 12 10 19 12 12 14 10 21 8 14 1 12 8 10Z M19 2V8M16 5H22"/></svg></span>AI 도우미</button>
           <button type="button" class="side-link" data-view="settlement"><span class="ic"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18l-3-2-4 2-4-2-3 2ZM9 8h6M9 13h6"/></svg></span>월 정산</button>
           <button type="button" class="side-link" data-view="recurring"><span class="ic"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11V9a3 3 0 0 1 3-3h12M16 3l3 3-3 3M20 13v2a3 3 0 0 1-3 3H5M8 21l-3-3 3-3"/></svg></span>정기거래</button>
           <button type="button" class="side-link" data-view="transfers"><span class="ic"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h15M15 4l4 4-4 4M20 16H5M9 12l-4 4 4 4"/></svg></span>계좌간 이체</button>
@@ -2143,7 +2166,7 @@ details:is(.settlement-paste,.settlement-holdings,.settlement-batches,.finance-s
           <button type="button" class="side-link" data-view="housing"><span class="ic"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4h9v17M14 10h5v11M3 21h18M8 8h3M8 12h3M8 16h3"/></svg></span>주거설계</button>
         </div>
         <button class="desktop-add" id="desktopAddBtn">+ 빠른 입력</button>
-      </div>
+      </nav>
 
       <div class="header-right">
         <div class="monthnav" id="monthNav">
@@ -2163,7 +2186,8 @@ details:is(.settlement-paste,.settlement-holdings,.settlement-batches,.finance-s
   </div>
   <div id="releaseBanner" class="release-banner" role="status" hidden></div>
 
-  <main>
+  <main id="ledgerMain" tabindex="-1">
+    <h1 class="sr-only" id="viewHeading">홈</h1>
     <section class="view on" id="v-home"></section>
     <section class="view" id="v-list"></section>
     <section class="view" id="v-recurring"></section>
@@ -2238,12 +2262,12 @@ details:is(.settlement-paste,.settlement-holdings,.settlement-batches,.finance-s
         <button type="button" onclick="addQuickAmount(50000)">+5만</button>
         <button type="button" onclick="addQuickAmount(100000)">+10만</button>
         <button type="button" onclick="addQuickAmount(500000)">+50만</button>
-        <button type="button" class="reset" onclick="clearAmount()">C</button>
+        <button type="button" class="reset" aria-label="금액 초기화" onclick="clearAmount()">C</button>
       </div>
     </div>
     <div class="field"><label id="descLabel" for="fDesc">내역</label><input class="in-text" id="fDesc" type="text" placeholder="예: 점심, 커피, 마트"><div class="recommend-box" id="recommendBox"></div></div>
     <div class="repeat-entry-notice" id="repeatEntryNotice" role="status" hidden></div>
-    <div class="field"><label>분류</label><div class="chips compact-chips" id="typeChips"></div><div class="chips compact-chips" id="catChips"></div><button type="button" id="catExpand" class="text-action" hidden onclick="STATE.form.expanded=!STATE.form.expanded;renderFormChips()">전체 분류</button></div>
+    <div class="field"><label>분류</label><div class="chips compact-chips" id="typeChips" role="group" aria-label="거래 구분"></div><div class="chips compact-chips" id="catChips" role="group" aria-label="거래 분류"></div><button type="button" id="catExpand" class="text-action" hidden onclick="STATE.form.expanded=!STATE.form.expanded;renderFormChips()">전체 분류</button></div>
     <div class="row2 quick-meta">
       <div class="field"><label for="fDate">날짜</label><input class="in-text" id="fDate" type="date" required oninput="showQuickDateHint()"><div class="mini-chips" id="dateChips"><button type="button" data-ago="0" onclick="pickQuickDate(0)">오늘</button><button type="button" data-ago="1" onclick="pickQuickDate(-1)">어제</button></div></div>
       <div class="field"><label for="fSource">결제수단 / 계좌 (선택)</label><input class="in-text" id="fSource" type="text" list="fSourceOptions" maxlength="80" placeholder="예: 생활비 통장" autocomplete="off"><datalist id="fSourceOptions"></datalist><div class="mini-chips" id="sourceChips" aria-label="최근 결제수단"></div></div>
@@ -2294,12 +2318,12 @@ details:is(.settlement-paste,.settlement-holdings,.settlement-batches,.finance-s
     
     <div class="f-grp">
       <div class="label">구분</div>
-      <div class="chips" id="rTypeChips"></div>
+      <div class="chips" id="rTypeChips" role="group" aria-label="정기거래 구분"></div>
     </div>
     
     <div class="f-grp">
       <div class="label">대분류</div>
-      <div class="chips" id="rCatChips"></div>
+      <div class="chips" id="rCatChips" role="group" aria-label="정기거래 분류"></div>
     </div>
 
     <div class="f-grp">
@@ -2355,7 +2379,7 @@ details:is(.settlement-paste,.settlement-holdings,.settlement-batches,.finance-s
   <div class="sbody">
     <div class="f-grp">
       <div class="label">이동할 대분류를 선택하세요</div>
-      <div class="chips" id="bulkCatChips"></div>
+      <div class="chips" id="bulkCatChips" role="group" aria-label="일괄 변경할 분류"></div>
     </div>
     <div style="margin-top:24px;">
       <button class="btn" id="bulkCatSubmitBtn" style="width:100%; background:var(--forest); color:#fff">선택 항목 이동하기</button>
@@ -2376,7 +2400,7 @@ details:is(.settlement-paste,.settlement-holdings,.settlement-batches,.finance-s
         <!-- 동적 리스트 렌더링 영역 -->
       </div>
       <div style="display:flex; gap:8px; margin-top:8px;">
-        <button type="button" class="btn" id="addAssetSubItemBtn" style="flex:1; background:var(--line); color:var(--text); font-size:13px;">+ 항목 추가</button>
+        <button type="button" class="btn" id="addAssetSubItemBtn" style="flex:1; background:var(--line); color:var(--ink); font-size:13px;">+ 항목 추가</button>
         <button type="button" class="btn" id="restoreAssetSubItemsBtn" onclick="restoreOriginalAssetItems()" style="display:none; flex:1; background:var(--card); border:1px solid var(--line); color:var(--muted); font-size:12px;">원본(8/2) 세부항목 불러오기</button>
       </div>
     </div>
@@ -2421,9 +2445,9 @@ details:is(.settlement-paste,.settlement-holdings,.settlement-batches,.finance-s
 /* GENERATED from client/modules.json. Edit client/; run npm run compose:client in pwa-site. */
 /* ============ 앱 글로벌 상태 (Store) ============ */
 /* @release:start — pwa-site/scripts/build-static.mjs 가 release.json 을 보고 자동으로 채운다. 손으로 고치지 말 것. */
-const APP_VERSION = '5.0.0';
-const APP_BUILT_AT = '2026-12-31T14:43:39+09:00';
-const APP_RELEASE_NOTES = [{"version":"5.0.0","date":"2026-12-31T14:43:39+09:00","notes":["빠른 입력에서 구분·분류·날짜·금액·결제수단을 먼저 확인하세요. 이전 카드와 다르거나 금액이 여러 개면 확인을 요청해요.","자정에 생활비를 다시 계산하고, 새달이 시작돼도 작성 중인 예산과 직접 고른 월을 유지해요. 월말에는 다음 달 초 출금도 따로 보여 줘요.","수정할 때 중복 거래를 확인하고, 이번 달과 전체 기간에서 날짜·금액·분류를 같은 조건으로 검색하세요.","명세서에서 검토한 거래를 골라 한 번에 저장하세요. 소비 분석과 기간 보고서에서는 장부의 월을 바꾸지 않고 근거 거래를 확인할 수 있어요.","이체 원장을 새로고침해도 선택한 계좌를 유지해요. 백업 전에 작성 중인 이체를 확인하고 자산 비중도 소수 첫째 자리까지 비교하세요."]},{"version":"4.4.0","date":"2026-12-27T17:26:07+09:00","notes":["오늘까지와 월 전체를 골라 수입과 지출을 비교하세요. 앞으로 받을 돈은 지금 쓸 수 있는 생활비에서 제외해요.","월급·상여·저축·상환 등 분류별로 재무 비서에게 질문하고, 소비 분석에서 전월과 이번 달의 거래를 바로 확인하세요.","정산에서 결제수단이 빠진 거래와 카드별 내역을 바로 열고 마감에 필요한 확인과 예외 사유를 구분해요.","예산 경고를 누르면 해당 지출이 열려요. 내역을 확인한 뒤 보던 분류와 AI 도우미로 돌아가기 쉬워졌어요."]},{"version":"4.3.0","date":"2026-12-27T16:42:09+09:00","notes":["홈에서 수입·지출·저축·상환을 눌러 분류별 금액과 건수, 비중을 확인하세요. 분류를 누르면 해당 거래만 볼 수 있어요.","AI 도우미에서 장부 질문, 소비 분석, 영수증, 정산 점검과 기간 보고서를 열 수 있어요. 전송할 내용과 AI 사용 횟수를 먼저 보여 드려요.","예산을 누르면 지출 내역이 열려요. 정기거래는 유형과 기록 상태를 나눠 보고 월 정산은 남은 단계로 바로 이동해요.","자산은 상세와 수정을 구분하고, 이체는 월간 흐름을 먼저 보여 드려요. 월 회고에서도 금액의 근거를 확인할 수 있어요."]},{"version":"4.2.0","date":"2026-12-26T20:30:40+09:00","notes":["재무 비서에서 원하는 두 기간 비교, 최근 몇 달 합계, 월별 저축률과 절약 가정을 조회할 수 있어요. 월 납입액과 목표액을 따로 확인해요.","어려운 질문은 승인한 한 문장만 Astra로 다듬고, 조건을 확인한 뒤 장부에서 조회할 수 있어요.","영수증에서 수정한 금액과 원본을 구분해요. 정산 초안에 일부만 추가하면 남은 거래를 이어서 검토할 수 있어요.","정기거래 이름 변경과 공동 장부의 저장 확인을 개선했어요. 동기화 중에도 거절된 입력의 수정 내용을 유지해요.","홈 바로가기에 영수증, 비서, 소비 분석과 보고서를 넣을 수 있어요. 소비 분석에서 분류별 증감과 절약 가능액을 살펴보세요.","더보기에서 AI 기능별 사용량과 남은 예산을 확인할 수 있어요."]},{"version":"4.1.0","date":"2026-12-26T19:41:50+09:00","notes":["월 소비와 기간 보고서에서 같은 날짜까지 비교해요. 지난 3·6·12개월 평균과 등록한 정기지출을 반영한 월말 예상액도 확인할 수 있어요.","외부 AI는 GPT-6.3 Astra로 통일했어요. 월 공동 한도는 300회·추정 20달러예요. 재무 비서와 보고서의 숫자도 장부와 대조해요.","재무 비서에서 작년의 특정 달과 분기를 구분하고, 이어 묻기에 앞선 질문의 기간을 적용해요.","영수증을 전송하기 전에 사진을 줄이거나 가리고, 검토할 때 원본을 확대할 수 있어요. 작성 중 화면을 떠나면 먼저 확인해요.","정기거래에 결제수단을 넣을 수 있어요. 다른 기기의 변경을 확인하고, 저장이 거절된 입력은 고쳐서 다시 보낼 수 있어요."]},{"version":"4.0.1","date":"2026-12-26T19:08:29+09:00","notes":["영수증에서 상호와 지점명을 한 번 더 읽어 대조해요. 두 결과가 다르면 상호를 비워 두고 확인을 요청해요.","정산 점검에서 명세서 금액을 아직 입력하지 않은 곳과 금액이 다른 곳을 나눠 보여 드려요. 중복과 정기거래 누락은 확인 후보로 표시해요.","월 소비 분석에 대출 상환액과 수지 잔액을 넣었어요. 월 분석과 정산의 AI 추천은 장부 숫자와 대조하고, 검증하지 못하면 기본 요약을 보여 드려요."]},{"version":"4.0.0","date":"2026-12-26T11:45:40+09:00","notes":["더보기에서 영수증과 명세서를 가져와 검토하세요. 표 파일은 기기에서 읽고 사진·캡처·PDF는 전송을 승인한 뒤 OpenAI로 인식해요.","재무 비서에 질문하면 저장한 거래를 계산해 답해요. 더 자세한 설명이 필요하면 전송할 질문과 집계값을 확인하고 AI 분석을 요청할 수 있어요.","기간 보고서에서 월·분기·연간 수입과 지출, 저축, 자산 변화를 비교하고 결과를 보관하세요. AI 요약은 선택할 수 있어요."]},{"version":"3.7.1","date":"2026-12-26T10:23:59+09:00","notes":["더보기에서 정산 점검 · AI를 열어 이번 달의 출처 누락, 중복 의심, 고정비와 명세서 차이를 미리 확인하세요.","정산에서 입금과 출금 열을 나눈 내역을 붙여넣고, 비슷한 거래를 한 건씩 확인할 수 있어요.","서버에 AI를 연결하면 제공자와 집계 숫자를 확인한 뒤 정산 순서나 소비 분석을 요청할 수 있어요. AI 없이도 점검과 마감은 그대로 가능해요.","홈을 편집하는 동안 다른 탭에서 거래를 입력해도 선택한 내용이 유지돼요. 주거설계 핵심 비교에서는 고른 두 집의 비용을 바로 확인하세요."]}];
+const APP_VERSION = '5.4.0';
+const APP_BUILT_AT = '2026-12-31T22:45:29+09:00';
+const APP_RELEASE_NOTES = [{"version":"5.4.0","date":"2026-12-31T22:45:29+09:00","notes":["장부 저장 중 행이 부족하면 늘리고, 다른 기기의 수정과 수식을 보호해요.","사진의 위치 정보를 제거하고 AI 요청 실패 시 이용 한도를 더 정확하게 정리해요.","정산 오류가 있는 단계로 바로 이동하고 로그인 만료 시 검색 결과와 잔액을 지워요.","작은 화면과 어두운 화면에서 글자와 버튼을 읽기 쉽게 다듬었어요."]},{"version":"5.0.0","date":"2026-12-31T14:43:39+09:00","notes":["빠른 입력에서 구분·분류·날짜·금액·결제수단을 먼저 확인하세요. 이전 카드와 다르거나 금액이 여러 개면 확인을 요청해요.","자정에 생활비를 다시 계산하고, 새달이 시작돼도 작성 중인 예산과 직접 고른 월을 유지해요. 월말에는 다음 달 초 출금도 따로 보여 줘요.","수정할 때 중복 거래를 확인하고, 이번 달과 전체 기간에서 날짜·금액·분류를 같은 조건으로 검색하세요.","명세서에서 검토한 거래를 골라 한 번에 저장하세요. 소비 분석과 기간 보고서에서는 장부의 월을 바꾸지 않고 근거 거래를 확인할 수 있어요.","이체 원장을 새로고침해도 선택한 계좌를 유지해요. 백업 전에 작성 중인 이체를 확인하고 자산 비중도 소수 첫째 자리까지 비교하세요."]},{"version":"4.4.0","date":"2026-12-27T17:26:07+09:00","notes":["오늘까지와 월 전체를 골라 수입과 지출을 비교하세요. 앞으로 받을 돈은 지금 쓸 수 있는 생활비에서 제외해요.","월급·상여·저축·상환 등 분류별로 재무 비서에게 질문하고, 소비 분석에서 전월과 이번 달의 거래를 바로 확인하세요.","정산에서 결제수단이 빠진 거래와 카드별 내역을 바로 열고 마감에 필요한 확인과 예외 사유를 구분해요.","예산 경고를 누르면 해당 지출이 열려요. 내역을 확인한 뒤 보던 분류와 AI 도우미로 돌아가기 쉬워졌어요."]},{"version":"4.3.0","date":"2026-12-27T16:42:09+09:00","notes":["홈에서 수입·지출·저축·상환을 눌러 분류별 금액과 건수, 비중을 확인하세요. 분류를 누르면 해당 거래만 볼 수 있어요.","AI 도우미에서 장부 질문, 소비 분석, 영수증, 정산 점검과 기간 보고서를 열 수 있어요. 전송할 내용과 AI 사용 횟수를 먼저 보여 드려요.","예산을 누르면 지출 내역이 열려요. 정기거래는 유형과 기록 상태를 나눠 보고 월 정산은 남은 단계로 바로 이동해요.","자산은 상세와 수정을 구분하고, 이체는 월간 흐름을 먼저 보여 드려요. 월 회고에서도 금액의 근거를 확인할 수 있어요."]},{"version":"4.2.0","date":"2026-12-26T20:30:40+09:00","notes":["재무 비서에서 원하는 두 기간 비교, 최근 몇 달 합계, 월별 저축률과 절약 가정을 조회할 수 있어요. 월 납입액과 목표액을 따로 확인해요.","어려운 질문은 승인한 한 문장만 Astra로 다듬고, 조건을 확인한 뒤 장부에서 조회할 수 있어요.","영수증에서 수정한 금액과 원본을 구분해요. 정산 초안에 일부만 추가하면 남은 거래를 이어서 검토할 수 있어요.","정기거래 이름 변경과 공동 장부의 저장 확인을 개선했어요. 동기화 중에도 거절된 입력의 수정 내용을 유지해요.","홈 바로가기에 영수증, 비서, 소비 분석과 보고서를 넣을 수 있어요. 소비 분석에서 분류별 증감과 절약 가능액을 살펴보세요.","더보기에서 AI 기능별 사용량과 남은 예산을 확인할 수 있어요."]},{"version":"4.1.0","date":"2026-12-26T19:41:50+09:00","notes":["월 소비와 기간 보고서에서 같은 날짜까지 비교해요. 지난 3·6·12개월 평균과 등록한 정기지출을 반영한 월말 예상액도 확인할 수 있어요.","외부 AI는 GPT-6.3 Astra로 통일했어요. 월 공동 한도는 300회·추정 20달러예요. 재무 비서와 보고서의 숫자도 장부와 대조해요.","재무 비서에서 작년의 특정 달과 분기를 구분하고, 이어 묻기에 앞선 질문의 기간을 적용해요.","영수증을 전송하기 전에 사진을 줄이거나 가리고, 검토할 때 원본을 확대할 수 있어요. 작성 중 화면을 떠나면 먼저 확인해요.","정기거래에 결제수단을 넣을 수 있어요. 다른 기기의 변경을 확인하고, 저장이 거절된 입력은 고쳐서 다시 보낼 수 있어요."]},{"version":"4.0.1","date":"2026-12-26T19:08:29+09:00","notes":["영수증에서 상호와 지점명을 한 번 더 읽어 대조해요. 두 결과가 다르면 상호를 비워 두고 확인을 요청해요.","정산 점검에서 명세서 금액을 아직 입력하지 않은 곳과 금액이 다른 곳을 나눠 보여 드려요. 중복과 정기거래 누락은 확인 후보로 표시해요.","월 소비 분석에 대출 상환액과 수지 잔액을 넣었어요. 월 분석과 정산의 AI 추천은 장부 숫자와 대조하고, 검증하지 못하면 기본 요약을 보여 드려요."]},{"version":"4.0.0","date":"2026-12-26T11:45:40+09:00","notes":["더보기에서 영수증과 명세서를 가져와 검토하세요. 표 파일은 기기에서 읽고 사진·캡처·PDF는 전송을 승인한 뒤 OpenAI로 인식해요.","재무 비서에 질문하면 저장한 거래를 계산해 답해요. 더 자세한 설명이 필요하면 전송할 질문과 집계값을 확인하고 AI 분석을 요청할 수 있어요.","기간 보고서에서 월·분기·연간 수입과 지출, 저축, 자산 변화를 비교하고 결과를 보관하세요. AI 요약은 선택할 수 있어요."]}];
 /* @release:end */
 const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbwjFv7OSDc6T4vD0nUQA5E-W1QazAEU5dowQroEXard5DCMtP0FiMRlwtIjuEfDzo8phA/exec';
 const APP_CACHE_VERSION = 5;
@@ -2670,7 +2694,7 @@ function ensureBridge(){
     iframe.tabIndex = -1;
     iframe.style.cssText = 'position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;border:0;left:-9999px';
     iframe.src = DEFAULT_GAS_URL + '?bridge=1&bridgeChallenge=' + BRIDGE.challenge + '&v=' + APP_CACHE_VERSION;
-    iframe.onerror = () => BRIDGE.readyReject(new Error('구글 장부 연결을 열지 못했어요.'));
+    iframe.onerror = () => {if(BRIDGE.frame===iframe)BRIDGE.readyReject?.(new Error('구글 장부 연결을 열지 못했어요.'));};
     BRIDGE.frame = iframe;
     document.body.appendChild(iframe);
     timer = setTimeout(() => {
@@ -2684,6 +2708,13 @@ function ensureBridge(){
 }
 
 function resetBridge(){
+  const error=new Error('장부 연결을 다시 여는 중이에요. 저장 결과를 확인해 주세요.');
+  BRIDGE.readyReject?.(error);
+  for(const call of BRIDGE.calls.values()){
+    clearTimeout(call.timer);
+    call.reject(error);
+  }
+  BRIDGE.calls.clear();
   if (BRIDGE.frame && BRIDGE.frame.parentNode) BRIDGE.frame.parentNode.removeChild(BRIDGE.frame);
   BRIDGE.frame = null;
   BRIDGE.target = null;
@@ -2695,14 +2726,21 @@ function resetBridge(){
 }
 
 function bridgeCall(fn, args, timeoutMs){
-  return ensureBridge().catch(err => { resetBridge(); throw err; }).then(() => new Promise((resolve, reject) => {
+  const ready=ensureBridge();
+  return ready.catch(err => { if(BRIDGE.ready===ready)resetBridge(); throw err; }).then(() => new Promise((resolve, reject) => {
+    if(BRIDGE.ready!==ready || !BRIDGE.target || !BRIDGE.origin){
+      reject(new Error('장부 연결이 바뀌었어요. 다시 시도해 주세요.'));
+      return;
+    }
     const id = 'rpc_' + Date.now() + '_' + Math.random().toString(36).slice(2);
     const timer = setTimeout(() => {
       BRIDGE.calls.delete(id);
       reject(new Error('장부 응답 시간이 초과됐어요. 저장대기함에서 다시 시도할게요.'));
     }, timeoutMs || 20000);
     BRIDGE.calls.set(id, { resolve, reject, timer });
-    BRIDGE.target.postMessage({ channel: BRIDGE_CHANNEL, type: 'request', challenge: BRIDGE.challenge, id, fn, args }, BRIDGE.origin);
+    try{
+      BRIDGE.target.postMessage({ channel: BRIDGE_CHANNEL, type: 'request', challenge: BRIDGE.challenge, id, fn, args }, BRIDGE.origin);
+    }catch(e){resetBridge();}
   }));
 }
 
@@ -2756,29 +2794,33 @@ function api(fn){
 }
 
 function saveSession(session, remember){
-  const target = remember === false ? sessionStorage : localStorage;
-  const other = remember === false ? localStorage : sessionStorage;
-  target.setItem(AUTH_STORAGE_KEY, JSON.stringify(session));
-  other.removeItem(AUTH_STORAGE_KEY);
+  try { localStorage.removeItem(AUTH_STORAGE_KEY); } catch(e) {}
+  try { sessionStorage.removeItem(AUTH_STORAGE_KEY); } catch(e) {}
+  if(remember !== false){
+    if(safeSet(AUTH_STORAGE_KEY,JSON.stringify(session)))return true;
+  }
+  try { sessionStorage.setItem(AUTH_STORAGE_KEY,JSON.stringify(session)); } catch(e) {}
+  return false;
 }
 
 function loadSession(){
-  const raw = localStorage.getItem(AUTH_STORAGE_KEY) || sessionStorage.getItem(AUTH_STORAGE_KEY);
-  if (!raw) return null;
-  try {
-    const session = JSON.parse(raw);
-    if (!session.token || Number(session.expiresAt || 0) <= Date.now()) throw new Error('expired');
-    return session;
-  } catch(e) {
-    localStorage.removeItem(AUTH_STORAGE_KEY);
-    sessionStorage.removeItem(AUTH_STORAGE_KEY);
-    return null;
+  for(const persistent of [true,false]){
+    try{
+      const storage=persistent ? localStorage : sessionStorage;
+      const raw=storage.getItem(AUTH_STORAGE_KEY);
+      if(!raw)continue;
+      let session;
+      try{ session=JSON.parse(raw); }catch(e){}
+      if(session?.token && Number(session.expiresAt)>Date.now())return session;
+      storage.removeItem(AUTH_STORAGE_KEY);
+    }catch(e){}
   }
+  return null;
 }
 
 function clearSession(){
-  localStorage.removeItem(AUTH_STORAGE_KEY);
-  sessionStorage.removeItem(AUTH_STORAGE_KEY);
+  try { localStorage.removeItem(AUTH_STORAGE_KEY); } catch(e) {}
+  try { sessionStorage.removeItem(AUTH_STORAGE_KEY); } catch(e) {}
   STATE.authToken = '';
   STATE.finance=null;
   STATE.trend=null;
@@ -2867,11 +2909,20 @@ function backupResultUrl(result){
 }
 
 function clearCachedViews(){
-  localStorage.removeItem(BOOT_CACHE_KEY);
-  // logout calls clearSession BEFORE this, so the former owner is unknown.
-  // Clear every scoped boot snapshot, not just the current/new login owner.
-  Object.keys(localStorage).filter(key => key.indexOf(BOOT_CACHE_KEY+'_')===0 ||
-    key.indexOf(MONTH_CACHE_PREFIX)===0).forEach(key => localStorage.removeItem(key));
+  try{
+    for(const key of Object.keys(localStorage)){
+      if(key===BOOT_CACHE_KEY || key.startsWith(BOOT_CACHE_KEY+'_') || key.startsWith(MONTH_CACHE_PREFIX)){
+        localStorage.removeItem(key);
+      }else if(typeof SETTLEMENT_DRAFT_PREFIX!=='undefined' && key.startsWith(SETTLEMENT_DRAFT_PREFIX)){
+        // Keep only recoverable work which the server has not acknowledged.
+        try{
+          const draft=JSON.parse(localStorage.getItem(key));
+          if(draft?.unsynced===false && !draft.restoreReview?.length)localStorage.removeItem(key);
+        }catch(e){}
+      }
+    }
+  }catch(e){}
+
 }
 
 let PENDING_KNOWN_ROWS = new Map();
@@ -2964,6 +3015,8 @@ function rememberPendingRows(rows){
     .filter(([id])=>!!id));
 }
 function pruneCompletedPendingBodies(){
+  let mirror;
+  try{mirror=new Set(JSON.parse(localStorage.getItem(PENDING_QUEUE_KEY)||'[]').map(pendingJournalId));}catch(e){}
   for(const key of pendingJournalKeys()){
     if(!key || !key.startsWith(PENDING_GONE_PREFIX))continue;
     const suffix=key.slice(PENDING_GONE_PREFIX.length);
@@ -2971,6 +3024,12 @@ function pruneCompletedPendingBodies(){
       if(localStorage.getItem(key)!==null){
         safeRemove(PENDING_ROW_PREFIX+suffix);
         safeRemove(PENDING_ACK_PREFIX+suffix);
+        const done=Number(localStorage.getItem(key));
+        if(done>0 && Date.now()-done>90*86400000 && mirror && !mirror.has(decodeURIComponent(suffix)) &&
+           localStorage.getItem(PENDING_ROW_PREFIX+suffix)===null && localStorage.getItem(PENDING_ACK_PREFIX+suffix)===null){
+          safeRemove(key);
+          PENDING_LOCAL_KEYS.delete(key);
+        }
       }
     }catch(e){}
   }
@@ -3014,6 +3073,8 @@ function persistPendingQueue(){
     try{
       if(localStorage.getItem(pendingJournalKey(PENDING_GONE_PREFIX,id))!==null)return;
     }catch(e){ok=false;return;}
+    // A stale tab must not recreate a removed receipt after marker expiry.
+    if(PENDING_KNOWN_ROWS.has(id) && pendingReceiptOnDisk(id)===null)return;
     if(row.status==='confirmed'){
       const key=pendingJournalKey(PENDING_ACK_PREFIX,id);
       PENDING_LOCAL_KEYS.add(key);
@@ -3174,8 +3235,8 @@ function todayStr(){
 }
 function lastDateOfYm(ym){
   const parts = String(ym || todayStr().slice(0,7)).split('-');
-  const d = new Date(Number(parts[0]), Number(parts[1]), 0);
-  return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+  const d = new Date(Date.UTC(Number(parts[0]), Number(parts[1]), 0));
+  return d.getUTCFullYear()+'-'+pad(d.getUTCMonth()+1)+'-'+pad(d.getUTCDate());
 }
 
 /**
@@ -3235,10 +3296,6 @@ function calculateLivingAllowance(input){
     uncertain=true;
     warnings.push('거래 목록이 최대 조회 건수에 닿아 일부 정기거래 기록을 놓쳤을 수 있어요.');
   }
-  if(Number.isFinite(Number(summary.count)) && Number(summary.count)>inputTx.length){
-    uncertain=true;
-    warnings.push('장부 집계 건수보다 전달된 거래가 적어 누락된 기록이 있을 수 있어요.');
-  }
   if(opt.recurringStatus && opt.recurringStatus.installed===false){
     uncertain=true;
     warnings.push('정기거래 자동입력이 꺼져 있어 예정 금액은 직접 확인해야 해요.');
@@ -3262,6 +3319,13 @@ function calculateLivingAllowance(input){
     seenTx.add(key);
     txs.push({tx,index,date,isPending,key});
   });
+  // 서버 건수와 비교할 때 중복·다른 달·삭제·저장 대기 행으로 누락분을 채우지 않는다.
+  const savedCount=txs.filter(row=>!row.isPending).length;
+  const incomplete=Number.isFinite(Number(summary.count)) && Number(summary.count)>savedCount;
+  if(incomplete){
+    uncertain=true;
+    warnings.push('장부 집계 건수보다 전달된 거래가 적어 누락된 기록이 있을 수 있어요.');
+  }
   // 현재 STATE.summary는 queue의 낙관적 수입도 합산할 수 있다. 서버 미확정 수입을
   // 예정금에 더하지 않는 것만으로는 부족하므로 표시 여유액에서 명시적으로 제외한다.
   const unconfirmedIncome=txs.reduce((sum,row)=>{
@@ -3448,7 +3512,7 @@ function calculateLivingAllowance(input){
   // 변동비는 availableNow에서 이미 차감했으므로 부족한 추정분만 차감한다.
   const forecastVariable=Math.max(0,Math.round(postedVariable/day*(daysRemaining-1))-plannedVariable);
   const forecastLeft=summary.variableExpense!=null && Number.isFinite(Number(summary.variableExpense)) &&
-    Array.isArray(opt.transactions) && Array.isArray(opt.recurrings) && !(Number(summary.count)>inputTx.length)
+    Array.isArray(opt.transactions) && Array.isArray(opt.recurrings) && !incomplete
     ? availableNow+forecastIncome-forecastVariable : null;
   const monthlyExpense=safeNumber(summary.expense);
   const actualOutflow=monthlyExpense+safeNumber(summary.save)+
@@ -3683,7 +3747,10 @@ function calculateSpendingCalendar(input){
     partial,uncertain,pendingCount,note,warnings
   };
 }
-function settlementDraftKey(ym){ return SETTLEMENT_DRAFT_PREFIX + String(ym || ''); }
+function settlementDraftKey(ym){
+  const owner=STATE.sessionUser;
+  return SETTLEMENT_DRAFT_PREFIX+(owner?encodeURIComponent(owner)+'_':'')+String(ym || '');
+}
 const SETTLEMENT_DRAFT_SYNC_META = Object.create(null);
 function emptySettlementDraft(ym){ return { ym:ym, rows:[], reconciliations:[], investments:[], holdings:[], pasteText:'', importPreview:null, revision:0, updatedAt:0, updatedBy:'', cleared:false }; }
 function cloneSettlementDraft(ym, draft){
@@ -3699,7 +3766,19 @@ function settlementDraftSyncMeta(ym){
 }
 function loadSettlementDraft(ym){
   try {
-    const data = JSON.parse(localStorage.getItem(settlementDraftKey(ym)) || 'null');
+    const key=settlementDraftKey(ym), legacy=SETTLEMENT_DRAFT_PREFIX+ym;
+    let raw=localStorage.getItem(key);
+    if(!raw && key!==legacy && STATE.authToken){
+      const previous=localStorage.getItem(legacy);
+      if(previous && typeof confirm==='function' && confirm(ym+'에 이 기기의 이전 공동 정산 초안이 있어요. 현재 사용자에게 가져올까요?')){
+        const candidate=JSON.parse(previous);
+        if(candidate?.ym===ym && Array.isArray(candidate.rows) && safeSet(key,previous,{critical:true})){
+          raw=previous;
+          localStorage.removeItem(legacy);
+        }
+      }
+    }
+    const data=JSON.parse(raw || 'null');
     return data && data.ym === ym && Array.isArray(data.rows) ? Object.assign(emptySettlementDraft(ym), data) : emptySettlementDraft(ym);
   } catch(e) { return emptySettlementDraft(ym); }
 }
@@ -4074,13 +4153,15 @@ function saveSettlementDraft(draft, options){
 function clearSettlementDraft(ym,expectedRevision){
   const meta=settlementDraftSyncMeta(ym);
   clearTimeout(meta.timer); meta.timer=null;
-  localStorage.removeItem(settlementDraftKey(ym));
+  try{localStorage.removeItem(settlementDraftKey(ym));}catch(e){throw Error('기기 초안을 지울 수 없어요. 브라우저 저장소 설정을 확인해 주세요.');}
   const cleared = Object.assign(emptySettlementDraft(ym), { cleared:true, updatedAt:Date.now(), updatedBy:STATE.sessionUser || '' });
   if (STATE.settlementDraft && STATE.settlementDraft.ym === ym) STATE.settlementDraft = cleared;
   meta.generation++;
   meta.dirty=true;
   if (STATE.authToken) {
-    api('clearSettlementDraft', ym, STATE.sessionUser || 'member_b',expectedRevision??null).then(res => {
+    const auth=appAuthSnapshot(),generation=meta.generation;
+    return api('clearSettlementDraft', ym, STATE.sessionUser || 'member_b',expectedRevision??null).then(res => {
+      if(!appAuthCurrent(auth) || SETTLEMENT_DRAFT_SYNC_META[ym]!==meta || generation!==meta.generation)return;
       if (res && res.draft) meta.serverBase=cloneSettlementDraft(ym,res.draft);
       if (!meta.inFlight) meta.dirty=false;
     }).catch(() => {});
@@ -5478,7 +5559,8 @@ function housingBriefReport_(raw) {
   if (!raw || raw.format !== 'sey-housing-brief-v1') throw Error('매물 브리핑 양식을 확인해 주세요.');
   const id = housingId_(raw.id, '보고서');
   const candidateId = housingId_(raw.candidateId, '후보');
-  const author = housingChoice_(raw.author, ['닷콩이', '뮤즈', '직접 조사']);
+  const value=typeof legacyBriefAuthor_==='function'?legacyBriefAuthor_(raw.author):raw.author;
+  const author = housingChoice_(value, ['member_a','member_b','direct','직접 조사']);
   const day = housingDate_(raw.day, false);
   if (!Array.isArray(raw.rows) || raw.rows.length > 30 || !Array.isArray(raw.notes) || raw.notes.length > 10 ||
       (!raw.rows.length && !raw.notes.length)) throw Error('보고서에는 관측 최대 30건과 분석 메모 최대 10건을 담을 수 있어요.');
@@ -5554,9 +5636,13 @@ function cloneObj_(x) {
   return JSON.parse(JSON.stringify(x));
 }
 function housingSummarizeObservations_(observations, candidateId) {
-  const list = (Array.isArray(observations) ? observations : [])
+  const normalized = (Array.isArray(observations) ? observations : [])
     .filter(o => !candidateId || o.candidateId === candidateId)
-    .map((o, idx) => ({ ...housingNormalizeObservation_(o, idx), _order: idx }));
+    .map(housingNormalizeObservation_);
+  return housingSummarizeNormalizedObservations_(normalized);
+}
+function housingSummarizeNormalizedObservations_(observations) {
+  const list = observations.map((o, idx) => ({ ...o, _order: idx }));
 
   const askingChrono = list.filter(o => o.entryType === 'asking')
     .sort((a, b) => a.observedOn.localeCompare(b.observedOn) || a._order - b._order);
@@ -6692,7 +6778,7 @@ function renderSettlementHome(el, activeSource){
       ${typeof recurringReviewHtml==='function'?recurringReviewHtml():''}
       <details class="settlement-paste" ${preview||draft.pasteText?'open':''}><summary>카드·계좌 내역 붙여넣기</summary><p>날짜·출처·내역·금액·구분·분류를 첫 행에 적어 엑셀에서 복사하세요. 금액 대신 입금·출금 두 열을 써도 돼요. 한쪽에만 양수를 적고 나머지는 비우거나 0으로 두세요. 구분을 비우면 입금은 수입, 나머지는 지출로 봐요. 이체와 카드대금은 중복 지출인지 확인해 주세요.</p>
         ${STATE.serverMonth?.count>STATE.serverMonth?.transactions?.length?'<p role="status">미리보기에서 남은 월 내역을 불러온 뒤 중복을 확인해요.</p>':''}
-        <textarea id="settlementPaste" placeholder="날짜&#9;출처&#9;내역&#9;금액&#10;2026-08-02&#9;신한카드&#9;마트&#9;52,300" oninput="rememberSettlementPaste(this.value)">${esc(draft.pasteText||'')}</textarea><button type="button" onclick="previewSettlementPaste()">가져오기 미리보기</button>${previewHtml}</details>
+        <textarea id="settlementPaste" aria-label="거래 내역 붙여넣기 (날짜, 출처, 내역, 금액 순)" placeholder="날짜&#9;출처&#9;내역&#9;금액&#10;2026-08-02&#9;신한카드&#9;마트&#9;52,300" oninput="rememberSettlementPaste(this.value)">${esc(draft.pasteText||'')}</textarea><button type="button" onclick="previewSettlementPaste()">가져오기 미리보기</button>${previewHtml}</details>
       ${STATE.settlementResult?.ym===STATE.ym?`<p class="subnote ${STATE.settlementResult.warning?'warn':''}" role="status">${esc(STATE.settlementResult.message)}</p>`:''}
       <div class="settlement-draft-list">${draftHtml}</div>
       ${batchHtml}
@@ -6744,7 +6830,7 @@ function cumulativeSpending(rows,ym,through){
   const daily=Array(through+1).fill(0);
   (rows || []).forEach(t=>{
     const day=Number(String(t.date || '').slice(8,10));
-    if(t.type==='지출' && String(t.date).slice(0,7)===ym && day>=1 && day<=through)daily[day]+=Number(t.amount) || 0;
+    if(!t.deleted && t.type==='지출' && String(t.date).slice(0,7)===ym && day>=1 && day<=through)daily[day]+=Number(t.amount) || 0;
   });
   for(let d=1;d<=through;d++)daily[d]+=daily[d-1];
   return daily.slice(1);
@@ -6772,9 +6858,9 @@ function spendingFlowHtml(ym,rows,previous){
   const max=Math.max(1,...now,...(before || []));
   const x=i=>i/(span-1)*100,y=v=>100-v/max*100;
   const path=a=>a.map((v,i)=>(i?'L':'M')+x(i).toFixed(2)+' '+y(v).toFixed(2)).join('');
-  const same=before ? before[Math.min(through,before.length)-1] : 0,diff=total-same;
+  const same=before ? before[through===lastDay ? before.length-1 : Math.min(through,before.length)-1] : 0,diff=total-same;
   const note=before ? `지난달 ${through>=lastDay?'전체':'같은 날'}보다 <strong>${fmt(Math.abs(diff))}</strong> ${diff>0?'더 썼어요':diff<0?'덜 썼어요':'차이로 같아요'}` : '날짜별 누적 지출이에요';
-  const step=[...new Set([1,8,15,22,through].filter(d=>d<=through))];
+  const step=Array.from({length:Math.max(through,before?.length || 0)},(_,i)=>i+1);
   const day=Number(ym.slice(5));
   return `<section class="card flow-card" aria-labelledby="flowTitle">
     <div class="flow-head"><h3 id="flowTitle">${day}월 지출 흐름</h3>${before?`<span class="flow-key"><i></i>${day}월 <i class="before"></i>${Number(previous.ym.slice(5))}월</span>`:''}</div>
@@ -6791,7 +6877,7 @@ function spendingFlowHtml(ym,rows,previous){
     </div>
     <div class="flow-axis" aria-hidden="true"><span>1일</span><span>${Math.ceil(span/2)}일</span><span>${span}일</span></div>
     <details class="flow-table"><summary>표로 보기</summary><table><thead><tr><th>날짜</th><th>${day}월 누적</th>${before?`<th>${Number(previous.ym.slice(5))}월 누적</th>`:''}</tr></thead>
-      <tbody>${step.map(d=>`<tr><td>${d}일</td><td>${fmt(now[d-1])}</td>${before?`<td>${fmt(before[Math.min(d,before.length)-1])}</td>`:''}</tr>`).join('')}</tbody></table></details>
+      <tbody>${step.map(d=>`<tr><td>${d}일</td><td>${d<=through?fmt(now[d-1]):'—'}</td>${before?`<td>${d<=before.length?fmt(before[d-1]):'—'}</td>`:''}</tr>`).join('')}</tbody></table></details>
     <button type="button" class="flow-more" onclick="switchView('trend')">최근 6개월 추이 보기 ›</button>
   </section>`;
 }
@@ -7978,9 +8064,11 @@ function backupReadiness(){
   const months=[...grouped.values()].sort((a,b)=>b.ym.localeCompare(a.ym));
   const notes=[];
   if(rows.length)notes.push('저장 미확인 거래 '+rows.length+'건'+(rows.some(r=>r.status==='rejected')?' · 거절 포함':''));
-  if(STATE.internalTransfers?.pendingSave || STATE.internalTransfers?.busy ||
+  const receipt=typeof readInternalTransferReceipt==='function' && readInternalTransferReceipt();
+  if(receipt && !receipt.ok)notes.push('기기의 계좌 이체 요청 확인 불가');
+  if(receipt?.receipt || STATE.internalTransfers?.pendingSave || STATE.internalTransfers?.busy ||
     Object.entries(STATE.internalTransfers?.draftsByMonth || {}).some(([ym,r])=>ym!==STATE.internalTransfers.draftYm && r?.pendingSave))notes.push('처리 중인 계좌 이체');
-  if(STATE.recurringSaveInFlight || STATE.unconfirmedRecurringCreate)notes.push('저장 확인 중인 정기거래');
+  if(STATE.recurringSaveInFlight || (typeof unconfirmedRecurringCreate==='function'?unconfirmedRecurringCreate():STATE.unconfirmedRecurringCreate))notes.push('저장 확인 중인 정기거래');
   if(STATE.settlementDraft?.rows?.length || STATE.settlementSending || STATE.settlementClosing)notes.push('정산 초안 또는 처리 중인 정산');
   if(STATE.finance?.dirty || STATE.finance?.pending)notes.push('공동 저장 전 재무계획');
   const housing=!!(STATE.housing?.dirty || STATE.housing?.pending || STATE.housing?.obsPending ||
@@ -9509,17 +9597,17 @@ function smartCheckHtml(check){
   const ok=!count && !t.missingSourceCount && !t.duplicateGroups && !t.recurringMissingCount && !t.unclassifiedCount && !check.ambiguousCount;
   const total=`<section class="smart-total"><span>${pendingMonth?'월중 사전 점검':'월 정산 점검'} · 확정 거래 ${comma(t.transactions)}건</span>
     <h2>${!all?'대사할 출처가 없어요':`명세서 ${comma(all)}곳 중 ${comma(t.matchedCount)}곳 일치`}</h2>
-    ${all?`<progress aria-label="명세서 일치" max="${all}" value="${t.matchedCount}"></progress>`:''}
-    <p>${t.missingSourceCount?`출처 없는 ${t.missingSourceCount}건(${fmt(t.missingSourceAmount)})은 대사에서 빠졌어요.`:
+    ${all?`<progress aria-label="명세서 일치" max="${esc(all)}" value="${esc(t.matchedCount)}"></progress>`:''}
+    <p>${t.missingSourceCount?`출처 없는 ${esc(t.missingSourceCount)}건(${fmt(t.missingSourceAmount)})은 대사에서 빠졌어요.`:
       ok && t.transactions?'저장한 내역에서 추가 확인 후보를 찾지 못했어요.':!t.transactions?'이 달에 저장된 거래가 없어요.':'아래 항목을 펼쳐 근거를 확인하세요.'}</p>
     <small>저장된 거래와 명세서 기준 · 초안과 저장 대기${waiting?' '+waiting+'건':''} 제외${pendingMonth?' · 마감은 다음 달부터 가능해요.':''}</small></section>`;
   return total+
     group('missing','출처 미입력',t.missingSourceCount,'건','현금인지 어떤 카드나 계좌인지 확인하세요.',check.missing.map(r=>evidence(r)).join(''))+
-    group('statements','차이 · 명세서 미입력',count,'곳',`차이 ${t.statementDiffCount}곳의 절댓값 합계 ${fmt(t.statementAbsDiff)} · 미입력 ${t.statementMissingCount}곳. 합계만으로는 빠진 거래를 특정할 수 없어요.`,
+    group('statements','차이 · 명세서 미입력',count,'곳',`차이 ${esc(t.statementDiffCount)}곳의 절댓값 합계 ${fmt(t.statementAbsDiff)} · 미입력 ${esc(t.statementMissingCount)}곳. 합계만으로는 빠진 거래를 특정할 수 없어요.`,
       check.statements.map(r=>`<div class="smart-line"><div><b>${esc(r.source)}</b><small>장부 ${fmt(r.entered)}${r.provided?' · 명세서 '+fmt(r.bill):''}</small></div>
         <strong>${r.provided?'명세서가 '+fmt(Math.abs(r.diff))+(r.diff>0?' 많음':' 적음'):'입력 전'}</strong></div>`).join(''))+
     group('duplicates','중복 의심',t.duplicateGroups,'묶음','날짜·구분·금액·내역·출처가 같아요. 같은 날 반복한 정상 결제일 수도 있어요.',
-      check.duplicates.map(d=>`<div class="smart-pair"><b>같은 조건 ${d.count}건${d.count>30?' 중 30건 표시':''}</b>${d.rows.map(r=>evidence(r)).join('')}</div>`).join(''))+
+      check.duplicates.map(d=>`<div class="smart-pair"><b>같은 조건 ${esc(d.count)}건${d.count>30?' 중 30건 표시':''}</b>${d.rows.map(r=>evidence(r)).join('')}</div>`).join(''))+
     group('recurring','정기거래 · 고정비 누락 의심',t.recurringMissingCount,'건',`예정 금액 합계 ${fmt(t.recurringMissingAmount)}. 결제일이 지났는지, 이름이 바뀌었는지 확인하세요. 자동으로 입력하지 않아요.`,
       check.recurring.map(r=>evidence(r,false)).join('')+'<button class="text-action" onclick="switchView(\'recurring\')">정기거래 보기</button>')+
     group('ambiguous','기존 거래와 대조할 정기거래',check.ambiguousCount,'건','비슷한 내역이 있거나 정기거래 연결이 불분명해요. 추가 전에 확인하세요.',check.ambiguous.map(r=>evidence(r,false)).join(''))+
@@ -9537,6 +9625,7 @@ function smartUsageHtml(s,beforeSend){
   const remaining=Math.max(0,u.remaining??(u.limit-u.used));
   const cost=u.usdLimit==null?'':' · 월 추정액 '+u.estimatedUsd+' / 한도 '+u.usdLimit+' USD';
   return `<small>${esc(ymLabel(u.month))} 공동 사용 ${esc(u.used)}/${esc(u.limit)}회 · ${remaining}회 남음${esc(cost)}</small>
+    ${s.chargedMonth && s.chargedMonth!==u.month?`<small>이 요청은 시작한 달인 ${esc(ymLabel(s.chargedMonth))} 사용량에 반영했어요.</small>`:''}
     ${beforeSend && u.reserveUsd!=null?`<small>요청 전 ${esc(u.reserveUsd)} USD를 한도에서 확보해요. 응답 사용량으로 추정액을 조정하며 사용량을 모르면 확보액이 유지돼요.</small>`:''}`;
 }
 function aiUsagePanelHtml(s){
@@ -9546,26 +9635,27 @@ function aiUsagePanelHtml(s){
   const money=v=>v.toFixed(6).replace(/0+$/,'').replace(/\.$/,'')+' USD';
   const left=Math.max(0,Math.round((u.usdLimit-u.estimatedUsd)*1e6)/1e6);
   const meter=(name,used,limit,remaining)=>`<div class="ai-meter">
-    <b>${name}</b><strong>${remaining} 남음</strong>
-    <progress aria-label="${name} 사용률" value="${limit?Math.min(1,used/limit):0}" max="1"></progress></div>`;
+    <b>${esc(name)}</b><strong>${esc(remaining)} 남음</strong>
+    <progress aria-label="${esc(name)} 사용률" value="${limit?Math.min(1,used/limit):0}" max="1"></progress></div>`;
   return `<section id="usagePanel" class="smart-total">
     <div class="smart-head"><h2>${esc(ymLabel(u.month))} 공동 사용량</h2>
       <button type="button" class="text-action" onclick="openSmartCheck('usage')">새로고침</button></div>
     <small>${esc(s.model)} · 두 작성자 합산 · 서울 기준 매월 1일 초기화</small>
     ${meter('호출 '+u.used+' / '+u.limit+'회',u.used,u.limit,u.remaining+'회')}
     ${meter('추정 '+money(u.estimatedUsd)+' / '+money(u.usdLimit),u.estimatedUsd,u.usdLimit,money(left))}
+    ${u.uncertainUsd>0?`<p role="status">추정액 중 ${money(u.uncertainUsd)}는 사용량이 확인되지 않아 유지 중인 확보액이에요. 실제 청구액은 OpenAI에서 확인하세요.</p>`:''}
     ${s.busy?'<p role="status">진행 중인 요청은 확보액을 포함해요. 완료 뒤 다시 확인하세요.</p>':''}
     ${!s.ready?`<p>${esc(s.reason)}</p>`:''}
     <small>조회한 거래 월과 관계없이 실제 요청한 달에 반영해요. 이 화면은 가계부 추정치예요. OpenAI 청구액과 크레딧 잔액은 별도로 확인하세요.</small>
     </section>
     <section class="smart-provider"><h2>기능별 사용 내역</h2>
-    ${groups.length?`<dl>${groups.map(g=>`<div><dt>${esc(labels[g.mode]||'기타')} · ${g.used}회</dt><dd>${money(g.estimatedUsd)}</dd></div>`).join('')}</dl>`:
+    ${groups.length?`<dl>${groups.map(g=>`<div><dt>${esc(labels[g.mode]||'기타')} · ${esc(g.used)}회</dt><dd>${money(g.estimatedUsd)}</dd></div>`).join('')}</dl>`:
       '<p>이번 달에 호출한 기록이 없어요.</p>'}
     <small>저장된 요약을 다시 보거나 장부에서 직접 계산하면 차감되지 않아요.</small></section>
     <section class="smart-provider"><h2>요청 전 필요한 여유 금액</h2>
-    <dl>${[['text','질문·분석'],['photo','사진 한 장'],['pdf','PDF 전체']].map(([id,label])=>
+    <dl>${[['text','질문·분석'],['photo','사진 한 장'],...(r.compactPdf?[['compactPdf','소형 PDF']]:[]),['pdf','일반 PDF']].map(([id,label])=>
       `<div><dt>${label}</dt><dd>${money(r[id])}${!u.remaining?' · 횟수 소진':left<r[id]?' · 잔여액 부족':''}</dd></div>`).join('')}</dl>
-    <small>요청마다 1회와 위 금액을 확보한 뒤 응답 토큰으로 다시 계산해요. 실패한 요청도 횟수가 차감되며 사용량을 알 수 없으면 확보액이 유지돼요.</small></section>`;
+    <small>요청마다 1회와 위 금액을 확보한 뒤 응답 토큰으로 다시 계산해요. 실패한 요청도 횟수는 차감돼요. 거절이 확인되면 확보액을 해제하고, 처리 여부나 사용량이 불분명하면 유지해요.</small></section>`;
 }
 
 function spendingBreakdownHtml(s){
@@ -9574,7 +9664,7 @@ function spendingBreakdownHtml(s){
   const link=(item,previous)=>{
     const count=previous?item.previousCount:item.count;
     const amount=previous?item.previous:item.current;
-    const label=(previous?'전월':'이번')+' '+count+'건 '+fmt(amount);
+    const label=(previous?'전월':'이번')+' '+comma(count)+'건 '+fmt(amount);
     if(!count || typeof item.category!=='string')return `<span>${label}</span>`;
     return `<button type="button" data-month-evidence="${previous?'previous':'current'}" data-category="${esc(item.category)}"
       onclick="openMonthlyTransactions(this)" aria-label="${esc(item.name)} ${label} 내역 보기">${label} ›</button>`;
@@ -9646,13 +9736,13 @@ function smartMonthlyInsights(s){
   const windows=[3,6,12].filter(n=>t['months'+n]>0);
   const averages=windows.length?`<section class="smart-provider" id="monthlyAverages">
     <h2>이전 달 평균 지출</h2><small>${period} · 거래가 기록된 달만 계산했어요.</small>
-    <dl>${windows.map(n=>`<div><dt>직전 ${n}개월 중 ${t['months'+n]}개월</dt><dd>${fmt(t['average'+n])}</dd></div>`).join('')}</dl>
-    ${t.aboveUsual?`<p>평소보다 큰 지출이에요. 직전 6개월 중 기록이 있는 ${t.months6}개월 평균보다 30% 이상 많아요.</p>`:''}</section>`:'';
-  const forecast=t.remainingDays && Number.isFinite(t.projectedExpense)?`<section class="smart-provider" id="monthlyForecast">
+    <dl>${windows.map(n=>`<div><dt>직전 ${n}개월 중 ${esc(t['months'+n])}개월</dt><dd>${fmt(t['average'+n])}</dd></div>`).join('')}</dl>
+    ${t.aboveUsual?`<p>평소보다 큰 지출이에요. 직전 6개월 중 기록이 있는 ${esc(t.months6)}개월 평균보다 30% 이상 많아요.</p>`:''}</section>`:'';
+  const forecast=Number.isFinite(t.projectedExpense)?`<section class="smart-provider" id="monthlyForecast">
     <h2>월말 예상 지출 ${fmt(t.projectedExpense)}</h2>
     <p>현재 지출 ${fmt(t.expense)} · 미기록 정기지출 ${fmt(t.upcomingExpense)} · 예상 변동비 ${fmt(t.projectedExpense-t.expense-t.upcomingExpense)}</p>
-    <small>오늘까지 정기 표시가 없는 변동비의 하루 평균이 남은 ${t.remainingDays}일 동안 이어진다고 가정했어요. 등록된 정기지출은 오늘 예정분부터 더해요.</small>
-    ${Number.isFinite(t.budgetPerDay)?`<p><b>내일부터 하루 ${fmt(t.budgetPerDay)}</b></p>
+    <small>${t.remainingDays?`오늘까지 정기 표시가 없는 변동비의 하루 평균이 남은 ${esc(t.remainingDays)}일 동안 이어진다고 가정했어요. `:''}등록된 정기지출은 오늘 예정분부터 더해요.</small>
+    ${Number.isFinite(t.budgetPerDay)?`<p><b>오늘부터 하루 ${fmt(t.budgetPerDay)} · 오늘 포함 ${esc(t.remainingDays+1)}일</b></p>
       <small>예산을 정한 분류만 계산했어요. 남은 예산에서 해당 분류의 정기지출 예정액을 먼저 뺐어요.</small>`:''}</section>`:'';
   return summary+spendingBreakdownHtml(s)+averages+forecast;
 }
@@ -9715,8 +9805,13 @@ function renderReview(){
   const s = STATE.summary || { income:0, expense:0, save:0, repay:0, left:0, savingRate:0, fixedExpense:0, variableExpense:0 };
   const r=reviewMonth(STATE.ym);
   if(el.review===r && !r.busy && el.contains?.(document.activeElement) && document.activeElement?.tagName==='TEXTAREA'){
-    document.activeElement.addEventListener('blur',()=>setTimeout(()=>{
-      if(STATE.ym===r.ym && !el.contains(document.activeElement))renderReview();
+    const field=document.activeElement;
+    if(field.reviewBlurPending)return;
+    const auth=appAuthSnapshot();
+    field.reviewBlurPending=true;
+    field.addEventListener('blur',()=>setTimeout(()=>{
+      field.reviewBlurPending=false;
+      if(appAuthCurrent(auth) && el.review===r && reviewVisible(r) && !el.contains(document.activeElement))renderReview();
     },0),{once:true});
     return;
   }
@@ -9737,7 +9832,7 @@ function renderReview(){
       <div style="padding:14px 0; border-bottom:1px solid var(--line-soft);">
         <div style="font-weight:700; font-size:14px; margin-bottom:4px;">${esc(ymLabel(h.ym))} 결산</div>
         <div style="font-size:13px; color:var(--muted); margin-bottom:6px;">
-          수입 ${fmt(h.income || 0)} · 지출 ${fmt(h.expense || 0)} · 저축률 ${h.savingRate || 0}%
+          수입 ${fmt(h.income || 0)} · 지출 ${fmt(h.expense || 0)} · 저축률 ${esc(h.savingRate || 0)}%
         </div>
         ${h.goodSpending ? `<div style="font-size:13px; color:var(--ink); margin-top:2px;"><b>좋았던 소비:</b> ${esc(h.goodSpending)}</div>` : ''}
         ${h.regretSpending ? `<div style="font-size:13px; color:var(--expense); margin-top:2px;"><b>아쉬운 소비:</b> ${esc(h.regretSpending)}</div>` : ''}
@@ -9758,11 +9853,11 @@ function renderReview(){
         <button type="button" class="mini" data-kind="지출" onclick="openCategoryOverview(this.dataset.kind,'review')"><span class="l">총지출 ›</span><span class="v out">${fmt(s.expense)}</span></button>
       </div>
       <div class="mini3 review-metrics" style="margin-top:0;">
-        <button type="button" class="mini" aria-controls="reviewSaving" aria-expanded="false" onclick="toggleReviewFormula(this)"><span class="l">저축률 · 계산식</span><span class="v sv">${s.income>0?s.savingRate+'%':'계산 보류'}</span></button>
+        <button type="button" class="mini" aria-controls="reviewSaving" aria-expanded="false" onclick="toggleReviewFormula(this)"><span class="l">저축률 · 계산식</span><span class="v sv">${s.income>0?esc(s.savingRate)+'%':'계산 보류'}</span></button>
         <button type="button" class="mini" aria-controls="reviewLeft" aria-expanded="false" onclick="toggleReviewFormula(this)"><span class="l">남은 돈 · 계산식</span><span class="v" style="color:var(--forest);">${fmt(s.left)}</span></button>
       </div>
       <div id="reviewSaving" class="review-formula" hidden>
-        ${s.income>0?`저축·투자 ${fmt(s.save)} ÷ 수입 ${fmt(s.income)} × 100 ≈ ${s.savingRate}%`:'수입이 없어 저축률을 계산하지 않았어요.'}
+        ${s.income>0?`저축·투자 ${fmt(s.save)} ÷ 수입 ${fmt(s.income)} × 100 ≈ ${esc(s.savingRate)}%`:'수입이 없어 저축률을 계산하지 않았어요.'}
         <button type="button" class="text-action" onclick="openCategoryOverview('저축','review')">저축·투자 내역 ›</button>
       </div>
       <div id="reviewLeft" class="review-formula" hidden>
@@ -9774,10 +9869,10 @@ function renderReview(){
     <div class="review-card">
         ${reviewRecoveryHtml(r)}
         ${r.error?`<p class="finance-alert" role="alert">${esc(r.error)}</p>`:''}
-        ${r.conflicts.map(key=>`<aside class="finance-alert"><strong>같은 항목을 함께 수정했어요 · ${REVIEW_LABELS[key]}</strong>
+        ${r.conflicts.filter(key=>Object.prototype.hasOwnProperty.call(REVIEW_LABELS,key)).map(key=>`<aside class="finance-alert"><strong>같은 항목을 함께 수정했어요 · ${REVIEW_LABELS[key]}</strong>
           <p>공동본 · ${esc(r.base[key] || '(비어 있음)')}</p><p>내 초안 · ${esc(r.draft[key] || '(비어 있음)')}</p>
-          <button class="btn" onclick="resolveReview('${key}',true)">공동본 선택</button>
-          <button class="btn" onclick="resolveReview('${key}',false)">내 초안 유지</button></aside>`).join('')}
+          <button class="btn" data-review-key="${esc(key)}" onclick="resolveReview(this.dataset.reviewKey,true)">공동본 선택</button>
+          <button class="btn" data-review-key="${esc(key)}" onclick="resolveReview(this.dataset.reviewKey,false)">내 초안 유지</button></aside>`).join('')}
       <div class="home-section-head"><h3>부부 소비 회고</h3><button type="button" class="text-action" onclick="openSettlement(STATE.ym)">월 정산 ›</button></div>
       
       <div class="review-field">
@@ -9919,7 +10014,9 @@ function documentPreviewHtml(d){
       <option value="receipt" ${d.kind==='receipt'?'selected':''}>영수증</option>
       <option value="statement" ${d.kind==='statement'?'selected':''}>카드·계좌 명세서</option>
     </select></label>
-    ${pdf?'<p>개인정보가 보이면 비우기를 누르고 가린 파일을 다시 선택하세요.</p>':''}
+    ${pdf?'<p>개인정보가 보이면 비우기를 누르고 가린 파일을 다시 선택하세요.</p>':
+      '<small>사진을 이 기기에서 새로 만들어 원본의 위치·촬영 정보(EXIF)를 없앴어요. 사진에 보이는 개인정보는 직접 가려 주세요.</small>'}
+    ${pdf?`<small>${d.params.compactPdf?'소형 PDF로 확인했어요.':'일반 PDF는 큰 확보액이 필요해요. 잔여액이 적다면 필요한 부분만 캡처하거나 CSV·엑셀로 가져오세요.'}</small>`:''}
     ${smartUsageHtml(s,true)}
     ${s?.ready?`<p><strong>OpenAI · ${esc(s.model)}</strong></p>
       ${smartDisclosure((pdf?'PDF 모든 페이지':'최종 사진 전체')+'와 문서 종류','이 화면에서 검토 · 장부에 자동 입력 안 함')}
@@ -10124,6 +10221,10 @@ function ledgerAnswerSummary(turn){
   if(!result)return;
   const {type,amount,category}=result;
   const base=STATE.serverMonth;
+  if(a.period==='month' && !turn.params.spanMonths && STATE.ym===a.ym && base?.ym===a.ym &&
+      Array.isArray(base.transactions) && base.count>base.transactions.length){
+    result.evidenceNotice='이 달의 일부 내역만 불러왔어요. 내역 탭에서 나머지 거래를 불러오면 근거를 확인할 수 있어요.';
+  }
   if(a.period!=='month' || turn.params.spanMonths || STATE.ym!==a.ym || base?.ym!==a.ym ||
     !Number.isFinite(amount) || !Array.isArray(base.transactions) || base.count!==base.transactions.length ||
     a.revision!==base.revision || base.revision!==STATE.revision || a.from!==a.ym+'-01' || a.through.slice(0,7)!==a.ym)return result;
@@ -10192,7 +10293,7 @@ function renderLedgerChat(root,force=false){
     return `<div class="chat-bubble">${esc(turn.params.question)}</div>
     <article class="chat-reply" ${turn===last?'id="chatLatest"':''}>
       ${summary?`<div class="chat-answer-total"><strong>${esc(summary.label)} ${fmt(summary.amount)}${summary.count==null?'':' · '+comma(summary.count)+'건'}</strong>
-        ${summary.count?`<button type="button" id="chatEvidence" class="text-action" ${disabled} onclick="openLedgerAnswerRows()">근거 내역 보기 ›</button>`:''}</div>`:''}
+        ${summary.count?`<button type="button" id="chatEvidence" class="text-action" ${disabled} onclick="openLedgerAnswerRows()">근거 내역 보기 ›</button>`:summary.evidenceNotice?`<small>${esc(summary.evidenceNotice)}</small>`:''}</div>`:''}
       <small>장부 계산 · ${esc(a.label)} ${a.partial?'진행 중':''} · 전체 ${comma(a.totals.transactions)}건</small>
       ${a.lines.map(line=>`<p>${esc(line)}</p>`).join('')}
       ${a.facts.length?`<dl>${a.facts.map(item=>`<div><dt>${esc(item.label)}</dt><dd>${esc(item.value)}</dd></div>`).join('')}</dl>`:''}
@@ -11248,7 +11349,7 @@ function housingRefPreviewHtml_(h){
   const preserved=pv.kind==='asset'?'<p class="finance-caption">장부가 알 수 없는 예·적금 만기일, 보증금 반환일·반환액, 매수 투입 투자금, 기타 순자산 조정은 변경하지 않고 그대로 보존해요.</p>':'';
   return `<div class="housing-ref-preview" role="group" aria-label="장부 반영 미리보기">
     <strong>반영 미리보기 (아직 적용 전)</strong>
-    <div style="overflow-x:auto"><table class="housing-ref-table"><thead><tr><th>선택</th><th>항목</th><th>변경 전 · 출처</th><th>변경 후 · 출처</th><th>상태</th></tr></thead><tbody>${rows}</tbody></table></div>
+    <div role="region" aria-label="반영 전후 항목 비교 · 가로 스크롤" tabindex="0"><table class="housing-ref-table"><thead><tr><th>선택</th><th>항목</th><th>변경 전 · 출처</th><th>변경 후 · 출처</th><th>상태</th></tr></thead><tbody>${rows}</tbody></table></div>
     ${preserved}
     <div class="finance-actions"><button type="button" class="btn" onclick="housingConfirmReferencePreview()">선택 항목 적용</button><button type="button" class="btn" onclick="housingCancelReferencePreview()">취소</button></div>
   </div>`;
@@ -11298,7 +11399,14 @@ function renderHousingPlan(){
   const {evals,finCtx}=bundle;
   const allObs=housingAllObservations();
   const filterCand=h.obsCandidateFilter;
-  const obsSummary=housingSummarizeObservations_(allObs,filterCand);
+  // 편집 중인 원본은 유지하되, 검증된 행만 통계와 브리핑에 사용한다.
+  const validObs=[];
+  allObs.forEach((o,i)=>{
+    try{validObs.push(housingNormalizeObservation_(o,i));}
+    catch(e){if(!calcError)calcError=e.message;}
+  });
+  const excluded=allObs.length-validObs.length;
+  const obsSummary=housingSummarizeNormalizedObservations_(validObs.filter(o=>!filterCand || o.candidateId===filterCand));
   const sub=h.activeSubtab || 'all';
   const pair=sub==='summary'?housingComparisonPair(evals,h.compareIds):[];
   const showSec=key=>sub==='all' || sub===key;
@@ -11353,7 +11461,7 @@ function renderHousingPlan(){
     <p id="housing-status" class="finance-caption" role="status">${esc(h.notice || '공동 저장 버전 '+h.baseRevision)}</p>
     ${(h.lastPlanSaveStatus || h.lastObsSaveStatus)?`<p class="finance-caption">저장 상태 — 계획: <strong id="housing-plan-saved">${esc(h.lastPlanSaveStatus || '대기')}</strong> · 관측: <strong>${esc(h.lastObsSaveStatus || '대기')}</strong></p>`:''}
     ${h.error?`<p class="finance-alert" role="alert">${esc(h.error)}</p>`:''}
-    ${calcError?`<p class="finance-alert" role="alert">${esc(calcError)}</p>`:''}
+    ${calcError?`<p class="finance-alert" role="alert">${esc(calcError)}${excluded?` 입력을 확인할 관측 ${excluded}건은 통계와 브리핑에서 제외했어요.`:''} </p>`:''}
     ${missingImportObs.length?`<aside class="finance-alert" role="alert">
       <strong>아직 서버에 기록되지 않은 관측 항목 ${missingImportObs.length}건이 있어요</strong>
       <p>누락 ID: ${esc(missingImportObs.slice(0,8).map(o=>o.id).join(', '))}${missingImportObs.length>8?' 외':''}</p>
@@ -11414,7 +11522,7 @@ function renderHousingPlan(){
     </div>
     ${(h.pending || h.obsPending)?'<p class="finance-alert">이전 저장 요청의 서버 응답을 확인 중이에요. 중복 기록을 막기 위해 같은 요청으로 확인할 때까지 입력칸을 잠가요.</p>':''}
 
-    ${sub==='brief'?housingBriefHtml_(h,bundle):''}
+    ${sub==='brief'?housingBriefHtml_(h,bundle,validObs):''}
 
     ${showSec('overview')?`<fieldset class="finance-section" ${disabled?'disabled':''}>
       <legend>1. 실제 자산·장부 연동 및 내 집 마련 가능 시점</legend>
@@ -11631,8 +11739,8 @@ function renderHousingPlan(){
             <label>관측일 (직접 확인일)<input type="date" value="${esc(o.observedOn)}" oninput="housingQueuedObsSet(${i},'observedOn',this.value)"></label>
             <label>플랫폼 광고 확인·표시일<input type="date" value="${esc(o.displayDate || '')}" oninput="housingQueuedObsSet(${i},'displayDate',this.value||null)"></label>
             <label>실제 계약일 (실거래·계약확인 시)<input type="date" value="${esc(o.contractDate || '')}" oninput="housingQueuedObsSet(${i},'contractDate',this.value||null)"></label>
-            <label>최소 금액 (원)<input type="number" min="0" step="1" inputmode="numeric" value="${o.priceLow}" oninput="housingQueuedObsSet(${i},'priceLow',Number(this.value)||0)"></label>
-            <label>최대 금액 (원)<input type="number" min="0" step="1" inputmode="numeric" value="${o.priceHigh}" oninput="housingQueuedObsSet(${i},'priceHigh',Number(this.value)||0)"></label>
+            <label>최소 금액 (원)<input type="number" min="0" step="1" inputmode="numeric" value="${esc(String(o.priceLow))}" oninput="housingQueuedObsSet(${i},'priceLow',Number(this.value)||0)"></label>
+            <label>최대 금액 (원)<input type="number" min="0" step="1" inputmode="numeric" value="${esc(String(o.priceHigh))}" oninput="housingQueuedObsSet(${i},'priceHigh',Number(this.value)||0)"></label>
             <label>동<input value="${esc(o.building)}" maxlength="30" oninput="housingQueuedObsSet(${i},'building',this.value)"></label>
             <label>층 표기<input value="${esc(o.floorLabel)}" maxlength="30" oninput="housingQueuedObsSet(${i},'floorLabel',this.value)"></label>
             <label>동일주택 식별키 (unitKey, 확인 시만)<input value="${esc(o.unitKey)}" maxlength="60" placeholder="예: 101-1501" oninput="housingQueuedObsSet(${i},'unitKey',this.value)"></label>
@@ -11659,10 +11767,10 @@ function renderHousingPlan(){
                 <td>관측 ${esc(o.observedOn)}<br><small>광고 ${esc(o.displayDate || '-')} · 계약 ${esc(o.contractDate || '-')}</small></td>
                 <td>${esc((o.building?o.building+'동 ':'')+(o.floorLabel||'-'))}${o.unitKey?'<br><small>호수:'+esc(o.unitKey)+'</small>':''}${o.adKey?'<br><small>광고:'+esc(o.adKey)+'</small>':''}</td>
                 <td>${o.priceLow===o.priceHigh?housingMoneyText(o.priceLow):housingMoneyText(o.priceLow)+' ~ '+housingMoneyText(o.priceHigh)}</td>
-                <td>${esc(o.sourceType || '-')}${o.sourceUrl?`<br><a href="${esc(o.sourceUrl)}" target="_blank" rel="noopener noreferrer">링크</a>`:''}</td>
+                <td>${esc(o.sourceType || '-')}${o.sourceUrl?`<br>${housingBriefLink_(o.sourceUrl,'링크')}`:''}</td>
                 <td>${housingBadge(o.verification)}${o.cancellationStatus==='cancelled'?' <span class="housing-badge danger">취소됨</span>':''}</td>
                 <td>${esc(o.notes || '-')}</td>
-                <td>${!o._queued?`<button type="button" class="btn" onclick="housingEditObservation('${esc(o.id)}')" ${disabled?'disabled':''}>상태·출처 갱신</button>`:'<small>대기중</small>'}</td>
+                <td>${!o._queued?`<button type="button" class="btn" data-id="${esc(o.id)}" onclick="housingEditObservation(this.dataset.id)" ${disabled?'disabled':''}>상태·출처 갱신</button>`:'<small>대기중</small>'}</td>
               </tr>`).join('') || '<tr><td colspan="9">관측 데이터가 없어요.</td></tr>'}
             </tbody>
           </table>
@@ -11806,8 +11914,19 @@ function housingPickCompare(i,id){
   h.compareIds[i]=id;
   renderHousingPlan();
 }
+function housingAuthorLabel_(author){
+  if(author==='member_a'||author==='member_b')return typeof memberLabel==='function'?memberLabel(author.slice(-1)):'구성원 '+author.slice(-1).toUpperCase();
+  return '직접 조사';
+}
 function housingBriefLink_(url,label){
-  return url?'<a href="'+esc(housingUrl_(url))+'" target="_blank" rel="noopener noreferrer">'+esc(label)+'</a>':'';
+  if(!url)return '';
+  try{
+    const source=housingUrl_(url);
+    if(source && new URL(source).protocol==='https:'){
+      return '<a href="'+esc(source)+'" target="_blank" rel="noopener noreferrer">'+esc(label)+'</a>';
+    }
+  }catch(_){}
+  return '출처 주소 확인 필요';
 }
 function housingBriefMarket_(candidate,observations,reports,today){
   const ads=new Map(),transactions=new Map(),notes=[];
@@ -11870,7 +11989,7 @@ function housingBriefQuoteHtml_(c,price,bundle){
     ${rent?`<p>${esc(rent.candidate.name)} 대비 ${bundle.plan.scenario.horizonYears}년 뒤 순자산 차이 ${housingMoneyText(delta)}</p>`:''}
     ${ev.missingInputs.length?'<p>추가 입력 필요 · '+esc(ev.missingInputs.join(', '))+'</p>':''}</div>`;
 }
-function housingBriefHtml_(h,bundle){
+function housingBriefHtml_(h,bundle,observations=housingAllObservations()){
   const b=housingBriefState_(), accepted=b.items.filter(i=>i.accepted).map(i=>i.report);
   const candidates=new Map(bundle.plan.candidates.filter(c=>c.kind==='own').map(c=>[c.id,c]));
   for(const r of accepted)if(!candidates.has(r.candidateId))candidates.set(r.candidateId,{id:r.candidateId,name:r.candidateId});
@@ -11878,10 +11997,10 @@ function housingBriefHtml_(h,bundle){
   const preview=b.preview, lock=b.saving||b.loading;
   let market='';
   if(c){
-    const m=housingBriefMarket_(c,housingAllObservations(),accepted,todayStr());
+    const m=housingBriefMarket_(c,observations,accepted,todayStr());
     market=`<label>관심 후보<select onchange="housingBriefSelect(this.value)">${[...candidates.values()].map(v=>`<option value="${esc(v.id)}" ${v.id===c.id?'selected':''}>${esc(v.name)}</option>`).join('')}</select></label>
       <p>최근 6개월 같은 전용면적 · 공식 출처 매매 ${m.comps.length}건 · 중앙값 ${housingMoneyText(m.median)}</p>
-      ${m.comps.length?'<details><summary>비교 거래 근거</summary>'+m.comps.map(o=>`<p>${o.date} · ${esc(o.floor)} · ${housingMoneyText(o.price)} · ${housingBriefLink_(o.url,'원문')}</p>`).join('')+'</details>':''}
+      ${m.comps.length?'<details><summary>비교 거래 근거</summary>'+m.comps.map(o=>`<p>${esc(o.date)} · ${esc(o.floor)} · ${housingMoneyText(o.price)} · ${housingBriefLink_(o.url,'원문')}</p>`).join('')+'</details>':''}
       ${b.quote?.id===c.id?housingBriefQuoteHtml_(c,b.quote.price,bundle):''}
       ${m.cards.map(({current:o,previous,delta,ambiguous})=>{
       const label=ambiguous?'같은 날 자료 불일치':o.status==='withdrawn'?'광고 종료':o.status==='unavailable'?'확인 불가':
@@ -11889,17 +12008,17 @@ function housingBriefHtml_(h,bundle){
         return `<article class="finance-alert"><strong>${esc(label)} · ${housingMoneyText(o.price)}${o.high&&o.high!==o.price?' ~ '+housingMoneyText(o.high):''}</strong>
           <p>${esc(o.date)} 관측 · ${esc(o.floor||'층 미확인')} · ${housingBriefLink_(o.url,'관측 출처')}</p>
           ${previous?`<p>이전 관측 ${esc(previous.date)} · ${housingMoneyText(previous.price)} ${housingBriefLink_(previous.url,'출처')}</p>`:''}
-          ${!ambiguous&&o.status==='active'&&o.price?`<button class="btn" onclick="housingBriefQuote('${c.id}',${o.price})">${o.high&&o.high!==o.price?'최저 호가':'이 호가'}로 우리 자금 계산</button>`:''}</article>`;
+          ${!ambiguous&&o.status==='active'&&o.price?`<button class="btn" data-id="${esc(c.id)}" data-price="${esc(String(o.price))}" onclick="housingBriefQuote(this.dataset.id,Number(this.dataset.price))">${o.high&&o.high!==o.price?'최저 호가':'이 호가'}로 우리 자금 계산</button>`:''}</article>`;
       }).join('')||'<p>아직 이 후보의 매매 호가 관측이 없어요.</p>'}
-      ${m.notes.map(n=>`<p><strong>${esc(n.author)}</strong> · ${esc(n.day)} · ${esc(n.text)} ${housingBriefLink_(n.url,'메모 출처')} ${n.evidence?housingBriefLink_(n.evidence.url,'연결된 관측'):''}</p>`).join('')}`;
+      ${m.notes.map(n=>`<p><strong>${esc(housingAuthorLabel_(n.author))}</strong> · ${esc(n.day)} · ${esc(n.text)} ${housingBriefLink_(n.url,'메모 출처')} ${n.evidence?housingBriefLink_(n.evidence.url,'연결된 관측'):''}</p>`).join('')}`;
   }
   return `<fieldset class="finance-section"><legend>매물 브리핑</legend>
     ${b.error?'<p role="alert">'+esc(b.error)+'</p>':''}${b.notice?'<p role="status">'+esc(b.notice)+'</p>':''}
     <div class="finance-actions"><button class="btn" onclick="housingReadBriefs()" ${lock?'disabled':''}>수신함 새로고침</button>
     <label>보고서 파일 열기<input type="file" accept=".json,application/json" onchange="housingBriefFile(this)" ${lock?'disabled':''}></label></div>
-    ${b.items.map((item,i)=>item.accepted?'':`<button class="btn" onclick="housingBriefPreview(${i})" ${lock?'disabled':''}>수신 · ${esc(item.report.author)} · ${esc(item.report.candidateId)} · ${item.report.day} 검토</button>`).join('')}
-    ${preview?`<div class="finance-alert"><strong>채택 전 검토 · ${esc(preview.author)} · ${esc(preview.candidateId)} · ${preview.day}</strong>
-      ${preview.rows.map(o=>`<p>${o.type==='asking'?'호가':'신고 거래'} · ${esc(o.status)} · ${o.date} · ${housingMoneyText(o.price)} · ${housingBriefLink_(o.url,'원문')}</p>`).join('')}
+    ${b.items.map((item,i)=>item.accepted?'':`<button class="btn" onclick="housingBriefPreview(${i})" ${lock?'disabled':''}>수신 · ${esc(housingAuthorLabel_(item.report.author))} · ${esc(item.report.candidateId)} · ${esc(item.report.day)} 검토</button>`).join('')}
+    ${preview?`<div class="finance-alert"><strong>채택 전 검토 · ${esc(housingAuthorLabel_(preview.author))} · ${esc(preview.candidateId)} · ${esc(preview.day)}</strong>
+      ${preview.rows.map(o=>`<p>${o.type==='asking'?'호가':'신고 거래'} · ${esc(o.status)} · ${esc(o.date)} · ${housingMoneyText(o.price)} · ${housingBriefLink_(o.url,'원문')}</p>`).join('')}
       ${preview.notes.map(n=>`<p>${esc(n.text)} ${housingBriefLink_(n.url,'근거')}</p>`).join('')}
       <button class="btn primary" onclick="housingBriefAccept()" ${lock||!h.enabled?'disabled':''}>공동 브리핑에 채택</button>
       <button class="btn" onclick="housingBriefPreview(-1)" ${lock?'disabled':''}>닫기</button></div>`:''}
@@ -12000,6 +12119,29 @@ function invalidateAppAuth(){
   STATE.housing=null;
   if(typeof document!=='undefined')document.getElementById('v-plans')?.replaceChildren?.();
   STATE.backup={busy:false,result:null};
+  if(typeof budgetEditor!=='undefined')budgetEditor=null;
+  if(typeof clearQuickEntryPreview==='function')clearQuickEntryPreview();
+  STATE.sessionUser='';
+  STATE.memberLabels={a:'구성원 A',b:'구성원 B'};
+  if(STATE.form)STATE.form.user='';
+  STATE.assetEditOriginal=[];
+  if(STATE.list)Object.assign(STATE.list,{mode:'month',scope:'month',reportPeriod:null,categoryTrail:null,returnSearch:null,
+    type:'',category:'',query:'',meaning:'',minAmount:'',maxAmount:'',unclassified:false,
+    rows:[],remoteRows:[],count:0,remoteCount:0,remoteSummary:null,remoteFacets:null,remoteError:'',
+    remoteNextCursor:null,remoteHasMore:false,remoteLoading:false,remoteSearchKey:'',
+    remoteRequestSeq:Number(STATE.list.remoteRequestSeq||0)+1});
+  Object.assign(STATE,{settlement:null,settlementDraft:null,settlementDraftSync:{state:'idle',updatedAt:0},
+    notifications:[],briefAuthors:[],assetEditTemp:[],assetEditKey:'',summary:null,budget:null,recent:[],transactions:[],assets:null,serverMonth:null,
+    templates:[],recurrings:[],recurringStatus:null,assetSnapshots:[],closeHistory:[],insight:null,descDict:{}});
+  if(typeof document!=='undefined'){
+    for(const id of ['home','list','trend','settlement','more','finance','housing']){
+      document.getElementById?.('v-'+id)?.replaceChildren?.();
+    }
+    for(const id of ['budgetItemsContainer','budgetTotalVal','budgetChange','headerWho','bulkCatChips','assetSubItemsContainer','assetEditTotalVal','notifBody','notificationList','budgetBody','assetEditBody','recBody','toast']){
+      document.getElementById?.(id)?.replaceChildren?.();
+    }
+    document.querySelectorAll?.('.sheet input:not([type=checkbox]):not([type=radio]),.sheet textarea')?.forEach(el=>{el.value='';});
+  }
   STATE.sync.bootPromise=null;
   STATE.sync.inFlight=false;
   // The durable recurring create receipt remains saved under its author.
@@ -12097,8 +12239,7 @@ function setLoginGateStep(labels){
 
 function openGate(){
   // v1에서 평문 PIN과 전체 상태를 저장하던 키는 첫 실행 즉시 폐기한다.
-  localStorage.removeItem('sey_pin_auth');
-  localStorage.removeItem('sey_boot_cache');
+  try{localStorage.removeItem('sey_pin_auth');localStorage.removeItem('sey_boot_cache');}catch(e){}
   const btn = document.getElementById('gateBtn');
   const pinEl = document.getElementById('pin');
   const msg = document.getElementById('gateMsg');
@@ -12142,7 +12283,10 @@ function openGate(){
       resetSettlementSession();
       STATE.sessionUser = session.user || user;
       STATE.form.user = STATE.sessionUser;
-      saveSession(session, remember);
+      const remembered=saveSession(session, remember);
+      if(remember && remembered===false && lockedQuickAttempts.has(STATE.sessionUser)){
+        throw Error('저장 공간이 부족해요. 이 탭을 유지한 채 자동 로그인 유지를 끄고 미확인 거래를 먼저 복구해 주세요.');
+      }
       applyBootData(result.boot);
       saveBootCache(result.boot);
       // Storage may still be full on re-login. Keep the original request
@@ -12152,7 +12296,7 @@ function openGate(){
       mergePendingTransactions();
       renderAll();
       flushPendingQueue();
-      toast(remember ? '이 기기에서 안전하게 로그인 유지' : '이번 접속만 로그인');
+      toast(remember ? (remembered===false?'자동 로그인을 저장하지 못했어요. 이 창에서만 이용할 수 있어요.':'이 기기에서 안전하게 로그인 유지') : '이번 접속만 로그인');
       lockedQuickAttempts.delete(STATE.sessionUser);
     } catch (e) {
       if (choosingUser) {
@@ -12210,6 +12354,7 @@ function openGate(){
     return;
   }
 
+  if(typeof clearCachedViews==='function')clearCachedViews();
   pinEl.focus();
 }
 
@@ -12323,6 +12468,7 @@ function showLoginGate(message){
   if(typeof clearTabDrafts==='function')clearTabDrafts(true);
   invalidateAppAuth();
   clearSession();
+  if(typeof clearCachedViews==='function')clearCachedViews();
   const pin = document.getElementById('pin');
   const msg = document.getElementById('gateMsg');
   hideLedger();
@@ -12407,6 +12553,9 @@ function planLogoutNeedsChoice(draft,allDevices,approval){
 
 function logoutWarnings(discard){
   let text='';
+  if(typeof readInternalTransferReceipt==='function' && readInternalTransferReceipt().unavailable){
+    text+='기기 저장소를 확인할 수 없어요. 미확인 이체가 있다면 다음 로그인 후 내역을 먼저 확인해 주세요.\n';
+  }
   if(discard?.finance)text+='이 탭에서만 작성한 재무계획 입력을 버려요.\n';
   if(discard?.housing)text+=discard.changed?'다른 탭의 초안은 유지하고 이 탭의 주거설계 입력만 버려요.\n':'이 기기의 주거설계 초안을 삭제해요.\n';
   if(Object.values(STATE.reviewMonths || {}).some(r=>reviewEdited(r).length) || (typeof hasExpiredReviews==='function' && hasExpiredReviews()))text+='저장하지 않은 월 회고가 사라져요.\n';
@@ -12426,9 +12575,10 @@ function logout(discard){
     return;
   }
   const draft=typeof housingReadDraft==='function'?housingReadDraft():null;
+  const receipt=typeof readInternalTransferReceipt==='function'?readInternalTransferReceipt():null;
   if (STATE.undurableQuickTx || STATE.recurringSaveInFlight || unconfirmedRecurringCreate() || draft?.pending ||
       (STATE.housing && (STATE.housing.pending || STATE.housing.obsPending)) ||
-      (typeof readInternalTransferReceipt==='function' && (!readInternalTransferReceipt().ok || readInternalTransferReceipt().receipt))) {
+      (receipt && ((!receipt.ok && !receipt.unavailable) || receipt.receipt || STATE.internalTransfers?.pendingSave))) {
     toast('저장 여부를 아직 확인하지 못한 요청이 있어요. 원래 요청 ID로 확인·재시도한 뒤 로그아웃해 주세요.',true);
     return;
   }
@@ -12460,9 +12610,10 @@ function logoutAllDevices(discard){
     return;
   }
   const draft=typeof housingReadDraft==='function'?housingReadDraft():null;
+  const receipt=typeof readInternalTransferReceipt==='function'?readInternalTransferReceipt():null;
   if (STATE.undurableQuickTx || STATE.recurringSaveInFlight || unconfirmedRecurringCreate() || draft?.pending ||
       (STATE.housing && (STATE.housing.pending || STATE.housing.obsPending)) ||
-      (typeof readInternalTransferReceipt==='function' && (!readInternalTransferReceipt().ok || readInternalTransferReceipt().receipt))) {
+      (receipt && ((!receipt.ok && !receipt.unavailable) || receipt.receipt || STATE.internalTransfers?.pendingSave))) {
     toast('저장 여부를 확인하지 못한 요청을 먼저 확인·재시도해 주세요.',true);
     return;
   }
@@ -12490,6 +12641,7 @@ function logoutAllDevices(discard){
 }
 
 function applyBootData(data){
+  STATE.briefAuthors=Array.isArray(data?.briefAuthors)?data.briefAuthors.slice(0,2):[];
   if (!data || newerMonthExists(data)) return;
   const shouldAdoptWorkMonth = STATE.monthMode !== 'manual' || !STATE.ym;
   if (shouldAdoptWorkMonth) STATE.ym = data.workYm || data.ym || STATE.ym;
@@ -13142,8 +13294,11 @@ function internalTransferReceiptKey(){
   return INTERNAL_TRANSFER_RECEIPT_KEY+'_'+internalTransferDigest('user|'+String(STATE.sessionUser || ''));
 }
 function readInternalTransferReceipt(){
+  let raw;
+  const key=internalTransferReceiptKey();
+  try { raw=localStorage.getItem(key); }
+  catch(e){return {ok:false,unavailable:true,receipt:null};}
   try {
-    const raw=localStorage.getItem(internalTransferReceiptKey());
     if(raw===null)return {ok:true,receipt:null};
     const item=JSON.parse(raw);
     if(!item || item.v!==1 || !/^[1-9]\d{3}-(0[1-9]|1[0-2])$/.test(item.ym) ||
@@ -13253,6 +13408,8 @@ function internalTransferReceiptConfirmed(id){
 }
 function checkInternalTransferReceipt(){
   const store=STATE.internalTransfers;
+  const auth=appAuthSnapshot();
+  const current=()=>STATE.internalTransfers===store && appAuthCurrent(auth);
   const saved=readInternalTransferReceipt();
   if(store.busy || !STATE.authToken || !internalTransferOnline() || !saved.ok || !saved.receipt){
     store.notice='저장 확인은 온라인 연결과 정상적인 이전 요청 정보가 필요해요.';
@@ -13261,6 +13418,7 @@ function checkInternalTransferReceipt(){
   const receipt=saved.receipt;
   store.busy=true;store.notice='이전 요청 ID를 서버 원장에서 확인 중…';renderTransfers();
   return api('getInternalTransfers',receipt.ym).then(data=>{
+    if(!current())return false;
     if(!data || data.ym!==receipt.ym || !Array.isArray(data.rows)){
       throw new Error('서버 응답을 확인할 수 없어요.');
     }
@@ -13277,9 +13435,14 @@ function checkInternalTransferReceipt(){
       '현재 서버 목록에서 이전 요청을 찾지 못했어요. 같은 내용으로 재시도하거나 명시적으로 포기해 주세요.';
     return false;
   }).catch(err=>{
+    if(!current())return false;
     store.notice=(err && err.message) || '서버에서 이전 이체를 확인하지 못했어요.';
     return false;
-  }).finally(()=>{store.busy=false;if(internalTransferViewOpen())renderTransfers();});
+  }).finally(()=>{
+    if(!current())return;
+    store.busy=false;
+    if(internalTransferViewOpen())renderTransfers();
+  });
 }
 function discardInternalTransferReceipt(){
   const store=STATE.internalTransfers;
@@ -13301,6 +13464,8 @@ function discardInternalTransferReceipt(){
 function loadInternalTransfers(ym,options){
   const target=ym || STATE.ym;
   const store=STATE.internalTransfers;
+  const auth=appAuthSnapshot();
+  const current=()=>STATE.internalTransfers===store && appAuthCurrent(auth);
   if(!target || !STATE.authToken || STATE.ym!==target)return Promise.resolve(null);
   // Read-only month GET is permitted while a previous-month POST is in flight.
   // store.busy serializes writes; requestSeq and target-month guards fence GET responses.
@@ -13321,6 +13486,7 @@ function loadInternalTransfers(ym,options){
   store.loading=true;
   if(internalTransferViewOpen())renderTransfers();
   return api('getInternalTransfers',target).then(data=>{
+    if(!current())return null;
     if(requestSeq!==store.requestSeq || STATE.ym!==target || !STATE.authToken)return null;
     if(!data || data.ym!==target || !Array.isArray(data.rows))throw new Error('내부이체 목록 응답을 확인하지 못했어요.');
     const count=Number(data.count);
@@ -13339,6 +13505,7 @@ function loadInternalTransfers(ym,options){
     if(internalTransferViewOpen())renderTransfers();
     return data;
   }).catch(err=>{
+    if(!current())return null;
     if(requestSeq!==store.requestSeq || STATE.ym!==target)return null;
     store.loading=false;
     store.partial=true;
@@ -13351,6 +13518,8 @@ function loadInternalTransfers(ym,options){
 function submitInternalTransfer(event){
   if(event && typeof event.preventDefault==='function')event.preventDefault();
   const store=STATE.internalTransfers;
+  const auth=appAuthSnapshot();
+  const current=()=>STATE.internalTransfers===store && appAuthCurrent(auth);
   if(store.busy)return Promise.resolve(false);
   if(!STATE.authToken){toast('로그인이 필요해요.',true);return Promise.resolve(false);}
   if(!internalTransferOnline()){
@@ -13416,6 +13585,7 @@ function submitInternalTransfer(event){
   store.busy=true;store.error='';store.notice='내부이체 저장 확인 중…';
   renderTransfers();
   return api('saveInternalTransfer',{clientId:attempt.clientId,...attempt.payload}).then(result=>{
+    if(!current())return false;
     if(!result || result.ok!==true || String(result.id)!==attempt.clientId || !result.transfer){
       throw new Error((result && result.message) || '서버 이체 저장 확인 응답이 올바르지 않아요.');
     }
@@ -13431,12 +13601,14 @@ function submitInternalTransfer(event){
     toast('내부이체 저장 확인');
     if(STATE.ym!==ym)return true; // Never navigate the shared store back to an old month.
     return loadInternalTransfers(ym,{afterMutation:true}).then(data=>{
+      if(!current())return false;
       if(STATE.ym===ym && store.draftYm===ym){
         store.notice=data ? '서버 이체 내역을 새로 확인했어요.' : '저장은 확인됐지만 목록 새로고침을 완료하지 못했어요.';
       }
       return !!data;
     });
   }).catch(err=>{
+    if(!current())return false;
     // 타임아웃은 서버 기록 성공 후 응답만 잃었을 수 있다. 같은 clientId로 재시도.
     if(STATE.ym===ym && store.draftYm===ym){
       store.notice='저장 여부 확인 불가 · 같은 월·내용으로 재시도하면 이전 요청 ID를 사용해요.';
@@ -13445,6 +13617,7 @@ function submitInternalTransfer(event){
     }
     return false;
   }).finally(()=>{
+    if(!current())return;
     store.busy=false;
     if(internalTransferViewOpen()){
       if(store.ym!==STATE.ym && internalTransferOnline())loadInternalTransfers(STATE.ym).catch(()=>{});
@@ -13455,7 +13628,9 @@ function submitInternalTransfer(event){
 
 function removeInternalTransfer(id){
   const store=STATE.internalTransfers;
-  if(store.busy || !id)return Promise.resolve(false);
+  const auth=appAuthSnapshot();
+  const current=()=>STATE.internalTransfers===store && appAuthCurrent(auth);
+  if(!STATE.authToken || store.busy || !id)return Promise.resolve(false);
   if(!internalTransferOnline()){
     store.error='온라인 연결 필요';renderTransfers();return Promise.resolve(false);
   }
@@ -13470,23 +13645,36 @@ function removeInternalTransfer(id){
   if(!confirm(question))return Promise.resolve(false);
   store.busy=true;store.error='';store.notice='내부이체 삭제 처리 중…';renderTransfers();
   return api('deleteInternalTransfer',id).then(result=>{
+    if(!current())return false;
     if(!result || result.ok!==true)throw new Error((result && result.message) || '삭제가 확인되지 않았어요.');
     if(STATE.ym!==ym)return true;
     store.notice='삭제 확인 · 이체 목록 새로고침 중…';
     return loadInternalTransfers(ym,{afterMutation:true}).then(data=>{
+      if(!current())return false;
       if(STATE.ym===ym)store.notice=data?'삭제 후 서버 내역을 새로 확인했어요.':'삭제됐지만 목록 새로고침을 완료하지 못했어요.';
       if(data)toast('내부이체 삭제 확인');
       return !!data;
     });
   }).catch(err=>{
+    if(!current())return false;
     store.error=(err && err.message) || '삭제 여부를 확인하지 못했어요.';
     store.notice='서버 응답이 불확실해요. 이체 내역을 새로 조회해 확인해 주세요.';
     toast(store.error,true);
     return false;
-  }).finally(()=>{store.busy=false;if(internalTransferViewOpen())renderTransfers();});
+  }).finally(()=>{
+    if(!current())return;
+    store.busy=false;
+    if(internalTransferViewOpen())renderTransfers();
+  });
 }
 
 function renderView(v){
+  const heading=document.getElementById('viewHeading');
+  if(heading){
+    heading.textContent=({home:'홈',list:'거래 내역',asset:'자산',more:'더보기',recurring:'정기거래',
+      ai:'AI 도우미',review:'월정리와 회고',settlement:'월 정산',transfers:'계좌간 이체',plans:'우리 계획',
+      finance:'재무계획',housing:'주거설계',trend:'지출 추이'})[v] || '가계부';
+  }
   if (v === 'home') renderHome();
   else if (v === 'list') renderList();
   else if (v === 'asset') renderAsset();
@@ -13517,7 +13705,7 @@ function switchView(v,options){
   document.getElementById('monthNav')?.classList.toggle('is-hidden', ['trend','plans','finance','housing','asset'].includes(v));
   document.querySelectorAll('.tab[data-view]').forEach(t=>{
     t.classList.toggle('active',t.dataset.view===tabView);
-    if(t.dataset.view===tabView)t.setAttribute?.('aria-current','page');else t.removeAttribute?.('aria-current');
+    if(t.dataset.view===tabView && !(v!==tabView && t.closest?.('.desktop-nav') && document.querySelector('.side-links')?.offsetHeight))t.setAttribute?.('aria-current','page');else t.removeAttribute?.('aria-current');
   });
   document.querySelectorAll('.side-link[data-view]').forEach(t=>{
     t.classList.toggle('active',t.dataset.view===v);
@@ -13711,6 +13899,9 @@ function finishDialogHistory(id){
     }catch(e){closingDialogRoute=false;}
   }
 }
+function pushLedgerRoute(entry){
+  try{history.pushState(entry,'');}catch(_){/* 화면의 이동·닫기 버튼은 계속 사용 가능하다. */}
+}
 function onLedgerBack(event){
   const closed=closingDialogRoute;
   closingDialogRoute=false;
@@ -13723,14 +13914,14 @@ function onLedgerBack(event){
     return;
   }
   if(STATE.settlementClosing && !sheet){
-    history.pushState({ledgerView:view},'');
+    pushLedgerRoute({ledgerView:view});
     return;
   }
   restoringRoute=true;
   try{
     if(sheet){
       closeActiveSheet();
-      if(sheet.classList.contains('on'))history.pushState({ledgerView:view,ledgerSheet:sheet.id},'');
+      if(sheet.classList.contains('on'))pushLedgerRoute({ledgerView:view,ledgerSheet:sheet.id});
       return;
     }
     if(view==='list' && STATE.list?.returnSearch && !event.state?.resultMonth){
@@ -13743,13 +13934,13 @@ function onLedgerBack(event){
     }
     if(view==='ai' && next==='ai' && event.state?.ledgerTool && event.state.ledgerTool!==STATE.aiMode){
       if(!openSmartCheck(event.state.ledgerTool)){
-        history.pushState({ledgerView:view,ledgerTool:STATE.aiMode,fromHub:true},'');
+        pushLedgerRoute({ledgerView:view,ledgerTool:STATE.aiMode,fromHub:true});
       }
       return;
     }
     if(view==='ai' && next==='list' && !event.state?.evidence && STATE.questionList?.ym===STATE.ym){
       if(!confirmDocumentExit()){
-        history.pushState({ledgerView:view,ledgerTool:STATE.aiMode,questionList:true},'');
+        pushLedgerRoute({ledgerView:view,ledgerTool:STATE.aiMode,questionList:true});
         return;
       }
       restoreQuestionList();
@@ -13778,7 +13969,7 @@ function onLedgerBack(event){
       STATE.monthMode=report.originMode;
     }
     if(next && next!==view && ['home','list','asset','more','recurring','ai','review','settlement','transfers','plans','finance','housing','trend'].includes(next)){
-      if(switchView(next)===false)history.pushState({ledgerView:view},'');
+      if(switchView(next)===false)pushLedgerRoute({ledgerView:view});
     }
   }finally{restoringRoute=false;}
 }
@@ -14150,7 +14341,7 @@ function renderFormChips(){
   const typeEl = document.getElementById('typeChips');
   if(typeEl){
     typeEl.innerHTML = types.map(t=>
-      `<button type="button" class="chip ${currentType===t?'on':''}" data-v="${esc(t)}" onclick="selectFormChip('type',this.dataset.v)">${esc(t)}</button>`
+      `<button type="button" class="chip ${currentType===t?'on':''}" aria-pressed="${currentType===t}" data-v="${esc(t)}" onclick="selectFormChip('type',this.dataset.v)">${esc(t)}</button>`
     ).join('');
   }
 
@@ -14176,7 +14367,7 @@ function renderFormChips(){
     }
     const choices=!expand || cats.length<=6 || STATE.form.expanded ? cats : quickCategoryChoices(cats,currentCat,currentType);
     catEl.innerHTML = ((STATE.editing || STATE.form.needsCategory) && !currentCat ? '<small>미분류 · 직접 선택해 주세요</small>' : '') + choices.map(c=>
-      `<button type="button" class="chip ${currentCat===c?'on':''}" data-v="${esc(c)}" onclick="selectFormChip('cat',this.dataset.v)">${emo(c)} ${esc(c)}${legacy && c===existing?' (기존)':''}</button>`
+      `<button type="button" class="chip ${currentCat===c?'on':''}" aria-pressed="${currentCat===c}" data-v="${esc(c)}" onclick="selectFormChip('cat',this.dataset.v)">${emo(c)} ${esc(c)}${legacy && c===existing?' (기존)':''}</button>`
     ).join('');
   }
 
@@ -14190,7 +14381,7 @@ function renderFormChips(){
         <button type="button" onclick="addQuickAmount(1000000)">+100만</button>
         <button type="button" onclick="addQuickAmount(2000000)">+200만</button>
         <button type="button" onclick="addQuickAmount(3000000)">+300만</button>
-        <button type="button" class="reset" onclick="clearAmount()">C</button>
+        <button type="button" class="reset" aria-label="금액 초기화" onclick="clearAmount()">C</button>
       `;
     } else if (currentType === '저축' || currentType === '대출상환') {
       amtWrap.innerHTML = `
@@ -14198,7 +14389,7 @@ function renderFormChips(){
         <button type="button" onclick="addQuickAmount(300000)">+30만</button>
         <button type="button" onclick="addQuickAmount(500000)">+50만</button>
         <button type="button" onclick="addQuickAmount(1000000)">+100만</button>
-        <button type="button" class="reset" onclick="clearAmount()">C</button>
+        <button type="button" class="reset" aria-label="금액 초기화" onclick="clearAmount()">C</button>
       `;
     } else {
       amtWrap.innerHTML = `
@@ -14206,7 +14397,7 @@ function renderFormChips(){
         <button type="button" onclick="addQuickAmount(50000)">+5만</button>
         <button type="button" onclick="addQuickAmount(100000)">+10만</button>
         <button type="button" onclick="addQuickAmount(500000)">+50만</button>
-        <button type="button" class="reset" onclick="clearAmount()">C</button>
+        <button type="button" class="reset" aria-label="금액 초기화" onclick="clearAmount()">C</button>
       `;
     }
   }
@@ -14812,8 +15003,8 @@ function changeSettlementReconKind(index, kind){
 
 // An operation belongs to one month and one login. A later response may not
 // switch the visible month or put another month's shared draft in local storage.
-async function runSettlementOperation(task, description, group){
-  if(settlementDraftState().restoreReview?.length)return toast('충돌한 초안을 먼저 확인해 주세요.',true);
+async function runSettlementOperation(task, description, group, options={}){
+  if(!options.reopen && settlementDraftState().restoreReview?.length)return toast('충돌한 초안을 먼저 확인해 주세요.',true);
   if(STATE.settlementOperation || STATE.settlementSending || STATE.settlementClosing)return;
   const op={ym:STATE.ym,auth:appAuthSnapshot(),monthEpoch:STATE.settlementMonthEpoch};
   const current=()=>STATE.settlementOperation===op && op.ym===STATE.ym && op.monthEpoch===STATE.settlementMonthEpoch && appAuthCurrent(op.auth);
@@ -14835,6 +15026,16 @@ async function runSettlementOperation(task, description, group){
     const text=op.ym+' '+description+' 완료'+(result.assets?' · '+fmt(result.assets.items.stock.value):'');
     STATE.workMessage={ym:op.ym,text};
     renderSyncStatus();
+    if(options.refresh){
+      try{await refreshVisibleMonth(true,{forceFull:true});}
+      catch(_){
+        if(!current())return;
+        STATE.workMessage={ym:op.ym,text:text+' · 새로고침이 필요해요.'};
+        return toast(STATE.workMessage.text,true);
+      }
+      if(!current())return;
+      toast(text);
+    }
   }catch(err){
     if(!current())return;
     if(err.reviewStep){
@@ -14936,9 +15137,18 @@ function refreshSettlementMetrics(){
     if(!row || row.source!==el.dataset.recon)return;
     const state=reconRowState(row),diff=el.querySelector('.recon-diff');
     el.dataset.state=state.key;
+    const entered=el.querySelector('[data-entered]');
+    if(entered)entered.textContent=fmt(row.enteredTotal || 0);
     diff.textContent=state.text;
     diff.className='recon-diff '+(state.key==='ok'?'ok':'warn');
     el.querySelector('.recon-reason').hidden=state.key!=='diff' && !row.reason;
+  });
+  const holdings=settlementHoldingRowsForEdit();
+  document.querySelectorAll('.holding-row .valuation').forEach((el,i)=>{
+    const row=holdings[i];
+    if(!row)return;
+    el.textContent=row.invalidFields?'입력 확인':(row.profit>=0?'+':'')+fmt(row.profit);
+    el.classList.toggle('minus',!row.invalidFields && row.profit<0);
   });
   const investments=settlementInvestmentRowsForEdit();
   const total=investments.reduce((sum,r)=>sum+r.endValue,0);
@@ -15108,7 +15318,7 @@ function updateSettlementHoldingNumber(control, field, input){
   if(field==='quantity' || field==='endPrice')rows[index].endValueManual=false;
   setInvestmentDraft(draft,'holdings',rows);
   saveSettlementDraft(draft);
-  updateSettlementReview();
+  refreshSettlementMetrics();
 }
 function validateSettlementInvestments(rows,holdings){
   const keys=new Set();
@@ -15136,14 +15346,12 @@ function refreshSettlementWorkspace(){
 }
 
 function revertSettlementBatch(batchId){
-  if(!batchId) return;
-  if(!confirm('이 묶음의 거래를 되돌릴까요? 거래는 삭제되지 않고 복구 가능한 상태로 보관돼요.')) return;
-  renderSyncStatus('정산 묶음 되돌리는 중','syncing');
-  api('revertSettlementBatch',batchId,STATE.sessionUser || 'member_b').then(res=>{
-    if(res && res.settlement) applySettlementResponse(res.settlement);
-    return refreshVisibleMonth(true);
-  }).then(()=>{ renderSyncStatus('정산 묶음 되돌리기 완료','saved'); toast('정산 묶음을 되돌렸어요.'); })
-    .catch(err=>toast((err && err.message) || '정산 묶음을 되돌리지 못했어요.',true));
+  if(!batchId || !STATE.authToken || STATE.settlementOperation || STATE.settlementSending || STATE.settlementClosing ||
+      STATE.settlement?.ym!==STATE.ym || STATE.settlement.isClosed ||
+      !STATE.settlement.batches?.some(b=>String(b.id)===batchId) || !checkLedgerFields('#v-settlement'))return;
+  if(!confirm('이 묶음의 거래를 되돌릴까요? 거래는 삭제되지 않고 복구 가능한 상태로 보관돼요.'))return;
+  return runSettlementOperation(()=>api('revertSettlementBatch',batchId,STATE.sessionUser || 'member_b'),
+    '정산 묶음 되돌리기',null,{refresh:true});
 }
 
 function settlementInvestmentRowsForEdit(){
@@ -15507,18 +15715,11 @@ async function repairSettlementClose(){
 }
 
 function reopenSettlement(){
-  if (!STATE.settlement || !STATE.settlement.isClosed) return;
-  if (!confirm(STATE.ym+' 정산을 다시 열까요? 수정 이력은 그대로 보관돼요.')) return;
-  renderSyncStatus(ymLabel(STATE.ym)+' 정산 다시 여는 중', 'syncing');
-  api('reopenSettlementMonth', STATE.ym, STATE.sessionUser || 'member_b').then(res => {
-    applySettlementResponse(res && res.settlement);
-    renderAll();
-    renderSyncStatus('정산 다시 열기 완료', 'saved');
-    toast(ymLabel(STATE.ym)+' 정산을 다시 열었어요.');
-  }).catch(err => {
-    renderSyncStatus('정산 다시 열기 실패', 'pending');
-    toast((err && err.message) || '정산을 다시 열지 못했어요.', true);
-  });
+  if(!STATE.authToken || !STATE.settlement?.isClosed || STATE.settlement.ym!==STATE.ym ||
+      STATE.settlementOperation || STATE.settlementSending || STATE.settlementClosing)return;
+  if(!confirm(STATE.ym+' 정산을 다시 열까요? 수정 이력은 그대로 보관돼요.'))return;
+  return runSettlementOperation(()=>api('reopenSettlementMonth',STATE.ym,STATE.sessionUser || 'member_b'),
+    '정산 다시 열기',null,{reopen:true,refresh:true});
 }
 
 // Validate the complete text before removing grouping separators.
@@ -15561,8 +15762,17 @@ function ledgerNumberField(el,mode='won'){
 function checkLedgerFields(root){
   const invalid=document.querySelector(root+' [aria-invalid="true"]:not(:disabled)');
   if(!invalid)return true;
-  const details=invalid.closest('details');
-  if(details)details.open=true;
+  const step=root==='#v-settlement' && invalid.closest('[data-step][hidden]');
+  if(step){
+    // 원본 DOM을 유지해야 잘못 입력한 값과 다른 단계의 미저장 수정이 남는다.
+    const selected=Number(step.dataset.step);
+    (STATE.settlementSteps ||= {})[STATE.ym]=selected;
+    document.querySelectorAll(root+' [data-step]').forEach(section=>{section.hidden=section!==step;});
+    document.querySelectorAll(root+' .step-nav button').forEach((button,i)=>button.setAttribute('aria-pressed',String(i+1===selected)));
+  }
+  for(let el=invalid.parentElement;el;el=el.parentElement){
+    if(el.tagName==='DETAILS')el.open=true;
+  }
   if(invalid.validity.valid)invalid.setCustomValidity('입력한 금액을 다시 확인해 주세요.');
   invalid.focus();invalid.reportValidity();
   return false;
@@ -16790,15 +17000,19 @@ function applyQuickEntryText(){
 
     // ===== 정기거래(Recurring) 제어 로직 =====
     function toggleRecurringTrigger(turnOn) {
+      if(!STATE.authToken || (STATE.recurringTriggerBusy && appAuthCurrent(STATE.recurringTriggerBusy)))return;
+      const auth=STATE.recurringTriggerBusy=appAuthSnapshot();
+      const current=()=>STATE.recurringTriggerBusy===auth && appAuthCurrent(auth);
       toast('정기거래 자동 입력 설정 변경 중...');
       const fn = turnOn ? 'installRecurringTrigger' : 'removeRecurringTrigger';
-      api(fn).then(status => {
+      return api(fn).then(status => {
+        if(!current())return;
         STATE.recurringStatus = status;
         renderRecurring();
         toast(turnOn ? '자동 입력을 켰어요.' : '자동 입력을 껐어요.');
       }).catch(e => {
-        toast('설정 실패: ' + e.message, true);
-      });
+        if(current())toast('설정 실패: ' + e.message, true);
+      }).finally(()=>{if(STATE.recurringTriggerBusy===auth)STATE.recurringTriggerBusy=null;});
     }
 
     const RECURRING_CREATE_RECEIPT_KEY='sey_recurring_create_receipt_v1';
@@ -16913,20 +17127,21 @@ function applyQuickEntryText(){
 
     function renderRecurringFormChips() {
       const currentType = STATE.form.rType || '지출';
-      const types = ['지출','수입'];
+      const types = ['지출','수입','저축','대출상환'];
       document.getElementById('rTypeChips').innerHTML = types.map(t=>
-        `<button type="button" class="chip ${currentType===t?'on':''}" data-v="${esc(t)}" onclick="STATE.form.rType=this.dataset.v; STATE.form.rCat=null; renderRecurringFormChips();">${esc(t)}</button>`
+        `<button type="button" class="chip ${currentType===t?'on':''}" aria-pressed="${currentType===t}" data-v="${esc(t)}" onclick="STATE.form.rType=this.dataset.v; STATE.form.rCat=null; renderRecurringFormChips();">${esc(t)}</button>`
       ).join('');
 
       const cfg = STATE.config || { byType:{} };
       const catMap = cfg.byType || {};
-      const cats = catMap[currentType] || (currentType==='지출'?['식비','교통/차량']:['월급','부수입']);
+      const defaults={'지출':['식비','교통/차량'],'수입':['월급','부수입'],'저축':['저축'],'대출상환':['대출상환']};
+      const cats = catMap[currentType] || defaults[currentType] || [];
       const currentCat = STATE.form.rCat || cats[0] || '';
       const legacy=currentCat && !cats.includes(currentCat);
       if(!STATE.form.rCat) STATE.form.rCat = currentCat;
       
       document.getElementById('rCatChips').innerHTML = (legacy?[currentCat,...cats]:cats).map(c=>
-        `<button type="button" class="chip ${currentCat===c?'on':''}" data-v="${esc(c)}" onclick="STATE.form.rCat=this.dataset.v; renderRecurringFormChips();">${emo(c)} ${esc(c)}${legacy && currentCat===c?" (기존)":""}</button>`
+        `<button type="button" class="chip ${currentCat===c?'on':''}" aria-pressed="${currentCat===c}" data-v="${esc(c)}" onclick="STATE.form.rCat=this.dataset.v; renderRecurringFormChips();">${emo(c)} ${esc(c)}${legacy && currentCat===c?" (기존)":""}</button>`
       ).join('');
 
     }
@@ -17188,7 +17403,7 @@ async function confirmSeparateRecurring(index){
         html += `
           <div style="display:flex; gap:8px; margin-bottom:8px; align-items:center;">
             <input type="text" class="in-text" value="${esc(item.name)}" aria-label="${idx+1}번 자산 항목명" placeholder="항목명" oninput="STATE.assetEditTemp[${idx}].name=this.value" style="flex:1;">
-            <input type="text" class="in-text" value="${item.amount?item.amount.toLocaleString('en-US'):''}" aria-label="${idx+1}번 자산 금액" inputmode="numeric" placeholder="금액" oninput="updateAssetSubItemAmt(${idx}, this)" style="flex:1;">
+            <input type="text" class="in-text" value="${esc(item.amount?item.amount.toLocaleString('en-US'):'')}" aria-label="${idx+1}번 자산 금액" inputmode="numeric" placeholder="금액" oninput="updateAssetSubItemAmt(${idx}, this)" style="flex:1;">
             <button class="btn" style="background:var(--expense); color:#fff; padding:0 12px; height:48px;" aria-label="${idx+1}번 자산 삭제" onclick="removeAssetSubItem(${idx})">✕</button>
           </div>
         `;
@@ -17212,8 +17427,15 @@ async function confirmSeparateRecurring(index){
       document.querySelector('#assetSubItemsContainer > div:last-child input')?.focus();
     };
     window.removeAssetSubItem = function(idx){
-      if(!checkLedgerFields('#assetEditSheet'))return;
+      if(STATE.assetSaving || !STATE.assetEditTemp[idx])return;
+      // 삭제할 행은 검증하지 않고 다른 행의 미완성 입력은 그대로 복원한다.
+      const selector='#assetSubItemsContainer input[inputmode="numeric"]';
+      const pending=Array.from(document.querySelectorAll(selector),el=>el.getAttribute('aria-invalid')==='true'?el.value:null);
+      pending.splice(idx,1);
       STATE.assetEditTemp.splice(idx,1);renderAssetEditList();
+      document.querySelectorAll(selector).forEach((el,i)=>{
+        if(pending[i]!=null){el.value=pending[i];updateAssetSubItemAmt(i,el);}
+      });
     };
     function closeAssetEditModal(event){
       if(STATE.assetSaving)return;
@@ -17278,7 +17500,7 @@ async function confirmSeparateRecurring(index){
       window.selectBulkCat = function(c) {
         STATE.bulkTargetCat = c;
         document.getElementById('bulkCatChips').innerHTML = cats.map(cat=>
-          `<button type="button" class="chip ${STATE.bulkTargetCat===cat?'on':''}" data-cat="${esc(cat)}" onclick="selectBulkCat(this.dataset.cat)">${emo(cat)} ${esc(cat)}</button>`
+          `<button type="button" class="chip ${STATE.bulkTargetCat===cat?'on':''}" aria-pressed="${STATE.bulkTargetCat===cat}" data-cat="${esc(cat)}" onclick="selectBulkCat(this.dataset.cat)">${emo(cat)} ${esc(cat)}</button>`
         ).join('');
       };
       selectBulkCat(STATE.bulkTargetCat);
@@ -17290,6 +17512,7 @@ async function confirmSeparateRecurring(index){
     }
 
     function submitBulkCat() {
+      if(STATE.bulkSaving && (!STATE.bulkSaving.auth || appAuthCurrent(STATE.bulkSaving.auth)))return;
       if(STATE.settlement && STATE.settlement.isClosed)return toast('마감된 달은 조회만 가능해요.',true);
       const ids = Array.from(STATE.bulkSelection);
       const newCat = STATE.bulkTargetCat;
@@ -17315,8 +17538,9 @@ async function confirmSeparateRecurring(index){
       closeBulkCatModal();
       toast('변경 및 학습 중...');
       const ym=STATE.ym,auth=typeof appAuthSnapshot==='function'?appAuthSnapshot():null;
-      const current=()=>STATE.ym===ym && (!auth || appAuthCurrent(auth));
-      api('bulkUpdateCategory', { ids: ids, expected:expected, newCat: newCat, ym: STATE.ym, user: STATE.sessionUser || '' }).then(res => {
+      const op=STATE.bulkSaving={auth};
+      const current=()=>STATE.bulkSaving===op && STATE.ym===ym && (!auth || appAuthCurrent(auth));
+      return api('bulkUpdateCategory', { ids: ids, expected:expected, newCat: newCat, ym: STATE.ym, user: STATE.sessionUser || '' }).then(res => {
         if(!current() || (res?.ym && res.ym!==ym))return;
         STATE.bulkMode = false;
         if (STATE.bulkSelection) STATE.bulkSelection.clear();
@@ -17330,7 +17554,7 @@ async function confirmSeparateRecurring(index){
       }).catch(e => {
         if(!current())return;
         toast('일괄 변경 실패: ' + e.message, true);
-      });
+      }).finally(()=>{if(STATE.bulkSaving===op)STATE.bulkSaving=null;});
     }
 
     // ===== 🤖 AI 분석 트리거 로직 =====
@@ -17514,6 +17738,7 @@ async function runLedgerIntent(send){
   const s=row?.status;
   if(send && (!s?.ready || !s.snapshotId || s.provider!=='openai' || s.question!==question || row.result || row.error))
     return clearLedgerIntent();
+  if(send && !confirm('이 질문 한 문장을 OpenAI로 보내 다듬을까요? 공동 AI 사용량 1회가 차감되고 비용이 발생할 수 있어요.'))return;
   const params={question};
   chat.busy=send?'intentSend':'intentPreview';
   refreshLedgerChat(chat);
@@ -17685,7 +17910,7 @@ async function loadReviewMonth(){
 }
 function resolveReview(key,remote){
   const r=reviewMonth(STATE.ym);
-  if(!r.conflicts.includes(key))return;
+  if(!Object.prototype.hasOwnProperty.call(REVIEW_LABELS,key) || !r.conflicts.includes(key))return;
   if(remote)r.draft[key]=r.base[key];
   r.conflicts=r.conflicts.filter(k=>k!==key);
   renderReview();
@@ -17703,6 +17928,9 @@ async function submitMonthlyReview(){
     const res=await api('saveMonthlyReview',{ym:r.ym,reviewProtocol:2,base:r.base,changes});
     if(!appAuthCurrent(auth))return;
     if(res.conflict){
+      if(!Array.isArray(res.conflicts) || !res.conflicts.length ||
+         !res.conflicts.every(k=>dirty.includes(k) && Object.prototype.hasOwnProperty.call(REVIEW_LABELS,k)))
+        throw Error('회고의 수정 항목을 확인할 수 없어요. 내 초안을 확인한 뒤 다시 시도해 주세요.');
       const updated=reviewValues(res.latest);
       for(const k of Object.keys(updated))if(!dirty.includes(k))r.draft[k]=updated[k];
       r.base=updated;r.conflicts=res.conflicts;
@@ -17778,9 +18006,21 @@ async function readStatementWorkbook(file){
   const nodes=(root,name)=>Array.from(root.getElementsByTagNameNS('*',name));
   const book=await xml('xl/workbook.xml');
   const sheets=nodes(book,'sheet');
-  const names=[...parts.keys()].filter(name=>/^xl\/worksheets\/sheet\d+\.xml$/.test(name));
+  const names=[...parts.keys()].filter(name=>/^xl\/worksheets\/[^\/\\]+\.xml$/i.test(name));
   if(names.length!==1 || sheets.length!==1 || !['','visible'].includes(sheets[0].getAttribute('state')||''))
     reject('가져올 시트 한 장만 남겨 주세요.');
+  // 실제 시트 부품은 sheet1.xml 등 고정 이름이 아닐 수 있다. 외부 주소는 따라가지 않는다.
+  const relationPath='xl/_rels/workbook.xml.rels';
+  const sheetId=Array.from(sheets[0].attributes).find(a=>a.localName==='id')?.value;
+  if(sheetId || parts.has(relationPath)){
+    const links=nodes(await xml(relationPath),'Relationship');
+    const relations=links.filter(link=>link.getAttribute('Id')===sheetId);
+    if(!sheetId || relations.length!==1 || links.some(link=>/^external$/i.test(link.getAttribute('TargetMode')||'')))
+      reject('외부 자료가 연결되어 있거나 시트 연결을 확인할 수 없어요.');
+    const rel=relations[0],target=rel.getAttribute('Target')||'';
+    const path=target.startsWith('/')?target.slice(1):'xl/'+target.replace(/^\.\//,'');
+    if(!/\/worksheet$/.test(rel.getAttribute('Type')||'') || /[?#:\\]/.test(path) || path!==names[0])bad();
+  }else if(!/^xl\/worksheets\/sheet\d+\.xml$/i.test(names[0]))bad();
   const oldMac=/^(1|true)$/i.test(nodes(book,'workbookPr')[0]?.getAttribute('date1904')||'');
   const shared=parts.has('xl/sharedStrings.xml')?nodes(await xml('xl/sharedStrings.xml'),'si'):[];
   const sheet=await xml(names[0]);
@@ -18308,7 +18548,7 @@ function parseDocumentTable(text){
     const cells=splitSettlementDelimitedLine(line,sep);
     if(cells.length!==header.length || (line.match(/"/g)||[]).length%2)
       throw Error((i+2)+'번째 줄의 열 수와 따옴표를 확인해 주세요. 한 줄에 한 거래만 넣어 주세요.');
-    const used=dual?amounts.filter(j=>cells[j] && cells[j]!=='0'):amounts;
+    const used=dual?amounts.filter(j=>cells[j] && !/^0+(?:\.0+)?\s*원?$/.test(cells[j])):amounts;
     if(used.length!==1)throw Error((i+2)+'번째 줄은 입금과 출금 중 한쪽에만 금액을 넣어 주세요.');
     const j=used[0],label=cells[type]||'';
     const direction=label==='입금'?'수입':label==='출금'?'지출':label || (j===credit?'수입':j===debit?'지출':'');
@@ -18317,16 +18557,33 @@ function parseDocumentTable(text){
       type:conflict?'':direction,cat:cells[cat],source:cells[source],amount:cells[j].replace(/\s*원$/,'')});
   });
 }
+// 브라우저는 한도 조회에만 쓰고, 서버는 보내기 직전 동일한 조건을 원문에 다시 적용한다.
+// 압축·중첩·증분 갱신이 없는 64KiB 이하, 단일 페이지 트리의 최대 네 장만 소형으로 본다.
+function isCompactLedgerPdf_(text){
+  if(text.length>65536 || /#|\/(?:Filter|DecodeParms|XObject|ObjStm|Encrypt|JavaScript|JS|Launch|EmbeddedFile|OpenAction|RichMedia|Prev)\b/.test(text))return false;
+  const matches=re=>text.match(re)||[];
+  if(matches(/%%EOF/g).length!==1 || !/\bstartxref\s+\d+\s+%%EOF[\x00\s]*$/.test(text) ||
+     !/\/Root\b/.test(text) || matches(/\/Type\s*\/Pages\b/g).length!==1 ||
+     matches(/\/Kids\b/g).length!==1 || matches(/\/Count\b/g).length!==1)return false;
+  const count=Number(/\/Count\s+([1-4])\b/.exec(text)?.[1]);
+  const kids=/\/Kids\s*\[([^\]]{1,128})\]/.exec(text)?.[1];
+  if(!count || !kids || count!==matches(/\/Type\s*\/Page\b/g).length)return false;
+  const refs=kids.match(/\b\d+\s+\d+\s+R\b/g)||[];
+  return count===refs.length && new Set(refs.map(r=>r.split(/\s+/)[0])).size===count &&
+    !kids.replace(/\b\d+\s+\d+\s+R\b/g,'').trim();
+}
+
 function documentMediaType(bytes){
   const starts=(...magic)=>magic.every((value,i)=>bytes[i]===value);
-  if(starts(255,216,255) && bytes.at(-2)===255 && bytes.at(-1)===217)return 'image/jpeg';
+  // 모션 사진 등 EOI 뒤 부가 데이터는 디코딩하고 새 사진으로 내보낼 때 제거한다.
+  if(starts(255,216,255))return 'image/jpeg';
   if(starts(137,80,78,71,13,10,26,10,0,0,0,13,73,72,68,82) &&
      String.fromCharCode(...bytes.slice(-8))==='IEND\xae\x42\x60\x82')return 'image/png';
   if(starts(82,73,70,70) && String.fromCharCode(...bytes.slice(8,12))==='WEBP' &&
      new DataView(bytes.buffer).getUint32(4,true)+8===bytes.length)return 'image/webp';
-  if(starts(37,80,68,70,45)){
+  if(/^(?:\xef\xbb\xbf)?[\x00\t\n\f\r ]*%PDF-(1\.[0-7]|2\.0)\b/.test(String.fromCharCode(...bytes.slice(0,1024)))){
     const text=new TextDecoder('latin1').decode(bytes);
-    if(!/^%PDF-(1\.[0-7]|2\.0)\b/.test(text) || !/\bstartxref\s+\d+\s+%%EOF\s*$/.test(text) ||
+    if(!/\bstartxref\s+\d+\s+%%EOF[\x00\s]*$/.test(text) ||
        !/\b\d{1,10}\s+\d{1,5}\s+obj\b/.test(text) || !/\/Root\b/.test(text) ||
        /\/(?:Encrypt|JavaScript|JS|Launch|EmbeddedFile|OpenAction|RichMedia)\b/.test(text))
       throw Error('잠금이나 자동 실행 요소가 없고 손상되지 않은 PDF를 사용하세요. 필요한 부분만 캡처해도 돼요.');
@@ -18524,13 +18781,13 @@ async function chooseDocumentFile(input){
         d.url=URL.createObjectURL(blob);
         image.src=d.url;
         try{await image.decode();}catch(e){throw Error('사진을 열 수 없어요. 다시 저장한 뒤 선택해 주세요.');}
-        if(file.size>DOCUMENT_MAX_BYTES){
-          blob=await prepareDocumentPhoto(d,image,[]);
-          d.reduced=true;
-        }
+        blob=await prepareDocumentPhoto(d,image,[]);
+        d.reduced=file.size>DOCUMENT_MAX_BYTES;
       }else d.kind='statement';
       if(!documentImportCurrent(d))return;
       await setDocumentFile(d,blob);
+      if(documentImportCurrent(d) && mimeType==='application/pdf' && bytes.length<=65536 &&
+         isCompactLedgerPdf_(new TextDecoder('latin1').decode(bytes)))d.params.compactPdf=true;
     }
   }catch(e){
     releaseDocumentFile(d);
@@ -18663,7 +18920,7 @@ async function askLedgerQuestion(){
     chat.turns.push({month,params,answer});
     if(chat.turns.length>8)chat.turns.shift();
     chat.draft='';
-    chat.link=false;
+    chat.link=!!answer.clarify;
   }catch(e){
     if(ledgerChatCurrent(chat))chat.error=e.message || '기록을 읽지 못했어요. 잠시 후 다시 확인해 주세요.';
   }finally{
@@ -19253,7 +19510,10 @@ function openResultMonth(ym,txId){
   setListScope('month');
   STATE.list.returnSearch=previous;
   if(typeof canTrackRoute==='function' && canTrackRoute()){
-    history.pushState({ledgerView:'list',resultMonth:ym},'');
+    try{
+      history.pushState({ledgerView:'list',resultMonth:ym},'');
+      previous.historyPushed=true;
+    }catch(_){previous.historyPushed=false;}
   }
   STATE.list.calendarMode='list';
   resetListFilters();
@@ -19282,11 +19542,26 @@ async function editFromSearch(ym,txId){
 async function returnToSearch(){
   const previous=STATE.list.returnSearch;
   if(!previous)return;
-  if(typeof history!=='undefined' && history.state?.resultMonth && !restoringRoute)history.back();
+  if(previous.historyPushed && !restoringRoute){
+    try{
+      if(history.state?.resultMonth){
+        if(previous.returning)return;
+        previous.returning=true;
+        history.back();
+        // 뒤로가기를 무시하는 내장 웹뷰에서도 복귀 버튼은 쓸 수 있게 한다.
+        setTimeout(()=>{
+          if(STATE.list.returnSearch!==previous || !document.querySelector('#v-list.on'))return;
+          previous.historyPushed=false;
+          returnToSearch();
+        },700);
+        return;
+      }
+    }catch(_){/* 방문 기록을 사용할 수 없으면 직접 목록을 복원한다. */}
+  }
   STATE.bulkMode=false;STATE.bulkSelection=new Set();
   clearTimeout(listSearchTimer);
   const seq=Number(STATE.list.remoteRequestSeq||0)+1;
-  const {scroll,anchor,top,...fields}=previous;
+  const {scroll,anchor,top,historyPushed,returning,...fields}=previous;
   const list=STATE.list={...fields,remoteRequestSeq:seq,remoteLoading:false,returnSearch:null};
   const key=listSearchKey();
   // 수정으로 버전이 바뀌면 기존 커서를 재사용하지 않고 펼쳤던 지점까지 다시 읽는다.
@@ -19363,6 +19638,8 @@ async function loadRemainingMonth(){
   }
 }
 function resetListFilters(refresh=true){
+  // 홈 대분류 상세에서 사용자가 직접 조건을 모두 해제하면 홈도 월 전체로 맞춘다.
+  if(refresh && STATE.list.categoryTrail?.origin==='home')STATE.overviewTodayEpoch=null;
   Object.assign(STATE.list,{type:'',category:'',unclassified:false,similarOnly:false,reportPeriod:null,categoryTrail:null,query:'',meaning:'',minAmount:'',maxAmount:'',pageSize:40});
   if(refresh)refreshTransactionList();
 }
@@ -19566,19 +19843,20 @@ async function downloadTransactionsCsv(savedOnly=false){
 /* ============ 💎 자산 스냅샷 및 맞춤 목표 컨트롤러 ============ */
 function takeAssetSnapshotNow() {
   const ym=todayStr().slice(0,7);
-  if(STATE.assetSnapshotBusy)return;
+  if(!STATE.authToken || (STATE.assetSnapshotBusy && appAuthCurrent(STATE.assetSnapshotBusy)))return;
   if(STATE.ym!==ym)return toast('현재 월로 이동한 뒤 기록해 주세요.',true);
   const auth=appAuthSnapshot();
-  STATE.assetSnapshotBusy=true;
+  STATE.assetSnapshotBusy=auth;
+  const current=()=>STATE.assetSnapshotBusy===auth && appAuthCurrent(auth) && STATE.ym===ym;
   toast(ymLabel(ym)+' 순자산 스냅샷 기록 중...');
-  api('saveAssetSnapshot', ym, '웹앱 수동 기록').then(res => {
-    if(!appAuthCurrent(auth))return;
+  return api('saveAssetSnapshot', ym, '웹앱 수동 기록').then(res => {
+    if(!current())return;
     if (res && res.snapshots) STATE.assetSnapshots = res.snapshots;
     renderAsset();
     toast('순자산 스냅샷이 안전하게 기록되었어요!');
   }).catch(err => {
-    toast('스냅샷 기록 실패: ' + (err && err.message), true);
-  }).finally(()=>{STATE.assetSnapshotBusy=false;});
+    if(current())toast('스냅샷 기록 실패: ' + (err && err.message), true);
+  }).finally(()=>{if(STATE.assetSnapshotBusy===auth)STATE.assetSnapshotBusy=null;});
 }
 
 function editAssetGoal() {
@@ -20324,7 +20602,17 @@ function housingRestoreDraft(){
     }
     h.baseRevision=item.baseRevision;
     h.queuedObservations=Array.isArray(item.queuedObservations)
-      ? item.queuedObservations.map((o,i)=>housingNormalizeObservation_(o,i)) : [];
+      ? item.queuedObservations.map((o,i)=>{
+        try{return housingNormalizeObservation_(o,i);}
+        catch(e){
+          // 편집 중인 평문 입력은 다시 고칠 수 있도록 복원한다. 저장 요청 본문과 통계는 별도로 검증한다.
+          if(!o || typeof o!=='object' || Array.isArray(o) ||
+              !Object.values(o).every(v=>v==null || ['string','number','boolean'].includes(typeof v)))throw e;
+          housingId_(o.id,'관측');
+          housingId_(o.candidateId,'후보');
+          return o;
+        }
+      }) : [];
     h.lastImportObsSnapshot=Array.isArray(item.lastImportObsSnapshot)
       ? item.lastImportObsSnapshot.map((o,i)=>housingNormalizeObservation_(o,i)) : [];
     if(item.pending){
@@ -20783,7 +21071,8 @@ function housingEditObservation(obsId){
   if(!src)return;
   const copy={...src,observedOn:todayStr()};
   delete copy._queued;delete copy.recordedBy;delete copy.recordedAt;delete copy.seq;delete copy.shard;delete copy.historyCount;
-  h.queuedObservations.unshift(housingNormalizeObservation_(copy,0));
+  try{h.queuedObservations.unshift(housingNormalizeObservation_(copy,0));}
+  catch(e){h.error='편집할 관측 항목을 다시 확인해 주세요. '+e.message;renderHousingPlan();return;}
   h.notice='관측 "'+obsId+'"의 상태·가격·출처를 편집 대기열로 불러왔어요. 저장하면 기존 이력을 보존한 채 새 상태 행이 추가돼요.';
   housingDirty(true);
 }
@@ -21175,7 +21464,10 @@ function housingApplyImport(){
   if(h.busy || h.pending || h.obsPending || !h.importPreview)return;
   const allIncoming=(h.importPreview.observations || []).map((o,i)=>housingNormalizeObservation_(o,i));
   const byId=new Map(allIncoming.map(o=>[o.id,JSON.stringify(o)]));
-  if(h.queuedObservations.some((o,i)=>byId.get(o.id)!==JSON.stringify(housingNormalizeObservation_(o,i)))){
+  if(h.queuedObservations.some((o,i)=>{
+    try{return byId.get(o.id)!==JSON.stringify(housingNormalizeObservation_(o,i));}
+    catch(_){return true;}
+  })){
     h.error='아직 기록하지 않은 관측이 있어요. 관측을 공동 기록하거나 대기열을 정리한 뒤 적용해 주세요.';
     renderHousingPlan();return;
   }
@@ -21347,7 +21639,11 @@ async function housingBriefFile(input){
   b.preview=null;b.error='';b.notice='';
   try{
     if(file.size>90000)throw Error('보고서 파일은 90KB까지 열 수 있어요.');
-    const report=housingBriefReport_(JSON.parse((await file.text()).replace(/^\uFEFF/,'')));
+    const raw=JSON.parse((await file.text()).replace(/^\uFEFF/,''));
+    if(!appAuthCurrent(auth)||STATE.housing!==h)return;
+    const slot=STATE.briefAuthors?.indexOf(raw?.author);
+    if(slot===0 || slot===1)raw.author=slot===0?'member_a':'member_b';
+    const report=housingBriefReport_(raw);
     if(appAuthCurrent(auth)&&STATE.housing===h)b.preview=report;
   }catch(e){if(appAuthCurrent(auth)&&STATE.housing===h)b.error=e.message;}
   if(appAuthCurrent(auth)&&STATE.housing===h)renderHousingPlan();
@@ -21633,7 +21929,7 @@ function bindApp(){
     t.addEventListener('click', ()=>switchView(t.dataset.view)));
 
   document.querySelectorAll('.side-link[data-view]').forEach(t=>
-    t.addEventListener('click', ()=>t.dataset.view==='settlement'?openSettlement():switchView(t.dataset.view)));
+    t.addEventListener('click', ()=>t.dataset.view==='settlement'?openSettlement():t.dataset.view==='ai'?openAiHub():switchView(t.dataset.view)));
   // 거래 메뉴는 바깥을 누르거나 다른 메뉴를 열면 닫는다.
   document.addEventListener('toggle',event=>{
     if(event.target.open && event.target.matches?.('.tx-tools'))positionTransactionMenu(event.target);
@@ -21869,12 +22165,14 @@ function bindApp(){
       document.body.classList.toggle('dark-mode');
       const isDark = document.body.classList.contains('dark-mode');
       themeBtn.innerHTML = icon(isDark ? 'sun' : 'moon');
-      localStorage.setItem('sey_theme', isDark ? 'dark' : 'light');
+      try{localStorage.setItem('sey_theme', isDark ? 'dark' : 'light');}catch(e){}
       // 동적 theme-color 메타태그 변경
       const meta = document.querySelector('meta[name="theme-color"]');
-      if(meta) meta.setAttribute('content', isDark ? '#0e1513' : '#f4f6f5');
+      if(meta) meta.setAttribute('content', isDark ? '#0e1513' : '#486353');
     });
-    if(localStorage.getItem('sey_theme') === 'dark') {
+    let savedTheme='';
+    try{savedTheme=localStorage.getItem('sey_theme');}catch(e){}
+    if(savedTheme === 'dark') {
       document.body.classList.add('dark-mode');
       themeBtn.innerHTML = icon('sun');
       const meta = document.querySelector('meta[name="theme-color"]');
@@ -21882,7 +22180,7 @@ function bindApp(){
     }
   }
 
-  document.querySelectorAll('.sheet, .overlay').forEach(node => {
+  document.querySelectorAll('.sheet').forEach(node => {
     const syncHidden = () => node.setAttribute('aria-hidden', node.classList.contains('on') ? 'false' : 'true');
     syncHidden();
     new MutationObserver(syncHidden).observe(node, { attributes:true, attributeFilter:['class'] });
@@ -21897,11 +22195,12 @@ function bindApp(){
       return;
     }
     if (event.key !== 'Tab') return;
-    const focusable = Array.from(active.querySelectorAll('button:not(:disabled),input:not(:disabled),select:not(:disabled),textarea:not(:disabled),[tabindex]:not([tabindex="-1"])'))
-      .filter(el => el.offsetParent !== null && !el.closest('[inert]'));
-    if (!focusable.length) return;
+    const focusable = Array.from(active.querySelectorAll('button,input,select,textarea,summary,a[href],[tabindex]'))
+      .filter(el=>el.tabIndex>=0 && !el.matches(':disabled') && !el.closest('[inert],[hidden]') &&
+        el.getClientRects().length && getComputedStyle(el).visibility==='visible');
+    if(!focusable.length){event.preventDefault();return;}
     const first = focusable[0], last = focusable[focusable.length - 1];
-    if (!active.contains(document.activeElement)) { event.preventDefault(); first.focus(); return; }
+    if (!focusable.includes(document.activeElement)) { event.preventDefault(); (event.shiftKey?last:first).focus(); return; }
     if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
     else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
   });

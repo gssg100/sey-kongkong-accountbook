@@ -1,4 +1,4 @@
-const CACHE_NAME = 'sey-budget-shell-v5.0.0';
+const CACHE_NAME = 'sey-budget-shell-v5.4.0';
 const APP_SHELL = ['/app.html', '/manifest.json', '/icons/icon-192.png', '/icons/icon-512.png'];
 const NAVIGATION_ENTRY = '/app.html';
 // 네트워크가 이만큼 안 오면 캐시된 화면이라도 먼저 보여준다.
@@ -101,7 +101,11 @@ self.addEventListener('push', (event) => {
 
 self.addEventListener('notificationclick', (event) => {
   event.notification.close();
-  const targetUrl = (event.notification.data && event.notification.data.url) || '/app.html';
+  let targetUrl = '/app.html';
+  try{
+    const url = new URL(event.notification.data?.url || targetUrl,self.location.origin);
+    if(url.origin===self.location.origin && url.protocol===self.location.protocol)targetUrl=url.href;
+  }catch(e){}
 
   event.waitUntil(
     self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((clientList) => {
