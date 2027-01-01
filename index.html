@@ -3,7 +3,7 @@
 <head>
 <base target="_top">
 <meta charset="utf-8">
-<meta name="app-version" content="5.4.0">
+<meta name="app-version" content="5.5.0">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <meta name="description" content="부부가 함께 쓰는 빠르고 편한 공동 가계부">
 <meta name="theme-color" content="#486353">
@@ -1783,7 +1783,7 @@ details:is(.settlement-paste,.settlement-holdings,.settlement-batches,.finance-s
 /* 홈에서 자주 쓰는 화면과 기기별 표시 설정 */
 .home-picks{margin-top:8px;color:var(--ink);font-size:14px}
 .home-picks nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;gap:4px;align-items:stretch}
-.home-picks button,.quick-heading button,#personalQuick button{min-height:44px;border:0;color:var(--forest);background:transparent;font-size:14px;font-weight:650}
+.home-picks button,#personalQuick button{min-height:44px;border:0;color:var(--forest);background:transparent;font-size:14px;font-weight:650}
 .home-picks nav button{display:flex;align-items:center;justify-content:center;gap:5px;line-height:1.3;word-break:keep-all;border-radius:var(--r-sm);background:color-mix(in srgb,var(--forest) 8%,var(--card))}
 .home-picks nav .icon{width:18px;height:18px;flex:none}
 #homeEdit{min-width:44px;color:var(--muted);font-size:13px;background:none}
@@ -1809,8 +1809,53 @@ details:is(.settlement-paste,.settlement-holdings,.settlement-batches,.finance-s
 .my-review{margin-top:6px;border-block:1px solid var(--line);font-size:14px}
 .my-review summary{color:var(--forest);font-weight:700}
 .my-review p{display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;overflow-wrap:anywhere}
-.quick-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;color:var(--muted);font-size:13px;font-weight:600;margin-bottom:6px}
-#templateField .quick-heading button{height:auto;min-height:44px;padding:0 2px;font-size:13px}
+/* 빠른 입력은 금액과 내역부터, 가져오기와 거래 양식은 각각 한 줄. */
+#sheet .shead{padding-block:2px 6px}
+#sheet .field{margin-bottom:10px;min-width:0}
+#sheet .field>label{margin-bottom:4px}
+#sheet .in-text{padding:10px 12px;font-size:16px;min-height:46px}
+#sheet #fAmount{padding-block:10px;font-size:26px}
+#sheet #quickAmtChips{margin-top:5px;gap:4px}
+#sheet .quick-tools:not([hidden]){display:flex;flex-wrap:wrap;gap:5px;margin:0 0 8px}
+#sheet .quick-tools>button,#sheet #smartEntryField:not([open]){flex:1 0 auto}
+#sheet .quick-tools>button,#sheet #smartEntryField summary{
+  display:flex;align-items:center;justify-content:center;min-height:44px;
+  border-radius:var(--r-sm);font-size:13px;line-height:1.4;font-weight:650;
+  padding:0 6px;background:color-mix(in srgb,var(--forest) 8%,var(--card));color:var(--forest)}
+#sheet .quick-tools [hidden]{display:none}
+#sheet #smartEntryField{margin:0;min-width:0}
+#sheet #smartEntryField summary::-webkit-details-marker{display:none}
+#sheet #smartEntryField[open]{flex-basis:100%;padding:8px 10px 12px}
+#sheet #smartEntryField[open] summary{justify-content:space-between;padding-inline:0;background:transparent}
+#sheet #smartEntryField[open] summary::after{content:'접기'}
+#sheet #smartEntryField label{display:block;color:var(--muted);font-size:13px;padding-bottom:4px}
+#sheet #personalQuick:not([hidden]){padding:6px 0 12px}
+#sheet .quick-choices{padding-bottom:0}
+#sheet .quick-choices:not(:has(button)){display:none}
+#sheet .quick-choices>div:not(:empty){display:flex;gap:6px;margin:0;flex:none}
+#sheet #frequentChips:not(:empty){display:grid;max-width:100%}
+#sheet #frequentChips .quick-frequent{display:grid;grid-template-columns:minmax(0,1fr);gap:1px;min-height:44px}
+#sheet .quick-choices button{max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#sheet .compact-chips{gap:6px;margin-top:6px}
+#sheet .chip{padding:8px 12px}
+#sheet .quick-meta{grid-template-columns:minmax(148px,1fr) minmax(0,1fr);gap:8px}
+#sheet .quick-meta .in-text{padding-inline:7px;height:46px}
+#sheet #quickDetails{border-block:1px solid var(--line-soft);margin-bottom:6px}
+#quickDetails summary,#quickDetails .quick-fixed{display:flex;align-items:center;gap:8px;min-height:46px;font-size:14px;font-weight:600;cursor:pointer}
+#quickDetails summary::-webkit-details-marker{display:none}
+#quickDetails summary::after{content:'＋';margin-left:auto;color:var(--forest)}
+#quickDetails[open] summary::after{content:'−'}
+#quickDetails #fMemo{display:block;resize:vertical;line-height:1.45;font-family:inherit}
+#quickDetails #fFixed{width:20px;height:20px;accent-color:var(--forest)}
+#quickDetailSummary,#quickFixedHelp{color:var(--muted);font-size:13px;line-height:1.5;font-weight:500}
+#quickFixedHelp{margin:0 0 12px}
+@media(max-width:380px){
+  #sheet .sbody{padding-inline:14px}
+  #sheet .quick-tools{gap:4px}
+  #sheet .quick-tools>button,#sheet #smartEntryField summary{padding-inline:3px;min-width:44px;letter-spacing:-.04em}
+  #sheet .compact-chips .chip{padding-inline:9px}
+  #sheet #fSource::placeholder{font-size:13px}
+}
 #personalQuick p,#homeOptions p{margin:4px 0 10px;color:var(--muted);font-size:13px}
 #personalQuick div{display:flex;flex-wrap:wrap;gap:6px}
 #personalQuick div+p{margin-top:14px}
@@ -2106,6 +2151,44 @@ details:is(.settlement-paste,.settlement-holdings,.settlement-batches,.finance-s
 .home-forecast[open]{padding-bottom:12px}
 .home-forecast .living-flow{padding:12px 0 6px;border-top:1px solid var(--line-soft)}
 #v-home.home-large :is(.overview-basis button,.home-forecast summary,.overview-basis p,.home-forecast p,.home-forecast .living-flow div){font-size:16px}
+/* 35단계. 하나의 대표 금액, 최근 거래, 근거 확인 */
+#v-home .home-headline{width:100%;display:grid;gap:3px;text-align:left;padding:15px 18px;border:0;border-radius:var(--r);margin:0 0 8px;background:#115744;color:white;overflow-wrap:anywhere;font-size:15px;line-height:1.35}
+.home-headline>span{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.home-headline>span span,.home-headline small{font-size:13px;font-weight:550;color:#dcf4e9}
+.home-headline strong{font-size:clamp(27px,7.8vw,34px);font-weight:750;font-variant-numeric:tabular-nums;letter-spacing:-.04em}
+#v-home.home-large .home-headline :is(b,span,small){font-size:16px}
+#v-home .home-picks{margin:10px 0 0}
+#v-home .home-daily .home-section-head{margin:2px 2px 5px}
+#v-home .home-daily .tx-card{margin-bottom:0}
+#v-home #homeBudgets{scroll-margin-top:80px}
+.budget-basis{font-size:13px;color:var(--muted);line-height:1.5;margin:0 0 8px}
+#v-more .more-frequent>.more-grid{display:grid;gap:0;grid-template-columns:repeat(2,minmax(0,1fr))}
+#v-more .more-frequent .more-item{border:0;gap:8px;position:relative;padding:10px;min-width:0;word-break:keep-all;flex-wrap:wrap;justify-content:flex-start;align-content:center}
+#v-more .more-frequent .more-item::after{display:none}
+#v-more .more-frequent .more-item:nth-child(n+3){border-top:1px solid var(--line-soft)}
+#v-more .more-frequent .more-item:nth-child(even){border-left:1px solid var(--line-soft)}
+#v-more .more-frequent .more-icon{width:28px;height:28px}
+#v-more .more-frequent .more-badge{margin:0;font-size:12px}
+#v-more .more-ai-heading{margin:6px 2px 2px}
+#v-more #morePlans{margin-top:12px}
+#v-more #morePlans .more-grid{box-shadow:none}
+@media(max-width:365px){
+ #v-home .home-headline{padding:11px 14px}
+ #v-more .more-frequent .more-item{font-size:14px;gap:4px;padding:8px}
+ #v-more .more-frequent .more-icon{width:23px;height:24px}
+}
+@media(min-width:850px){
+ #v-more .more-frequent>.more-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+ #v-more .more-frequent .more-item+.more-item{border-left:1px solid var(--line-soft);border-top:0}
+}
+.matched-breakdown{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin:6px 0 10px;font-size:13px;color:var(--muted)}
+.matched-breakdown button,.overview-basis .difference-link,.overview-basis.difference-only button{min-height:44px;background:var(--line-soft);color:var(--forest);border:0;border-radius:12px;font-size:14px;padding:7px 10px;font-weight:700;text-align:left;overflow-wrap:anywhere}
+.overview-basis .difference-link{width:100%;margin:2px 0}
+#v-home #homeEstimate{margin-top:0}
+#v-home #homeEstimate[open]{padding:0;background:transparent;border:0;box-shadow:none}
+#v-home #homeEstimate[open]>summary{padding:0 12px}
+#v-home .home-headline:focus-visible{outline:3px solid var(--forest);outline-offset:3px}
+#v-home.home-large :is(.home-headline span,.home-headline small,.budget-basis){font-size:16px}
 </style>
 
   <link rel="manifest" href="/manifest.json">
@@ -2235,14 +2318,18 @@ details:is(.settlement-paste,.settlement-holdings,.settlement-batches,.finance-s
       <div><button class="text-action" type="button" onclick="restoreQuickAttempt()">원래 입력 복원</button>
       <button class="text-action" id="discardQuickAttempt" type="button" onclick="discardUnsentQuickAttempt()" hidden>미전송 입력 버리기</button></div>
     </section>
-    <div class="field" id="templateField"><div class="quick-heading"><span>자주 쓰는 거래</span>
-      <button type="button" id="personalQuickToggle" aria-controls="personalQuick" aria-expanded="false" onclick="togglePersonalQuick()" hidden>내 최근 · 즐겨찾기</button>
+    <div class="field">
+      <label for="fAmount">금액</label>
+      <div class="amount-wrap"><span class="won" aria-hidden="true">원</span><input id="fAmount" type="text" inputmode="numeric" enterkeyhint="next" placeholder="0" autocomplete="off"></div>
+      <div class="quick-amt-chips" id="quickAmtChips"></div>
     </div>
-      <div id="personalQuick" hidden></div>
-      <div id="frequentChips" role="group" aria-label="장부에서 자주 쓴 내역"></div>
-      <div class="template-strip" id="templateChips" role="group" aria-label="저장한 거래 양식"></div>
-    </div>
-    <details class="field smart-entry-field" id="smartEntryField"><summary>한 줄 입력 · 카드 문자 붙여넣기</summary>
+    <div class="field"><label id="descLabel" for="fDesc">내역</label><input class="in-text" id="fDesc" type="text" enterkeyhint="done" autocomplete="off" placeholder="예: 점심, 커피, 마트"><div class="recommend-box" id="recommendBox" role="status"></div></div>
+    <div class="repeat-entry-notice" id="repeatEntryNotice" role="status" hidden></div>
+    <div class="quick-tools" id="quickTools">
+      <button type="button" id="personalQuickToggle" aria-controls="personalQuick" aria-expanded="false" onclick="togglePersonalQuick()" hidden>최근·즐겨찾기</button>
+      <button type="button" id="quickReceipt" onclick="openQuickTool('documents')">영수증</button>
+      <button type="button" id="quickTransfer" aria-label="계좌간 이체" onclick="openQuickTool('transfers')">이체</button>
+      <details class="smart-entry-field" id="smartEntryField"><summary aria-label="한 줄 입력 · 카드 문자 붙여넣기"><span>문자·한 줄</span></summary>
       <label for="smartEntryText">스마트 입력 <span class="smart-entry-optional">선택</span></label>
       <textarea class="in-text smart-entry-input" id="smartEntryText" rows="2" maxlength="3000" placeholder="어제 점심 11000 · 적금 50만원 · 카드 승인 문자" autocomplete="off" aria-describedby="smartEntryHelp smartEntryPreview"></textarea>
       <div class="smart-entry-preview" id="smartEntryPreview" role="status" aria-live="polite">금액과 내역을 제안해요. 확인 후 아래 저장 버튼을 눌러야 저장돼요.</div>
@@ -2253,31 +2340,30 @@ details:is(.settlement-paste,.settlement-holdings,.settlement-batches,.finance-s
       </div>
       <div class="smart-entry-actions"><button type="button" id="smartEntryApply" onclick="applyQuickEntryText()" disabled>입력칸에 적용</button></div>
       <div class="smart-entry-help" id="smartEntryHelp">카드 문자는 이 화면에서만 분석해요. 취소·환불·미승인 및 불확실한 금액은 자동 적용하지 않아요.</div>
-    </details>
-    <div class="field">
-      <label for="fAmount">금액</label>
-      <div class="amount-wrap"><span class="won" aria-hidden="true">원</span><input id="fAmount" type="text" inputmode="numeric" placeholder="0"></div>
-      <div class="quick-amt-chips" id="quickAmtChips">
-        <button type="button" onclick="addQuickAmount(10000)">+1만</button>
-        <button type="button" onclick="addQuickAmount(50000)">+5만</button>
-        <button type="button" onclick="addQuickAmount(100000)">+10만</button>
-        <button type="button" onclick="addQuickAmount(500000)">+50만</button>
-        <button type="button" class="reset" aria-label="금액 초기화" onclick="clearAmount()">C</button>
+      </details>
+    </div>
+    <div id="personalQuick" hidden></div>
+    <div class="field" id="templateField">
+      <div class="template-strip quick-choices" role="group" aria-label="자주 쓰는 거래">
+        <div id="frequentChips" role="group" aria-label="장부에서 자주 쓴 내역"></div>
+        <div id="templateChips" role="group" aria-label="저장한 거래 양식"></div>
       </div>
     </div>
-    <div class="field"><label id="descLabel" for="fDesc">내역</label><input class="in-text" id="fDesc" type="text" placeholder="예: 점심, 커피, 마트"><div class="recommend-box" id="recommendBox"></div></div>
-    <div class="repeat-entry-notice" id="repeatEntryNotice" role="status" hidden></div>
     <div class="field"><label>분류</label><div class="chips compact-chips" id="typeChips" role="group" aria-label="거래 구분"></div><div class="chips compact-chips" id="catChips" role="group" aria-label="거래 분류"></div><button type="button" id="catExpand" class="text-action" hidden onclick="STATE.form.expanded=!STATE.form.expanded;renderFormChips()">전체 분류</button></div>
     <div class="row2 quick-meta">
       <div class="field"><label for="fDate">날짜</label><input class="in-text" id="fDate" type="date" required oninput="showQuickDateHint()"><div class="mini-chips" id="dateChips"><button type="button" data-ago="0" onclick="pickQuickDate(0)">오늘</button><button type="button" data-ago="1" onclick="pickQuickDate(-1)">어제</button></div></div>
-      <div class="field"><label for="fSource">결제수단 / 계좌 (선택)</label><input class="in-text" id="fSource" type="text" list="fSourceOptions" maxlength="80" placeholder="예: 생활비 통장" autocomplete="off"><datalist id="fSourceOptions"></datalist><div class="mini-chips" id="sourceChips" aria-label="최근 결제수단"></div></div>
+      <div class="field"><label for="fSource">결제수단 (선택)</label><input class="in-text" id="fSource" type="text" list="fSourceOptions" maxlength="80" placeholder="카드·계좌 별칭" autocomplete="off"><datalist id="fSourceOptions"></datalist><div class="mini-chips" id="sourceChips" aria-label="최근 결제수단"></div></div>
     </div>
+    <details id="quickDetails">
+      <summary>메모·고정비 <span id="quickDetailSummary"></span></summary>
+      <div class="field"><label for="fMemo">메모</label><textarea id="fMemo" rows="2" class="in-text" placeholder="함께 보는 장부에 기록할 내용" autocomplete="off" oninput="syncQuickDetails()"></textarea></div>
+      <label class="quick-fixed"><input id="fFixed" type="checkbox" oninput="STATE.form.fixed=this.checked?'고정':'변동';syncQuickDetails()">고정비로 표시</label>
+      <p id="quickFixedHelp">이번 거래에만 표시돼요. 매달 자동으로 입력되지는 않아요.</p>
+    </details>
     <div id="quickDuplicateScope" hidden>
       <span id="quickDuplicateNote" role="status"></span>
       <button type="button" id="quickLoadRemaining" hidden>남은 내역 불러오기</button>
     </div>
-    <!-- 과거 거래의 메모는 표시하지 않아도 수정·재입력 시 원래 값으로 유지한다. -->
-    <input id="fMemo" type="hidden">
   </div>
     <div class="work-result" role="status" id="quickDateHint" hidden></div>
     <div id="continueSummary" hidden>
@@ -2445,9 +2531,9 @@ details:is(.settlement-paste,.settlement-holdings,.settlement-batches,.finance-s
 /* GENERATED from client/modules.json. Edit client/; run npm run compose:client in pwa-site. */
 /* ============ 앱 글로벌 상태 (Store) ============ */
 /* @release:start — pwa-site/scripts/build-static.mjs 가 release.json 을 보고 자동으로 채운다. 손으로 고치지 말 것. */
-const APP_VERSION = '5.4.0';
-const APP_BUILT_AT = '2026-12-31T22:45:29+09:00';
-const APP_RELEASE_NOTES = [{"version":"5.4.0","date":"2026-12-31T22:45:29+09:00","notes":["장부 저장 중 행이 부족하면 늘리고, 다른 기기의 수정과 수식을 보호해요.","사진의 위치 정보를 제거하고 AI 요청 실패 시 이용 한도를 더 정확하게 정리해요.","정산 오류가 있는 단계로 바로 이동하고 로그인 만료 시 검색 결과와 잔액을 지워요.","작은 화면과 어두운 화면에서 글자와 버튼을 읽기 쉽게 다듬었어요."]},{"version":"5.0.0","date":"2026-12-31T14:43:39+09:00","notes":["빠른 입력에서 구분·분류·날짜·금액·결제수단을 먼저 확인하세요. 이전 카드와 다르거나 금액이 여러 개면 확인을 요청해요.","자정에 생활비를 다시 계산하고, 새달이 시작돼도 작성 중인 예산과 직접 고른 월을 유지해요. 월말에는 다음 달 초 출금도 따로 보여 줘요.","수정할 때 중복 거래를 확인하고, 이번 달과 전체 기간에서 날짜·금액·분류를 같은 조건으로 검색하세요.","명세서에서 검토한 거래를 골라 한 번에 저장하세요. 소비 분석과 기간 보고서에서는 장부의 월을 바꾸지 않고 근거 거래를 확인할 수 있어요.","이체 원장을 새로고침해도 선택한 계좌를 유지해요. 백업 전에 작성 중인 이체를 확인하고 자산 비중도 소수 첫째 자리까지 비교하세요."]},{"version":"4.4.0","date":"2026-12-27T17:26:07+09:00","notes":["오늘까지와 월 전체를 골라 수입과 지출을 비교하세요. 앞으로 받을 돈은 지금 쓸 수 있는 생활비에서 제외해요.","월급·상여·저축·상환 등 분류별로 재무 비서에게 질문하고, 소비 분석에서 전월과 이번 달의 거래를 바로 확인하세요.","정산에서 결제수단이 빠진 거래와 카드별 내역을 바로 열고 마감에 필요한 확인과 예외 사유를 구분해요.","예산 경고를 누르면 해당 지출이 열려요. 내역을 확인한 뒤 보던 분류와 AI 도우미로 돌아가기 쉬워졌어요."]},{"version":"4.3.0","date":"2026-12-27T16:42:09+09:00","notes":["홈에서 수입·지출·저축·상환을 눌러 분류별 금액과 건수, 비중을 확인하세요. 분류를 누르면 해당 거래만 볼 수 있어요.","AI 도우미에서 장부 질문, 소비 분석, 영수증, 정산 점검과 기간 보고서를 열 수 있어요. 전송할 내용과 AI 사용 횟수를 먼저 보여 드려요.","예산을 누르면 지출 내역이 열려요. 정기거래는 유형과 기록 상태를 나눠 보고 월 정산은 남은 단계로 바로 이동해요.","자산은 상세와 수정을 구분하고, 이체는 월간 흐름을 먼저 보여 드려요. 월 회고에서도 금액의 근거를 확인할 수 있어요."]},{"version":"4.2.0","date":"2026-12-26T20:30:40+09:00","notes":["재무 비서에서 원하는 두 기간 비교, 최근 몇 달 합계, 월별 저축률과 절약 가정을 조회할 수 있어요. 월 납입액과 목표액을 따로 확인해요.","어려운 질문은 승인한 한 문장만 Astra로 다듬고, 조건을 확인한 뒤 장부에서 조회할 수 있어요.","영수증에서 수정한 금액과 원본을 구분해요. 정산 초안에 일부만 추가하면 남은 거래를 이어서 검토할 수 있어요.","정기거래 이름 변경과 공동 장부의 저장 확인을 개선했어요. 동기화 중에도 거절된 입력의 수정 내용을 유지해요.","홈 바로가기에 영수증, 비서, 소비 분석과 보고서를 넣을 수 있어요. 소비 분석에서 분류별 증감과 절약 가능액을 살펴보세요.","더보기에서 AI 기능별 사용량과 남은 예산을 확인할 수 있어요."]},{"version":"4.1.0","date":"2026-12-26T19:41:50+09:00","notes":["월 소비와 기간 보고서에서 같은 날짜까지 비교해요. 지난 3·6·12개월 평균과 등록한 정기지출을 반영한 월말 예상액도 확인할 수 있어요.","외부 AI는 GPT-6.3 Astra로 통일했어요. 월 공동 한도는 300회·추정 20달러예요. 재무 비서와 보고서의 숫자도 장부와 대조해요.","재무 비서에서 작년의 특정 달과 분기를 구분하고, 이어 묻기에 앞선 질문의 기간을 적용해요.","영수증을 전송하기 전에 사진을 줄이거나 가리고, 검토할 때 원본을 확대할 수 있어요. 작성 중 화면을 떠나면 먼저 확인해요.","정기거래에 결제수단을 넣을 수 있어요. 다른 기기의 변경을 확인하고, 저장이 거절된 입력은 고쳐서 다시 보낼 수 있어요."]},{"version":"4.0.1","date":"2026-12-26T19:08:29+09:00","notes":["영수증에서 상호와 지점명을 한 번 더 읽어 대조해요. 두 결과가 다르면 상호를 비워 두고 확인을 요청해요.","정산 점검에서 명세서 금액을 아직 입력하지 않은 곳과 금액이 다른 곳을 나눠 보여 드려요. 중복과 정기거래 누락은 확인 후보로 표시해요.","월 소비 분석에 대출 상환액과 수지 잔액을 넣었어요. 월 분석과 정산의 AI 추천은 장부 숫자와 대조하고, 검증하지 못하면 기본 요약을 보여 드려요."]},{"version":"4.0.0","date":"2026-12-26T11:45:40+09:00","notes":["더보기에서 영수증과 명세서를 가져와 검토하세요. 표 파일은 기기에서 읽고 사진·캡처·PDF는 전송을 승인한 뒤 OpenAI로 인식해요.","재무 비서에 질문하면 저장한 거래를 계산해 답해요. 더 자세한 설명이 필요하면 전송할 질문과 집계값을 확인하고 AI 분석을 요청할 수 있어요.","기간 보고서에서 월·분기·연간 수입과 지출, 저축, 자산 변화를 비교하고 결과를 보관하세요. AI 요약은 선택할 수 있어요."]}];
+const APP_VERSION = '5.5.0';
+const APP_BUILT_AT = '2027-01-01T16:21:11+09:00';
+const APP_RELEASE_NOTES = [{"version":"5.5.0","date":"2027-01-01T16:21:11+09:00","notes":["저장 대기 거래를 작성자별로 구분해요. 작성자가 불분명한 이전 입력은 더보기의 데이터 백업 및 안전에서 확인하세요.","홈에서 지출이나 남은 예산과 최근 거래를 먼저 보고 분류별 금액을 눌러 내역을 확인하세요.","＋에서 금액과 내역부터 입력하고, 문자·영수증·이체도 한곳에서 시작하세요.","더보기 메뉴를 줄이고 예정 거래와 저장 대기 금액을 따로 확인할 수 있게 했어요."]},{"version":"5.4.0","date":"2026-12-31T22:45:29+09:00","notes":["장부 저장 중 행이 부족하면 늘리고, 다른 기기의 수정과 수식을 보호해요.","사진의 위치 정보를 제거하고 AI 요청 실패 시 이용 한도를 더 정확하게 정리해요.","정산 오류가 있는 단계로 바로 이동하고 로그인 만료 시 검색 결과와 잔액을 지워요.","작은 화면과 어두운 화면에서 글자와 버튼을 읽기 쉽게 다듬었어요."]},{"version":"5.0.0","date":"2026-12-31T14:43:39+09:00","notes":["빠른 입력에서 구분·분류·날짜·금액·결제수단을 먼저 확인하세요. 이전 카드와 다르거나 금액이 여러 개면 확인을 요청해요.","자정에 생활비를 다시 계산하고, 새달이 시작돼도 작성 중인 예산과 직접 고른 월을 유지해요. 월말에는 다음 달 초 출금도 따로 보여 줘요.","수정할 때 중복 거래를 확인하고, 이번 달과 전체 기간에서 날짜·금액·분류를 같은 조건으로 검색하세요.","명세서에서 검토한 거래를 골라 한 번에 저장하세요. 소비 분석과 기간 보고서에서는 장부의 월을 바꾸지 않고 근거 거래를 확인할 수 있어요.","이체 원장을 새로고침해도 선택한 계좌를 유지해요. 백업 전에 작성 중인 이체를 확인하고 자산 비중도 소수 첫째 자리까지 비교하세요."]},{"version":"4.4.0","date":"2026-12-27T17:26:07+09:00","notes":["오늘까지와 월 전체를 골라 수입과 지출을 비교하세요. 앞으로 받을 돈은 지금 쓸 수 있는 생활비에서 제외해요.","월급·상여·저축·상환 등 분류별로 재무 비서에게 질문하고, 소비 분석에서 전월과 이번 달의 거래를 바로 확인하세요.","정산에서 결제수단이 빠진 거래와 카드별 내역을 바로 열고 마감에 필요한 확인과 예외 사유를 구분해요.","예산 경고를 누르면 해당 지출이 열려요. 내역을 확인한 뒤 보던 분류와 AI 도우미로 돌아가기 쉬워졌어요."]},{"version":"4.3.0","date":"2026-12-27T16:42:09+09:00","notes":["홈에서 수입·지출·저축·상환을 눌러 분류별 금액과 건수, 비중을 확인하세요. 분류를 누르면 해당 거래만 볼 수 있어요.","AI 도우미에서 장부 질문, 소비 분석, 영수증, 정산 점검과 기간 보고서를 열 수 있어요. 전송할 내용과 AI 사용 횟수를 먼저 보여 드려요.","예산을 누르면 지출 내역이 열려요. 정기거래는 유형과 기록 상태를 나눠 보고 월 정산은 남은 단계로 바로 이동해요.","자산은 상세와 수정을 구분하고, 이체는 월간 흐름을 먼저 보여 드려요. 월 회고에서도 금액의 근거를 확인할 수 있어요."]},{"version":"4.2.0","date":"2026-12-26T20:30:40+09:00","notes":["재무 비서에서 원하는 두 기간 비교, 최근 몇 달 합계, 월별 저축률과 절약 가정을 조회할 수 있어요. 월 납입액과 목표액을 따로 확인해요.","어려운 질문은 승인한 한 문장만 Astra로 다듬고, 조건을 확인한 뒤 장부에서 조회할 수 있어요.","영수증에서 수정한 금액과 원본을 구분해요. 정산 초안에 일부만 추가하면 남은 거래를 이어서 검토할 수 있어요.","정기거래 이름 변경과 공동 장부의 저장 확인을 개선했어요. 동기화 중에도 거절된 입력의 수정 내용을 유지해요.","홈 바로가기에 영수증, 비서, 소비 분석과 보고서를 넣을 수 있어요. 소비 분석에서 분류별 증감과 절약 가능액을 살펴보세요.","더보기에서 AI 기능별 사용량과 남은 예산을 확인할 수 있어요."]},{"version":"4.1.0","date":"2026-12-26T19:41:50+09:00","notes":["월 소비와 기간 보고서에서 같은 날짜까지 비교해요. 지난 3·6·12개월 평균과 등록한 정기지출을 반영한 월말 예상액도 확인할 수 있어요.","외부 AI는 GPT-6.3 Astra로 통일했어요. 월 공동 한도는 300회·추정 20달러예요. 재무 비서와 보고서의 숫자도 장부와 대조해요.","재무 비서에서 작년의 특정 달과 분기를 구분하고, 이어 묻기에 앞선 질문의 기간을 적용해요.","영수증을 전송하기 전에 사진을 줄이거나 가리고, 검토할 때 원본을 확대할 수 있어요. 작성 중 화면을 떠나면 먼저 확인해요.","정기거래에 결제수단을 넣을 수 있어요. 다른 기기의 변경을 확인하고, 저장이 거절된 입력은 고쳐서 다시 보낼 수 있어요."]},{"version":"4.0.1","date":"2026-12-26T19:08:29+09:00","notes":["영수증에서 상호와 지점명을 한 번 더 읽어 대조해요. 두 결과가 다르면 상호를 비워 두고 확인을 요청해요.","정산 점검에서 명세서 금액을 아직 입력하지 않은 곳과 금액이 다른 곳을 나눠 보여 드려요. 중복과 정기거래 누락은 확인 후보로 표시해요.","월 소비 분석에 대출 상환액과 수지 잔액을 넣었어요. 월 분석과 정산의 AI 추천은 장부 숫자와 대조하고, 검증하지 못하면 기본 요약을 보여 드려요."]}];
 /* @release:end */
 const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbwjFv7OSDc6T4vD0nUQA5E-W1QazAEU5dowQroEXard5DCMtP0FiMRlwtIjuEfDzo8phA/exec';
 const APP_CACHE_VERSION = 5;
@@ -2457,8 +2543,8 @@ const DEVICE_ID_KEY = 'sey_device_id_v1';
 const BOOT_CACHE_KEY = 'sey_boot_cache_v5';
 const MONTH_CACHE_PREFIX = 'sey_month_cache_v5_';
 const PENDING_QUEUE_KEY = 'sey_pending_tx_v2';
-// The legacy aggregate remains readable, but individual transaction journals
-// avoid lost updates when two open tabs serialize different STATE.pending arrays.
+// Legacy v2/v3 keys are only read during migration. Each author uses separate
+// v4 journals, terminal markers and a snapshot under this installation.
 const PENDING_ROW_PREFIX = 'sey_pending_row_v3_';
 const PENDING_ACK_PREFIX = 'sey_pending_ack_v3_';
 const PENDING_GONE_PREFIX = 'sey_pending_done_v3_';
@@ -2473,6 +2559,7 @@ const STATE = {
   finance: null,
   housing: null,
   memberLabels: { a: '구성원 A', b: '구성원 B' },
+  sessionMemberId: '',
   authToken: '', sessionUser: '', ym: '', currentYm: '', monthMode: 'auto', revision: 0, lastSyncAt: 0,
   config: { types: ['지출','수입','저축','대출상환'], byType: {} },
   summary: null, budget: null, recent: [], transactions: [], assets: null,
@@ -2819,7 +2906,11 @@ function loadSession(){
 }
 
 function clearSession(){
-  try { localStorage.removeItem(AUTH_STORAGE_KEY); } catch(e) {}
+  // 다른 탭에서 이미 새로 로그인했다면 그 탭의 자동 로그인을 지우지 않는다.
+  try {
+    const saved=JSON.parse(localStorage.getItem(AUTH_STORAGE_KEY) || 'null');
+    if(!saved?.token || saved.token===STATE.authToken)localStorage.removeItem(AUTH_STORAGE_KEY);
+  } catch(e) {}
   try { sessionStorage.removeItem(AUTH_STORAGE_KEY); } catch(e) {}
   STATE.authToken = '';
   STATE.finance=null;
@@ -2927,6 +3018,53 @@ function clearCachedViews(){
 
 let PENDING_KNOWN_ROWS = new Map();
 const PENDING_LOCAL_KEYS = new Set();
+// Separate the current installation and signed-in author at the key boundary,
+// including ACKs and tombstones. Never mirror new rows into a legacy tab's queue.
+function pendingOwner(){
+  if(!STATE.authToken || !STATE.sessionUser || !['member_a','member_b'].includes(STATE.sessionMemberId))return '';
+  const resolved=pendingMemberForUser(STATE.sessionUser,STATE.memberLabels);
+  if(resolved && resolved!==STATE.sessionMemberId)return '';
+  return encodeURIComponent(DEFAULT_GAS_URL)+'_'+STATE.sessionMemberId;
+}
+function pendingStoreKeys(){
+  const owner=pendingOwner();
+  if(!owner)return null;
+  const prefix='sey_pending_v4_'+owner+'_';
+  return {owner,mirror:prefix+'all',row:prefix+'row_',ack:prefix+'ack_',gone:prefix+'done_'};
+}
+function legacyPendingKeys(){
+  return {mirror:PENDING_QUEUE_KEY,row:PENDING_ROW_PREFIX,ack:PENDING_ACK_PREFIX,gone:PENDING_GONE_PREFIX};
+}
+function pendingOwned(row){
+  return !!row?.owner && row.owner===pendingOwner();
+}
+function pendingMemberForUser(user,labels){
+  if(!user)return '';
+  if(user==='member_a' || user==='member_b')return user;
+  if(!labels || labels.a===labels.b)return '';
+  return user===labels.a?'member_a':user===labels.b?'member_b':'';
+}
+function resetPendingOwner(){
+  if(typeof clearPendingRetryTimer==='function')clearPendingRetryTimer();
+  STATE.pending=[];
+  STATE.legacyPendingNotice=null;
+  STATE.sessionMemberId='';
+  PENDING_KNOWN_ROWS.clear();
+  PENDING_LOCAL_KEYS.clear();
+}
+function openPendingOwner(data){
+  const member=pendingMemberForUser(STATE.sessionUser || data?.sessionUser,data?.memberLabels);
+  if(!member || (STATE.sessionMemberId && member!==STATE.sessionMemberId) ||
+      (data?.sessionMemberId && member!==data.sessionMemberId) ||
+      (data?.sessionUser && STATE.sessionUser && data.sessionUser!==STATE.sessionUser))
+    throw Error('세션의 작성자를 확인할 수 없어요. 다시 로그인해 주세요.');
+  resetPendingOwner();
+  STATE.sessionMemberId=member;
+  if(data?.memberLabels)STATE.memberLabels={...data.memberLabels};
+  if(!STATE.sessionUser)STATE.sessionUser=data.sessionUser;
+  STATE.pending=loadPendingQueue();
+}
+
 function pendingJournalId(row){
   return row && typeof row.clientId === 'string' ? row.clientId.trim() : '';
 }
@@ -2947,20 +3085,22 @@ function withPendingQueueLock(run){
 // A storage event can be delayed until after confirm() returns. Read the
 // individual record and both terminal markers, including legacy mirror rows.
 // undefined means the browser could not prove the state of this receipt.
-function pendingReceiptOnDisk(id){
+function pendingReceiptOnDisk(id,scope=pendingStoreKeys()){
+  if(!scope)return null;
   try{
-    if(localStorage.getItem(pendingJournalKey(PENDING_GONE_PREFIX,id))!==null)return null;
-    const raw=localStorage.getItem(pendingJournalKey(PENDING_ROW_PREFIX,id));
-    const row=raw===null ? JSON.parse(localStorage.getItem(PENDING_QUEUE_KEY) || '[]')
+    if(localStorage.getItem(pendingJournalKey(scope.gone,id))!==null)return null;
+    const raw=localStorage.getItem(pendingJournalKey(scope.row,id));
+    const row=raw===null ? JSON.parse(localStorage.getItem(scope.mirror) || '[]')
       .find(item=>pendingJournalId(item)===id) : JSON.parse(raw);
-    if(localStorage.getItem(pendingJournalKey(PENDING_ACK_PREFIX,id))!==null)return {...row,clientId:id,status:'confirmed'};
+    if(scope.owner && row && row.owner!==scope.owner)return undefined;
+    if(localStorage.getItem(pendingJournalKey(scope.ack,id))!==null)return {...row,clientId:id,status:'confirmed'};
     if(raw===null && !row)return null;
     return pendingJournalId(row)===id ? row : undefined;
   }catch(e){return undefined;}
 }
 
 function samePendingReceipt(a,b){
-  return !!a && !!b && a.clientId===b.clientId && a.status===b.status &&
+  return !!a && !!b && a.owner===b.owner && a.clientId===b.clientId && a.status===b.status &&
     Number(a.attempts || 0)===Number(b.attempts || 0) && JSON.stringify(a.data)===JSON.stringify(b.data);
 }
 
@@ -2974,10 +3114,10 @@ function pendingJournalKeys(){
     return [...new Set(Object.keys(localStorage).concat([...PENDING_LOCAL_KEYS]))];
   } catch(e) { return [...PENDING_LOCAL_KEYS]; }
 }
-function readPendingStorage(){
+function readPendingJournal(scope){
   const rows=new Map();
   try {
-    const legacy=JSON.parse(localStorage.getItem(PENDING_QUEUE_KEY) || '[]');
+    const legacy=JSON.parse(localStorage.getItem(scope.mirror) || '[]');
     if(Array.isArray(legacy))legacy.forEach(row=>{
       const id=pendingJournalId(row);
       if(id)rows.set(id,row);
@@ -2985,28 +3125,28 @@ function readPendingStorage(){
   } catch(e) { /* retain independently journaled rows */ }
   // Journal values override any older aggregate snapshot for the same ID.
   const keys=pendingJournalKeys();
-  keys.filter(key=>key && key.indexOf(PENDING_ROW_PREFIX)===0).forEach(key=>{
+  keys.filter(key=>key && key.indexOf(scope.row)===0).forEach(key=>{
     try {
       const row=JSON.parse(localStorage.getItem(key)||'null');
       const id=pendingJournalId(row);
-      if(id && key===pendingJournalKey(PENDING_ROW_PREFIX,id))rows.set(id,row);
+      if(id && key===pendingJournalKey(scope.row,id))rows.set(id,row);
     }catch(e){}
   });
   // Per-ID server ACK is monotonic even when two tabs race to write the same
   // row status. A stale 'sent' write can never undo this independent marker.
-  keys.filter(key=>key && key.indexOf(PENDING_ACK_PREFIX)===0).forEach(key=>{
+  keys.filter(key=>key && key.indexOf(scope.ack)===0).forEach(key=>{
     try {
       if(localStorage.getItem(key)===null)return;
-      const row=rows.get(decodeURIComponent(key.slice(PENDING_ACK_PREFIX.length)));
+      const row=rows.get(decodeURIComponent(key.slice(scope.ack.length)));
       if(row){row.status='confirmed';row.lastError='';row.nextRetryAt=0;}
     }catch(e){}
   });
   // A durable removal marker wins over *every* stale tab/snapshot. Never
   // resurrect a confirmed ACK or cancelled transaction from an older tab.
-  keys.filter(key=>key && key.indexOf(PENDING_GONE_PREFIX)===0).forEach(key=>{
+  keys.filter(key=>key && key.indexOf(scope.gone)===0).forEach(key=>{
     // PENDING_LOCAL_KEYS can also contain an attempted write that failed
     // because the device ran out of space. It is not a removal receipt.
-    try { if(localStorage.getItem(key)!==null)rows.delete(decodeURIComponent(key.slice(PENDING_GONE_PREFIX.length))); } catch(e){}
+    try { if(localStorage.getItem(key)!==null)rows.delete(decodeURIComponent(key.slice(scope.gone.length))); } catch(e){}
   });
   return Array.from(rows.values());
 }
@@ -3014,19 +3154,19 @@ function rememberPendingRows(rows){
   PENDING_KNOWN_ROWS=new Map((rows||[]).map(row=>[pendingJournalId(row),JSON.stringify(row)])
     .filter(([id])=>!!id));
 }
-function pruneCompletedPendingBodies(){
+function pruneCompletedPendingBodies(scope=legacyPendingKeys()){
   let mirror;
-  try{mirror=new Set(JSON.parse(localStorage.getItem(PENDING_QUEUE_KEY)||'[]').map(pendingJournalId));}catch(e){}
+  try{mirror=new Set(JSON.parse(localStorage.getItem(scope.mirror)||'[]').map(pendingJournalId));}catch(e){}
   for(const key of pendingJournalKeys()){
-    if(!key || !key.startsWith(PENDING_GONE_PREFIX))continue;
-    const suffix=key.slice(PENDING_GONE_PREFIX.length);
+    if(!key || !key.startsWith(scope.gone))continue;
+    const suffix=key.slice(scope.gone.length);
     try{
       if(localStorage.getItem(key)!==null){
-        safeRemove(PENDING_ROW_PREFIX+suffix);
-        safeRemove(PENDING_ACK_PREFIX+suffix);
+        safeRemove(scope.row+suffix);
+        safeRemove(scope.ack+suffix);
         const done=Number(localStorage.getItem(key));
         if(done>0 && Date.now()-done>90*86400000 && mirror && !mirror.has(decodeURIComponent(suffix)) &&
-           localStorage.getItem(PENDING_ROW_PREFIX+suffix)===null && localStorage.getItem(PENDING_ACK_PREFIX+suffix)===null){
+           localStorage.getItem(scope.row+suffix)===null && localStorage.getItem(scope.ack+suffix)===null){
           safeRemove(key);
           PENDING_LOCAL_KEYS.delete(key);
         }
@@ -3034,17 +3174,105 @@ function pruneCompletedPendingBodies(){
     }catch(e){}
   }
 }
+function readPendingStorage(){
+  const keys=pendingStoreKeys();
+  return keys ? readPendingJournal(keys).filter(pendingOwned) : [];
+}
+
+// Older browsers used a shared v2 snapshot and per-id v3 records. Only
+// consume records belonging to this member. Keep foreign and unknown records
+// in their original location. Copy before retiring, including after a crash.
+function legacyPendingRows(){
+  return readPendingJournal(legacyPendingKeys()).filter(row=>!row.owner && row.data && typeof row.data==='object');
+}
+function legacyPendingMember(row){
+  return pendingMemberForUser(row.data.user,STATE.memberLabels);
+}
+function adoptLegacyPending(row,keys){
+  const id=pendingJournalId(row);
+  const old=legacyPendingKeys();
+  const read=()=>pendingReceiptOnDisk(id,old);
+  if(!samePendingReceipt(row,read()))return false;
+  const existing=pendingReceiptOnDisk(id,keys);
+  if(existing===undefined)return false;
+  const copy={...row,owner:keys.owner,data:{...row.data,user:STATE.sessionUser}};
+  if(existing && JSON.stringify(existing.data)!==JSON.stringify(copy.data))return false;
+  if(!existing && localStorage.getItem(pendingJournalKey(keys.gone,id))===null){
+    const key=pendingJournalKey(keys.row,id);
+    PENDING_LOCAL_KEYS.add(key);
+    if(!safeSet(key,JSON.stringify(copy),{critical:true}) || !samePendingReceipt(copy,pendingReceiptOnDisk(id,keys)))return false;
+  }
+  if(!samePendingReceipt(row,read()))return false;
+  if(!safeSet(pendingJournalKey(old.gone,id),String(Date.now()),{critical:true}))return false;
+  safeRemove(pendingJournalKey(old.row,id));
+  safeRemove(pendingJournalKey(old.ack,id));
+  // The old snapshot may contain rows for another author, even mirror-only ones.
+  try{
+    const mirror=JSON.parse(localStorage.getItem(old.mirror)||'[]');
+    if(Array.isArray(mirror) && mirror.some(item=>pendingJournalId(item)===id))
+      safeSet(old.mirror,JSON.stringify(mirror.filter(item=>pendingJournalId(item)!==id)));
+  }catch(e){} // The durable v3 tombstone still prevents a stale re-import.
+  return true;
+}
+
+function legacyPendingRecoveryHtml(){
+  const notice=STATE.legacyPendingNotice;
+  if(!pendingOwner() || !notice)return '';
+  const failure=notice.failed?'<p>이전 대기 거래를 모두 옮기지 못했어요. 앱 데이터를 지우지 말고 저장 공간을 확보한 뒤 새로고침해 주세요.</p>':'';
+  return failure+(notice.unknown?'<p>이 기기에 작성자가 확인되지 않은 이전 거래가 있어요. 확인 전에는 전송하지 않아요.</p>'+
+    '<button type="button" class="text-action" onclick="recoverLegacyPending()">내가 입력한 거래 확인하기 ›</button>':'');
+}
+function recoverLegacyPending(){
+  const auth=appAuthSnapshot(),keys=pendingStoreKeys();
+  if(!keys || STATE.sync.inFlight)return toast('동기화가 끝난 뒤 다시 시도해 주세요.',true);
+  const date=prompt('본인이 입력했던 거래의 날짜를 적어 주세요. 예시 2026-12-31');
+  if(!date)return;
+  const amount=prompt('이 거래의 금액을 원 단위로 적어 주세요.');
+  if(!amount)return;
+  const desc=prompt('입력했던 거래 내역을 적어 주세요. 내역을 비워 두었다면 분류명을 입력하세요.');
+  if(!desc)return;
+  const matching=()=>legacyPendingRows().filter(row=>!legacyPendingMember(row) &&
+    row.data.date===date.trim() && Number(row.data.amount)===Number(amount.replace(/,/g,'')) &&
+    String(row.data.desc || row.data.cat || '').trim()===desc.trim());
+  if(matching().length!==1)return toast('일치하는 거래 한 건을 확인할 수 없어요. 원본은 이 기기에 보관돼요.',true);
+  if(!confirm('직접 입력한 거래가 맞나요? '+STATE.sessionUser+' 작성자로 원래 요청 번호를 사용해 복구하고 동기화해요.'))return;
+  return withPendingQueueLock(()=>{
+    if(!appAuthCurrent(auth) || keys.owner!==pendingOwner() || STATE.sync.inFlight)return;
+    const rows=matching();
+    let restored=false;
+    try{restored=rows.length===1 && adoptLegacyPending(rows[0],keys);}catch(e){}
+    if(!restored)
+      return toast('이전 거래를 복구하지 못했어요. 저장 공간과 다른 탭의 처리 상태를 확인해 주세요.',true);
+    STATE.pending=loadPendingQueue();
+    mergePendingTransactions();renderAll();flushPendingQueue();
+    toast('이전 거래를 복구했어요. 저장 상태를 확인해 주세요.');
+  });
+}
+
 function loadPendingQueue(){
-  pruneCompletedPendingBodies();
+  const scope=pendingStoreKeys();
+  if(!scope)return [];
+  pruneCompletedPendingBodies(scope);
+  const notice={unknown:false,failed:false};
+  for(const row of legacyPendingRows()){
+    const member=legacyPendingMember(row);
+    if(!member)notice.unknown=true;
+    if(member!==STATE.sessionMemberId)continue;
+    try{if(!adoptLegacyPending(row,scope))notice.failed=true;}catch(e){notice.failed=true;}
+  }
+  STATE.legacyPendingNotice=notice;
   const rows=readPendingStorage();
   try{
-    if(localStorage.getItem(PENDING_QUEUE_KEY))safeSet(PENDING_QUEUE_KEY,JSON.stringify(rows));
+    if(localStorage.getItem(scope.mirror))safeSet(scope.mirror,JSON.stringify(rows));
   }catch(e){}
   rememberPendingRows(rows);
   return rows;
 }
 function persistPendingQueue(){
+  const scope=pendingStoreKeys();
+  if(!scope)return false;
   const localRows=Array.isArray(STATE.pending)?STATE.pending:[];
+  if(!localRows.every(pendingOwned))return false;
   const desired=new Map(localRows.map(row=>[pendingJournalId(row),row]).filter(([id])=>!!id));
   let ok=true;
   let changed=0;
@@ -3056,39 +3284,40 @@ function persistPendingQueue(){
     // Never retire an unsent or rejected draft from a stale tab after a
     // peer changed its date, began sending, or recorded the server ACK.
     const prior=JSON.parse(snapshot);
+    if(!pendingOwned(prior))return;
     if(!prior.status || prior.status==='queued' || prior.status==='rejected'){
       const disk=pendingReceiptOnDisk(id);
       if(disk===undefined || (disk && !samePendingReceipt(prior,disk))){ok=false;return;}
     }
     changed++;
-    const key=pendingJournalKey(PENDING_GONE_PREFIX,id);
+    const key=pendingJournalKey(scope.gone,id);
     PENDING_LOCAL_KEYS.add(key);
     if(!safeSet(key,String(Date.now()),{critical:true}))ok=false;
     else{
-      safeRemove(pendingJournalKey(PENDING_ROW_PREFIX,id));
-      safeRemove(pendingJournalKey(PENDING_ACK_PREFIX,id));
+      safeRemove(pendingJournalKey(scope.row,id));
+      safeRemove(pendingJournalKey(scope.ack,id));
     }
   });
   desired.forEach((row,id)=>{
     try{
-      if(localStorage.getItem(pendingJournalKey(PENDING_GONE_PREFIX,id))!==null)return;
+      if(localStorage.getItem(pendingJournalKey(scope.gone,id))!==null)return;
     }catch(e){ok=false;return;}
     // A stale tab must not recreate a removed receipt after marker expiry.
     if(PENDING_KNOWN_ROWS.has(id) && pendingReceiptOnDisk(id)===null)return;
     if(row.status==='confirmed'){
-      const key=pendingJournalKey(PENDING_ACK_PREFIX,id);
+      const key=pendingJournalKey(scope.ack,id);
       PENDING_LOCAL_KEYS.add(key);
       if(!safeSet(key,String(Date.now()),{critical:true}))ok=false;
     }
     const known=PENDING_KNOWN_ROWS.get(id);
     if(known===JSON.stringify(row))return;
     let gone=false;
-    try { gone=localStorage.getItem(pendingJournalKey(PENDING_GONE_PREFIX,id))!==null; } catch(e){ok=false;gone=true;}
+    try { gone=localStorage.getItem(pendingJournalKey(scope.gone,id))!==null; } catch(e){ok=false;gone=true;}
     if(gone)return;
     // A different tab may have confirmed an identical clientId in the interim.
     // The lower state must not regress the durable server acknowledgment.
     try {
-      const disk=JSON.parse(localStorage.getItem(pendingJournalKey(PENDING_ROW_PREFIX,id))||'null');
+      const disk=JSON.parse(localStorage.getItem(pendingJournalKey(scope.row,id))||'null');
       if(disk && disk.status==='confirmed' && row.status!=='confirmed')return;
       if(disk && (disk.status==='sent' || (!disk.status && Number(disk.attempts)>0)) &&
          (row.status==='queued' || (!row.status && !Number(row.attempts))))return;
@@ -3097,7 +3326,7 @@ function persistPendingQueue(){
          known!==JSON.stringify(disk))return;
     }catch(e){}
     changed++;
-    const key=pendingJournalKey(PENDING_ROW_PREFIX,id);
+    const key=pendingJournalKey(scope.row,id);
     PENDING_LOCAL_KEYS.add(key);
     if(!safeSet(key,JSON.stringify(row),{critical:true}))ok=false;
   });
@@ -3111,9 +3340,9 @@ function persistPendingQueue(){
     return row;
   });
   rememberPendingRows(STATE.pending);
-  // Compatibility mirror for cached clients; correctness depends on per-ID
+  // Per-owner snapshot for recovery. Correctness depends on the per-ID
   // journal + tombstones, not the racy aggregate last-writer-wins snapshot.
-  const mirrorSaved=safeSet(PENDING_QUEUE_KEY,JSON.stringify(STATE.pending),{critical:false});
+  const mirrorSaved=safeSet(scope.mirror,JSON.stringify(STATE.pending),{critical:false});
   // If nothing changed, even the mirror must remain writable: otherwise App
   // could proceed while browser storage has become unusable.
   if(!changed && !mirrorSaved)ok=false;
@@ -3141,8 +3370,10 @@ if(typeof window!=='undefined' && typeof window.addEventListener==='function'){
       }
       return;
     }
-    if((key!==PENDING_QUEUE_KEY && key.indexOf(PENDING_ROW_PREFIX)!==0 &&
-        key.indexOf(PENDING_ACK_PREFIX)!==0 && key.indexOf(PENDING_GONE_PREFIX)!==0) ||
+    const scope=pendingStoreKeys();
+    if(!scope)return;
+    if((key!==scope.mirror && key.indexOf(scope.row)!==0 &&
+        key.indexOf(scope.ack)!==0 && key.indexOf(scope.gone)!==0) ||
         (STATE.sync && STATE.sync.inFlight))return;
     const rows=readPendingStorage();
     STATE.pending=rows;
@@ -7280,6 +7511,7 @@ function displaySettings(){
     const links=Array.isArray(saved.links)?saved.links.filter(id=>typeof id==='string' && Object.hasOwn(HOME_LINKS,id)):[];
     if(links.length===3 && new Set(links).size===3)defaults.links=links;
     defaults.large=saved.large===true;
+    if(saved.livingFirst===true)defaults.livingFirst=true;
     if(Array.isArray(saved.pins))defaults.pins=[...new Set(saved.pins.filter(k=>typeof k==='string' && /^[0-9a-f]{64}$/.test(k)))].slice(0,10);
   }catch(e){/* 저장소를 읽을 수 없을 때에도 기본 메뉴는 사용한다. */}
   return defaults;
@@ -7288,7 +7520,9 @@ function saveDisplaySettings(next){
   try{
     const key=displaySettingsKey();
     if(!key)return false;
-    localStorage.setItem(key,JSON.stringify(next));
+    const saved={...next};
+    if(!saved.livingFirst)delete saved.livingFirst;
+    localStorage.setItem(key,JSON.stringify(saved));
     return true;
   }catch(e){
     toast('이 기기에 설정을 저장하지 못했어요. 저장 공간을 확인해 주세요.',true);
@@ -7308,6 +7542,7 @@ function rememberHomeOptions(){
   if(!draft)return;
   draft.links=Array.from(document.querySelectorAll('#homeOptions select'),s=>s.value);
   draft.large=document.getElementById('homeLarge').checked;
+  draft.livingFirst=document.getElementById('homeLivingFirst').checked;
 }
 function homeLinksHtml(p,current){
   const draft=currentHomeOptions(),editing=draft || p;
@@ -7321,6 +7556,7 @@ function homeLinksHtml(p,current){
       <strong>내 바로가기</strong><p>이 기기에서 내가 쓸 메뉴 세 개를 골라 주세요.</p>
       <div class="pick-slots">${editing.links.map((link,i)=>`<select aria-label="바로가기 ${i+1}">${choices.map(([id])=>`<option value="${id}" ${link===id?'selected':''}>${name(id)}</option>`).join('')}</select>`).join('')}</div>
       <label><input type="checkbox" id="homeLarge" ${editing.large?'checked':''}>홈 글자 크게 보기</label>
+      <label><input type="checkbox" id="homeLivingFirst" ${editing.livingFirst?'checked':''}>이번 달 생활비 추정 먼저 보기</label>
       <div class="pick-actions"><button type="button" onclick="toggleHomeOptions()">취소</button>
         <button type="button" class="btn primary" onclick="saveHomeOptions()">적용하기</button></div>
     </div></div>`;
@@ -7335,19 +7571,20 @@ function toggleHomeOptions(){
   }
   else{
     const pref=displaySettings();
-    homeOptionsDraft={owner:STATE.sessionUser,epoch:APP_AUTH_EPOCH,links:pref.links,large:pref.large};
+    homeOptionsDraft={owner:STATE.sessionUser,epoch:APP_AUTH_EPOCH,links:pref.links,large:pref.large,livingFirst:pref.livingFirst};
     panel.querySelectorAll('select').forEach((s,i)=>s.value=pref.links[i]);
     document.getElementById('homeLarge').checked=pref.large;
+    document.getElementById('homeLivingFirst').checked=!!pref.livingFirst;
     panel.scrollIntoView({block:'center'});
   }
 }
 function saveHomeOptions(){
   if(!currentHomeOptions())return;
   rememberHomeOptions();
-  const {links,large}=homeOptionsDraft;
+  const {links,large,livingFirst}=homeOptionsDraft;
   if(links.length!==3 || new Set(links).size!==3 || !links.every(id=>Object.hasOwn(HOME_LINKS,id)))
     return toast('서로 다른 메뉴 세 개를 골라 주세요.',true);
-  if(!saveDisplaySettings({...displaySettings(),links,large}))return;
+  if(!saveDisplaySettings({...displaySettings(),links,large,livingFirst}))return;
   homeOptionsDraft=null;
   renderHome();
   document.getElementById('homeEdit')?.focus({preventScroll:true});
@@ -7537,6 +7774,31 @@ function homeBudgetProgress(items,ym,expanded){
     ${budgets.slice(4).map(gauge).join('')}</details>`;
 }
 
+// 예산이 없는 분류의 지출은 예산 잔액에서 차감하지 않는다.
+// 월 전체와 오늘까지의 선택값은 홈의 네 합계와 분류 화면에서 동일하다.
+function homeHeadlineHtml(summary,items,rows,ym,todayOnly){
+  const targets=items.filter(b=>String(b.category || b.cat || '').trim() && Number(b.budget || b.target)>0);
+  const dated=ym===todayStr().slice(0,7);
+  const basis=todayOnly?'오늘까지 저장분':'월 전체 기록';
+  const month=dated?'이번 달':Number(ym.slice(5))+'월';
+  const budget=targets.reduce((sum,b)=>sum+Number(b.budget || b.target),0);
+  const spent=targets.reduce((sum,b)=>sum+Number(b.spent || 0),0);
+  const left=budget-spent;
+  const count=rows.filter(t=>t.type==='지출').length;
+  const title=budget?(left<0?'초과한 예산':'남은 예산'):month+' 지출';
+  const caption=budget?'예산 설정 '+targets.length+'개 분류 · '+basis:basis+' · '+count+'건';
+  return `<button type="button" class="home-headline" data-home-metric="${budget?'budget':'expense'}" onclick="${budget?'showHomeBudgets()':"openCategoryOverview('지출')"}">
+    <span><b>${title}</b><span>${budget?'분류별 예산':'분류별 지출'} ›</span></span>
+    <strong>${fmt(budget?Math.abs(left):summary.expense || 0)}</strong>
+    <small>${caption}</small></button>`;
+}
+function showHomeBudgets(){
+  const panel=document.getElementById('homeBudgets');
+  if(!panel)return;
+  panel.querySelector('button')?.focus({preventScroll:true});
+  panel.scrollIntoView({block:'center'});
+}
+
 function renderHome(){
   // 정산 작업 함수들은 끝나고 renderHome() 을 부른다. 정산 화면이 열려 있으면 그쪽을 다시 그린다.
   const settleView = document.getElementById('v-settlement');
@@ -7584,12 +7846,12 @@ function renderHome(){
   const settleParts = settleYm ? settleYm.split('-') : [];
   const settlementEntryHtml = settleYm ? `
     <button type="button" class="settlement-entry" data-ym="${esc(settleYm)}" onclick="openSettlement(this.dataset.ym)">
-      <div><strong>${Number(settleParts[1])}월 정산이 아직 안 끝났어요</strong><span>거래·카드 대사·투자값을 맞추고 마감해요</span></div>
+      <div><strong>${Number(settleParts[1])}월 정산이 아직 안 끝났어요</strong><span>거래와 명세서를 확인하고 마감해요</span></div>
       <span class="go">정산하기 ›</span>
     </button>` : '';
   const monthRows = STATE.transactions || [];
-  let recent5 = txByDate(monthRows).slice(0,5).map(row=>txRow(row,'home')).join('') ||
-    `<div class="empty">아직 입력된 거래가 없어요</div>`;
+  const recent = txByDate(monthRows).slice(0,3).map(row=>txRow(row,'home')).join('') ||
+    `<div class="empty">아직 입력된 거래가 없어요${STATE.settlement?.isClosed?'':'<br><button type="button" class="text-action" onclick="openQuickEntryModal()">첫 거래 기록하기 ›</button>'}</div>`;
 
   // Calendar-local Seoul dates: UTC or host timezone may differ at midnight.
   const today = todayStr();
@@ -7710,7 +7972,7 @@ function renderHome(){
 
   // 카테고리 예산 경고 게이지 바 계산
   const budgets = (STATE.budget && (STATE.budget.items || STATE.budget.rows)) || [];
-  const budgetCats=todayOnly?budgets.map(b=>({...b,spent:s.byCategory.get(b.category || b.cat) || 0})):budgets;
+  const budgetCats=todayOnly?budgets.map(b=>({...b,spent:s.byCategory.get(String(b.category || b.cat || '').trim()) || 0})):budgets;
   const actions=isCurrentMonth ? todayActionsHtml({today,partial,similar,budgetCats,reserveItems,settleYm}) : '';
   const prevBudget=el.querySelector('#otherBudgets');
   const budgetGaugesHtml=homeBudgetProgress(budgetCats,selectedYm,prevBudget?.dataset?.ym===selectedYm && prevBudget.open);
@@ -7725,6 +7987,12 @@ function renderHome(){
     </div>
 `;
   const pref=displaySettings();
+  const livingFirst=pref.livingFirst && hasAllowance;
+  const priorEstimate=el.querySelector('#homeEstimate');
+  const showEstimate=priorEstimate?.dataset?.ym===selectedYm && priorEstimate.open;
+  const estimate=hasAllowance?`<details id="homeEstimate" class="home-forecast" data-ym="${esc(selectedYm)}" ${showEstimate?'open':''}>
+    <summary>예정 반영 생활비 여유 · 추정</summary>${livingCardHtml}</details>`:balanceHtml;
+  const headline=partial?'':homeHeadlineHtml(s,budgetCats,basisRows,selectedYm,todayOnly);
   el.classList?.toggle?.('home-large',pref.large);
   el.innerHTML = `
     <div class="home-utility">
@@ -7732,11 +8000,11 @@ function renderHome(){
       ${waiting?'<span>질문 · 소비 분석 · 영수증</span>':saveStatus}
     </div>
     ${waiting?saveStatus:''}
-    ${actions}
     <div class="dashboard">
     <section class="home-money">
       ${closedMonthHtml}
-      ${livingCardHtml || balanceHtml}
+      ${livingFirst?livingCardHtml:headline}
+      ${actions}
       ${partial?`<aside role="status" class="list-remote-error">${STATE.serverMonth.transactions.length} / ${STATE.serverMonth.count}건 수신 · 전체 내역 확인 후 생활비를 계산해요.
         <button class="btn" onclick="loadRemainingMonth()" ${STATE.serverMonth.loadingMore?'disabled':''}>남은 내역 확인</button></aside>`:''}
       ${partial?'':overviewBasisHtml({},true)}
@@ -7746,28 +8014,26 @@ function renderHome(){
             <span class="l">${label} <span aria-hidden="true">›</span></span><span class="v ${tone}">${fmt(value || 0)}</span>
           </button>`).join('')}
       </div>
-      ${homeLinksHtml(pref,isCurrentMonth)}
     </section>
     <section class="home-daily">
-      <div class="entry-pair">
-        <button class="quick-main" onclick="openQuickEntryModal()">＋ 거래 입력</button>
-        <button type="button" class="home-smart-trigger" onclick="openQuickEntryModalSmart()"><span class="home-smart-copy"><strong>한 줄로 빠른 입력</strong><small>점심 11000 · 문자 붙여넣기</small></span></button>
-      </div>
       <div class="home-section-head">
         <div class="sec-title">최근 거래${todayOnly?' · 월 전체':''}</div>
         <button class="text-action" onclick="openMonthList()">전체 내역 ›</button>
       </div>
-      <div class="card tx-card">${recent5}</div>
+      <div class="card tx-card">${recent}</div>
+      ${homeLinksHtml(pref,isCurrentMonth)}
     </section>
-    <section class="home-flow">${forecastHtml}
+    <section class="home-flow">
+      ${livingFirst?headline:estimate}
+      ${forecastHtml}
       ${partial?'':spendingFlowHtml(selectedYm,monthRows,previousMonthRows(selectedYm))}
       ${isCurrentMonth?monthReportPanel(selectedYm):''}
     </section>
     <section class="home-manage">
       ${settlementEntryHtml}
       ${sharedReviewHtml(monthRows,partial,similar)}
-      <div class="home-section-head"><div class="sec-title">${todayOnly?'오늘까지':isCurrentMonth?'이번 달':monthLabel} 예산</div><button class="text-action" onclick="openBudgetModal()">예산 관리 ›</button></div>
-      <div class="card budget-card">${budgetGaugesHtml || '<p class="subnote">분류별 예산을 설정하면 사용률을 볼 수 있어요.</p>'}</div>
+      <div id="homeBudgets" class="home-section-head"><div class="sec-title">${todayOnly?'오늘까지':isCurrentMonth?'이번 달':monthLabel} 예산</div><button class="text-action" onclick="openBudgetModal()">예산 관리 ›</button></div>
+      <div class="card budget-card">${budgetGaugesHtml?'<p class="budget-basis">분류별 예산에서 해당 분류의 지출만 뺐어요. 예산을 정하지 않은 지출은 제외돼요.</p>':''}${budgetGaugesHtml || '<p class="subnote">분류별 예산을 설정하면 사용률을 볼 수 있어요.</p>'}</div>
     </section>
     <section class="home-deeper">
       <div class="home-section-head"><div class="sec-title">우리 계획</div><button type="button" class="text-action" onclick="switchView('plans')">한눈에 보기 ›</button></div>
@@ -8090,7 +8356,7 @@ function backupChecksHtml(check){
       <span>${ym?ymLabel(ym):'날짜 확인 필요'}</span><b>${count}건${rejected?' · 거절 '+rejected+'건':''} 확인 ›</b>
     </button>`).join('')}
     ${check.housing?`<button class="text-action backup-housing" type="button" onclick="switchView('housing')">주거설계 초안 확인 ›</button>`:''}
-  </div>`;
+  </div>${typeof legacyPendingRecoveryHtml==='function'?legacyPendingRecoveryHtml():''}`;
 }
 
 function backupHistoryHtml(state){
@@ -8204,23 +8470,29 @@ function renderMore(){
     <div class="more-heading"><h2 class="page-title">더보기</h2>
       <button type="button" onclick="openReleaseNotes()" aria-haspopup="dialog">새 소식 보기 <span aria-hidden="true">›</span></button>
     </div>
-    <div class="menu-groups"><section><h3>월 관리</h3><div class="more-grid">
-      <button class="more-item" onclick="openSettlement()"><span class="more-icon">${icon('receipt')}</span>월 정산${STATE.pendingSettlementYm ? ' <small class="more-badge">남음</small>' : ''}</button>
-      <button class="more-item" onclick="openBudgetModal()"><span class="more-icon">${icon('target')}</span>예산 관리</button>
-      <button class="more-item" onclick="switchView('recurring')"><span class="more-icon">${icon('repeat')}</span>정기거래</button>
-      <button class="more-item" onclick="switchView('trend')"><span class="more-icon">${icon('bars')}</span>지출 추이</button>
-      <button class="more-item" onclick="switchView('review')"><span class="more-icon">${icon('note')}</span>월정리 · 회고</button>
-      <button class="more-item" onclick="openSmartCheck('settlement')"><span class="more-icon">${icon('spark')}</span>정산 점검</button>
-    </div></section><section><h3 class="more-ai-heading"><button type="button" onclick="openAiHub()">AI 도우미 <span>모든 기능 보기 ›</span></button></h3><div class="more-grid">
-      <button class="more-item" onclick="openDocumentImport()"><span class="more-icon">${icon('receipt')}</span>영수증·명세서</button>
-      <button class="more-item" onclick="openSmartCheck('assistant')"><span class="more-icon">${icon('spark')}</span>재무 비서</button>
-      <button class="more-item" onclick="openSmartCheck('monthly')"><span class="more-icon">${icon('chart')}</span>AI 소비 분석</button>
-      <button class="more-item" onclick="openSmartCheck('usage')"><span class="more-icon">${icon('bars')}</span>AI 사용량·비용</button>
-      <button class="more-item" onclick="openPeriodReport()"><span class="more-icon">${icon('chart')}</span>기간 보고서</button>
-    </div></section><section><h3>자산과 계획</h3><div class="more-grid">
-      <button class="more-item" onclick="switchView('transfers')"><span class="more-icon" aria-hidden="true">${icon('swap')}</span>계좌간 이체</button>
+    <section class="more-frequent" aria-label="장부 관리">
+      <div class="more-grid">
+        <button class="more-item" onclick="openSettlement()"><span class="more-icon">${icon('receipt')}</span>월 정산${STATE.pendingSettlementYm ? ' <small class="more-badge">'+Number(STATE.pendingSettlementYm.slice(5))+'월 남음</small>' : ''}</button>
+        <button class="more-item" onclick="openBudgetModal()"><span class="more-icon">${icon('target')}</span>예산 관리</button>
+        <button class="more-item" onclick="switchView('recurring')"><span class="more-icon">${icon('repeat')}</span>정기거래</button>
+        <button class="more-item" onclick="switchView('transfers')"><span class="more-icon" aria-hidden="true">${icon('swap')}</span>계좌간 이체</button>
+      </div>
+      <div class="more-ai-heading"><button type="button" onclick="openAiHub()">AI 도우미 <span>모든 기능 보기 ›</span></button></div>
+      <div class="more-grid">
+        <button class="more-item" onclick="openDocumentImport()"><span class="more-icon">${icon('receipt')}</span>영수증·명세서</button>
+        <button class="more-item" onclick="openSmartCheck('assistant')"><span class="more-icon">${icon('spark')}</span>재무 비서</button>
+        <button class="more-item" onclick="openPeriodReport()"><span class="more-icon">${icon('chart')}</span>기간 보고서</button>
+        <button class="more-item" onclick="openSmartCheck('monthly')"><span class="more-icon">${icon('chart')}</span>AI 소비 분석</button>
+      </div>
+    </section>
+    <details id="morePlans" class="fold">
+      <summary>지출 추이 · 월 회고 · 계획</summary>
+      <div class="more-grid">
+        <button class="more-item" onclick="switchView('trend')"><span class="more-icon">${icon('bars')}</span>지출 추이</button>
+        <button class="more-item" onclick="switchView('review')"><span class="more-icon">${icon('note')}</span>월정리 · 회고</button>
         <button class="more-item" onclick="switchView('plans')"><span class="more-icon">${icon('target')}</span>우리 계획</button>
-    </div></section></div>
+      </div>
+    </details>
     <h3 class="sec-title">거래 관리</h3>
     <details class="fold" id="deletedTxPanel" ontoggle="toggleDeletedTransactions(this)">
       <summary>최근 삭제한 거래</summary>
@@ -8582,7 +8854,7 @@ function txRow(t,context){
     <div class="ico ${icoColor}">${emo(t.cat)}</div>
     <div class="mid">${enteredDate}<div class="d">${esc(t.desc||t.cat||'(내역없음)')}</div>
       <div class="s">
-        <span class="tag">${esc(overviewCategoryLabel(String(t.cat||'').trim()))}</span>${legacy?'<span class="tag">거래 ID 없음 · 조회 전용</span>':''}${t.source ? `<span class="tag source-tag">${esc(t.source)}</span>` : ''}
+        ${context==='home' && t.date?`<time class="tag" datetime="${esc(t.date)}">${t.date>todayStr()?'예정 ':''}${esc(t.date.slice(5).replace('-','/'))}</time>`:''}<span class="tag">${esc(overviewCategoryLabel(String(t.cat||'').trim()))}</span>${legacy?'<span class="tag">거래 ID 없음 · 조회 전용</span>':''}${t.source ? `<span class="tag source-tag">${esc(t.source)}</span>` : ''}
       </div>
     </div>
     ${bulkActive ? `<div class="amt ${cls}">${sign}${comma(t.amount)}</div>` : actionHtml}
@@ -8811,11 +9083,27 @@ function overviewBasisRows(rows){
   const today=todayStr(),start=STATE.ym+'-01';
   return rows.filter(t=>!overviewPending(t) && t.date>=start && t.date<=today);
 }
+// 미전송 미래 거래도 한 번만 센다. 화면 합계와 차액을 누른 뒤의 거래 목록에 공통으로 사용한다.
+function overviewTiming(t,today){
+  return overviewPending(t)?'pending':t.date>today?'future':'saved';
+}
+function inspectOverviewDifference(key){
+  const trail=STATE.list.categoryTrail;
+  if(!trail || trail.origin!=='home' || !['pending','future',''].includes(key))return;
+  trail.difference=key;
+  if(!trail.detail)return drillIntoCategory();
+  STATE.list.pageSize=40;
+  STATE.bulkMode=false;
+  STATE.bulkSelection?.clear();
+  renderList();
+  document.querySelector('#v-list [data-difference="'+key+'"],#v-list [data-overview-basis][aria-pressed="true"]')?.focus({preventScroll:true});
+}
 function changeOverviewBasis(value){
   if(!STATE.authToken || !['today','month'].includes(value))return;
   STATE.overviewTodayEpoch=value==='today'?APP_AUTH_EPOCH:null;
   const list=document.querySelector('#v-list.on');
   if(list){
+    if(STATE.list.categoryTrail)STATE.list.categoryTrail.difference='';
     STATE.list.pageSize=40;
     STATE.bulkMode=false;
     STATE.bulkSelection?.clear();
@@ -8828,22 +9116,34 @@ function overviewBasisHtml(filter=STATE.list,compact=false){
   if(STATE.ym!==today.slice(0,7))return '';
   const only=overviewTodayOnly();
   const query=String(filter.query || '').trim().toLowerCase();
-  let pending=0,future=0,income=0,outflow=0;
+  let pending=0,future=0,income=0,outflow=0,pendingIncome=0,pendingOutflow=0;
+  const difference=!compact && filter.categoryTrail?.difference;
   for(const t of STATE.transactions || []){
     if((filter.type && t.type!==filter.type) || (filter.category && String(t.cat || '').trim()!==filter.category) ||
        (filter.unclassified && String(t.cat || '').trim()) || (query && !matchesListQuery(t,query)))continue;
-    if(overviewPending(t)){pending++;continue;}
-    if(t.date<=today)continue;
+    const timing=overviewTiming(t,today);
+    if(timing==='pending'){
+      pending++;
+      if(t.type==='수입')pendingIncome+=Number(t.amount || 0);
+      else pendingOutflow+=Number(t.amount || 0);
+      continue;
+    }
+    if(timing==='saved')continue;
     future++;
     if(t.type==='수입')income+=Number(t.amount || 0);
     else outflow+=Number(t.amount || 0);
   }
   const notes=[];
-  if(future){
-    const amounts=[income?'수입 '+fmt(income):'',outflow?'출금 '+fmt(outflow):''].filter(Boolean);
-    notes.push('예정 '+future+'건 '+(only?'제외':'포함')+' · '+amounts.join(' · '));
+  function note(key,label,count,credit,debit){
+    if(!count)return;
+    const amounts=[credit?'수입 '+fmt(credit):'',debit?'출금 '+fmt(debit):''].filter(Boolean);
+    const text=label+' '+count+'건 '+(only?'제외':'포함')+' · '+amounts.join(' · ');
+    notes.push(compact?text:`<button class="difference-link" type="button" data-difference="${key}" onclick="inspectOverviewDifference(this.dataset.difference)">${text} ›</button>`);
   }
-  if(pending)notes.push('저장 확인 전 '+pending+'건 '+(only?'제외':'포함'));
+  note('future','예정',future,income,outflow);
+  note('pending','저장 확인 전',pending,pendingIncome,pendingOutflow);
+  if(difference)return `<div class="overview-basis difference-only"><button type="button" data-difference="" onclick="inspectOverviewDifference('')">
+    ${difference==='future'?'예정 거래':'저장 확인 전 거래'}만 보기 · 해제 ×</button></div>`;
   // 두 합계가 같을 때 홈은 최근 거래에 공간을 양보한다. 분류에서는 계속 전환할 수 있다.
   if(compact && !only && !future && !pending)return '';
   return `<div class="overview-basis">
@@ -8851,7 +9151,7 @@ function overviewBasisHtml(filter=STATE.list,compact=false){
       <button type="button" data-overview-basis="today" aria-pressed="${only}" onclick="changeOverviewBasis('today')">오늘까지 · 저장분</button>
       <button type="button" data-overview-basis="month" aria-pressed="${!only}" onclick="changeOverviewBasis('month')">월 전체</button>
     </div>
-    ${notes.length?`<p role="status">${notes.join('<br>')}</p>`:''}
+    ${notes.length?`<p role="status">${notes.join(compact?'<br>':'')}</p>`:''}
   </div>`;
 }
 function overviewTypeLabel(type){
@@ -8864,6 +9164,32 @@ function overviewShare(amount,total){
   if(total<=0)return '';
   const value=amount/total*100;
   return value>0 && value<0.05?'0.1% 미만':Math.round(value*10)/10+'%';
+}
+// 일반 월 검색에서 분류별로 내려가도 돌아올 검색 조건은 메모리에만 둔다.
+function showListCategories(type){
+  const list=STATE.list;
+  if(!STATE.authToken || list.scope==='all' || list.categoryTrail || !OVERVIEW_TYPES.includes(type))return;
+  clearTimeout(listSearchTimer);
+  const saved={type:list.type,query:list.query,sort:list.sort,showFilters:list.showFilters,
+    pageSize:list.pageSize,expandCats:list.expandCats};
+  const trail={origin:'list',savedKind:type,originY:window.scrollY,scrollY:0,type,detail:false,direct:false,saved,tracked:false};
+  if(canTrackRoute()){
+    try{history.pushState({ledgerView:'list',fromSearch:true},'');trail.tracked=true;}catch(e){/* 화면 복귀 버튼 유지 */}
+  }
+  Object.assign(list,{type,categoryTrail:trail,showFilters:false,pageSize:40});
+  renderList();
+  window.scrollTo(0,0);
+  document.querySelector('[data-category-back]')?.focus({preventScroll:true});
+}
+function restoreCategorySearch(trail){
+  clearTimeout(listSearchTimer);
+  STATE.bulkMode=false;
+  STATE.bulkSelection?.clear();
+  resetListFilters(false);
+  Object.assign(STATE.list,trail.saved,{scrollY:trail.originY,calendarMode:'list'});
+  renderList();
+  document.querySelector('[data-list-kind="'+trail.savedKind+'"]')?.focus({preventScroll:true});
+  window.scrollTo(0,trail.originY);
 }
 function openCategoryOverview(type,returnView='home'){
   beginCategoryTrail(type,returnView,false);
@@ -8890,6 +9216,7 @@ function beginCategoryTrail(type,origin,direct,category){
 function changeOverviewType(type){
   const trail=STATE.list.categoryTrail;
   if(!trail || !OVERVIEW_TYPES.includes(type))return;
+  trail.difference='';
   trail.type=STATE.list.type=type;
   trail.scrollY=0;
   renderList();
@@ -8917,6 +9244,7 @@ function restoreCategoryOverview(){
   if(!trail)return;
   clearTimeout(listSearchTimer);
   const key=STATE.list.unclassified?'':STATE.list.category || null;
+  trail.difference='';
   trail.detail=trail.pushed=false;
   STATE.bulkMode=false;
   STATE.bulkSelection?.clear();
@@ -8938,13 +9266,14 @@ function categoryBack(){
     return;
   }
   if(toOverview)return restoreCategoryOverview();
+  if(trail.origin==='list')return restoreCategorySearch(trail);
   resetListFilters(false);
   switchView(trail.origin);
   window.scrollTo(0,trail.originY);
 }
 function categoryBackHtml(trail){
   if(!trail)return '';
-  const name=trail.detail && !trail.direct?overviewTypeLabel(trail.type)+' 분류':trail.origin==='review'?'월정리 · 회고':'홈';
+  const name=trail.detail && !trail.direct?overviewTypeLabel(trail.type)+' 분류':trail.origin==='list'?'검색 결과':trail.origin==='review'?'월정리 · 회고':'홈';
   return `<button type="button" class="category-back" data-category-back onclick="categoryBack()">‹ ${esc(name)}${name==='홈'?'으로':'로'}</button>`;
 }
 function askOverviewQuestion(detail=false){
@@ -9126,7 +9455,9 @@ function renderList(){
   const query = String(STATE.list.query || '').trim().toLowerCase();
   let monthRows=STATE.transactions || [],periodHtml='';
   if(trail?.origin==='home' && !period){
-    monthRows=overviewBasisRows(monthRows);
+    const today=todayStr();
+    if(STATE.ym!==today.slice(0,7))trail.difference='';
+    monthRows=trail.difference?monthRows.filter(t=>overviewTiming(t,today)===trail.difference):overviewBasisRows(monthRows);
     periodHtml=overviewBasisHtml();
   }
   if(period){
@@ -9279,6 +9610,14 @@ function renderList(){
       <button onclick="toggleBulkMode()">취소</button><button onclick="openBulkCatModal()" ${picked.length && !hiddenCount?'':'disabled'}>분류 변경</button></div>`:'';
   const filtered=period || similar || query || selectedType || STATE.list.category || STATE.list.unclassified || (wholeHistory && (STATE.list.meaning || STATE.list.minAmount || STATE.list.maxAmount));
   const pills=[similar?'비슷한 거래':'',selectedType,selectedCategoryLabel].filter(Boolean).map(esc).join(' · ');
+  // 일반 검색에서도 결과 금액을 현재 필터와 같은 행으로 계산한다. 전체 기간은 서버의 합계만 쓴다.
+  const breakdown=!wholeHistory && !partial && !period && !similar && !trail && filtered && !STATE.bulkMode && totalCount?
+    OVERVIEW_TYPES.map(kind=>{
+      if(selectedType && kind!==selectedType)return '';
+      const match=txs.filter(t=>t.type===kind);
+      if(!match.length)return '';
+      return `<button type="button" data-list-kind="${kind}" onclick="showListCategories(this.dataset.listKind)">${overviewTypeLabel(kind)} ${fmt(match.reduce((n,t)=>n+Number(t.amount||0),0))} ›</button>`;
+    }).join(''):'';
   const controls=`<div class="search-controls" data-mode="${wholeHistory?'all':'month'}">${searchBarHtml}</div>`;
   const result=`
     ${recovery}${coverage}${periodHtml}
@@ -9305,8 +9644,9 @@ function renderList(){
       ${listHeadHtml}
     </div>
     ${wholeHistory && !STATE.list.remoteLoading && !STATE.list.remotePagingSupported && visibleRows.length<totalCount ? '<p class="list-remote-error" role="status">이어서 조회하려면 앱과 서버 업데이트가 필요해요. 새로고침해 주세요.</p>' : ''}
+    ${breakdown && !selectedCategoryLabel?`<div class="matched-breakdown"><span>월 전체 · 검색 조건에 맞는 거래</span>${breakdown}</div>`:''}
     ${catTotalHtml}
-    ${!wholeHistory && !query && !period && !similar && !partial && !STATE.bulkMode && totalCount?categoryQuestionHtml():''}
+    ${!wholeHistory && !query && !period && !similar && !partial && !trail?.difference && !STATE.bulkMode && totalCount?categoryQuestionHtml():''}
     ${enteredFirst && visibleRows.length?'<p class="list-readonly-note">날짜별 소계는 날짜순에서 볼 수 있어요.</p>':
       partialHistory?`<p class="list-readonly-note list-day-coverage" role="status">날짜별 소계는 표시 중인 ${visibleRows.length}건 기준이에요. 나머지를 불러오면 바뀔 수 있어요.</p>`:''}
     <div class="card tx-card">${rows}</div>
@@ -12089,7 +12429,7 @@ function invalidateAppAuth(){
     if(review){review.review=null;review.replaceChildren?.();}
   }
   if(STATE.undurableQuickTx){
-    if(STATE.sessionUser)lockedQuickAttempts.set(STATE.sessionUser,STATE.undurableQuickTx);
+    if(pendingOwner())lockedQuickAttempts.set(pendingOwner(),STATE.undurableQuickTx);
     STATE.undurableQuickTx=null;
     setTxSubmitBusy(false);
     if(typeof showQuickRecovery==='function')showQuickRecovery();
@@ -12121,6 +12461,7 @@ function invalidateAppAuth(){
   STATE.backup={busy:false,result:null};
   if(typeof budgetEditor!=='undefined')budgetEditor=null;
   if(typeof clearQuickEntryPreview==='function')clearQuickEntryPreview();
+  if(typeof resetPendingOwner==='function')resetPendingOwner();
   STATE.sessionUser='';
   STATE.memberLabels={a:'구성원 A',b:'구성원 B'};
   if(STATE.form)STATE.form.user='';
@@ -12137,10 +12478,12 @@ function invalidateAppAuth(){
     for(const id of ['home','list','trend','settlement','more','finance','housing']){
       document.getElementById?.('v-'+id)?.replaceChildren?.();
     }
-    for(const id of ['budgetItemsContainer','budgetTotalVal','budgetChange','headerWho','bulkCatChips','assetSubItemsContainer','assetEditTotalVal','notifBody','notificationList','budgetBody','assetEditBody','recBody','toast']){
+    for(const id of ['budgetItemsContainer','budgetTotalVal','budgetChange','headerWho','bulkCatChips','assetSubItemsContainer','assetEditTotalVal','notifBody','notificationList','budgetBody','assetEditBody','recBody','toast','quickDetailSummary','syncStatus']){
       document.getElementById?.(id)?.replaceChildren?.();
     }
     document.querySelectorAll?.('.sheet input:not([type=checkbox]):not([type=radio]),.sheet textarea')?.forEach(el=>{el.value='';});
+    const fixed=document.getElementById?.('fFixed');
+    if(fixed)fixed.checked=false;
   }
   STATE.sync.bootPromise=null;
   STATE.sync.inFlight=false;
@@ -12247,7 +12590,8 @@ function openGate(){
   const back = document.getElementById('gateBack');
   const autoLoginChk = document.getElementById('autoLogin');
   if(!btn || !pinEl) return;
-  STATE.pending = loadPendingQueue();
+  // A locked tab has no pending transaction owner. Hydrate only after login.
+  STATE.pending = [];
 
   async function tryOpen(){
     if (btn.disabled) return;
@@ -12282,22 +12626,29 @@ function openGate(){
       APP_AUTH_EPOCH++;
       resetSettlementSession();
       STATE.sessionUser = session.user || user;
+      if((session.memberId && session.memberId!==user) ||
+         (result.boot?.sessionMemberId && result.boot.sessionMemberId!==user) ||
+         (result.boot?.sessionUser && result.boot.sessionUser!==STATE.sessionUser))
+        throw Error('작성자가 달라요. PIN을 다시 입력해 주세요.');
+      STATE.sessionMemberId=user;
+      session.memberId=user;
+      openPendingOwner(result.boot);
       STATE.form.user = STATE.sessionUser;
       const remembered=saveSession(session, remember);
-      if(remember && remembered===false && lockedQuickAttempts.has(STATE.sessionUser)){
+      if(remember && remembered===false && lockedQuickAttempts.has(pendingOwner())){
         throw Error('저장 공간이 부족해요. 이 탭을 유지한 채 자동 로그인 유지를 끄고 미확인 거래를 먼저 복구해 주세요.');
       }
       applyBootData(result.boot);
       saveBootCache(result.boot);
       // Storage may still be full on re-login. Keep the original request
       // locked until this author's ledger has successfully opened.
-      STATE.undurableQuickTx=lockedQuickAttempts.get(STATE.sessionUser) || null;
+      STATE.undurableQuickTx=lockedQuickAttempts.size ? lockedQuickAttempts.get(pendingOwner()) || null : null;
       showMainApp();
       mergePendingTransactions();
       renderAll();
       flushPendingQueue();
       toast(remember ? (remembered===false?'자동 로그인을 저장하지 못했어요. 이 창에서만 이용할 수 있어요.':'이 기기에서 안전하게 로그인 유지') : '이번 접속만 로그인');
-      lockedQuickAttempts.delete(STATE.sessionUser);
+      if(lockedQuickAttempts.size)lockedQuickAttempts.delete(pendingOwner());
     } catch (e) {
       if (choosingUser) {
         if(STATE.authToken)invalidateAppAuth();
@@ -12322,14 +12673,19 @@ function openGate(){
     pinEl.focus();
   });
 
-  const cachedData = loadBootCache();
   const savedSession = loadSession();
   if (savedSession) {
     STATE.authToken = savedSession.token;
     APP_AUTH_EPOCH++;
     resetSettlementSession();
-    STATE.sessionUser = savedSession.user || 'member_b';
+    STATE.sessionUser = savedSession.user || '';
+    STATE.sessionMemberId=savedSession.memberId || '';
+    let cachedData = STATE.sessionUser ? loadBootCache() : null;
     STATE.form.user = STATE.sessionUser;
+    if(cachedData){
+      try{openPendingOwner(cachedData);}
+      catch(e){cachedData=null;}
+    }
     if (cachedData) {
       applyBootData(cachedData);
       mergePendingTransactions();
@@ -12343,6 +12699,7 @@ function openGate(){
       const auth=appAuthSnapshot();
       api('getBoot').then(data => {
         if(!appAuthCurrent(auth))return;
+        openPendingOwner(data);
         applyBootData(data);
         saveBootCache(data);
         showMainApp();
@@ -12788,6 +13145,7 @@ function pendingAsTransaction(entry){
 }
 
 function mergePendingTransactions(){
+  STATE.pending=(STATE.pending || []).filter(pendingOwned);
   const base = STATE.serverMonth;
   if (!base || base.ym !== STATE.ym) return;
   reconcilePendingReceipts(base.transactions.concat(base.recent));
@@ -12837,8 +13195,11 @@ function replacePendingTransaction(result){
 }
 
 function queueTransaction(data, clientId, wasSent){
+  const owner=pendingOwner();
+  if(!owner || (data.user && data.user!==STATE.sessionUser && data.user!==STATE.sessionMemberId))
+    return {ownerError:true,durable:false};
   const entry = {
-    clientId: clientId || createClientId(), data: data, createdAt: Date.now(),
+    owner,clientId: clientId || createClientId(), data: data, createdAt: Date.now(),
     attempts: wasSent ? 1 : 0, lastError: '', nextRetryAt: 0, needsAttention: false, permanent: false,
     status: wasSent ? 'sent' : 'queued'
   };
@@ -12894,11 +13255,13 @@ function markPendingFailure(row, error, options){
 function schedulePendingRetry(){
   clearPendingRetryTimer();
   if (navigator.onLine === false || STATE.sync.inFlight) return;
-  const rows=(STATE.pending || []).filter(row => row && row.status !== 'confirmed' && row.status !== 'rejected' && row.needsAttention !== true && row.permanent !== true);
+  const rows=(STATE.pending || []).filter(row => pendingOwned(row) && row.status !== 'confirmed' && row.status !== 'rejected' && row.needsAttention !== true && row.permanent !== true);
   if (!rows.length) return;
   const now=Date.now();
   const nextAt=Math.min.apply(null,rows.map(row => Math.max(now,Number(row.nextRetryAt || 0))));
+  const auth=appAuthSnapshot(),owner=pendingOwner();
   PENDING_RETRY_TIMER=setTimeout(() => {
+    if(!appAuthCurrent(auth) || owner!==pendingOwner())return;
     PENDING_RETRY_TIMER=null;
     flushPendingQueue();
   },Math.max(0,nextAt-now));
@@ -12958,6 +13321,8 @@ function resolveRejectedTx(button,discard){
 function flushPendingQueue(options,lockedAuth){
   const opt=options || {};
   if (!STATE.authToken || !(STATE.pending || []).length || STATE.sync.inFlight) return Promise.resolve();
+  const owner=pendingOwner();
+  if(!owner || !STATE.pending.every(pendingOwned))return Promise.resolve({waiting:true});
   const auth=lockedAuth || appAuthSnapshot();
   if(!lockedAuth && typeof withPendingQueueLock==='function'){
     return withPendingQueueLock(()=>appAuthCurrent(auth) ? flushPendingQueue(options,auth) : Promise.resolve());
@@ -13001,7 +13366,7 @@ function flushPendingQueue(options,lockedAuth){
   // markers, before sending in browsers without cross-tab locks.
   let unreadable=false;
   batch=batch.filter(row=>{
-    if(!STATE.pending.includes(row) || row.status!=='sent')return false;
+    if(!pendingOwned(row) || !STATE.pending.includes(row) || row.status!=='sent')return false;
     if(typeof pendingReceiptOnDisk!=='function')return true;
     const disk=pendingReceiptOnDisk(row.clientId);
     if(disk===undefined)unreadable=true;
@@ -13021,8 +13386,10 @@ function flushPendingQueue(options,lockedAuth){
   mergePendingTransactions();
   renderAll();
   renderSyncStatus(batch.length + '건 장부에 저장 중', 'syncing');
-  return api('addTransactionsFast', batch.map(row => ({ clientId: row.clientId, data: row.data }))).then(res => {
-    if(!appAuthCurrent(auth))return;
+  const current=()=>appAuthCurrent(auth) && owner===pendingOwner();
+  if(!current() || !batch.every(pendingOwned))return Promise.resolve({waiting:true});
+  return api('addTransactionsFast', batch.map(row => ({ clientId: row.clientId, pendingMemberId:STATE.sessionMemberId, data: row.data }))).then(res => {
+    if(!current())return;
     const completed = new Set();
     const answered = new Set();
     (res.results || []).forEach(result => {
@@ -13058,11 +13425,12 @@ function flushPendingQueue(options,lockedAuth){
     const refused=batch.filter(row=>row.status==='rejected').length;
     if(refused)toast(refused+'건 저장 거절 · 홈에서 확인해 주세요.',true);
     renderSyncStatus(pendingQueueStatusMessage(),STATE.pending.length ? 'pending' : 'saved');
+    if(!refused && typeof showQuickSaveResult==='function')showQuickSaveResult(res.results);
     // pending 성공 직후에는 서버 revision을 이미 받았으므로 conditional GET을 쓰면
     // 재시작 직후의 낡은 summary/cache가 남을 수 있다. 한 번은 full snapshot으로 맞춘다.
     if (completed.size) refreshVisibleMonth(true,{ forceFull:true }).catch(()=>{});
   }).catch(err => {
-    if(!appAuthCurrent(auth))return;
+    if(!current())return;
     const retryable=isRetryablePendingError(err);
     batch.forEach(row => markPendingFailure(
       row,
@@ -13074,7 +13442,7 @@ function flushPendingQueue(options,lockedAuth){
     renderAll();
     renderSyncStatus(retryable ? pendingQueueStatusMessage() : '저장 오류 확인 필요 · 동기화 버튼으로 수동 재시도', 'pending');
   }).finally(() => {
-    if(!appAuthCurrent(auth))return;
+    if(!current())return;
     STATE.sync.inFlight = false;
     schedulePendingRetry();
   });
@@ -13952,6 +14320,7 @@ function onLedgerBack(event){
       return;
     }
     if(trail && next===trail.origin){
+      if(trail.origin==='list')return restoreCategorySearch(trail);
       resetListFilters(false);
       switchView(next);
       window.scrollTo(0,trail.originY);
@@ -14060,6 +14429,47 @@ function togglePersonalQuick(){
   panel.hidden=!panel.hidden;
   document.getElementById('personalQuickToggle').setAttribute('aria-expanded',String(!panel.hidden));
 }
+
+// 두 도구는 현재 선택한 달에서 별도 검토를 거친다. 미작성 거래를 자동 저장하거나
+// 금액·문자를 다른 화면으로 복사하지 않는다. 이동을 취소하면 원래 입력이 남는다.
+function openQuickTool(tool){
+  if(!STATE.authToken || STATE.editing || STATE.undurableQuickTx || STATE.settlementClosing ||
+     document.getElementById('submitBtn')?.disabled || !['documents','transfers'].includes(tool))return;
+  if(quickDraftChanged() && !confirm('입력 중인 거래는 저장되지 않아요. 이 창을 닫고 '+
+      (tool==='documents'?'영수증 검토':'계좌간 이체')+'로 이동할까요?'))return;
+  if(tool==='documents'){
+    if(!openSmartCheck('documents'))return;
+  }else if(switchView('transfers')===false)return;
+  closeQuickEntryModal();
+}
+
+// 정기거래를 구분하는 표식은 여기서 덮어쓰지 않는다.
+function syncQuickDetails(){
+  const panel=document.getElementById('quickDetails');
+  if(!panel)return;
+  const fixed=document.getElementById('fFixed'),memo=document.getElementById('fMemo');
+  const status=document.getElementById('quickDetailSummary');
+  const recurring=!!STATE.editing && (String(STATE.editing.txId).startsWith('RC-TX-') ||
+    String(STATE.editing.memo || '').includes('🔁 정기거래: '));
+  fixed.checked=STATE.form.fixed==='고정';
+  memo.readOnly=recurring;
+  fixed.disabled=recurring;
+  status.textContent=[memo.value.trim()?'메모 있음':'',fixed.checked?'고정':''].filter(Boolean).join(' · ');
+  document.getElementById('quickFixedHelp').textContent=recurring?
+    '정기거래를 구분하는 메모와 고정비 표시는 유지해요.':'이번 거래에만 표시돼요. 매달 자동으로 입력되지는 않아요.';
+  document.getElementById('quickTools').hidden=!!STATE.editing || !!STATE.undurableQuickTx;
+}
+
+function resetQuickLayout(){
+  const sheet=document.getElementById('sheet');
+  const body=sheet?.querySelector?.('.sbody');
+  if(body)body.scrollTop=0;
+  const extra=document.getElementById('quickDetails');
+  if(extra)extra.open=false;
+  const smart=document.getElementById('smartEntryField');
+  if(smart)smart.open=false;
+}
+
 function pinQuickTemplate(button){
   if(!STATE.authToken || STATE.editing || STATE.undurableQuickTx)return;
   const prefs=displaySettings(),key=button.dataset.pin;
@@ -14259,6 +14669,7 @@ function openQuickEntryModal(){
   cancelQuickDuplicateCheck();
   QUICK_TX_FORM_EPOCH++;
   const recovering=!STATE.editing && !!STATE.undurableQuickTx;
+  resetQuickLayout();
   openDialogSheet('sheet',recovering?'#quickRecovery':'#fAmount');
   const quickDialog=document.getElementById('sheet');
   if(quickDialog?.dataset)quickDialog.dataset.changed='';
@@ -14320,6 +14731,8 @@ function openQuickEntryModal(){
   renderFormChips();
   markQuickBaseline();
   if(typeof offerTabDraft==='function')offerTabDraft('quick',document.getElementById('fDate')?.closest?.('.sbody'));
+  // iOS에서는 탭 이벤트가 끝나기 전에 포커스해야 숫자 키보드가 열린다.
+  document.getElementById('fAmount')?.focus?.({preventScroll:true});
   setTimeout(()=>{
     const amtInp = document.getElementById('fAmount');
     if(amtInp && document.activeElement===amtInp){
@@ -14329,6 +14742,7 @@ function openQuickEntryModal(){
 }
 
 function renderFormChips(){
+  syncQuickDetails();
   const defaultCatsByType = {
     '지출': ['식비','교통/차량','주거/통신','쇼핑/문화','경조/이벤트','건강/의료','용돈','기타'],
     '수입': ['월급','부수입','상여','금융수입','기타수입'],
@@ -14425,7 +14839,7 @@ function renderFormChips(){
       .sort((a,b)=>b.count-a.count).slice(0,3);
     const suggestions=document.getElementById('frequentChips');
     if(suggestions)suggestions.innerHTML=frequent.map(g=>`<button type="button" class="quick-frequent" data-desc="${esc(g.desc)}" title="${esc(g.desc)}" onclick="applyFrequentQuick(this)"><span>${esc(g.desc)}</span><small>${g.count}회</small></button>`).join('');
-    if(tmpls.length || frequent.length || document.getElementById('personalQuickToggle')?.hidden===false){
+    if(!STATE.editing && !STATE.undurableQuickTx && (tmpls.length || frequent.length)){
       // 이름을 onclick 문자열에 끼워 넣으면 ' 가 든 템플릿이 먹통이 된다. data-* 로 넘긴다.
       templateEl.innerHTML = tmpls.map(t=>
         `<button type="button" class="chip" data-name="${esc(t.name)}" onclick="applyTemplate(this.dataset.name)">${t.pinned?'★ ':''}${esc(t.name)}</button>`
@@ -14455,6 +14869,7 @@ function selectFormChip(field, value){
 }
 
 function applyTemplate(name){
+  if(STATE.editing || STATE.undurableQuickTx)return;
   const tmpl = (STATE.templates || []).find(t => t.name === name);
   if(!tmpl) return;
   STATE.form.needsCategory=false;
@@ -14499,6 +14914,7 @@ function closeQuickEntryModal(){
   if(amtInp) amtInp.value = '';
   if(descInp) descInp.value = '';
   if(memoInp) memoInp.value = '';
+  syncQuickDetails();
   if(dateInp) dateInp.value = '';
   if(sourceInp) sourceInp.value = '';
   clearQuickEntryPreview();
@@ -15877,6 +16293,8 @@ function finishQuickTxInputs(closeAfter, amtInp, descInp){
     if(memoInp)memoInp.value='';
     STATE.form.fixed='변동';
     STATE.form.mood='';
+    if(typeof resetQuickLayout==='function')resetQuickLayout();
+    if(typeof syncQuickDetails==='function')syncQuickDetails();
     STATE.form.catManual=false;
     STATE.form.typeManual=false;
     if(typeof clearQuickEntryPreview==='function')clearQuickEntryPreview();
@@ -15908,7 +16326,7 @@ function saveUndurableQuickTx(entry, closeAfter, amtInp, descInp){
   // recorded as the category, and the amount can be formatted on blur.
   const draft=quickFormSnapshot();
   const auth=appAuthSnapshot();
-  api('addTransactionsFast', [{ clientId:entry.clientId, data:entry.data }]).then(res => {
+  api('addTransactionsFast', [{ clientId:entry.clientId, data:entry.data, pendingMemberId:STATE.sessionMemberId }]).then(res => {
     if(!appAuthCurrent(auth))return;
     const result=(res && res.results && res.results[0]) || null;
     if(result?.ok===false && result.retryable===false && result.clientId===entry.clientId &&
@@ -15929,7 +16347,10 @@ function saveUndurableQuickTx(entry, closeAfter, amtInp, descInp){
     renderSyncStatus('장부 직접 저장 완료', 'saved');
     toast('장부에 안전하게 저장했어요.');
     const sameDraft=QUICK_TX_FORM_EPOCH===formEpoch && draft===quickFormSnapshot();
-    if(sameDraft)finishQuickTxInputs(closeAfter,amtInp,descInp);
+    if(sameDraft){
+      finishQuickTxInputs(closeAfter,amtInp,descInp);
+      if(closeAfter && typeof showQuickSaveResult==='function')showQuickSaveResult([result],entry.clientId);
+    }
     else toast('이전 거래만 저장됐어요. 이후 변경한 입력칸은 그대로 유지했어요.');
     refreshVisibleMonth(true,{forceFull:true}).catch(()=>{});
   }).catch(err => {
@@ -15957,10 +16378,12 @@ function showTxConflict(before,current){
   const box=document.getElementById('txConflict');
   const fields=[
     ['amount','금액','fAmount'],['desc','내역','fDesc'],['date','날짜','fDate'],
-    ['source','결제수단','fSource'],['category','구분과 분류','']
+    ['source','결제수단','fSource'],['category','구분과 분류',''],
+    ['memo','메모','fMemo'],['fixed','고정 구분','']
   ];
   const display=(key,t)=>key==='category' ? t.type+' / '+(t.cat || '미분류') :
-    key==='amount' ? wonInputText(t.amount) : String(t[key] || '');
+    key==='amount' ? wonInputText(t.amount) : key==='memo' ? quickMemoText(t.memo) :
+    key==='fixed' ? t.fixed || '변동' : String(t[key] || '');
   const changes=[];
   for(const [key,label,id] of fields){
     const old=display(key,before),latest=display(key,current);
@@ -16004,6 +16427,7 @@ function applyTxConflict(){
     const choice=box.querySelector('[data-choice="'+key+'"]');
     if(choice?.value==='mine')continue;
     if(id)document.getElementById(id).value=key==='amount' ? wonInputText(latest.amount) : latest[key] || '';
+    else if(key==='fixed')STATE.form.fixed=latest.fixed || '변동';
     else {STATE.form.type=latest.type;STATE.form.cat=latest.cat;}
   }
   STATE.editing={...latest};
@@ -16125,9 +16549,12 @@ function submitQuickTx(closeAfter,checked){
     desc: STATE.editing ? (descInp?.value || '') : ((descInp && descInp.value.trim()) || cat),
     source
   };
-  if(!STATE.editing){
-    // Only new records need metadata defaults. Editing an old record omits
-    // hidden columns; the server keeps their original bytes, including blanks.
+  if(STATE.editing){
+    // 변경한 선택 항목만 전송해 예전 빈 셀, 자동 기록과 줄바꿈을 그대로 둔다.
+    const fixed=document.getElementById('fFixed');
+    if(memoInp && !memoInp.readOnly && memoInp.value!==quickMemoText(STATE.editing.memo))data.memo=memoInp.value.trim();
+    if(fixed && !fixed.disabled && STATE.form.fixed!==(STATE.editing.fixed || '변동'))data.fixed=STATE.form.fixed;
+  }else{
     Object.assign(data,{
       fixed: STATE.form.fixed || '변동',
       user: STATE.sessionUser || 'member_b',
@@ -16138,15 +16565,11 @@ function submitQuickTx(closeAfter,checked){
 
   const invalid=invalidTransactionText(data);
   if(invalid){
-    // 반복·초안에서 넘어온 메모는 평소 빠른입력에서 숨겨져 있다.
     if(invalid.key==='memo' && memoInp){
-      const corrected=prompt(invalid.message+'\n메모를 수정한 뒤 다시 저장해 주세요.',data.memo);
-      if(corrected!==null){
-        memoInp.value=corrected;
-        memoInp.dispatchEvent(new Event('input',{bubbles:true}));
-        return toast('메모를 바꿨어요. 확인 후 다시 저장해 주세요.');
-      }
-      return;
+      const panel=document.getElementById('quickDetails');
+      if(panel)panel.open=true;
+      memoInp.focus?.();
+      return toast(invalid.message,true);
     }
     (invalid.key==='desc'?descInp:invalid.key==='source'?sourceInp:null)?.focus?.();
     return toast(invalid.message,true);
@@ -16248,6 +16671,7 @@ function submitQuickTx(closeAfter,checked){
      !confirm([date,type,cat,source,wonInputText(amount)+'원'].filter(Boolean).join(' · ')+
        '\n이 구분으로 계속 저장할까요? 지출이라면 취소 후 ‘오늘 지출로’를 눌러 주세요.'))return;
   const entry = queueTransaction(retryId ? retry.data : data,retryId,!!retry && retry.neverSent!==true);
+  if(entry.ownerError)return toast('작성자를 확인할 수 없어 저장을 멈췄어요. 입력을 보관한 뒤 다시 로그인해 주세요.',true);
   if(typeof documentQuickSubmitted==='function')documentQuickSubmitted(entry);
   if (!entry.durable) {
     saveUndurableQuickTx(entry,closeAfter,amtInp,descInp);
@@ -16266,13 +16690,20 @@ function submitQuickTx(closeAfter,checked){
   }
   renderAll();
   renderSyncStatus('기기에 저장됨 · 장부 동기화 중', 'syncing');
-  toast(navigator.onLine === false ? '오프라인 저장 완료' : '기기에 보관했어요. 장부에 저장하고 있어요.');
+  if(typeof showQuickSavePending==='function')showQuickSavePending(entry,closeAfter);
+  else toast('저장 대기 · 이 기기에 보관했어요.');
 
   finishQuickTxInputs(closeAfter,amtInp,descInp);
   flushPendingQueue();
 }
 
+function quickMemoText(memo){
+  return !memo || memo==='웹앱' ? '' : String(memo).replace(/\r\n?/g,'\n');
+}
+
 function invalidTransactionText(data){
+  if(String(data.memo || '').includes('🔁 정기거래: ') && data.memo!==STATE.undurableQuickTx?.data?.memo)
+    return {key:'memo',message:'정기거래 구분용 문구는 메모에서 지워 주세요.'};
   const labels={desc:'내역',memo:'메모',source:'결제수단',cat:'분류',fixed:'고정 구분',settlementBatch:'정산 묶음'};
   for(const [key,label] of Object.entries(labels)){
     const value=String(data[key]??'');
@@ -16285,6 +16716,46 @@ function invalidTransactionText(data){
 function editTx(row){
   const tx = transactionForDelete(row);
   if(!tx){ toast('거래 정보를 찾을 수 없어요', true); return; }
+  beginQuickEdit(tx);
+}
+
+function quickReceiptText(tx){
+  const name=Array.from(String(tx.desc || tx.cat || '거래').replace(/\s+/g,' '));
+  return name.slice(0,8).join('')+(name.length>8?'…':'')+' '+wonInputText(tx.amount)+'원';
+}
+
+function showQuickSavePending(entry,closeAfter){
+  toast('저장 대기 · '+quickReceiptText(entry.data));
+  // 알림이 바뀌거나 로그아웃하면 텍스트 노드와 함께 요청 연결도 사라진다.
+  const note=document.getElementById('toast')?.firstChild;
+  if(note)note.quickReceipt={id:entry.clientId,edit:!!closeAfter};
+}
+
+function showQuickSaveResult(results,directId){
+  const note=document.getElementById('toast')?.firstChild;
+  const clientId=directId || note?.quickReceipt?.id;
+  if(!clientId || !STATE.authToken || !Array.isArray(results))return;
+  const tx=results.find(r=>r?.ok && r.clientId===clientId)?.transaction;
+  if(!tx || tx.txId!==clientId || !Number.isSafeInteger(tx.row))return;
+  const message='저장됨 · '+quickReceiptText(tx);
+  // 연속 입력을 시작했으면 다음 입력을 방해하는 수정 버튼은 띄우지 않는다.
+  if(!directId && (!note.quickReceipt.edit || document.querySelector?.('.sheet.on'))){
+    note.textContent=message;
+    delete note.quickReceipt;
+    return;
+  }
+  if(document.querySelector?.('.sheet.on'))return;
+  const auth=appAuthSnapshot();
+  toast(message,false,{label:'수정',run:()=>{
+    if(!appAuthCurrent(auth) || document.querySelector('.sheet.on') || STATE.settlementClosing)return;
+    // 서버의 원본과 같은 ID만 편집한다. 과거 월 거래는 현재 월을 바꾸지 않는다.
+    const current=transactionForDelete(tx.row);
+    if(current && current.txId!==tx.txId)return toast('거래 위치가 바뀌었어요. 내역을 새로고침해 주세요.',true);
+    beginQuickEdit(current && !current.syncState ? current : tx);
+  }});
+}
+
+function beginQuickEdit(tx){
 
   // 편집 상태 세팅
   if(!String(tx.txId || '').trim())return toast('거래 ID가 없어 수정할 수 없어요. 원본을 확인해 주세요.',true);
@@ -16300,6 +16771,7 @@ function editTx(row){
   STATE.form.typeManual = true;
 
   // 모달 열기 (날짜/금액/내역/메모 프리필)
+  resetQuickLayout();
   openDialogSheet('sheet','#fAmount');
 
   const titleEl = document.getElementById('sheetTitle');
@@ -16317,7 +16789,7 @@ function editTx(row){
   if(descInp) descInp.value = tx.desc || '';
 
   const memoInp = document.getElementById('fMemo');
-  if(memoInp) memoInp.value = tx.memo || '';
+  if(memoInp) memoInp.value = quickMemoText(tx.memo);
   const sourceInp=document.getElementById('fSource');
   if(sourceInp) sourceInp.value=tx.source || '';
 
@@ -16362,11 +16834,13 @@ function repeatTransaction(row,button){
   const date=document.getElementById('fDate');
   const memo=document.getElementById('fMemo');
   const source=document.getElementById('fSource');
-  if(amount) amount.value=wonInputText(tx.amount);
+  // ＋를 열 때 이미 금액에 포커스가 있으면 focus 이벤트가 다시 발생하지 않는다.
+  if(amount) amount.value=document.activeElement===amount?String(tx.amount ?? ''):wonInputText(tx.amount);
   if(desc) desc.value=tx.desc || '';
   // The old row may belong to a closed month. Repeating must start TODAY.
   if(date) date.value=todayStr();
-  if(memo) memo.value=tx.memo || '';
+  // 새 거래가 과거의 정기거래 실행 기록으로 오인되지 않게 한다.
+  if(memo) memo.value=String(tx.memo || '').includes('🔁 정기거래: ') ? '' : quickMemoText(tx.memo);
   if(source) source.value=tx.source || '';
   const title=document.getElementById('sheetTitle');
   if(title) title.textContent='거래 다시 입력 · 오늘 날짜';
@@ -21745,7 +22219,8 @@ function tabDraftOriginal(kind){
     return keys.map(k=>String(rec[k]??''));
   }
   const tx=kind==='quick' && STATE.editing;
-  return tx ? ['date','amount','desc','source','type','cat'].map(k=>String(tx[k]??'')) : null;
+  return tx ? [...['date','amount','desc','source','type','cat'].map(k=>String(tx[k]??'')),
+    quickMemoText(tx.memo),tx.fixed || '변동'] : null;
 }
 function captureTabDraft(kind){
   const box=document.getElementById('keep-'+kind);
@@ -21758,9 +22233,9 @@ function captureTabDraft(kind){
   const {typeManual,catManual,fixed}=STATE.form;
   const chips=kind==='quick'?{type,cat,typeManual:!!typeManual,catManual:!!catManual,fixed}:kind==='rec'?{rType,rCat}:{};
   if(kind==='rec')chips.rSource=document.getElementById('rSource').value;
+  if(kind==='quick')chips.memo=document.getElementById('fMemo')?.value || '';
   if(kind==='quick' && !STATE.editing){
     if(STATE.form.continuing)chips.continuing=true;
-    chips.memo=document.getElementById('fMemo')?.value || '';
     chips.mood=STATE.form.mood || '';
   }
   try{
@@ -21802,15 +22277,20 @@ function offerTabDraft(kind,container,keepKey){
       const equal=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
       const values=saved.values.slice(),chips={...saved.chips};
       let question='현재 입력을 이 탭의 초안으로 바꿀까요? 저장 전에 내용을 확인해 주세요.';
+      // 메모와 고정비를 편집할 수 없던 버전의 초안은 이 두 값을 복원하지 않는다.
+      if(kind==='quick' && original && Array.isArray(saved.original) && saved.original.length===6){
+        saved.original=saved.original.concat(original.slice(6));
+        [chips.memo,chips.fixed]=original.slice(6);
+      }
       if(original && !equal(original,saved.original)){
         if(kind!=='quick' || !Array.isArray(saved.original) || saved.original.length!==original.length)
           return toast('초안과 원본을 대조할 수 없어요. 최신 내용을 유지했어요. 변경할 항목만 다시 입력해 주세요.',true);
         // Merge independent edits only. Type and category form one choice.
         const amount=parseWonInput(String(values[0]),Number(saved.original[1]));
         if(amount===null)return toast('초안 금액을 확인할 수 없어 최신 거래를 유지했어요.',true);
-        const mine=[values[3],String(amount),values[1],values[2],chips.type,chips.cat];
-        const labels=['날짜','금액','내역','결제수단','유형·분류'],changed=[];
-        for(const [i,indices] of [[0],[1],[2],[3],[4,5]].entries()){
+        const mine=[values[3],String(amount),values[1],values[2],chips.type,chips.cat,chips.memo,chips.fixed];
+        const labels=['날짜','금액','내역','결제수단','유형·분류','메모','고정 구분'],changed=[];
+        for(const [i,indices] of [[0],[1],[2],[3],[4,5],[6],[7]].entries()){
           const part=list=>indices.map(j=>list[j]);
           if(equal(part(original),part(saved.original)))continue;
           if(!equal(part(mine),part(saved.original)) && !equal(part(mine),part(original)))
@@ -21819,7 +22299,7 @@ function offerTabDraft(kind,container,keepKey){
           for(const j of indices)mine[j]=original[j];
         }
         values.splice(0,4,wonInputText(Number(mine[1])),mine[2],mine[3],mine[0]);
-        [chips.type,chips.cat]=mine.slice(4);
+        [chips.type,chips.cat,chips.memo,chips.fixed]=mine.slice(4);
         question='최신 거래의 '+changed.join(', ')+'을 유지하고 나머지 초안을 복원할까요? 저장 전에 확인해 주세요.';
       }
       if(!confirm(question))return;
@@ -21829,12 +22309,12 @@ function offerTabDraft(kind,container,keepKey){
       if(kind==='quick'){
         STATE.form.typeManual=chips.typeManual===true;
         STATE.form.catManual=chips.catManual===true;
+        const memo=document.getElementById('fMemo');
+        if(memo && !memo.readOnly && typeof chips.memo==='string')memo.value=chips.memo;
+        if(!document.getElementById('fFixed')?.disabled && ['변동','고정'].includes(chips.fixed))STATE.form.fixed=chips.fixed;
         if(!STATE.editing){
           STATE.form.continuing=chips.continuing===true;
-          STATE.form.fixed=chips.fixed==='고정'?'고정':'변동';
           STATE.form.mood=typeof chips.mood==='string'?chips.mood:'';
-          const memo=document.getElementById('fMemo');
-          if(memo)memo.value=typeof chips.memo==='string'?chips.memo:'';
         }
         STATE.form.needsCategory=!!saved.needsCategory || (!STATE.editing && !!STATE.form.cat && !availableQuickEntryCategories(STATE.form.type).includes(STATE.form.cat));
         renderFormChips();
